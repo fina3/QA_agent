@@ -174,6 +174,8 @@ class RefClient:
     modal_error: bool = False
     toast_kind: str | None = None
     can_undo: bool = False
+    original: dict[str, Any] = field(default_factory=dict)
+    draft: dict[str, Any] = field(default_factory=dict)
 
 
 def csv_rows_for(tasks: list[dict[str, Any]]) -> list[list[str]]:
@@ -224,6 +226,8 @@ class ReferenceModel:
             self._fetch()
         elif action in ("OPEN_TASK_FROM_VISIBLE_LIST", "OPEN_NEXT_VISIBLE_TASK"):
             c.modal, c.modal_task_id, c.modal_error = "edit", p["task_id"], False
+            c.original = dict(next(t for t in c.tasks if t["id"] == p["task_id"]))
+            c.draft = {}
         elif action == "CLOSE_DIALOG":
             c.modal, c.modal_task_id, c.modal_error = None, None, False
         elif action.startswith("CREATE_TASK"):
@@ -236,8 +240,8 @@ class ReferenceModel:
         elif action in ("EDIT_TASK_TITLE", "SET_TASK_STATUS_NEXT", "SET_TASK_PRIORITY_HIGH"):
             key = {"EDIT_TASK_TITLE": "title", "SET_TASK_STATUS_NEXT": "status", "SET_TASK_PRIORITY_HIGH": "priority"}[action]
             tid = p["task_id"]
-            cur = next(t for t in c.tasks if t["id"] == tid)
-            changes = {} if cur[key] == p[key] else {key: p[key]}
+            c.draft[key] = p[key]
+            changes = {k: v for k, v in c.draft.items() if c.original.get(k) != v}
             accepted, view = s.update(tid, changes)
             if accepted:
                 assert view is not None

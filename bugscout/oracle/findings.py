@@ -67,6 +67,8 @@ class Oracle:
         c.counts = dict(zip(("BACKLOG", "IN_PROGRESS", "BLOCKED", "DONE"), obs.counts, strict=True))
         c.search, c.filter, c.modal, c.modal_task_id = obs.search, obs.filter, obs.modal, obs.modal_task_id
         c.modal_error, c.toast_kind, c.can_undo = obs.modal_error, obs.toast_kind, obs.can_undo
+        if obs.modal != "edit":
+            c.original, c.draft = {}, {}
 
 
 def make_finding(v: Violation, *, finding_id: str, run_id: str, episode_id: str, step: int,

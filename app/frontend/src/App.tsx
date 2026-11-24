@@ -29,8 +29,14 @@ function parseTags(s: string): string[] {
   return s.split(',').map((x) => x.trim()).filter((x) => x.length > 0)
 }
 
+// Every user action starts by dismissing the current toast. This happens inside the action's
+// own handler (never in a separate native listener: a re-render between listeners would reset
+// controlled checkboxes before React sees their change event).
+let dismissToast: () => void = () => {}
+
 async function track(fn: () => Promise<void>) {
   window.__tf.pending++
+  dismissToast()
   try {
     await fn()
   } finally {
@@ -40,7 +46,10 @@ async function track(fn: () => Promise<void>) {
 }
 
 function syncCommit(fn: () => void) {
-  flushSync(fn)
+  flushSync(() => {
+    dismissToast()
+    fn()
+  })
   window.__tf.rev++
 }
 
@@ -60,6 +69,7 @@ export default function App() {
   const [activity, setActivity] = useState<ActivityItem[]>([])
   const modalRef = useRef<Modal>(null)
   modalRef.current = modal
+  dismissToast = () => setToast(null)
 
   const fetchBoard = useCallback(async (proj: string, q: string, f: Filter | null) => {
     const [res, act] = await Promise.all([api.list(proj, q, f ?? ''), api.activity()])
@@ -80,23 +90,18 @@ export default function App() {
     })
   }, [fetchBoard])
 
-  // Any click or Escape dismisses the current toast before the action handler runs.
+  // Escape closes the open dialog (keyboard contract) and dismisses the toast.
   useEffect(() => {
-    const clear = () => flushSync(() => setToast(null))
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      clear()
-      if (modalRef.current) {
-        if (UI.escCloses) flushSync(() => setModal(null))
-        window.__tf.rev++
-      }
+      if (e.key !== 'Escape' || !modalRef.current) return
+      flushSync(() => {
+        setToast(null)
+        if (UI.escCloses) setModal(null)
+      })
+      window.__tf.rev++
     }
-    document.addEventListener('click', clear, true)
     document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('click', clear, true)
-      document.removeEventListener('keydown', onKey)
-    }
+    return () => document.removeEventListener('keydown', onKey)
   }, [])
 
   const rejectedToast = (): Toast =>

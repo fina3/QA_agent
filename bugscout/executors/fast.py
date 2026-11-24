@@ -80,6 +80,8 @@ class ClientState:
     modal_error: bool = False
     toast_kind: str | None = None
     can_undo: bool = False
+    original: dict[str, Any] = field(default_factory=dict)   # edit dialog: values at open time
+    draft: dict[str, Any] = field(default_factory=dict)      # edit dialog: fields the user changed
 
 
 def _parse_tags(tags: list[str]) -> list[str]:
@@ -146,10 +148,18 @@ class FastActionExecutor:
             self.c.modal_error = True
             self.c.toast_kind = self._rejected_toast()
 
-    def _submit_edit(self, task_id: int, payload: dict[str, Any]) -> None:
+    def _open_edit(self, task_id: int) -> None:
         cur = self._task(task_id)
         assert cur is not None
-        changed = {k: v for k, v in payload.items() if cur.get(k) != v}
+        self.c.modal, self.c.modal_task_id, self.c.modal_error = "edit", task_id, False
+        self.c.original, self.c.draft = dict(cur), {}
+
+    def _submit_edit(self, task_id: int, change: dict[str, Any]) -> None:
+        cur = self._task(task_id)
+        assert cur is not None
+        # the dialog keeps earlier (rejected) input; Save sends every field that differs from open time
+        self.c.draft.update(change)
+        changed = {k: v for k, v in self.c.draft.items() if self.c.original.get(k) != v}
         code, body = self.app.call(self.app.svc().update, task_id, changed)
         if code == 200:
             updated = body.public()
@@ -175,7 +185,7 @@ class FastActionExecutor:
             c.search, c.filter = "", None
             self._fetch()
         elif a in (A.OPEN_TASK_FROM_VISIBLE_LIST, A.OPEN_NEXT_VISIBLE_TASK):
-            c.modal, c.modal_task_id, c.modal_error = "edit", params["task_id"], False
+            self._open_edit(params["task_id"])
         elif a == A.CLOSE_DIALOG:
             c.modal, c.modal_task_id, c.modal_error = None, None, False
             out.escape_left_open = None  # keyboard handling is not modelled in the fast adapter
