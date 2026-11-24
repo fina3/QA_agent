@@ -41,3 +41,7 @@ numbers are therefore optimistic for DQN. The sealed split is the unbiased compa
   design; like `sealed`, it fails closed unless the evaluator unseals it. Strata: single-step vs
   multi-step witnesses (`STRATA_SEALED2` in `bugscout/cli.py`). Never use it for training,
   tuning or model selection; evaluate with `--split sealed2` once policies are frozen.
+- v2 (2026-11-24): `explore`/`hybrid` were frozen at `4ea4f80` before `sealed2` (B21–B28, independent
+  author, `c20424ae…f403`) was merged. Primary hypothesis: hybrid > heuristic. `sealed2` has now been
+  used too (live run `20261124T070058Z_devbox-sealed2-live_d8ca5c`). The old `sealed` split was
+  rerun with the v2 policies in the fast adapter for reference only (contaminated).

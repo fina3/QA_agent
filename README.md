@@ -13,7 +13,8 @@ runs real browsers on ephemeral Namespace Devboxes.
 > 2 Devboxes, the trained DQN found 4.07 verified defects / 100 actions vs heuristic 6.71,
 > coverage 4.86 and random 4.00. Paired bootstrap: it loses to the heuristic and to coverage, and
 > is inconclusive vs random. The infrastructure works; the learned policy did not beat a good
-> checklist. Not claimed: that the model reads screenshots, or any LLM/VLM fine-tuning.
+> checklist. **v2:** a checklist + state-graph exploration hybrid beat the checklist on a fresh,
+> independently authored held-out set (+0.36 defects/100, CI [+0.07, +0.71]). Not claimed: that the model reads screenshots, or any LLM/VLM fine-tuning.
 
 ![dashboard](artifacts/examples/dashboard.png)
 
@@ -29,7 +30,7 @@ make train-smoke        # 5k DQN steps on CPU (~4 s) -> artifacts/runs/<run>/mod
 make train SEED=222 STEPS=150000
 make eval-local MODEL=artifacts/models/best.zip     # 4 policies, validation split, fast adapter
 make eval-devbox                                     # DRY RUN: same pipeline via LocalProvider
-ALLOW_NAMESPACE_BILLING=1 make eval-devbox LIVE=1   # real Devboxes (requires `devbox login`)
+ALLOW_NAMESPACE_BILLING=1 make eval-devbox LIVE=1   # real Devboxes, split sealed2 (SPLIT=sealed for v1)
 make dashboard          # http://127.0.0.1:8050
 make demo               # one live real-browser episode streamed into the dashboard
 make cleanup            # list owned bugscout-* devboxes > 2h old (YES=1 expires them)

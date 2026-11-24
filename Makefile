@@ -63,7 +63,7 @@ eval-sealed2-fast:    ## second held-out split (B21-B28); only once policies are
 	$(PY) -m bugscout.cli evaluate --split sealed2 --executor fast --model $(MODEL)
 
 eval-devbox:          ## DRY RUN (LocalProvider) unless LIVE=1 and ALLOW_NAMESPACE_BILLING=1
-	$(PY) -m bugscout.cli evaluate --split sealed --executor browser --provider namespace --workers $(WORKERS) \
+	$(PY) -m bugscout.cli evaluate --split $(or $(SPLIT),sealed2) --executor browser --provider namespace --workers $(WORKERS) \
 	  --model $(MODEL) $(if $(LIVE),--live,)
 
 demo:                 ## one live real-browser episode streamed to the dashboard

@@ -1,5 +1,9 @@
 # Results and conclusions (2026-11-24)
 
+> **Update (v2, section 0):** a checklist + state-graph exploration hybrid beat the checklist on a
+> fresh, independently authored held-out set in real Chromium: +0.36 defects/100 actions,
+> 95% CI [+0.07, +0.71]. The DQN finding below still stands.
+
 **One-line verdict:** the system works end to end. On real Chromium on Namespace Devboxes, with
 unseen bug templates, the trained DQN did **not** beat the fixed heuristic checklist or the
 coverage-guided baseline, and was statistically indistinguishable from random-valid.
@@ -8,6 +12,61 @@ This is a measured negative result for the learning component, not for the infra
 All numbers below come from files under `artifacts/runs/` (paths given). Prediction window for
 every episode: *using the public UI state of a freshly seeded TaskFlow at episode start, a policy
 gets 35 actions starting at reset*.
+
+## 0. Follow-up (v2): search-based policies on a fresh held-out set
+
+After the negative DQN result, two non-learning policies were added (`bugscout/rl/policies.py`):
+- `explore`: online state-graph exploration (GUI fuzzing) over the public observation. Untried
+  (screen, action) edges come first, then untried action pairs/triples; edges that changed nothing
+  are penalised.
+- `hybrid`: one pass of the heuristic checklist, then `explore` for the rest of the budget.
+
+**Protocol.** The policies were tuned on train/validation only, then frozen and committed
+(`4ea4f80`, `configs/frozen_policies_v2.yaml`). The primary hypothesis was also fixed then:
+*hybrid > heuristic*. Eight new templates (B21–B28) and the split `sealed2` (40 scenarios, seed 4242,
+sha256 `c20424ae…f403`) were written by a separate agent in its own git worktree and merged
+afterwards (`6e8ee1f`). The policy author had not seen them before the policies were frozen.
+
+**Live result** (`20261124T070058Z_devbox-sealed2-live_d8ca5c`; real Chromium on 2 Devboxes;
+240 episodes; 35.1 Devbox-minutes; 0 harness errors; 0 false positives; 0 unmapped):
+
+| policy | defects / 100 actions | recall of injected bugs | multi-step bugs found |
+|---|---|---|---|
+| **hybrid** | **4.14** | 0.54 | 36/85 |
+| heuristic | 3.79 | 0.50 | 31/85 |
+| coverage | 3.71 | 0.49 | 30/85 |
+| explore | 3.43 | 0.45 | 26/85 |
+| random | 2.86 | 0.37 | 18/85 |
+| dqn (s222) | 2.64 | 0.35 | 15/85 |
+
+**Paired bootstrap, 95% CI:**
+- **hybrid vs heuristic (primary): +0.36 [+0.07, +0.71]. Hybrid is better.** It won 5 scenarios,
+  lost 0 and tied 35. The effect is real but small.
+- explore vs random: +0.57 [0.00, +1.21], borderline. Explore vs coverage: −0.29 [−1.07, +0.50],
+  inconclusive. Explore vs heuristic: −0.36 [−1.21, +0.43], inconclusive.
+- DQN loses to hybrid, heuristic and coverage, and is inconclusive vs random. This confirms
+  section 1 on a new set.
+
+**Fast simulator, same split** (`artifacts/examples/fast_v2/v2-sealed2-fast.md`): hybrid 3.86 vs
+heuristic 3.79, +0.07 [0.00, +0.21], inconclusive. The browser run separated them more because the
+browser-only template rewarded the exploration phase.
+
+**Per template (live).** B23 and B26 were found by every policy. B21 was found by none, and B24
+by at most 1 in 13 episodes. So two of the eight new bugs are effectively out of reach for all
+current policies. B28 shows the value of exploration most clearly: the checklist never found it
+(0/17), random found it 11/17, coverage 14/17 and hybrid 4/17. The hybrid's explore phase gets only
+about 12 actions, which is too few to reach B28 reliably.
+
+**Conclusion.** Checklist + exploration is the best policy measured. It is significantly but only
+modestly better than the checklist. Exploration alone is about as good as coverage-guided, not
+better. The clearest headroom is budget allocation: a checklist that is shorter or interleaved with
+exploration should recover much of B28 without losing what the checklist finds. That would need
+a fresh sealed split to test, because `sealed2` is now used.
+
+Other changes merged with sealed2: the new author's 2,000+-episode sweeps found oracle
+attribution mistakes, including one in B10 (the wrong fingerprint was recorded when an undone task
+was seen only at a later step). These were fixed. The v1 numbers in section 1 were produced before
+that fix and are left as recorded.
 
 ## 1. Primary result: sealed split, real browser, 2 Namespace Devboxes (LIVE)
 
