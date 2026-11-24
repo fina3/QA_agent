@@ -68,6 +68,65 @@ attribution mistakes, including one in B10 (the wrong fingerprint was recorded w
 was seen only at a later step). These were fixed. The v1 numbers in section 1 were produced before
 that fix and are left as recorded.
 
+## 0b. PPO and an LLM (computer-use style) tester
+
+**PPO** (`configs/frozen_ppo_candidates.yaml`). Both variants come from sb3-contrib 2.4.0:
+MaskablePPO receives the public validity mask, and RecurrentPPO adds a 64-unit LSTM memory.
+Each used 150k steps and 3 seeds on CPU, with the same env and reward as DQN. With `ent_coef` 0.01
+every seed collapsed onto 1–2 actions (validation ≤ 2.1 defects/100). With 0.05 the collapse was
+gone (validation 3.6–4.0 for the best seeds). Held-out results in the fast simulator, best
+validation seed each:
+
+| defects / 100 actions | sealed2 (B21–B28) | sealed (B14–B20, used) |
+|---|---|---|
+| hybrid | 3.86 | 4.43 |
+| heuristic | 3.79 | 4.57 |
+| DQN | 2.57 | 2.43 |
+| random | 2.14 | 1.93 |
+| MaskablePPO | 2.00 | 3.36 |
+| RecurrentPPO | 1.64 | 2.64 |
+
+Neither variant came close to the checklist, so they were not run on Devboxes. Memory (LSTM)
+did not help.
+
+**LLM tester pilot** (`artifacts/examples/llm_pilot/`, `bugscout/llm_agent.py`,
+`scripts/llm_pilot.py`):
+- **Setup.** At each step Claude Sonnet, called through the local `claude -p` CLI on the
+  subscription with no API key, sees a screenshot of real Chromium plus its own running notes, the
+  values it typed and the exported CSV. It then picks one of the same 18 actions and gives a reason.
+- **Scoring.** It used the same 35-action budget and was scored by the same oracle. The scenarios
+  were the first 8 of sealed2 in manifest order. It ran locally, not on a Devbox. The prompt was
+  written before the pilot and was not changed after the one-scenario smoke test. The pilot made
+  280 model calls averaging 7.0 s, with 1 unparseable reply.
+
+| policy (8 scenarios, browser) | defects / 100 actions | recall | mean actions to 1st bug |
+|---|---|---|---|
+| hybrid | 5.00 | 14/25 | 18.4 |
+| heuristic | 4.64 | 13/25 | 17.9 |
+| LLM tester | 4.64 | 13/25 | **9.6** |
+
+The pilot is exploratory (n = 8). Every comparison is inconclusive: LLM vs hybrid −0.36,
+95% CI [−2.50, +1.43].
+- **Speed.** The LLM found its first bug about twice as fast as the other two.
+- **Different bugs.** It was the only policy to catch B24 ("moving to DONE clears the assignee",
+  2/4; heuristic and hybrid 0/4), which no policy had found in the 40-scenario live run. It missed
+  B25, which the checklist always gets.
+- **Reload overuse.** It spent 95 of 280 actions (34%) on reload + export.
+
+**The LLM's own bug claims, compared with the oracle (read by hand from the final claims):**
+- **Correct with a mechanism.** Several claims named real injected bugs and explained them:
+  - CSV contains other projects' tasks (B26);
+  - bulk update downgrades HIGH priority (B27);
+  - a duplicate lands in a stale column (B22).
+- **Recurring false alarms:**
+  - "bulk update changed the wrong tasks". The prompt hid which task ids were selected, so this
+    is a harness artefact.
+  - "long titles are silently truncated". The typed title was 160 characters.
+  - "badges should follow the filter". This is a contract disagreement, not a bug.
+
+So an LLM judging bugs on its own has real insight but also a meaningful false-alarm rate. Pairing
+it with an oracle that confirms by replay is what makes its findings trustworthy.
+
 ## 1. Primary result: sealed split, real browser, 2 Namespace Devboxes (LIVE)
 
 Run `20261124T040828Z_devbox-sealed-live_fe011a`:
