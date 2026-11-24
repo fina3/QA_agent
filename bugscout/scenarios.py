@@ -123,6 +123,13 @@ class FixedScenarioSource:
         return s
 
 
+class ExplicitScenarios:
+    """Scenario source for evaluators that always pass the scenario in ``reset(options=...)``."""
+
+    def next(self) -> Scenario:
+        raise RuntimeError("pass the scenario explicitly via env.reset(options={'scenario': ...})")
+
+
 def generate_manifest(split: str, bug_pool: list[str], n: int, seed: int, k: tuple[int, int],
                       clean: int = 0) -> list[dict[str, Any]]:
     r = _rng("manifest", split, seed)

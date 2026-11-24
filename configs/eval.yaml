@@ -1,0 +1,13 @@
+evaluation:
+  min_episodes_per_policy: 30
+  paired_scenarios: true
+  policies: [random, heuristic, coverage, dqn]
+  outcome: verified_unique_defects_per_100_actions
+  bootstrap_resamples: 2000
+  order_seed: 2026
+  baseline_seed: 7
+artifacts:
+  root: artifacts/runs
+  save_trace_on_verified_bug: true
+  save_trace_on_worker_failure: true
+  save_screenshots_on_findings: true

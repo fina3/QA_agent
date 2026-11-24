@@ -1,0 +1,102 @@
+"""Reachability: for every bug template, a documented sequence of the approved semantic actions
+that exposes it (red), and the same sequence on the clean app that does not (green).
+
+Some actions draw parameters from the episode RNG (e.g. which long-title length is typed), so
+the witness search scans episode/data seeds for one where the documented sequence applies, and
+records it. Trusted tooling: it enables mutations directly.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+from bugscout.harness import EpisodeRunner
+from bugscout.rl.actions import A
+from bugscout.scenarios import PublicScenario, Scenario, SealedBugs
+
+O, N, C = A.OPEN_TASK_FROM_VISIBLE_LIST, A.OPEN_NEXT_VISIBLE_TASK, A.CLOSE_DIALOG
+SEQUENCES: dict[str, list[A]] = {
+    "B01": [A.CREATE_TASK_EMPTY_TITLE],
+    "B02": [A.CREATE_TASK_LONG_TITLE],
+    "B03": [A.SEARCH_CASE_VARIANT],
+    "B04": [A.SEARCH_WITH_WHITESPACE],
+    "B05": [A.APPLY_STATUS_FILTER] * 5,
+    "B06": [O, A.SET_TASK_PRIORITY_HIGH, A.RELOAD_AND_INSPECT],
+    "B07": [O, A.SET_TASK_STATUS_NEXT, A.RELOAD_AND_INSPECT],
+    "B08": [A.BULK_UPDATE_TWO_TASKS],
+    "B09": [O, A.DELETE_TASK_WITH_CONFIRM],
+    "B10": [O, A.DELETE_TASK_WITH_CONFIRM, A.UNDO_LAST_DELETE],
+    "B11": [O, A.DUPLICATE_TASK],
+    "B12": [A.CREATE_TASK_VALID],
+    "B13": [A.CREATE_TASK_VALID, A.RELOAD_AND_INSPECT],
+    "B14": [A.CREATE_TASK_LONG_TITLE],
+    "B15": [A.CREATE_TASK_EMPTY_TITLE],
+    "B16": [O, C],
+    "B17": [O, A.EDIT_TASK_TITLE],
+    "B18": [A.APPLY_STATUS_FILTER, A.APPLY_STATUS_FILTER, O, A.SET_TASK_PRIORITY_HIGH],
+    "B19": [O, A.DELETE_TASK_WITH_CONFIRM],
+    "B20": [O, A.DUPLICATE_TASK, O, A.DELETE_TASK_WITH_CONFIRM],
+}
+
+
+def _run(make_runner: Callable[[], EpisodeRunner], sc: Scenario, seq: list[A]) -> list[set[str]]:
+    r = make_runner()
+    try:
+        r.reset(sc)
+        return [{v.fingerprint for v in r.step(int(a)).violations} for a in seq]
+    finally:
+        r.executor.close()
+
+
+def find_witness(bug: str, expected: list[str], make_runner: Callable[[], EpisodeRunner],
+                 tries: int = 200) -> dict[str, Any] | None:
+    seq = SEQUENCES[bug]
+    for k in range(1, tries + 1):
+        pub = PublicScenario("reach", f"reach-{bug}", 1000 + k, 5000 + k)
+        red = _run(make_runner, Scenario(pub, SealedBugs((bug,))), seq)
+        hit = set().union(*red) & set(expected)
+        if not hit:
+            continue
+        green = _run(make_runner, Scenario(pub, SealedBugs(())), seq)
+        if any(green):
+            continue
+        return {"bug": bug, "sequence": [a.name for a in seq], "data_seed": pub.data_seed,
+                "episode_seed": pub.episode_seed, "red_fingerprints": sorted(set().union(*red)),
+                "green_fingerprints": []}
+    return None
+
+
+def fast_runner_factory() -> Callable[[], EpisodeRunner]:
+    from bugscout.executors.fast import FastActionExecutor, InProcessApp
+    from bugscout.scenarios import InProcessController
+
+    def mk() -> EpisodeRunner:
+        app = InProcessApp()
+        return EpisodeRunner(InProcessController(app), FastActionExecutor(app), app)
+
+    return mk
+
+
+def check_split(split: str, out: str = "artifacts/reports/reachability.json") -> bool:
+    from app.backend.mutation_engine import load_catalog
+    from bugscout.scenarios import load_split
+
+    cat = load_catalog()
+    pool = load_split(split, allow_sealed=True).get("bug_pool", [])
+    results, ok = [], True
+    mk = fast_runner_factory()
+    for b in pool:
+        if "fast" not in cat[b]["detectable_in"]:
+            results.append({"bug": b, "status": "browser-only (see tests/browser/test_reachability_browser.py)"})
+            print(f"{b}: browser-only - verified by the browser reachability test")
+            continue
+        w = find_witness(b, cat[b]["fingerprints"], mk)
+        ok &= w is not None
+        results.append(w or {"bug": b, "status": "NOT REACHED"})
+        print(f"{b}: {'reached ' + str(w['sequence']) + ' seeds=' + str((w['data_seed'], w['episode_seed'])) if w else 'NOT REACHED'}")
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    Path(out).write_text(json.dumps(results, indent=2))
+    return ok

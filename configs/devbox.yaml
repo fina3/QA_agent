@@ -1,0 +1,16 @@
+namespace:
+  provider: cli
+  enabled_by_default: false        # live Devboxes need --live AND ALLOW_NAMESPACE_BILLING=1
+  devbox_platform: linux
+  image: builtin:base              # verified against `devbox create` on this account; see docs/DEVBOX_RUNBOOK.md
+  max_parallel_workers: 2
+  max_workers_hard_limit: 4
+  initial_size: S
+  ephemeral: true
+  auto_stop_idle_timeout: 30m      # CLI has no TTL flag; coordinator enforces ttl_seconds itself
+  ttl_seconds: 3600
+  worker_timeout_s: 1200
+  run_timeout_s: 3600
+  job_retry_limit: 1
+  cleanup_on_exit: true
+  name_prefix: bugscout-

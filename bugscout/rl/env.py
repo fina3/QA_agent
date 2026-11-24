@@ -32,6 +32,7 @@ class EnvConfig:
     reward: RewardConfig = field(default_factory=RewardConfig)
     run_id: str = "adhoc"
     env_version: str = "taskflow-1/env-1"
+    artifact_dir: str | None = None   # screenshots at finding points (browser adapter)
 
 
 class BugScoutEnv(gym.Env):  # type: ignore[misc]
@@ -96,6 +97,12 @@ class BugScoutEnv(gym.Env):  # type: ignore[misc]
             f = make_finding(v, finding_id=f"{self.episode_id}-f{len(self.findings):02d}", run_id=self.config.run_id,
                              episode_id=self.episode_id, step=rec.step_index, steps=list(self._steps_text),
                              executor=self.runner.executor.kind, env_version=self.config.env_version)
+            shot = getattr(self.runner.executor, "screenshot", None)
+            if shot is not None and self.config.artifact_dir:
+                try:
+                    f.screenshot_path = shot(f"{self.config.artifact_dir}/screenshots/{f.finding_id}.png")
+                except Exception:  # evidence capture must not break the episode
+                    f.screenshot_path = None
             if self.config.confirm == "immediate" and self.make_replay_runner is not None:
                 fps = replay_prefix(self.make_replay_runner, self.scenario, list(self.runner.actions))
                 f.reproduction_attempts = 1
@@ -152,6 +159,21 @@ class BugScoutEnv(gym.Env):  # type: ignore[misc]
                 "new_verified": new_verified, "verified_total": len(self._verified),
                 "harness_error": harness_error}
         return build_observation(after, h), reward, terminated, truncated, info
+
+    def finalize_episode(self) -> list[Finding]:
+        """Deferred confirmation (browser): reset the app and replay each candidate's action prefix."""
+        if self.config.confirm != "deferred" or self.scenario is None:
+            return self.findings
+        actions = list(self.runner.actions)
+        for f in self.findings:
+            if f.oracle_status != "candidate":
+                continue
+            prefix = actions[: f.step_index + 1]
+            fps = replay_prefix(lambda: self.runner, self.scenario, prefix, close=False)
+            f.reproduction_attempts = 1
+            f.reproduction_successes = int(fps is not None and f.fingerprint in fps)
+            f.oracle_status = "verified" if f.reproduction_successes else "unconfirmed"
+        return self.findings
 
     def render(self) -> str:
         return "\n".join(self._steps_text)

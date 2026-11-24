@@ -1,0 +1,184 @@
+split: validation
+version: split-validation-v1
+generator_seed: 111
+bug_pool:
+- B11
+- B12
+- B13
+note: 'Validation catalog (B11-B13: data-fidelity, date, export). Used for checkpoint
+  selection.'
+episodes:
+- scenario_public_id: validation-009
+  data_seed: 568792253
+  episode_seed: 1941737803
+  bugs:
+  - B11
+- scenario_public_id: validation-015
+  data_seed: 1281315280
+  episode_seed: 1482482854
+  bugs:
+  - B12
+- scenario_public_id: validation-004
+  data_seed: 1095319717
+  episode_seed: 27124935
+  bugs:
+  - B11
+  - B13
+- scenario_public_id: validation-012
+  data_seed: 130882982
+  episode_seed: 2116938634
+  bugs:
+  - B11
+  - B12
+  - B13
+- scenario_public_id: validation-006
+  data_seed: 224713376
+  episode_seed: 1472332922
+  bugs:
+  - B11
+- scenario_public_id: validation-008
+  data_seed: 1747282551
+  episode_seed: 417536114
+  bugs:
+  - B11
+  - B12
+- scenario_public_id: validation-029
+  data_seed: 140989253
+  episode_seed: 264874880
+  bugs:
+  - B11
+  - B13
+- scenario_public_id: validation-023
+  data_seed: 1493400500
+  episode_seed: 329346358
+  bugs:
+  - B11
+  - B12
+- scenario_public_id: validation-019
+  data_seed: 130533548
+  episode_seed: 39623448
+  bugs:
+  - B11
+- scenario_public_id: validation-005
+  data_seed: 2094946578
+  episode_seed: 429356494
+  bugs:
+  - B13
+- scenario_public_id: validation-002
+  data_seed: 1230457430
+  episode_seed: 1149411625
+  bugs: []
+- scenario_public_id: validation-025
+  data_seed: 2071420764
+  episode_seed: 935837519
+  bugs:
+  - B11
+  - B13
+- scenario_public_id: validation-000
+  data_seed: 896299891
+  episode_seed: 991965961
+  bugs: []
+- scenario_public_id: validation-010
+  data_seed: 546304306
+  episode_seed: 2069028053
+  bugs:
+  - B11
+  - B12
+  - B13
+- scenario_public_id: validation-013
+  data_seed: 703262240
+  episode_seed: 1218997406
+  bugs:
+  - B11
+  - B13
+- scenario_public_id: validation-028
+  data_seed: 674829154
+  episode_seed: 1898380378
+  bugs:
+  - B11
+  - B12
+  - B13
+- scenario_public_id: validation-001
+  data_seed: 2069589411
+  episode_seed: 1011071188
+  bugs: []
+- scenario_public_id: validation-016
+  data_seed: 1004318541
+  episode_seed: 845859916
+  bugs:
+  - B11
+  - B12
+  - B13
+- scenario_public_id: validation-024
+  data_seed: 1359578760
+  episode_seed: 1930883504
+  bugs:
+  - B11
+- scenario_public_id: validation-007
+  data_seed: 112262854
+  episode_seed: 239963778
+  bugs:
+  - B11
+  - B12
+  - B13
+- scenario_public_id: validation-020
+  data_seed: 1018696011
+  episode_seed: 1834870762
+  bugs:
+  - B11
+  - B12
+  - B13
+- scenario_public_id: validation-017
+  data_seed: 1911834173
+  episode_seed: 1533299205
+  bugs:
+  - B12
+- scenario_public_id: validation-003
+  data_seed: 1205096881
+  episode_seed: 1714358170
+  bugs:
+  - B12
+- scenario_public_id: validation-014
+  data_seed: 313575500
+  episode_seed: 708797031
+  bugs:
+  - B11
+- scenario_public_id: validation-018
+  data_seed: 1795411935
+  episode_seed: 1735707574
+  bugs:
+  - B11
+  - B12
+  - B13
+- scenario_public_id: validation-026
+  data_seed: 71514019
+  episode_seed: 864432369
+  bugs:
+  - B11
+  - B12
+  - B13
+- scenario_public_id: validation-027
+  data_seed: 902970203
+  episode_seed: 1381672103
+  bugs:
+  - B11
+  - B12
+- scenario_public_id: validation-021
+  data_seed: 442924119
+  episode_seed: 928613529
+  bugs:
+  - B11
+  - B12
+  - B13
+- scenario_public_id: validation-022
+  data_seed: 1581166656
+  episode_seed: 1007563666
+  bugs:
+  - B12
+- scenario_public_id: validation-011
+  data_seed: 1667512875
+  episode_seed: 2067154001
+  bugs:
+  - B11
+  - B12
+  - B13

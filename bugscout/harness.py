@@ -83,7 +83,8 @@ class EpisodeRunner:
         return rec
 
 
-def replay_prefix(make_runner: Callable[[], EpisodeRunner], scenario: Scenario, actions: list[int]) -> set[str] | None:
+def replay_prefix(make_runner: Callable[[], EpisodeRunner], scenario: Scenario, actions: list[int],
+                  close: bool = True) -> set[str] | None:
     """Fresh reset + replay; returns the fingerprints reported on the final step."""
     runner = make_runner()
     try:
@@ -94,8 +95,11 @@ def replay_prefix(make_runner: Callable[[], EpisodeRunner], scenario: Scenario, 
             if last.outcome is not None and last.outcome.harness_error:
                 return None
         return {v.fingerprint for v in last.violations} if last else set()
+    except Exception:  # infrastructure failure during replay: unconfirmed, never a bug
+        return None
     finally:
-        runner.executor.close()
+        if close:
+            runner.executor.close()
 
 
 def describe_step(rec: StepRecord) -> str:
