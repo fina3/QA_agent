@@ -16,8 +16,8 @@ from bugscout.oracle.invariants import Violation
 from bugscout.rl.actions import ACTION_NAMES, A, make_params, valid_mask
 from bugscout.scenarios import Scenario, TrustedController
 
-
-EDIT_WRITES = {A.EDIT_TASK_TITLE, A.SET_TASK_STATUS_NEXT, A.SET_TASK_PRIORITY_HIGH}
+# actions whose discrepancies are named using a trusted pre-image of the database
+EDIT_WRITES = {A.EDIT_TASK_TITLE, A.SET_TASK_STATUS_NEXT, A.SET_TASK_PRIORITY_HIGH, A.UNDO_LAST_DELETE}
 
 
 @dataclass

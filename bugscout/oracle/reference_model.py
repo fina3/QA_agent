@@ -53,6 +53,8 @@ class RefServer:
         self.prov: dict[tuple[int, str], str] = {}
         self.undo: list[int] = []
         self.dup_source: dict[int, int] = {}
+        self.prov_before_undo: dict[tuple[int, str], str] = {}
+        self.last_undo_id: int | None = None
         self.load(snapshot, provenance="seed")
 
     def load(self, snapshot: dict[str, Any], provenance: str) -> None:
@@ -81,7 +83,7 @@ class RefServer:
     def live(self) -> list[RefTask]:
         return [t for t in self.tasks.values() if t.project_id == PROJECT and not t.deleted]
 
-    def list(self, q: str, status: str) -> list[dict[str, Any]]:
+    def query(self, q: str, status: str) -> list[dict[str, Any]]:
         ts = self.live()
         needle = q.strip().lower()
         if needle:
@@ -144,7 +146,10 @@ class RefServer:
         if not self.undo:
             return False
         tid = self.undo.pop()
+        self.last_undo_id = tid
         self.tasks[tid].deleted = False
+        for f in FIELDS:
+            self.prov_before_undo[(tid, f)] = self.prov.get((tid, f), "seed")
         self._set_prov(tid, (*FIELDS, "exists"), "undo")
         return True
 
@@ -207,7 +212,7 @@ class ReferenceModel:
 
     def _fetch(self) -> None:
         c = self.client
-        c.tasks = self.server.list(c.search, c.filter or "")
+        c.tasks = self.server.query(c.search, c.filter or "")
         c.counts = self.server.counts()
 
     def expected_cards(self) -> list[dict[str, Any]]:

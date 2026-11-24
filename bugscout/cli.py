@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import secrets
@@ -30,7 +31,7 @@ def cmd_app_serve(a: argparse.Namespace) -> None:
 
 
 # ----------------------------------------------------------------------------- suites
-SUITES = {
+SUITES: dict[str, dict[str, Any]] = {
     "validation": {"pool": ["B11", "B12", "B13"], "k": (1, 3), "clean": 3, "file": "validation.yaml",
                    "note": "Validation catalog (B11-B13: data-fidelity, date, export). Used for checkpoint selection."},
     "sealed": {"pool": ["B14", "B15", "B16", "B17", "B18", "B19", "B20"], "k": (2, 4), "clean": 4,
@@ -122,7 +123,7 @@ def cmd_evaluate(a: argparse.Namespace) -> None:
                 "bug_catalog_sha256": sha256_file(ROOT / "configs" / "bug_catalog.yaml"),
                 "strata": STRATA if a.split == "sealed" else None, **environment_info()}
     w.write_json("manifest.json", manifest)
-    mk = {p: (lambda p=p: make_policy(p, seed=ecfg["baseline_seed"], model_path=a.model)) for p in policies}
+    mk = {p: functools.partial(make_policy, p, seed=ecfg["baseline_seed"], model_path=a.model) for p in policies}
     cfg = EnvConfig(run_id=run_id, artifact_dir=str(run_dir))
     server = None
     try:
@@ -189,6 +190,20 @@ def cmd_parity(a: argparse.Namespace) -> None:
     print(json.dumps({k: v for k, v in rep.to_json().items() if k != "examples"}, indent=1))
     print("parity", "OK" if rep.ok(a.tolerance) else "FAILED", f"(tolerance {a.tolerance}) -> {out}")
     sys.exit(0 if rep.ok(a.tolerance) else 1)
+
+
+def cmd_demo(a: argparse.Namespace) -> None:
+    if a.provider == "namespace":
+        from bugscout.orchestration.coordinator import run_devbox_demo
+
+        run_devbox_demo(a)
+        return
+    from bugscout.demo import run_session
+
+    res = run_session(a.policy, a.model if a.policy == "dqn" else None, a.split, a.scenario_index, a.live_dir,
+                      a.step_delay, a.headed, "local", None)
+    print(res["steps"])
+    print(json.dumps([(f["fingerprint"], f["oracle_status"]) for f in res["findings"]]))
 
 
 def cmd_dashboard(a: argparse.Namespace) -> None:
@@ -261,6 +276,19 @@ def main(argv: list[str] | None = None) -> None:
     pa.add_argument("--tolerance", type=float, default=0.0)
     pa.add_argument("--out", default="artifacts/reports/parity.json")
     pa.set_defaults(fn=cmd_parity)
+
+    dm = sub.add_parser("demo", help="one live real-browser episode streamed to the dashboard")
+    dm.add_argument("--policy", default="dqn", choices=["random", "heuristic", "coverage", "dqn"])
+    dm.add_argument("--model", default="artifacts/models/best.zip")
+    dm.add_argument("--split", default="validation", choices=["validation", "sealed"])
+    dm.add_argument("--scenario-index", type=int, default=0)
+    dm.add_argument("--step-delay", type=float, default=0.6)
+    dm.add_argument("--live-dir", default="artifacts/live")
+    dm.add_argument("--run-root", default="artifacts/runs")
+    dm.add_argument("--headed", action="store_true")
+    dm.add_argument("--provider", default="local", choices=["local", "namespace"])
+    dm.add_argument("--live", action="store_true")
+    dm.set_defaults(fn=cmd_demo)
 
     d = sub.add_parser("dashboard")
     d.add_argument("--runs-root", default="artifacts/runs")

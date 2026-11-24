@@ -35,8 +35,8 @@ class EnvConfig:
     artifact_dir: str | None = None   # screenshots at finding points (browser adapter)
 
 
-class BugScoutEnv(gym.Env):  # type: ignore[misc]
-    metadata = {"render_modes": ["ansi"]}
+class BugScoutEnv(gym.Env):
+    metadata = {"render_modes": ["ansi"]}  # noqa: RUF012 (gymnasium API)
 
     def __init__(self, runner: EpisodeRunner, scenarios: ScenarioSource, config: EnvConfig,
                  make_replay_runner: Callable[[], EpisodeRunner] | None = None) -> None:
@@ -175,7 +175,7 @@ class BugScoutEnv(gym.Env):  # type: ignore[misc]
             f.oracle_status = "verified" if f.reproduction_successes else "unconfirmed"
         return self.findings
 
-    def render(self) -> str:
+    def render(self) -> str:  # type: ignore[override]
         return "\n".join(self._steps_text)
 
     def close(self) -> None:

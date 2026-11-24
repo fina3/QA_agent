@@ -54,13 +54,13 @@ class InProcessApp:
         except NotFound:
             return 404, {"field": "id", "message": "Not found"}
 
-    def list(self, q: str, status: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    def query(self, q: str, status: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
         s = self.svc()
         return [t.public() for t in s.list_tasks(DEFAULT_PROJECT, q=q, status=status)], s.column_counts(DEFAULT_PROJECT)
 
     # ---- trusted probe interface (oracle only) ----
     def list_tasks(self, q: str, status: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
-        return self.list(q, status)
+        return self.query(q, status)
 
     def snapshot(self) -> dict[str, Any]:
         repo = self.svc().repo
@@ -98,7 +98,7 @@ class FastActionExecutor:
 
     # ------------------------------------------------------------------ client logic
     def _fetch(self) -> None:
-        tasks, counts = self.app.list(self.c.search, self.c.filter or "")
+        tasks, counts = self.app.query(self.c.search, self.c.filter or "")
         self.c.tasks = tasks
         self.c.counts = counts
 

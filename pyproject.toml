@@ -32,13 +32,16 @@ bugscout = "bugscout.cli:main"
 include = ["bugscout*", "app*"]
 
 [tool.ruff]
-line-length = 120
+line-length = 140
 target-version = "py311"
-extend-exclude = ["app/frontend", "artifacts", ".venv"]
+extend-exclude = ["app/frontend", "artifacts", ".venv", "tools"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "RUF"]
 ignore = ["RUF001", "RUF002", "RUF003", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/backend/*.py" = ["B008"]  # FastAPI Body()/Header() defaults are idiomatic
 
 [tool.mypy]
 python_version = "3.11"

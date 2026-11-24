@@ -25,7 +25,7 @@ CONTRACTS: list[Contract] = [
     Contract("aggregate.column-count", "aggregation", "low", "Column badges equal the number of live tasks per status"),
     Contract("sort.priority-order", "sorting", "medium", "Tasks are ordered HIGH > MEDIUM > LOW, then by id"),
     Contract("search.", "search", "medium", "Search is a trimmed, case-insensitive title substring match"),
-    Contract("filter.status-membership", "filtering", "medium", "Status filter shows exactly the tasks with that status (ALL = every task)"),
+    Contract("filter.status-membership", "filtering", "medium", "Status filter shows exactly that status (ALL = every task)"),
     Contract("delete.", "deletion", "high", "Delete removes exactly the confirmed task"),
     Contract("undo.", "undo", "medium", "Undo restores the deleted task unchanged"),
     Contract("duplicate.", "data-fidelity", "medium", "Duplicate copies every field"),

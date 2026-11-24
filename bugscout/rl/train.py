@@ -12,27 +12,27 @@ import os
 os.environ.setdefault("CUDA_VISIBLE_DEVICES", "")
 os.environ.setdefault("OMP_NUM_THREADS", "2")
 
-import json  # noqa: E402
-import time  # noqa: E402
-from dataclasses import asdict  # noqa: E402
-from pathlib import Path  # noqa: E402
-from typing import Any  # noqa: E402
+import json
+import time
+from dataclasses import asdict
+from pathlib import Path
+from typing import Any
 
-import psutil  # noqa: E402
-import torch  # noqa: E402
-import yaml  # noqa: E402
-from stable_baselines3 import DQN  # noqa: E402
-from stable_baselines3.common.callbacks import BaseCallback  # noqa: E402
-from stable_baselines3.common.env_checker import check_env  # noqa: E402
+import psutil
+import torch
+import yaml
+from stable_baselines3 import DQN
+from stable_baselines3.common.callbacks import BaseCallback
+from stable_baselines3.common.env_checker import check_env
 
-from bugscout.rl.actions import ACTION_SCHEMA_VERSION  # noqa: E402
-from bugscout.rl.env import ENV_SCHEMA_VERSION, BugScoutEnv, EnvConfig, make_fast_env  # noqa: E402
-from bugscout.rl.eval import load_scoring_catalog, score_episode  # noqa: E402
-from bugscout.rl.observations import OBS_DIM, OBS_SCHEMA_VERSION  # noqa: E402
-from bugscout.rl.rewards import RewardConfig  # noqa: E402
-from bugscout.scenarios import FixedScenarioSource, TrainScenarioSource, manifest_sha256  # noqa: E402
-from bugscout.telemetry.aggregate import policy_metrics  # noqa: E402
-from bugscout.telemetry.logging import RunWriter, environment_info, new_run_id, sha256_file, utc_now  # noqa: E402
+from bugscout.rl.actions import ACTION_SCHEMA_VERSION
+from bugscout.rl.env import ENV_SCHEMA_VERSION, BugScoutEnv, EnvConfig, make_fast_env
+from bugscout.rl.observations import OBS_DIM, OBS_SCHEMA_VERSION
+from bugscout.rl.rewards import RewardConfig
+from bugscout.scenarios import FixedScenarioSource, TrainScenarioSource, manifest_sha256
+from bugscout.telemetry.aggregate import policy_metrics
+from bugscout.telemetry.logging import RunWriter, environment_info, new_run_id, sha256_file, utc_now
+from bugscout.telemetry.scoring import catalog_sha256, load_scoring_catalog, score_episode
 
 torch.set_num_threads(2)
 ROOT = Path(__file__).resolve().parents[2]
@@ -57,7 +57,7 @@ def validate(model: DQN, env: BugScoutEnv, scenarios: FixedScenarioSource) -> di
     return policy_metrics(eps)
 
 
-class TrainingMonitor(BaseCallback):  # type: ignore[misc]
+class TrainingMonitor(BaseCallback):
     def __init__(self, writer: RunWriter, val_env: BugScoutEnv, val_scenarios: FixedScenarioSource,
                  eval_freq: int, model_dir: Path, fp_ceiling: float) -> None:
         super().__init__()
@@ -75,12 +75,12 @@ class TrainingMonitor(BaseCallback):  # type: ignore[misc]
         for k, v in info["reward_components"].items():
             self.ep_components[k] = self.ep_components.get(k, 0.0) + v
         if self.locals["dones"][0]:
-            env: BugScoutEnv = self.training_env.envs[0].unwrapped
+            env: BugScoutEnv = self.training_env.envs[0].unwrapped  # type: ignore[attr-defined]
             self.w.append("train_episodes.jsonl", {
                 "timestep": self.num_timesteps, "return": round(self.ep_return, 4),
                 "verified_unique": info["verified_total"], "workflows": len(env.hist.workflows),
                 "valid_fraction": round(sum(e["action_valid"] for e in env.step_events) / max(len(env.step_events), 1), 3),
-                "epsilon": round(float(self.model.exploration_rate), 4),
+                "epsilon": round(float(self.model.exploration_rate), 4),  # type: ignore[attr-defined]
                 "components": {k: round(v, 4) for k, v in self.ep_components.items()},
             })
             self.ep_return, self.ep_components = 0.0, {}
@@ -89,7 +89,7 @@ class TrainingMonitor(BaseCallback):  # type: ignore[misc]
         return True
 
     def _validate(self) -> None:
-        m = validate(self.model, self.val_env, self.val_scenarios)
+        m = validate(self.model, self.val_env, self.val_scenarios)  # type: ignore[arg-type]
         score = m["verified_unique_defects_per_100_actions"]
         rec = {"timestep": self.num_timesteps, "elapsed_s": round(time.monotonic() - self.t0, 1),
                "rss_mb": round(psutil.Process().memory_info().rss / 2**20, 1), **{k: m[k] for k in (
@@ -133,7 +133,7 @@ def train(config_path: str, seed: int, steps: int | None, run_root: str = "artif
         "reward": asdict(reward), "schemas": {"env": ENV_SCHEMA_VERSION, "obs": OBS_SCHEMA_VERSION,
                                               "action": ACTION_SCHEMA_VERSION, "obs_dim": OBS_DIM},
         "splits": {"train": manifest_sha256("train"), "validation": manifest_sha256("validation")},
-        "bug_catalog_sha256": sha256_file(ROOT / "configs" / "bug_catalog.yaml"),
+        "bug_catalog_sha256": catalog_sha256(),
         "environment": environment_info(),
     }
     w.write_json("manifest.json", meta)

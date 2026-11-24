@@ -30,7 +30,7 @@ from bugscout.telemetry.logging import RunWriter, environment_info, git_sha, new
 
 from .lifecycle import ledger_append
 from .provider import DevboxProvider, ProviderError, check_name
-from .results import verify_and_extract, merge_worker
+from .results import merge_worker, verify_and_extract
 
 ROOT = Path(__file__).resolve().parents[2]
 STATES = ("PENDING", "PROVISIONING", "READY", "RUNNING", "COLLECTING", "COMPLETED", "FAILED", "CANCELLED")
@@ -320,7 +320,7 @@ def run_devbox_evaluation(a: Any) -> Path:
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     minutes = sum(((j.expired_at or time.time()) - j.created_at) / 60 for j in jobs if j.created_at)
-    winfo = []
+    winfo: list[dict[str, Any]] = []
     for j in jobs:
         p = run_dir / "workers" / j.worker_id / "bundle" / "out" / "worker_info.json"
         winfo.append({"worker_id": j.worker_id, "state": j.state, "attempts": j.attempt + 1, "devbox": j.devbox,
@@ -339,3 +339,59 @@ def run_devbox_evaluation(a: Any) -> Path:
     print(f"run dir: {run_dir}")
     _ = dt
     return run_dir
+
+
+def run_devbox_demo(a: Any) -> None:
+    """One live real-browser episode on a fresh Devbox; frames are pulled every ~2 s into
+    artifacts/live for the dashboard. The box is expired in ``finally``."""
+    from .namespace_cli import NamespaceCliProvider
+
+    if not (a.live and os.environ.get("ALLOW_NAMESPACE_BILLING") == "1"):
+        raise SystemExit("devbox demo needs --live and ALLOW_NAMESPACE_BILLING=1 (use --provider local otherwise)")
+    cfg = OrchestrationConfig.load()
+    prov = NamespaceCliProvider(image=cfg.image, idle_stop=cfg.idle_stop)
+    tag = os.urandom(3).hex()
+    name = check_name(f"bugscout-demo-{tag}")
+    tmp = Path(tempfile.mkdtemp(prefix="bugscout-demo-"))
+    bundle = make_bundle(tmp / "bundle.tgz")
+    live_dir = Path(a.live_dir)
+    live_dir.mkdir(parents=True, exist_ok=True)
+    co = Coordinator(prov, cfg, Path(a.run_root) / f"demo-devbox-{tag}")
+    co._install_handlers()
+    co.live[name] = time.monotonic() + cfg.ttl_seconds
+    ledger_append({"name": name, "event": "create", "purpose": "live demo"})
+    try:
+        prov.create(name=name, size=cfg.size, ttl_seconds=cfg.ttl_seconds)
+        prov.wait_ready(name, 180)
+        prov.upload(name, str(bundle), "/workspaces/bundle.tgz")
+        if a.model:
+            prov.upload(name, a.model, "/workspaces/bugscout_model.zip")
+        print("bootstrapping worker (CPU torch + Chromium)…", flush=True)
+        res = prov.exec(name, co.setup_command(), 900)
+        if res.returncode != 0:
+            raise ProviderError("bootstrap failed: " + res.stderr[-300:])
+        cmd = ("cd /workspaces/bugscout && nohup .venv/bin/python -m bugscout.demo "
+               f"--policy {a.policy} --model /workspaces/bugscout_model.zip --split {a.split} "
+               f"--scenario-index {a.scenario_index} --live-dir /workspaces/live --record-dir /workspaces/demo_run "
+               f"--step-delay {a.step_delay} --worker {name} > /workspaces/demo.log 2>&1 &")
+        prov.exec(name, ["bash", "-c", cmd], 60)
+        print(f"live episode running on {name}; streaming frames to {live_dir} (open the dashboard)", flush=True)
+        deadline = time.monotonic() + 900
+        while time.monotonic() < deadline:
+            try:
+                prov.fetch_artifacts(name, "/workspaces/live", str(live_dir))
+                st = json.loads((live_dir / "state.json").read_text())
+                print(f"  step {st['step']}/{st['max_steps']} {st['last_action']}", flush=True)
+                if st.get("done"):
+                    break
+            except (ProviderError, FileNotFoundError, json.JSONDecodeError):
+                pass
+            time.sleep(2)
+        rec = Path(a.run_root) / f"demo-devbox-{tag}"
+        prov.fetch_artifacts(name, "/workspaces/demo_run", str(rec))
+        prov.fetch_artifacts(name, "/workspaces/demo.log", str(rec / "demo.log"))
+        print((rec / "demo.log").read_text()[-2500:])
+        print(f"recorded evidence: {rec}")
+    finally:
+        co.expire_all()
+        shutil.rmtree(tmp, ignore_errors=True)

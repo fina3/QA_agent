@@ -1,0 +1,22 @@
+"""Browser-only templates (B14 layout, B16 keyboard) plus one backend template, red/green in Chromium."""
+import pytest
+import yaml
+
+from bugscout.executors.browser import BrowserActionExecutor, HttpController, HttpProbe
+from bugscout.harness import EpisodeRunner
+from bugscout.reachability import find_witness
+
+pytestmark = pytest.mark.browser
+CAT = yaml.safe_load(open("configs/bug_catalog.yaml"))["bugs"]
+
+
+@pytest.mark.parametrize("bug", ["B14", "B16", "B07", "B15"])
+def test_browser_red_green(server, bug):
+    bx = BrowserActionExecutor(server)
+    runner = EpisodeRunner(HttpController(server), bx, HttpProbe(server))
+    runner.executor.close = lambda: None  # reuse one browser across the witness search
+    try:
+        w = find_witness(bug, CAT[bug]["fingerprints"], lambda: runner, tries=40)
+    finally:
+        BrowserActionExecutor.close(bx)
+    assert w is not None and w["green_fingerprints"] == []

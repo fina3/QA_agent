@@ -1,7 +1,13 @@
 """Multi-bug episodes: every verified fingerprint must map to an active bug. Dev diagnostic."""
-import collections, random, sys, yaml
+import collections
+import random
+import sys
+
+import yaml
+
 from bugscout.rl.env import make_fast_env
-from bugscout.scenarios import Scenario, PublicScenario, SealedBugs, TrainScenarioSource
+from bugscout.scenarios import PublicScenario, Scenario, SealedBugs, TrainScenarioSource
+
 cat = yaml.safe_load(open("configs/bug_catalog.yaml"))["bugs"]
 fp2bug = {fp: b for b, m in cat.items() for fp in m["fingerprints"]}
 env = make_fast_env(TrainScenarioSource(1))

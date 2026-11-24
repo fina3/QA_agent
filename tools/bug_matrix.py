@@ -1,7 +1,12 @@
 """Per-bug fingerprint matrix under a random-valid policy (fast adapter). Dev diagnostic."""
-import collections, random, sys, yaml
+import collections
+import random
+import sys
+
+import yaml
+
 from bugscout.rl.env import make_fast_env
-from bugscout.scenarios import Scenario, PublicScenario, SealedBugs, TrainScenarioSource
+from bugscout.scenarios import PublicScenario, Scenario, SealedBugs, TrainScenarioSource
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 200
 only = sys.argv[2:] or None

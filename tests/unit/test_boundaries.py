@@ -1,0 +1,92 @@
+"""Leakage boundaries: the learner/policies never touch the bug catalog or mutation engine,
+and the oracle's reference model is independent of the app implementation."""
+import ast
+from pathlib import Path
+
+import pytest
+
+from bugscout.scenarios import SealedBugs, SealedSplitError, TrainScenarioSource, load_split
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def imports(path: Path) -> set[str]:
+    tree = ast.parse(path.read_text())
+    out = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import):
+            out |= {a.name for a in n.names}
+        elif isinstance(n, ast.ImportFrom) and n.module:
+            out.add(n.module)
+    return out
+
+
+@pytest.mark.parametrize("f", sorted((ROOT / "bugscout" / "rl").glob("*.py")), ids=lambda p: p.name)
+def test_rl_package_never_imports_mutations(f):
+    src = f.read_text()
+    assert "mutation_engine" not in src and "bug_catalog.yaml" not in src
+    if f.name not in ("eval.py", "train.py"):  # trusted scorers live in eval/train and use load_scoring_catalog
+        assert ".unseal(" not in src
+    assert not any(i.startswith("app.backend.mutation") for i in imports(f))
+
+
+def test_policies_have_no_trusted_imports():
+    imp = imports(ROOT / "bugscout" / "rl" / "policies.py")
+    assert not any(i.startswith(("app", "bugscout.oracle", "bugscout.scenarios", "bugscout.harness")) for i in imp)
+
+
+def test_reference_model_independent_of_app():
+    for f in (ROOT / "bugscout" / "oracle").glob("*.py"):
+        assert not any(i.startswith("app") for i in imports(f)), f
+
+
+def test_public_routes_expose_no_control_or_mutation_info():
+    from fastapi.testclient import TestClient
+
+    from app.backend.routes import build_public_app
+    from app.backend.state import AppState
+
+    st = AppState()
+    st.reset("s", 1, frozenset({"search_case_sensitive"}), frozenset({"escape_ignored"}))
+    c = TestClient(build_public_app(st))
+    paths = {r.path for r in c.app.routes}
+    assert not any("control" in p or "oracle" in p or "mutation" in p for p in paths)
+    blob = c.get("/api/tasks").text + c.get("/api/projects").text + c.get("/app-config.js").text
+    assert "search_case_sensitive" not in blob and "B0" not in blob and "B1" not in blob
+
+
+def test_control_plane_requires_token():
+    from fastapi.testclient import TestClient
+
+    from app.backend.main import build_control_app
+    from app.backend.state import AppState
+
+    c = TestClient(build_control_app(AppState(), "s3cret"))
+    assert c.post("/control/reset", json={"scenario_id": "a", "seed": 1, "bug_ids": []}).status_code == 403
+    assert c.get("/control/snapshot", headers={"X-Control-Token": "nope"}).status_code == 403
+    ok = c.post("/control/reset", json={"scenario_id": "a", "seed": 1, "bug_ids": ["B03"]},
+                headers={"X-Control-Token": "s3cret"})
+    assert ok.status_code == 200 and "B03" not in ok.text
+    bad = c.post("/control/reset", json={"scenario_id": "a", "seed": 1, "bug_ids": ["B99"]},
+                 headers={"X-Control-Token": "s3cret"})
+    assert bad.status_code == 400  # fail closed on unknown mutations
+
+
+def test_sealed_split_fails_closed_and_sealed_repr():
+    with pytest.raises(SealedSplitError):
+        load_split("sealed")
+    assert "B14" not in repr(SealedBugs(("B14",))) and "B14" not in str(SealedBugs(("B14",)))
+    src = TrainScenarioSource(1)
+    assert set(src.pool) == {f"B{i:02d}" for i in range(1, 11)}  # training never samples held-out templates
+
+
+def test_holdout_partitions_disjoint():
+    import yaml
+
+    tr = set(load_split("train")["bug_pool"])
+    va = set(load_split("validation")["bug_pool"])
+    se = set(load_split("sealed", allow_sealed=True)["bug_pool"])
+    assert not (tr & va) and not (tr & se) and not (va & se)
+    fam = {b: m["family"] for b, m in yaml.safe_load(open(ROOT / "configs/bug_catalog.yaml"))["bugs"].items()}
+    train_fams = {fam[b] for b in tr}
+    assert {b for b in se if fam[b] in train_fams} and {b for b in se if fam[b] not in train_fams}

@@ -9,6 +9,7 @@ The scenarios' sealed bug lists are consumed by the trusted controller only.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -68,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
         env = BugScoutEnv(EpisodeRunner(HttpController(server), bx, HttpProbe(server)), ExplicitScenarios(), cfg)
         bx.start_episode()
         info["browser_version"] = bx.browser_version
-        mk = {p: (lambda p=p: make_policy(p, seed=job["baseline_seed"], model_path=model_path)) for p in job["policies"]}
+        mk = {p: functools.partial(make_policy, p, seed=job["baseline_seed"], model_path=model_path) for p in job["policies"]}
         eps = evaluate(env, mk, scenarios, w, order_seed=job["order_seed"], checkpoint_sha256=job.get("model_sha256"),
                        trace_dir=out / "traces", progress=lambda s: print(s, flush=True))
         for e in eps:

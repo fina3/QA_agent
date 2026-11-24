@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BugScout Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #f5f6fa; --panel: #ffffff; --ink: #151a2d; --muted: #667089; --line: #e3e6ef;
+  --brand: #4f46e5; --ok: #059669; --warn: #d97706; --bad: #dc2626; --soft: #eef0fb;
+  --dqn: #4f46e5; --base: #94a3b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1220; --panel: #171b2e; --ink: #e8eaf4; --muted: #98a0b8; --line: #2a3050;
+    --soft: #23284a; --base: #6b7590; --dqn: #8b85ff; --brand: #8b85ff;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1220; --panel: #171b2e; --ink: #e8eaf4; --muted: #98a0b8; --line: #2a3050;
+  --soft: #23284a; --base: #6b7590; --dqn: #8b85ff; --brand: #8b85ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 14px; }
+.mono, code, td.num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+header { display: flex; align-items: center; gap: 16px; padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; flex-wrap: wrap; }
+header h1 { font-size: 17px; margin: 0; letter-spacing: -0.2px; }
+header .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); max-width: 100%; }
+.badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; letter-spacing: .3px; }
+.b-live { background: #dcfce7; color: #166534; } .b-dry { background: #fef3c7; color: #92400e; }
+.b-fast { background: var(--soft); color: var(--brand); } .b-replay { background: #fee2e2; color: #991b1b; }
+main { padding: 20px 24px 40px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; max-width: 1500px; margin: 0 auto; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+.s12 { grid-column: span 12; } .s8 { grid-column: span 8; } .s7 { grid-column: span 7; } .s6 { grid-column: span 6; } .s5 { grid-column: span 5; } .s4 { grid-column: span 4; }
+@media (max-width: 980px) { .s8, .s7, .s6, .s5, .s4 { grid-column: span 12; } main { padding: 16px; } header { padding: 12px 16px; } }
+.kpis { display: flex; gap: 22px; flex-wrap: wrap; }
+.kpi .v { font-size: 24px; font-weight: 700; } .kpi .l { color: var(--muted); font-size: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+.tablewrap { overflow-x: auto; }
+.muted { color: var(--muted); } .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+.state { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: var(--soft); }
+.state.COMPLETED { color: var(--ok); } .state.FAILED { color: var(--bad); } .state.RUNNING { color: var(--brand); }
+.feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.bug { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.bug img { width: 100%; border-radius: 6px; border: 1px solid var(--line); margin-top: 8px; cursor: zoom-in; }
+.bug .fp { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--brand); word-break: break-all; }
+.sev { font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; background: var(--soft); }
+.sev.high { color: var(--bad); } .sev.medium { color: var(--warn); }
+.live { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; }
+@media (max-width: 980px) { .live { grid-template-columns: 1fr; } }
+.live img { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+pre { background: var(--soft); padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 12px; margin: 0; }
+svg text { fill: var(--muted); font-family: Inter, sans-serif; font-size: 11px; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+#zoom { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: none; place-items: center; z-index: 9; }
+#zoom img { max-width: 94vw; max-height: 92vh; border-radius: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">BS</div>
+  <h1>BugScout</h1>
+  <select id="runSel" aria-label="Run"></select>
+  <span id="runBadge"></span>
+  <span class="muted" id="runMeta"></span>
+</header>
+<main id="main"><div class="card s12 muted">Loading runs…</div></main>
+<div id="zoom" onclick="this.style.display='none'"><img id="zoomImg" alt="" /></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, d = 2) => v == null ? '–' : (typeof v === 'number' ? v.toFixed(d) : v);
+let current = null, liveTimer = null;
+
+async function j(u) { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(u); return r.json(); }
+
+function badge(m) {
+  if (m.kind === 'devbox-evaluation') return m.live ? '<span class="badge b-live">LIVE NAMESPACE DEVBOXES</span>' : '<span class="badge b-dry">DRY RUN · LOCAL PROVIDER</span>';
+  if (m.executor === 'browser') return '<span class="badge b-live">REAL BROWSER · LOCAL</span>';
+  if (m.kind === 'train') return '<span class="badge b-fast">TRAINING · FAST SIMULATOR</span>';
+  return '<span class="badge b-fast">FAST SIMULATOR</span>';
+}
+
+function bars(pol, comps) {
+  const names = Object.keys(pol).filter(n => pol[n].episodes);
+  const W = 560, H = 210, pad = 40, bw = (W - pad * 2) / names.length;
+  const max = Math.max(1, ...names.map(n => pol[n].verified_unique_defects_per_100_actions)) * 1.2;
+  let s = `<svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img" aria-label="defects per 100 actions by policy">`;
+  for (let t = 0; t <= 4; t++) { const y = H - (H - 20) * t / 4; s += `<line x1="${pad}" x2="${W - 10}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pad - 6}" y="${y + 4}" text-anchor="end">${(max * t / 4).toFixed(1)}</text>`; }
+  names.forEach((n, i) => {
+    const v = pol[n].verified_unique_defects_per_100_actions, h = (H - 20) * v / max, x = pad + i * bw + bw * .2;
+    s += `<rect x="${x}" y="${H - h}" width="${bw * .6}" height="${h}" rx="4" fill="${n === 'dqn' ? 'var(--dqn)' : 'var(--base)'}"><title>${n}: ${v}</title></rect>`;
+    s += `<text x="${x + bw * .3}" y="${H - h - 6}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${v.toFixed(2)}</text>`;
+    s += `<text x="${x + bw * .3}" y="${H + 18}" text-anchor="middle">${n}</text>`;
+  });
+  return s + '</svg>';
+}
+
+function forest(comps) {
+  const ks = Object.keys(comps).filter(k => comps[k].n_pairs);
+  if (!ks.length) return '<div class="muted">No paired comparison (needs dqn + a baseline on the same scenarios).</div>';
+  const lo = Math.min(...ks.map(k => comps[k].ci95[0]), 0), hi = Math.max(...ks.map(k => comps[k].ci95[1]), 0);
+  const W = 560, rowH = 34, L = 150, R = W - 20, X = v => L + (v - lo) / ((hi - lo) || 1) * (R - L);
+  let s = `<svg viewBox="0 0 ${W} ${ks.length * rowH + 30}" width="100%" role="img" aria-label="paired differences with 95% CI">`;
+  s += `<line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${ks.length * rowH + 4}" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
+  ks.forEach((k, i) => {
+    const c = comps[k], y = i * rowH + 18, col = c.verdict === 'A better' ? 'var(--ok)' : c.verdict === 'B better' ? 'var(--bad)' : 'var(--muted)';
+    s += `<text x="0" y="${y + 4}">${esc(k.replace('_vs_', ' − '))}</text>`;
+    s += `<line x1="${X(c.ci95[0])}" x2="${X(c.ci95[1])}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/>`;
+    s += `<circle cx="${X(c.diff_defects_per_100)}" cy="${y}" r="5" fill="${col}"><title>${c.diff_defects_per_100} [${c.ci95}] ${c.verdict}</title></circle>`;
+  });
+  s += `<text x="${X(lo)}" y="${ks.length * rowH + 24}">${lo.toFixed(1)}</text><text x="${X(hi)}" y="${ks.length * rowH + 24}" text-anchor="end">${hi.toFixed(1)}</text>`;
+  return s + '</svg>';
+}
+
+function line(series, key, color, title, xKey = 'timestep') {
+  if (!series || !series.length) return '';
+  const W = 460, H = 150, P = 34, xs = series.map(r => r[xKey]), ys = series.map(r => r[key]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(0, ...ys), y1 = Math.max(...ys) || 1;
+  const X = v => P + (v - x0) / ((x1 - x0) || 1) * (W - P - 8), Y = v => H - 18 - (v - y0) / ((y1 - y0) || 1) * (H - 30);
+  const sm = ys.map((_, i) => { const w = ys.slice(Math.max(0, i - 15), i + 1); return w.reduce((a, b) => a + b, 0) / w.length; });
+  const d = sm.map((v, i) => `${i ? 'L' : 'M'}${X(xs[i]).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  return `<div><div class="muted" style="font-size:12px;margin-bottom:4px">${esc(title)}</div><svg viewBox="0 0 ${W} ${H}" width="100%"><line x1="${P}" x2="${W}" y1="${H - 18}" y2="${H - 18}" stroke="var(--line)"/><text x="${P - 4}" y="${Y(y1) + 4}" text-anchor="end">${y1.toFixed(1)}</text><text x="${P - 4}" y="${Y(y0) + 4}" text-anchor="end">${y0.toFixed(1)}</text><path d="${d}" fill="none" stroke="${color}" stroke-width="2"/><text x="${W - 4}" y="${H - 4}" text-anchor="end">${x1}</text></svg></div>`;
+}
+
+function render(id, d) {
+  const m = d.manifest, s = d.summary;
+  $('#runBadge').innerHTML = badge(m);
+  $('#runMeta').textContent = `${m.split || ''} · started ${m.started_at || '–'}`;
+  let h = '';
+  // global status
+  const wk = {}; (d.workers || []).forEach(r => wk[r.worker_id] = r);
+  const fails = Object.values(wk).filter(r => r.state === 'FAILED').length;
+  h += `<section class="card s12"><h2>Global run status</h2><div class="kpis">
+    <div class="kpi"><div class="v">${s ? Object.values(s.policies).reduce((a, p) => a + (p.episodes || 0), 0) : '–'}</div><div class="l">completed episodes</div></div>
+    <div class="kpi"><div class="v">${Object.keys(wk).length || '–'}</div><div class="l">workers</div></div>
+    <div class="kpi"><div class="v ${fails ? 'bad' : ''}">${fails}</div><div class="l">failed workers</div></div>
+    <div class="kpi"><div class="v">${d.findings_total ?? '–'}</div><div class="l">oracle reports</div></div>
+    <div class="kpi"><div class="v">${m.devbox ? m.devbox.ttl_seconds / 60 + ' min' : '–'}</div><div class="l">Devbox TTL</div></div>
+  </div>${Object.keys(wk).length ? `<div class="tablewrap" style="margin-top:12px"><table><tr><th>worker</th><th>devbox</th><th>state</th><th>attempt</th><th>at</th><th>detail</th></tr>${Object.values(wk).map(r => `<tr><td>${r.worker_id}</td><td class="mono">${esc(r.devbox)}</td><td><span class="state ${r.state}">${r.state}</span></td><td>${r.attempt}</td><td class="mono">${esc((r.at || '').slice(11, 19))}</td><td class="muted">${esc(r.detail).slice(0, 90)}</td></tr>`).join('')}</table></div>` : ''}</section>`;
+  // live panel
+  h += `<section class="card s12" id="livePanel"><h2>Live worker activity</h2><div class="muted">No live session. Start one with <code>bugscout demo</code>.</div></section>`;
+  if (s) {
+    h += `<section class="card s7"><h2>Policy comparison — verified unique defects / 100 actions</h2>${bars(s.policies)}
+      <div class="legend"><span><i style="background:var(--dqn)"></i>DQN (frozen, greedy)</span><span><i style="background:var(--base)"></i>baselines</span></div>
+      ${m.executor === 'fast' ? '<div class="note">Fast simulator: does not substantiate real-GUI claims.</div>' : ''}</section>`;
+    h += `<section class="card s5"><h2>Paired difference vs DQN (95% bootstrap CI)</h2>${forest(s.comparisons)}<div class="note">Bootstrap over scenarios; green = DQN better, red = baseline better, grey = inconclusive.</div></section>`;
+    h += `<section class="card s12"><h2>Metrics</h2><div class="tablewrap"><table><tr><th>policy</th><th>episodes</th><th>defects/100</th><th>recall</th><th>FP rate</th><th>unmapped</th><th>actions→1st</th><th>valid</th><th>templates found</th></tr>
+      ${Object.entries(s.policies).map(([n, p]) => p.episodes ? `<tr><td><b>${n}</b></td><td class="num">${p.episodes}</td><td class="num">${fmt(p.verified_unique_defects_per_100_actions)}</td><td class="num">${fmt(p.recall_detectable)} <span class="muted">(${p.unique_root_causes}/${p.detectable_denominator})</span></td><td class="num">${fmt(p.false_positive_rate)}</td><td class="num">${p.unmapped_verified_findings}</td><td class="num">${fmt(p.mean_actions_to_first_defect, 1)}</td><td class="num">${fmt(p.mean_valid_action_fraction)}</td><td class="mono" style="font-size:12px">${(p.distinct_templates_found || []).join(' ')}</td></tr>` : '').join('')}</table></div>
+      ${Object.values(s.policies).some(p => p.strata) ? `<div class="note">Strata recall — ${Object.entries(s.policies).map(([n, p]) => `${n}: ${Object.entries(p.strata || {}).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v.found}/${v.of}`).join(', ')}`).join(' · ')}</div>` : ''}</section>`;
+  }
+  if (d.training) {
+    h += `<section class="card s12"><h2>Training curves (CPU DQN)</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
+      ${line(d.training, 'return', 'var(--brand)', 'episode return')}${line(d.training, 'verified_unique', 'var(--ok)', 'verified unique defects / episode')}
+      ${line(d.training, 'workflows', 'var(--warn)', 'workflow coverage')}${line(d.training, 'epsilon', 'var(--muted)', 'epsilon schedule')}
+      ${line(d.validation, 'verified_unique_defects_per_100_actions', 'var(--bad)', 'validation defects / 100 actions')}</div></section>`;
+  }
+  if (d.bug_feed) {
+    h += `<section class="card s12"><h2>Bug feed — unique verified fingerprints (${d.bug_feed.length})</h2><div class="feed">${d.bug_feed.map(f => `<div class="bug">
+      <div class="fp">${esc(f.fingerprint)}</div><div style="margin:4px 0"><span class="sev ${f.severity}">${f.severity}</span> <b>${esc(f.summary)}</b></div>
+      <div class="muted" style="font-size:12px">expected: ${esc(f.expected)}<br/>actual: ${esc(f.actual)}<br/>${esc(f.policy_name)} · ${esc(f.episode_id)} · step ${f.step_index} · ${f.oracle_status} ${f.reproduction_successes}/${f.reproduction_attempts}</div>
+      ${f.screenshot_path ? `<img loading="lazy" src="/api/file/${id}/${esc(shotPath(f.screenshot_path))}" onerror="this.remove()" onclick="zoom(this.src)" alt="screenshot at finding"/>` : ''}
+      ${f.trace_path ? `<div class="note mono">npx playwright show-trace ${esc(f.trace_path)}</div>` : ''}</div>`).join('')}</div></section>`;
+  }
+  if (d.resources) {
+    const r = d.resources;
+    h += `<section class="card s6"><h2>Resources</h2><div class="kpis"><div class="kpi"><div class="v">${fmt(r.devbox_minutes, 1)}</div><div class="l">Devbox-minutes</div></div>
+      <div class="kpi"><div class="v">${fmt(r.mean_step_latency_ms, 0)} ms</div><div class="l">mean action latency</div></div>
+      <div class="kpi"><div class="v">${fmt(r.wall_clock_s, 0)} s</div><div class="l">wall clock</div></div></div><div class="note">Dollar cost not shown: unknown for this account (never estimated).</div></section>`;
+  }
+  const rep = { run_id: m.run_id, git_sha: m.git_sha || (m.environment || {}).git_sha || (m.coordinator_env || {}).git_sha, split: m.split, split_manifest_sha256: m.split_manifest_sha256, bug_catalog_sha256: m.bug_catalog_sha256, checkpoint: m.checkpoint, checkpoint_sha256: m.checkpoint_sha256, seed: m.seed, order_seed: m.order_seed, browser_version: m.browser_version, bundle_sha256: m.bundle_sha256 };
+  h += `<section class="card ${d.resources ? 's6' : 's12'}"><h2>Reproducibility</h2><pre>${esc(JSON.stringify(rep, null, 1))}</pre></section>`;
+  $('#main').innerHTML = h;
+  pollLive();
+}
+
+async function pollLive() {
+  clearTimeout(liveTimer);
+  try {
+    const L = await j('/api/live');
+    const el = $('#livePanel');
+    if (el && L.active) {
+      const fresh = (Date.now() / 1000 - L.updated_at) < 15;
+      el.innerHTML = `<h2>Live worker activity ${fresh ? '<span class="badge b-live">LIVE</span>' : '<span class="badge b-replay">LAST SESSION · NOT LIVE</span>'}</h2>
+        <div class="live"><img src="/api/live/frame.png?t=${L.updated_at}" alt="current app screen"/><div>
+        <table><tr><th>session</th><td class="mono">${esc(L.session)}</td></tr><tr><th>worker</th><td class="mono">${esc(L.worker)}</td></tr>
+        <tr><th>policy</th><td>${esc(L.policy)}</td></tr><tr><th>scenario</th><td class="mono">${esc(L.scenario)}</td></tr>
+        <tr><th>step</th><td class="num">${L.step} / ${L.max_steps} (${L.max_steps - L.step} left)</td></tr><tr><th>last action</th><td class="mono">${esc(L.last_action)}</td></tr>
+        <tr><th>verified</th><td>${(L.verified || []).map(esc).join('<br/>') || '–'}</td></tr></table>
+        <div class="note">Public observation (what the policy sees):</div><pre>${esc(JSON.stringify(L.public_view, null, 0))}</pre></div></div>`;
+    }
+  } catch (e) { /* no live session */ }
+  liveTimer = setTimeout(pollLive, 1500);
+}
+
+function shotPath(p) {
+  const i = p.indexOf('workers/'); if (i >= 0) return p.slice(i);
+  const k = p.indexOf('screenshots/'); return k >= 0 ? p.slice(k) : p;
+}
+
+function zoom(src) { $('#zoomImg').src = src; $('#zoom').style.display = 'grid'; }
+
+async function load(id) {
+  current = id;
+  try { localStorage.setItem('bugscout.run', id); } catch (e) {}
+  render(id, await j('/api/run/' + encodeURIComponent(id)));
+}
+
+(async () => {
+  const runs = await j('/api/runs');
+  if (!runs.length) { $('#main').innerHTML = '<div class="card s12">No runs yet under artifacts/runs.</div>'; return; }
+  let saved = null; try { saved = localStorage.getItem('bugscout.run'); } catch (e) {}
+  $('#runSel').innerHTML = runs.map(r => `<option value="${esc(r.run_id)}">${esc(r.run_id)} — ${esc(r.kind)}${r.executor ? ' · ' + esc(r.executor) : ''}${r.live ? ' · LIVE' : ''}</option>`).join('');
+  const pick = runs.find(r => r.run_id === saved) ? saved : (runs.find(r => r.kind === 'devbox-evaluation' && r.live) || runs[0]).run_id;
+  $('#runSel').value = pick;
+  $('#runSel').onchange = (e) => load(e.target.value);
+  load(pick);
+})();
+</script>
+</body>
+</html>

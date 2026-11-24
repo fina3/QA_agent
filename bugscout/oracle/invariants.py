@@ -119,7 +119,7 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
     if exp_cards == obs_cards and obs.modal == ref.client.modal:
         return out
 
-    ref_rows = ref.server.list("", "")
+    ref_rows = ref.server.query("", "")
     act, exp = _by_id(base_rows), _by_id(ref_rows)
     missing = sorted(set(exp) - set(act))
     extra = sorted(set(act) - set(exp))
@@ -134,14 +134,19 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
                                  f"TF-{wrong_target} removed", f"TF-{wrong_target} still present; removed {missing}",
                                  [*wrong_target, *missing]))
             missing, extra = [], [i for i in extra if i not in wrong_target]
-        elif missing and ref.server.deletes_since_sync and all(prov.get((i, "exists")) != "undo" for i in missing):
+        restored_now = ref.server.last_undo_id if action == "UNDO_LAST_DELETE" else None
+        not_restored = [i for i in missing if i == restored_now]
+        missing = [i for i in missing if i != restored_now]
+        if missing and ref.server.deletes_since_sync:
             out.append(Violation("delete.collateral-removal", "Delete also removed other tasks",
                                  "only the confirmed task removed", f"also removed {missing}", missing))
             missing = []
+        for i in not_restored:
+            out.append(Violation("undo.restore-fidelity.exists", "Undo did not restore the task", f"TF-{i} present",
+                                 f"TF-{i} absent", [i]))
         for i in missing:
-            p = prov.get((i, "exists"), "seed")
-            fp = "undo.restore-fidelity.exists" if p == "undo" else "persistence.task-missing"
-            out.append(Violation(fp, "A live task disappeared", f"TF-{i} present", f"TF-{i} absent", [i]))
+            out.append(Violation("persistence.task-missing", "A live task disappeared", f"TF-{i} present",
+                                 f"TF-{i} absent", [i]))
         for i in extra:
             out.append(Violation("persistence.unexpected-task", "An unexpected task appeared", f"TF-{i} absent",
                                  f"TF-{i} present", [i]))
@@ -152,6 +157,9 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
             current_edit = (edited is not None and params.get("task_id") == i and i in pre
                             and pre[i][f] == exp[i][f])
             how = ref.server.prov.get((i, f), "seed")
+            if how == "undo" and i in pre and pre[i][f] != exp[i][f]:
+                # the row was already divergent while deleted: undo restored it faithfully
+                how = ref.server.prov_before_undo.get((i, f), "seed")
             src = ref.server.dup_source.get(i)
             if how == "duplicate" and src in act and act[src][f] == act[i][f]:
                 # faithful copy of a source whose own value had already diverged: blame the source
@@ -169,21 +177,21 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
     q = obs.search
     if q.strip():
         rows_q, _ = probe.list_tasks(q, "")
-        if [r["id"] for r in rows_q] != [r["id"] for r in ref.server.list(q, "")]:
-            stripped_ok = [r["id"] for r in probe.list_tasks(q.strip(), "")[0]] == [r["id"] for r in ref.server.list(q, "")]
+        if [r["id"] for r in rows_q] != [r["id"] for r in ref.server.query(q, "")]:
+            stripped_ok = [r["id"] for r in probe.list_tasks(q.strip(), "")[0]] == [r["id"] for r in ref.server.query(q, "")]
             out.append(Violation(search_fingerprint(q, stripped_ok), f"Search for {q!r} returned the wrong tasks",
-                                 str([r["id"] for r in ref.server.list(q, "")]), str([r["id"] for r in rows_q])))
+                                 str([r["id"] for r in ref.server.query(q, "")]), str([r["id"] for r in rows_q])))
             return out
-    f = obs.filter
-    if f:
-        rows_f, _ = probe.list_tasks("", f)
-        if [r["id"] for r in rows_f] != [r["id"] for r in ref.server.list("", f)]:
-            out.append(Violation(f"filter.status-membership.{f}", f"Filter {f} shows the wrong tasks",
-                                 str([r["id"] for r in ref.server.list('', f)]), str([r["id"] for r in rows_f])))
+    flt = obs.filter
+    if flt:
+        rows_f, _ = probe.list_tasks("", flt)
+        if [r["id"] for r in rows_f] != [r["id"] for r in ref.server.query("", flt)]:
+            out.append(Violation(f"filter.status-membership.{flt}", f"Filter {flt} shows the wrong tasks",
+                                 str([r["id"] for r in ref.server.query('', flt)]), str([r["id"] for r in rows_f])))
             return out
-    if q.strip() and f:
-        rows_qf, _ = probe.list_tasks(q, f)
-        if [r["id"] for r in rows_qf] != [r["id"] for r in ref.server.list(q, f)]:
+    if q.strip() and flt:
+        rows_qf, _ = probe.list_tasks(q, flt)
+        if [r["id"] for r in rows_qf] != [r["id"] for r in ref.server.query(q, flt)]:
             out.append(Violation("search.filter-composition", "Search + filter combination is wrong", "", ""))
             return out
     if not out:

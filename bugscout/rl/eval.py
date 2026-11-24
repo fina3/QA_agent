@@ -12,7 +12,7 @@ evaluator. Policies never see any of it.
 from __future__ import annotations
 
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -20,33 +20,7 @@ from bugscout.rl.env import BugScoutEnv
 from bugscout.rl.policies import Policy
 from bugscout.scenarios import Scenario
 from bugscout.telemetry.logging import RunWriter, utc_now
-
-
-def load_scoring_catalog() -> tuple[dict[str, str], dict[str, dict[str, Any]]]:
-    """Trusted: fingerprint -> bug template, plus catalog metadata."""
-    from app.backend.mutation_engine import load_catalog
-
-    cat = load_catalog()
-    return {fp: b for b, m in cat.items() for fp in m["fingerprints"]}, cat
-
-
-def score_episode(executor_kind: str, active: tuple[str, ...], findings: list[dict[str, Any]],
-                  fp2bug: dict[str, str], catalog: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    verified = sorted({f["fingerprint"] for f in findings if f["oracle_status"] == "verified"})
-    root_causes = sorted({fp2bug[fp] for fp in verified if fp2bug.get(fp) in active})
-    unmapped = sorted(fp for fp in verified if fp2bug.get(fp) not in active)
-    detectable = sorted(b for b in active if executor_kind in catalog[b]["detectable_in"])
-    first_step = {}
-    for f in findings:
-        b = fp2bug.get(f["fingerprint"])
-        if f["oracle_status"] == "verified" and b in active and b not in first_step:
-            first_step[b] = f["step_index"] + 1
-    return {
-        "active_bugs": list(active), "detectable_bugs": detectable, "verified_fingerprints": verified,
-        "root_causes": root_causes, "unmapped_verified": unmapped,
-        "unverified_reports": sum(1 for f in findings if f["oracle_status"] != "verified"),
-        "total_reports": len(findings), "actions_to_find": first_step,
-    }
+from bugscout.telemetry.scoring import load_scoring_catalog, score_episode
 
 
 def run_episode(env: BugScoutEnv, policy: Policy, scenario: Scenario, writer: RunWriter | None,
@@ -91,7 +65,7 @@ def run_episode(env: BugScoutEnv, policy: Policy, scenario: Scenario, writer: Ru
     return rec
 
 
-def evaluate(env: BugScoutEnv, policies: dict[str, Callable[[], Policy]], scenarios: list[Scenario],
+def evaluate(env: BugScoutEnv, policies: Mapping[str, Callable[[], Policy]], scenarios: list[Scenario],
              writer: RunWriter, *, order_seed: int = 0, checkpoint_sha256: str | None = None,
              trace_dir: Path | None = None, progress: Callable[[str], None] | None = None) -> list[dict[str, Any]]:
     """Every policy runs every scenario (paired). Execution order is shuffled per scenario so that
