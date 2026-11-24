@@ -10,3 +10,7 @@
 {"at": "2026-11-24T04:18:06.638847+00:00", "name": "bugscout-fe011a-01-a0", "event": "expired"}
 {"at": "2026-11-24T04:27:52.184345+00:00", "name": "bugscout-demo-4fd738", "event": "create", "purpose": "live demo"}
 {"at": "2026-11-24T04:29:35.569169+00:00", "name": "bugscout-demo-4fd738", "event": "expired"}
+{"at": "2026-11-24T07:01:00.095393+00:00", "name": "bugscout-d8ca5c-01-a0", "event": "create", "run_dir": "artifacts/runs/20261124T070058Z_devbox-sealed2-live_d8ca5c", "ttl_seconds": 3600}
+{"at": "2026-11-24T07:01:00.097753+00:00", "name": "bugscout-d8ca5c-00-a0", "event": "create", "run_dir": "artifacts/runs/20261124T070058Z_devbox-sealed2-live_d8ca5c", "ttl_seconds": 3600}
+{"at": "2026-11-24T07:17:54.512035+00:00", "name": "bugscout-d8ca5c-00-a0", "event": "expired"}
+{"at": "2026-11-24T07:19:09.279658+00:00", "name": "bugscout-d8ca5c-01-a0", "event": "expired"}
