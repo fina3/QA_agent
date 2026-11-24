@@ -10,7 +10,7 @@ import numpy as np
 from bugscout.executors.base import STATUSES, PublicUIState
 from bugscout.rl.actions import CATEGORY, FILTER_CYCLE, N_ACTIONS, N_CATEGORIES, A
 
-OBS_SCHEMA_VERSION = 1
+OBS_SCHEMA_VERSION = 2  # v2: per-action 'tried this episode' flags; last action as category one-hot
 
 
 @dataclass
@@ -44,7 +44,8 @@ FEATURE_NAMES: list[str] = (
     + [f"cur_status_{s.lower()}" for s in STATUSES] + ["cur_prio_low", "cur_prio_med", "cur_prio_high",
                                                        "cur_title_len", "cur_has_tags", "cur_has_due"]
     + ["nav_index", "can_undo", "any_high_visible", "any_special_title", "any_duplicate_title"]
-    + [f"last_{a.name.lower()}" for a in A]
+    + [f"tried_{a.name.lower()}" for a in A]
+    + [f"last_cat_{k}" for k in range(N_CATEGORIES)]
     + ["last_valid", "last_changed_ui", "toast_success", "toast_error", "reload_changed"]
     + ["frac_actions_tried", "frac_categories_tried", "episode_progress", "consecutive_invalid"]
     + [f"prev{k}_category" for k in (1, 2)]
@@ -68,7 +69,9 @@ def build_observation(s: PublicUIState, h: PublicHistory) -> np.ndarray:
     v += [max(h.nav_index + 1, 0) / max(n, 1) if n else 0.0, float(s.can_undo),
           float(any(c.priority == "HIGH" for c in s.cards)), float(any(_special(t) for t in titles)),
           float(len(set(titles)) < len(titles))]
-    v += [float(h.last_action == a) for a in range(N_ACTIONS)]
+    v += [float(a in h.actions_used) for a in range(N_ACTIONS)]
+    last_cat = CATEGORY[A(h.last_action)] if h.last_action >= 0 else -1
+    v += [float(last_cat == k) for k in range(N_CATEGORIES)]
     v += [float(h.last_valid), float(h.last_changed), float(s.toast_kind == "success"), float(s.toast_kind == "error"),
           float(h.reload_changed)]
     v += [len(h.actions_used) / N_ACTIONS, len(h.categories_used) / N_CATEGORIES, min(h.step / h.max_steps, 1.0),
