@@ -3,7 +3,7 @@
 # Idempotent. CPU-only torch. Records versions to worker_env.json.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export UV_PYTHON_INSTALL_DIR="${UV_PYTHON_INSTALL_DIR:-$HOME/.uv-python}"
+export UV_PYTHON_INSTALL_DIR="$HOME/.uv-python"  # image default (/usr/local/uv) is root-owned
 if [ ! -x .venv/bin/python ]; then
   uv venv --python 3.11 .venv
 fi
