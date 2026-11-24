@@ -1,0 +1,10 @@
+{"worker_id": "w00", "attempt": 0, "state": "PROVISIONING", "devbox": "bugscout-fe011a-00-a0", "at": "2026-11-24T04:08:29.584067+00:00", "detail": ""}
+{"worker_id": "w01", "attempt": 0, "state": "PROVISIONING", "devbox": "bugscout-fe011a-01-a0", "at": "2026-11-24T04:08:29.584144+00:00", "detail": ""}
+{"worker_id": "w00", "attempt": 0, "state": "READY", "devbox": "bugscout-fe011a-00-a0", "at": "2026-11-24T04:09:12.801924+00:00", "detail": "{\"python\": \"3.11.18\", \"platform\": \"Linux-7.1.4-x86_64-with-glibc2.39\", \"torch\": \"2.5.1+cpu\", \"cuda_available\": false, \"sb3\": \"2.4.0\", \"gymnasium\": \"1.0.0\", \"chromium\": \"131.0.6778.33\"}"}
+{"worker_id": "w00", "attempt": 0, "state": "RUNNING", "devbox": "bugscout-fe011a-00-a0", "at": "2026-11-24T04:09:12.804550+00:00", "detail": ""}
+{"worker_id": "w01", "attempt": 0, "state": "READY", "devbox": "bugscout-fe011a-01-a0", "at": "2026-11-24T04:09:39.237317+00:00", "detail": "{\"python\": \"3.11.18\", \"platform\": \"Linux-7.1.4-x86_64-with-glibc2.39\", \"torch\": \"2.5.1+cpu\", \"cuda_available\": false, \"sb3\": \"2.4.0\", \"gymnasium\": \"1.0.0\", \"chromium\": \"131.0.6778.33\"}"}
+{"worker_id": "w01", "attempt": 0, "state": "RUNNING", "devbox": "bugscout-fe011a-01-a0", "at": "2026-11-24T04:09:39.240125+00:00", "detail": ""}
+{"worker_id": "w00", "attempt": 0, "state": "COLLECTING", "devbox": "bugscout-fe011a-00-a0", "at": "2026-11-24T04:16:48.840682+00:00", "detail": "worker status=0"}
+{"worker_id": "w00", "attempt": 0, "state": "COMPLETED", "devbox": "bugscout-fe011a-00-a0", "at": "2026-11-24T04:17:07.688102+00:00", "detail": "80 episodes merged"}
+{"worker_id": "w01", "attempt": 0, "state": "COLLECTING", "devbox": "bugscout-fe011a-01-a0", "at": "2026-11-24T04:17:47.339418+00:00", "detail": "worker status=0"}
+{"worker_id": "w01", "attempt": 0, "state": "COMPLETED", "devbox": "bugscout-fe011a-01-a0", "at": "2026-11-24T04:18:06.136006+00:00", "detail": "80 episodes merged"}

@@ -1,0 +1,35 @@
+00 SEARCH_CASE_VARIANT {'q': 'lOCALIZE'}
+01 CREATE_TASK_VALID {'title': 'Ünïcödé QA sweep', 'assignee': 'Eli Haddad', 'due_date': '2026-07-15', 'tags': ['qa', 'frontend']}
+02 RELOAD_AND_INSPECT
+03 OPEN_NEXT_VISIBLE_TASK {'index': 0, 'task_id': 9}
+04 EDIT_TASK_TITLE {'task_id': 9, 'title': 'Design pricing table (rev)'}
+05 OPEN_TASK_FROM_VISIBLE_LIST {'index': 0, 'task_id': 9}
+06 DUPLICATE_TASK {'task_id': 9}
+07 CREATE_TASK_EMPTY_TITLE {'title': '   ', 'assignee': 'Eli Haddad', 'due_date': '', 'tags': []}
+08 CLOSE_DIALOG
+09 OPEN_TASK_FROM_VISIBLE_LIST {'index': 0, 'task_id': 9}
+10 SET_TASK_PRIORITY_HIGH {'task_id': 9, 'priority': 'HIGH'}
+11 APPLY_STATUS_FILTER {'filter': 'BACKLOG'}
+12 RELOAD_AND_INSPECT
+13 OPEN_NEXT_VISIBLE_TASK {'index': 0, 'task_id': 9}
+14 EDIT_TASK_TITLE {'task_id': 9, 'title': 'Ünïcödé review ✓'}
+15 OPEN_BOARD
+16 OPEN_NEXT_VISIBLE_TASK {'index': 0, 'task_id': 9}
+17 EDIT_TASK_TITLE {'task_id': 9, 'title': 'Ünïcödé review ✓'}
+18 OPEN_NEXT_VISIBLE_TASK {'index': 1, 'task_id': 15}
+19 EDIT_TASK_TITLE {'task_id': 15, 'title': 'Ünïcödé QA sweep (rev)'}
+20 OPEN_NEXT_VISIBLE_TASK {'index': 2, 'task_id': 16}
+21 EDIT_TASK_TITLE {'task_id': 16, 'title': 'Notes, "quoted" & more'}
+22 OPEN_NEXT_VISIBLE_TASK {'index': 3, 'task_id': 3}
+23 EDIT_TASK_TITLE {'task_id': 3, 'title': 'Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quart'}
+24 EDIT_TASK_TITLE {'task_id': 3, 'title': 'Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quart'}
+25 EDIT_TASK_TITLE {'task_id': 3, 'title': 'Rotate staging credentials (rev)'}
+26 OPEN_NEXT_VISIBLE_TASK {'index': 4, 'task_id': 6}
+27 DELETE_TASK_WITH_CONFIRM {'task_id': 6}
+28 SEARCH_WITH_WHITESPACE {'q': '  roadmap  '}
+29 OPEN_NEXT_VISIBLE_TASK {'index': 0, 'task_id': 8}
+30 OPEN_NEXT_VISIBLE_TASK {'index': 0, 'task_id': 8}
+31 DELETE_TASK_WITH_CONFIRM {'task_id': 8}
+32 CREATE_TASK_LONG_TITLE {'title': 'Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quarterly-roadmap-alignment-Quart', 'assignee': 'Ana Ruiz', 'due_date': '', 'tags': ['qa']}
+33 RELOAD_AND_INSPECT
+34 OPEN_NEXT_VISIBLE_TASK {'index': 0, 'task_id': 9}

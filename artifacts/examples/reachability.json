@@ -1,0 +1,78 @@
+[
+  {
+    "bug": "B14",
+    "status": "browser-only (see tests/browser/test_reachability_browser.py)"
+  },
+  {
+    "bug": "B15",
+    "sequence": [
+      "CREATE_TASK_EMPTY_TITLE"
+    ],
+    "data_seed": 1001,
+    "episode_seed": 5001,
+    "red_fingerprints": [
+      "notify.toast-matches-outcome"
+    ],
+    "green_fingerprints": []
+  },
+  {
+    "bug": "B16",
+    "status": "browser-only (see tests/browser/test_reachability_browser.py)"
+  },
+  {
+    "bug": "B17",
+    "sequence": [
+      "OPEN_TASK_FROM_VISIBLE_LIST",
+      "EDIT_TASK_TITLE"
+    ],
+    "data_seed": 1006,
+    "episode_seed": 5006,
+    "red_fingerprints": [
+      "validation.title-blank.edit"
+    ],
+    "green_fingerprints": []
+  },
+  {
+    "bug": "B18",
+    "sequence": [
+      "APPLY_STATUS_FILTER",
+      "APPLY_STATUS_FILTER",
+      "OPEN_TASK_FROM_VISIBLE_LIST",
+      "SET_TASK_PRIORITY_HIGH"
+    ],
+    "data_seed": 1001,
+    "episode_seed": 5001,
+    "red_fingerprints": [
+      "edit.side-effect.status"
+    ],
+    "green_fingerprints": []
+  },
+  {
+    "bug": "B19",
+    "sequence": [
+      "OPEN_TASK_FROM_VISIBLE_LIST",
+      "DELETE_TASK_WITH_CONFIRM"
+    ],
+    "data_seed": 1001,
+    "episode_seed": 5001,
+    "red_fingerprints": [
+      "aggregate.column-count"
+    ],
+    "green_fingerprints": []
+  },
+  {
+    "bug": "B20",
+    "sequence": [
+      "OPEN_TASK_FROM_VISIBLE_LIST",
+      "DUPLICATE_TASK",
+      "OPEN_TASK_FROM_VISIBLE_LIST",
+      "DELETE_TASK_WITH_CONFIRM"
+    ],
+    "data_seed": 1001,
+    "episode_seed": 5001,
+    "red_fingerprints": [
+      "delete.collateral-removal"
+    ],
+    "green_fingerprints": []
+  }
+]

@@ -9,7 +9,9 @@ app/frontend/node_modules/
 artifacts/*
 !artifacts/README.md
 !artifacts/examples/
+!artifacts/examples/**
 .env
 *.sqlite
 .DS_Store
 .claude/
+!artifacts/devbox_ledger.jsonl

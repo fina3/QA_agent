@@ -1,0 +1,173 @@
+{
+  "sequences": 100,
+  "steps": 2500,
+  "state_mismatches": 0,
+  "obs_mismatches": 0,
+  "fingerprint_mismatches_domain": 0,
+  "fingerprint_mismatches_browser_only": 108,
+  "harness_errors": 0,
+  "examples": [
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 0,
+      "action": "CREATE_TASK_VALID"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 1,
+      "action": "RELOAD_AND_INSPECT"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 2,
+      "action": "OPEN_TASK_FROM_VISIBLE_LIST"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "keyboard.escape-closes-dialog",
+        "layout.card-title-overflow"
+      ],
+      "step": 3,
+      "action": "CLOSE_DIALOG"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 4,
+      "action": "BULK_UPDATE_TWO_TASKS"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 5,
+      "action": "OPEN_BOARD"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 6,
+      "action": "RELOAD_AND_INSPECT"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 7,
+      "action": "OPEN_BOARD"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 8,
+      "action": "OPEN_BOARD"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 10,
+      "action": "CREATE_TASK_LONG_TITLE"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 11,
+      "action": "OPEN_TASK_FROM_VISIBLE_LIST"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 12,
+      "action": "OPEN_NEXT_VISIBLE_TASK"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 13,
+      "action": "SET_TASK_PRIORITY_HIGH"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 14,
+      "action": "CREATE_TASK_EMPTY_TITLE"
+    },
+    {
+      "scenario": "parity-005",
+      "browser_only": [
+        "keyboard.escape-closes-dialog",
+        "layout.card-title-overflow"
+      ],
+      "step": 15,
+      "action": "CLOSE_DIALOG"
+    },
+    {
+      "scenario": "parity-016",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 0,
+      "action": "CREATE_TASK_VALID"
+    },
+    {
+      "scenario": "parity-016",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 2,
+      "action": "OPEN_BOARD"
+    },
+    {
+      "scenario": "parity-016",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 4,
+      "action": "RELOAD_AND_INSPECT"
+    },
+    {
+      "scenario": "parity-016",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 9,
+      "action": "OPEN_BOARD"
+    },
+    {
+      "scenario": "parity-016",
+      "browser_only": [
+        "layout.card-title-overflow"
+      ],
+      "step": 10,
+      "action": "APPLY_STATUS_FILTER"
+    }
+  ]
+}

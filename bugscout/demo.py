@@ -23,7 +23,8 @@ def _atomic_write(path: Path, data: bytes) -> None:
 
 
 def run_session(policy_name: str, model: str | None, split: str, scenario_index: int, live_dir: str,
-                step_delay: float, headed: bool, worker: str, record_dir: str | None) -> dict:
+                step_delay: float, headed: bool, worker: str, record_dir: str | None,
+                video_dir: str | None = None) -> dict:
     from bugscout.executors.browser import AppServer, BrowserActionExecutor, HttpController, HttpProbe
     from bugscout.harness import EpisodeRunner
     from bugscout.rl.actions import ACTION_NAMES
@@ -38,7 +39,8 @@ def run_session(policy_name: str, model: str | None, split: str, scenario_index:
     session = f"demo-{int(time.time())}"
     out = Path(record_dir or f"artifacts/runs/{session}")
     server = AppServer().start()
-    bx = BrowserActionExecutor(server, trace=True, headless=not headed)
+    bx = BrowserActionExecutor(server, trace=True, headless=not headed, slow_mo_ms=150 if video_dir else 0,
+                               video_dir=video_dir)
     env = BugScoutEnv(EpisodeRunner(HttpController(server), bx, HttpProbe(server)), ExplicitScenarios(),
                       EnvConfig(run_id=session, confirm="deferred", artifact_dir=str(out)))
     reported: list[str] = []
@@ -92,9 +94,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--step-delay", type=float, default=0.6)
     ap.add_argument("--headed", action="store_true")
     ap.add_argument("--worker", default="local")
+    ap.add_argument("--video-dir", default=None)
     a = ap.parse_args(argv)
     res = run_session(a.policy, a.model if a.policy == "dqn" else None, a.split, a.scenario_index, a.live_dir,
-                      a.step_delay, a.headed, a.worker, a.record_dir)
+                      a.step_delay, a.headed, a.worker, a.record_dir, a.video_dir)
     print(res["steps"])
     print(json.dumps([(f["fingerprint"], f["oracle_status"]) for f in res["findings"]]))
 

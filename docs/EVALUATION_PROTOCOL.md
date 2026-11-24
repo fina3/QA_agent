@@ -1,0 +1,38 @@
+# Evaluation protocol
+
+## Pre-registration (all committed before any sealed evaluation)
+| item | file | sha256 / commit |
+|---|---|---|
+| validation manifest (30 ep, B11–B13, 3 clean) | `configs/splits/validation.yaml` | `d334d77e…2b02` (b288f78) |
+| sealed manifest (40 ep, B14–B20, 4 clean) | `configs/splits/sealed_eval.yaml` | `c63b50b3…0b92` (b288f78) |
+| frozen DQN candidates + selection rule | `configs/frozen_candidates.yaml` | e3a8e2d |
+| policies, budgets, seeds | `configs/eval.yaml` | 35 actions/episode; order_seed 2026; baseline_seed 7; 2,000 bootstrap resamples |
+
+## Procedure
+- Four policies use the same API, the same scenarios (paired) and the same 35-action budget:
+  `random`, `heuristic`, `coverage`, `dqn` (greedy).
+- The per-scenario execution order is shuffled (`order_seed`), so infrastructure drift does not line
+  up with one method.
+- Primary outcome: `100 · Σ unique verified root causes / Σ actions` (all budgeted actions,
+  including invalid no-ops).
+- Secondary outcomes: recall over detectable injected templates (the denominator excludes
+  browser-only templates in the fast adapter); false-positive rate = unverified reports / reports;
+  unmapped verified findings; actions to first defect; workflows covered; latency;
+  Devbox-minutes.
+- Uncertainty: paired bootstrap over scenarios. Verdict "A better" / "B better" when the 95% CI
+  excludes 0. Labelled exploratory if n < 30.
+- Strata (sealed): shared-family unseen templates {B17, B18, B20} vs new families {B14, B15, B16, B19}.
+- Retries: a transiently failed worker job is retried at most once, with an idempotency key
+  `run_id/worker/attempt`. Only one attempt's bundle is merged, so retries never add episodes.
+- Reported separately: `fast_validation`, `fast_sealed` (simulator) and `browser_sealed` (Namespace,
+  the only results that support real-GUI claims).
+
+## Selection-bias note
+DQN checkpoints were chosen on validation (30 per seed); baselines have nothing to tune. Validation
+numbers are therefore optimistic for DQN. The sealed split is the unbiased comparison.
+
+## Contamination log
+- Obs schema v1 → v2 after validation results (before any sealed run). v1 runs are kept but superseded.
+- The sealed split has now been used. Any redesign needs a fresh sealed partition
+  (`suite generate --split sealed --force` with a new seed and new templates), and this partition
+  should be marked contaminated.

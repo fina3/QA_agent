@@ -1,0 +1,12 @@
+{"name":"bugscout-probe-0","created_at":"2026-11-24T04:03:14Z","purpose":"phase0 feasibility"}
+{"name":"bugscout-probe-0","expired_at":"2026-11-24T04:05:08Z"}
+{"at": "2026-11-24T04:07:34.869078+00:00", "name": "bugscout-f39c6d-00-a0", "event": "create", "run_dir": "artifacts/runs/20261124T040733Z_devbox-validation-dry_f39c6d", "ttl_seconds": 3600}
+{"at": "2026-11-24T04:07:34.869241+00:00", "name": "bugscout-f39c6d-01-a0", "event": "create", "run_dir": "artifacts/runs/20261124T040733Z_devbox-validation-dry_f39c6d", "ttl_seconds": 3600}
+{"at": "2026-11-24T04:07:54.831598+00:00", "name": "bugscout-f39c6d-00-a0", "event": "expired"}
+{"at": "2026-11-24T04:07:56.949411+00:00", "name": "bugscout-f39c6d-01-a0", "event": "expired"}
+{"at": "2026-11-24T04:08:29.584303+00:00", "name": "bugscout-fe011a-00-a0", "event": "create", "run_dir": "artifacts/runs/20261124T040828Z_devbox-sealed-live_fe011a", "ttl_seconds": 3600}
+{"at": "2026-11-24T04:08:29.586485+00:00", "name": "bugscout-fe011a-01-a0", "event": "create", "run_dir": "artifacts/runs/20261124T040828Z_devbox-sealed-live_fe011a", "ttl_seconds": 3600}
+{"at": "2026-11-24T04:17:08.154088+00:00", "name": "bugscout-fe011a-00-a0", "event": "expired"}
+{"at": "2026-11-24T04:18:06.638847+00:00", "name": "bugscout-fe011a-01-a0", "event": "expired"}
+{"at": "2026-11-24T04:27:52.184345+00:00", "name": "bugscout-demo-4fd738", "event": "create", "purpose": "live demo"}
+{"at": "2026-11-24T04:29:35.569169+00:00", "name": "bugscout-demo-4fd738", "event": "expired"}

@@ -1,0 +1,10 @@
+{
+  "sequences": 4,
+  "steps": 80,
+  "state_mismatches": 0,
+  "obs_mismatches": 0,
+  "fingerprint_mismatches_domain": 0,
+  "fingerprint_mismatches_browser_only": 0,
+  "harness_errors": 0,
+  "examples": []
+}

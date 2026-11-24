@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    env: {CUDA_VISIBLE_DEVICES: "", OMP_NUM_THREADS: "2"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1+cpu"
+      - run: grep -v -E '^(torch==|-e |bugscout)' requirements.lock > req.txt && pip install -r req.txt && pip install --no-deps -e .
+      - run: python -m playwright install --with-deps chromium
+      - run: make lint test PY=python
+      - run: make test-browser PY=python
+      - run: make train-smoke PY=python

@@ -175,12 +175,13 @@ class BrowserActionExecutor:
     kind = "browser"
 
     def __init__(self, server: AppServer, *, headless: bool = True, trace: bool = False,
-                 artifact_dir: str | None = None, slow_mo_ms: int = 0) -> None:
+                 artifact_dir: str | None = None, slow_mo_ms: int = 0, video_dir: str | None = None) -> None:
         self.server = server
         self.headless = headless
         self.trace = trace
         self.artifact_dir = Path(artifact_dir) if artifact_dir else None
         self.slow_mo_ms = slow_mo_ms
+        self.video_dir = video_dir
         self._pw: Playwright | None = None
         self._browser: Browser | None = None
         self._ctx: BrowserContext | None = None
@@ -210,7 +211,8 @@ class BrowserActionExecutor:
     def start_episode(self) -> PublicUIState:
         self.end_episode(None)
         b = self._ensure_browser()
-        self._ctx = b.new_context(viewport=VIEWPORT, accept_downloads=True)  # type: ignore[arg-type]
+        extra: dict[str, Any] = {"record_video_dir": self.video_dir, "record_video_size": VIEWPORT} if self.video_dir else {}
+        self._ctx = b.new_context(viewport=VIEWPORT, accept_downloads=True, **extra)  # type: ignore[arg-type]
         self._ctx.route("**/*", self._guard)
         if self.trace:
             self._ctx.tracing.start(screenshots=True, snapshots=True)
