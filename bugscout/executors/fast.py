@@ -1,0 +1,223 @@
+"""Fast CPU adapter: TaskFlow's real backend domain code in-process + a Python port of the
+React client's state logic (app/frontend/src/App.tsx). No browser, no HTTP.
+
+Fidelity notes (see docs/DESIGN_DECISIONS.md and tests/parity):
+  * backend behaviour is *the same code* as the HTTP app (``app.backend.domain_rules``);
+  * client behaviour is a hand port; parity tests diff it against the real browser;
+  * pure-rendering behaviour (CSS overflow, keyboard focus/Escape) is not modelled, so defects
+    that only manifest there can only be found by the browser adapter.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+from typing import Any
+
+from app.backend.domain_rules import TaskService, TestClock
+from app.backend.models import DEFAULT_PROJECT, NotFound, ValidationError
+from app.backend.repositories import Repository
+from app.backend.seed import seed_database
+from bugscout.executors.base import STATUSES, CardView, PublicUIState, StepOutcome
+from bugscout.rl.actions import A
+
+
+class InProcessApp:
+    """Stands in for the TaskFlow server process. Owned by the trusted controller."""
+
+    def __init__(self) -> None:
+        self.service: TaskService | None = None
+        self.ui_config = {"wrapTitles": True, "toastFromResponse": True, "escCloses": True}
+
+    def reset(self, scenario_id: str, seed: int, backend_knobs: frozenset[str], frontend_knobs: frozenset[str]) -> None:
+        if self.service is not None:
+            self.service.repo.close()
+        repo = Repository(":memory:")
+        seed_database(repo, scenario_id, seed)
+        self.service = TaskService(repo, TestClock(), backend_knobs)
+        self.ui_config = {
+            "wrapTitles": "card_title_nowrap" not in frontend_knobs,
+            "toastFromResponse": "toast_success_on_reject" not in frontend_knobs,
+            "escCloses": "escape_ignored" not in frontend_knobs,
+        }
+
+    # ---- HTTP-shaped API used by the client model (mirrors app/backend/routes.py) ----
+    def svc(self) -> TaskService:
+        assert self.service is not None, "app not reset"
+        return self.service
+
+    def call(self, fn: Any, *args: Any) -> tuple[int, Any]:
+        try:
+            return 200, fn(*args)
+        except ValidationError as e:
+            return 422, {"field": e.field, "message": e.message}
+        except NotFound:
+            return 404, {"field": "id", "message": "Not found"}
+
+    def list(self, q: str, status: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
+        s = self.svc()
+        return [t.public() for t in s.list_tasks(DEFAULT_PROJECT, q=q, status=status)], s.column_counts(DEFAULT_PROJECT)
+
+    # ---- trusted probe interface (oracle only) ----
+    def list_tasks(self, q: str, status: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
+        return self.list(q, status)
+
+    def snapshot(self) -> dict[str, Any]:
+        repo = self.svc().repo
+        return {"tasks": [dict(t.public(), deleted=t.deleted_at is not None)
+                          for t in repo.all_tasks(include_deleted=True)],
+                "undo": repo.undo_ids()}
+
+
+@dataclass
+class ClientState:
+    tasks: list[dict[str, Any]] = field(default_factory=list)
+    counts: dict[str, int] = field(default_factory=dict)
+    search: str = ""
+    filter: str | None = None
+    modal: str | None = None
+    modal_task_id: int | None = None
+    modal_error: bool = False
+    toast_kind: str | None = None
+    can_undo: bool = False
+
+
+def _parse_tags(tags: list[str]) -> list[str]:
+    # the UI round-trips tags through a comma separated text input
+    return [t.strip() for t in ", ".join(tags).split(",") if t.strip()]
+
+
+class FastActionExecutor:
+    kind = "fast"
+
+    def __init__(self, app: InProcessApp) -> None:
+        self.app = app
+        self.c = ClientState()
+
+    # ------------------------------------------------------------------ client logic
+    def _fetch(self) -> None:
+        tasks, counts = self.app.list(self.c.search, self.c.filter or "")
+        self.c.tasks = tasks
+        self.c.counts = counts
+
+    def _page_load(self) -> None:
+        self.c = ClientState()
+        self._fetch()
+
+    def _rejected_toast(self) -> str:
+        return "error" if self.app.ui_config["toastFromResponse"] else "success"
+
+    def start_episode(self) -> PublicUIState:
+        self._page_load()
+        return self.observe()
+
+    def observe(self) -> PublicUIState:
+        cards: list[CardView] = []
+        for st in STATUSES:
+            for t in self.c.tasks:
+                if t["status"] == st:
+                    cards.append(CardView(t["id"], st, t["title"], t["priority"], t["assignee"],
+                                          t["due_date"], tuple(t["tags"])))
+        counts = tuple(self.c.counts.get(s, 0) for s in STATUSES)
+        return PublicUIState(
+            cards=tuple(cards), counts=(counts[0], counts[1], counts[2], counts[3]),
+            modal=self.c.modal, modal_task_id=self.c.modal_task_id, modal_error=self.c.modal_error,
+            search=self.c.search, filter=self.c.filter, toast_kind=self.c.toast_kind,
+            can_undo=self.c.can_undo,
+        )
+
+    def _task(self, task_id: int | None) -> dict[str, Any] | None:
+        for t in self.c.tasks:
+            if t["id"] == task_id:
+                return t
+        return None
+
+    def _submit_create(self, p: dict[str, Any]) -> None:
+        payload = {"title": p["title"], "description": p.get("description", ""), "assignee": p.get("assignee", "").strip(),
+                   "due_date": p.get("due_date") or None, "tags": _parse_tags(p.get("tags", [])),
+                   "priority": "MEDIUM", "status": "BACKLOG"}
+        self.c.modal, self.c.modal_task_id, self.c.modal_error = "create", None, False
+        code, _ = self.app.call(self.app.svc().create, DEFAULT_PROJECT, payload)
+        if code == 200:
+            self.c.modal = None
+            self.c.toast_kind = "success"
+            self._fetch()
+        else:
+            self.c.modal_error = True
+            self.c.toast_kind = self._rejected_toast()
+
+    def _submit_edit(self, task_id: int, payload: dict[str, Any]) -> None:
+        cur = self._task(task_id)
+        assert cur is not None
+        changed = {k: v for k, v in payload.items() if cur.get(k) != v}
+        code, body = self.app.call(self.app.svc().update, task_id, changed)
+        if code == 200:
+            updated = body.public()
+            if cur["status"] == updated["status"]:
+                self.c.tasks = [updated if t["id"] == task_id else t for t in self.c.tasks]
+            else:  # moved cards go to the bottom of their new column (see App.tsx)
+                self.c.tasks = [t for t in self.c.tasks if t["id"] != task_id] + [updated]
+            self.c.modal, self.c.modal_task_id, self.c.modal_error = None, None, False
+            self.c.toast_kind = "success"
+        else:
+            self.c.modal_error = True
+            self.c.toast_kind = self._rejected_toast()
+
+    def execute(self, action: int, params: dict[str, Any]) -> StepOutcome:
+        t0 = time.perf_counter()
+        a = A(action)
+        c = self.c
+        out = StepOutcome(valid=True, params=params)
+        c.toast_kind = None  # every UI action starts with a click/keypress that dismisses the toast
+        svc = self.app.svc()
+        if a == A.OPEN_BOARD:
+            c.modal, c.modal_task_id, c.modal_error = None, None, False
+            c.search, c.filter = "", None
+            self._fetch()
+        elif a in (A.OPEN_TASK_FROM_VISIBLE_LIST, A.OPEN_NEXT_VISIBLE_TASK):
+            c.modal, c.modal_task_id, c.modal_error = "edit", params["task_id"], False
+        elif a == A.CLOSE_DIALOG:
+            c.modal, c.modal_task_id, c.modal_error = None, None, False
+            out.escape_left_open = None  # keyboard handling is not modelled in the fast adapter
+        elif a in (A.CREATE_TASK_VALID, A.CREATE_TASK_EMPTY_TITLE, A.CREATE_TASK_LONG_TITLE):
+            self._submit_create(params)
+        elif a == A.EDIT_TASK_TITLE:
+            self._submit_edit(params["task_id"], {"title": params["title"]})
+        elif a == A.SET_TASK_STATUS_NEXT:
+            self._submit_edit(params["task_id"], {"status": params["status"]})
+        elif a == A.SET_TASK_PRIORITY_HIGH:
+            self._submit_edit(params["task_id"], {"priority": "HIGH"})
+        elif a == A.DUPLICATE_TASK:
+            self.app.call(svc.duplicate, params["task_id"])
+            c.modal, c.modal_task_id, c.modal_error = None, None, False
+            c.toast_kind = "success"
+            self._fetch()
+        elif a == A.DELETE_TASK_WITH_CONFIRM:
+            self.app.call(svc.delete, params["task_id"])
+            c.modal, c.modal_task_id, c.modal_error = None, None, False
+            c.can_undo = True
+            c.toast_kind = "success"
+            self._fetch()
+        elif a == A.UNDO_LAST_DELETE:
+            code, _ = self.app.call(svc.undo)
+            c.can_undo = False
+            c.toast_kind = "success" if code == 200 else "error"
+            self._fetch()
+        elif a in (A.SEARCH_CASE_VARIANT, A.SEARCH_WITH_WHITESPACE):
+            c.search = params["q"]
+            self._fetch()
+        elif a == A.APPLY_STATUS_FILTER:
+            c.filter = params["filter"]
+            self._fetch()
+        elif a == A.BULK_UPDATE_TWO_TASKS:
+            self.app.call(svc.bulk_status, list(params["ids"]), params["status"])
+            c.toast_kind = "success"
+            self._fetch()
+        elif a == A.RELOAD_AND_INSPECT:
+            self._page_load()
+            out.csv_text = svc.export_csv(DEFAULT_PROJECT)
+        out.elapsed_ms = (time.perf_counter() - t0) * 1000
+        return out
+
+    def close(self) -> None:
+        pass

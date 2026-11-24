@@ -1,0 +1,285 @@
+"""TaskFlow business logic.
+
+This is the *product under test*. It contains behaviour switches ("knobs") through which the
+trusted mutation engine injects defects. Knob names describe behaviour, not bug IDs, and are
+never returned by any public endpoint. With no knobs enabled this module implements the
+TaskFlow contract documented in docs/ARCHITECTURE.md.
+"""
+
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import io
+from collections.abc import Iterable
+
+from .models import (
+    PRIORITIES,
+    PRIORITY_RANK,
+    STATUSES,
+    TITLE_MAX,
+    NotFound,
+    Task,
+    ValidationError,
+)
+from .repositories import Repository
+
+
+class TestClock:
+    """Deterministic run-relative UTC clock. Advances one minute per write."""
+
+    __test__ = False  # not a pytest class
+
+    def __init__(self, start: str = "2026-01-05T09:00:00+00:00") -> None:
+        self._t = dt.datetime.fromisoformat(start)
+
+    def now(self) -> str:
+        self._t += dt.timedelta(minutes=1)
+        return self._t.isoformat()
+
+
+class TaskService:
+    def __init__(self, repo: Repository, clock: TestClock, knobs: Iterable[str] = ()) -> None:
+        self.repo = repo
+        self.clock = clock
+        self.knobs = frozenset(knobs)
+
+    def _k(self, name: str) -> bool:
+        return name in self.knobs
+
+    # ------------------------------------------------------------------ validation
+    def _validate_title_create(self, raw: object) -> str:
+        if not isinstance(raw, str):
+            raise ValidationError("title", "Title is required")
+        title = raw if self._k("create_title_untrimmed_check") else raw.strip()
+        if len(title) == 0:
+            raise ValidationError("title", "Title is required")
+        limit = 250 if self._k("create_title_limit_250") else TITLE_MAX
+        if len(title) > limit:
+            raise ValidationError("title", f"Title must be at most {TITLE_MAX} characters")
+        return title
+
+    def _validate_title_edit(self, raw: object) -> str:
+        if not isinstance(raw, str):
+            raise ValidationError("title", "Title is required")
+        title = raw if self._k("edit_title_untrimmed_check") else raw.strip()
+        if len(title) == 0:
+            raise ValidationError("title", "Title is required")
+        if len(title) > TITLE_MAX:
+            raise ValidationError("title", f"Title must be at most {TITLE_MAX} characters")
+        return title
+
+    @staticmethod
+    def _validate_enum(value: object, allowed: tuple[str, ...], name: str) -> str:
+        if value not in allowed:
+            raise ValidationError(name, f"Invalid {name}")
+        return str(value)
+
+    @staticmethod
+    def _validate_date(value: object) -> str | None:
+        if value in (None, ""):
+            return None
+        try:
+            return dt.date.fromisoformat(str(value)).isoformat()
+        except ValueError as exc:
+            raise ValidationError("due_date", "Invalid date") from exc
+
+    @staticmethod
+    def _clean_tags(value: object) -> list[str]:
+        if not isinstance(value, list):
+            return []
+        out: list[str] = []
+        for v in value:
+            s = str(v).strip()
+            if s and s not in out:
+                out.append(s)
+        return out
+
+    # ------------------------------------------------------------------ queries
+    def _sort_key(self, t: Task) -> tuple[int, int]:
+        rank = dict(PRIORITY_RANK)
+        if self._k("sort_high_after_low"):
+            rank = {"MEDIUM": 1, "LOW": 2, "HIGH": 3}
+        return (rank[t.priority], t.id)
+
+    def list_tasks(self, project_id: str, q: str = "", status: str = "") -> list[Task]:
+        tasks = self.repo.all_tasks(project_id)
+        if q:
+            needle = q.lstrip() if self._k("search_lstrip_only") else q.strip()
+            if needle:
+                if self._k("search_case_sensitive"):
+                    tasks = [t for t in tasks if needle in t.title]
+                else:
+                    n = needle.lower()
+                    tasks = [t for t in tasks if n in t.title.lower()]
+        if status and status != "ALL":
+            tasks = [t for t in tasks if t.status == status]
+        elif status == "ALL" and self._k("all_filter_drops_blocked"):
+            tasks = [t for t in tasks if t.status != "BLOCKED"]
+        return sorted(tasks, key=self._sort_key)
+
+    def column_counts(self, project_id: str) -> dict[str, int]:
+        tasks = self.repo.all_tasks(project_id, include_deleted=self._k("counts_include_deleted"))
+        counts = {s: 0 for s in STATUSES}
+        for t in tasks:
+            counts[t.status] += 1
+        return counts
+
+    def get(self, task_id: int) -> Task:
+        t = self.repo.get_task(task_id)
+        if t is None:
+            raise NotFound(task_id)
+        return t
+
+    # ------------------------------------------------------------------ commands
+    def create(self, project_id: str, payload: dict[str, object]) -> Task:
+        title = self._validate_title_create(payload.get("title"))
+        priority = self._validate_enum(payload.get("priority", "MEDIUM"), PRIORITIES, "priority")
+        status = self._validate_enum(payload.get("status", "BACKLOG"), STATUSES, "status")
+        due = self._validate_date(payload.get("due_date"))
+        if due is not None and self._k("create_due_date_minus_one"):
+            due = (dt.date.fromisoformat(due) - dt.timedelta(days=1)).isoformat()
+        now = self.clock.now()
+        t = Task(
+            id=self.repo.next_task_id(),
+            project_id=project_id,
+            title=title,
+            description=str(payload.get("description") or ""),
+            status=status,
+            priority=priority,
+            assignee=str(payload.get("assignee") or "").strip(),
+            due_date=due,
+            tags=self._clean_tags(payload.get("tags")),
+            created_at=now,
+            updated_at=now,
+        )
+        self.repo.insert_task(t)
+        self.repo.log(t.id, "create", None, t.public(), now)
+        return t
+
+    def update(self, task_id: int, payload: dict[str, object]) -> Task:
+        t = self.get(task_id)
+        before = t.public()
+        if "title" in payload:
+            t.title = self._validate_title_edit(payload["title"])
+        if "description" in payload:
+            t.description = str(payload["description"] or "")
+        if "priority" in payload:
+            t.priority = self._validate_enum(payload["priority"], PRIORITIES, "priority")
+            if t.priority == "HIGH" and self._k("high_priority_resets_status"):
+                t.status = "BACKLOG"
+        if "assignee" in payload:
+            t.assignee = str(payload["assignee"] or "").strip()
+        if "due_date" in payload:
+            t.due_date = self._validate_date(payload["due_date"])
+        if "tags" in payload:
+            t.tags = self._clean_tags(payload["tags"])
+        response_status = t.status
+        if "status" in payload:
+            response_status = self._validate_enum(payload["status"], STATUSES, "status")
+            if not self._k("status_edit_not_persisted"):
+                t.status = response_status
+        t.updated_at = self.clock.now()
+        self.repo.update_task(t)
+        self.repo.log(t.id, "update", before, t.public(), t.updated_at)
+        # The response reflects what the client asked for (this is where a non-persisted
+        # write becomes visible only after a reload).
+        t.status = response_status
+        return t
+
+    def duplicate(self, task_id: int) -> Task:
+        src = self.get(task_id)
+        now = self.clock.now()
+        t = Task(
+            id=self.repo.next_task_id(),
+            project_id=src.project_id,
+            title=src.title,
+            description=src.description,
+            status=src.status,
+            priority=src.priority,
+            assignee="" if self._k("duplicate_drops_assignee") else src.assignee,
+            due_date=src.due_date,
+            tags=list(src.tags),
+            created_at=now,
+            updated_at=now,
+        )
+        self.repo.insert_task(t)
+        self.repo.log(t.id, "duplicate", {"source": src.id}, t.public(), now)
+        return t
+
+    def delete(self, task_id: int) -> list[int]:
+        target = self.get(task_id)
+        project_tasks = self.repo.all_tasks(target.project_id)
+        victims = [target]
+        if self._k("delete_off_by_one"):
+            later = [t for t in project_tasks if t.id > target.id]
+            earlier = [t for t in project_tasks if t.id < target.id]
+            if later:
+                victims = [later[0]]
+            elif earlier:
+                victims = [earlier[-1]]
+        if self._k("delete_same_title_collateral"):
+            victims += [t for t in project_tasks if t.title == target.title and t.id != target.id]
+        now = self.clock.now()
+        for v in victims:
+            before = v.public()
+            v.deleted_at = now
+            v.updated_at = now
+            self.repo.update_task(v)
+            self.repo.log(v.id, "delete", before, None, now)
+        self.repo.push_undo([victims[0].id])
+        return [v.id for v in victims]
+
+    def undo(self) -> Task:
+        ids = self.repo.pop_undo()
+        if not ids:
+            raise NotFound("undo")
+        restored: Task | None = None
+        now = self.clock.now()
+        for task_id in ids:
+            t = self.repo.get_task(task_id, include_deleted=True)
+            if t is None:
+                continue
+            t.deleted_at = None
+            t.updated_at = now
+            if self._k("undo_drops_tags"):
+                t.tags = []
+            self.repo.update_task(t)
+            self.repo.log(t.id, "undo", None, t.public(), now)
+            restored = restored or t
+        if restored is None:
+            raise NotFound("undo")
+        return restored
+
+    def bulk_status(self, task_ids: list[int], status: str) -> list[Task]:
+        status = self._validate_enum(status, STATUSES, "status")
+        ids = list(task_ids)
+        if self._k("bulk_skips_last") and len(ids) > 1:
+            ids = ids[:-1]
+        out = []
+        now = self.clock.now()
+        for task_id in ids:
+            t = self.get(task_id)
+            before = t.public()
+            t.status = status
+            t.updated_at = now
+            self.repo.update_task(t)
+            self.repo.log(t.id, "bulk_status", before, t.public(), now)
+            out.append(t)
+        return out
+
+    def export_csv(self, project_id: str) -> str:
+        tasks = self.repo.all_tasks(project_id)
+        header = ["id", "title", "status", "priority", "assignee", "due_date", "tags"]
+        rows = [
+            [str(t.id), t.title, t.status, t.priority, t.assignee, t.due_date or "", ";".join(t.tags)]
+            for t in tasks
+        ]
+        if self._k("csv_unquoted"):
+            lines = [",".join(header)] + [",".join(r) for r in rows]
+            return "\r\n".join(lines) + "\r\n"
+        buf = io.StringIO()
+        w = csv.writer(buf, lineterminator="\r\n")
+        w.writerow(header)
+        w.writerows(rows)
+        return buf.getvalue()

@@ -1,0 +1,7 @@
+# Training split: generative. Bug templates B01-B10 (families: validation, search, filtering,
+# sorting, state-transition, deletion, undo). Episodes sample 2-4 active templates; 10% clean.
+split: train
+version: split-train-v1
+bug_pool: [B01, B02, B03, B04, B05, B06, B07, B08, B09, B10]
+bugs_per_episode: [2, 4]
+clean_fraction: 0.1

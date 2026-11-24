@@ -1,0 +1,44 @@
+"""Product contracts the oracle enforces. Families/severities here are the oracle's own taxonomy
+(they are not read from the hidden bug catalog)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Contract:
+    prefix: str
+    family: str
+    severity: str
+    expected: str
+
+
+CONTRACTS: list[Contract] = [
+    Contract("validation.title-blank", "validation", "medium", "Whitespace-only titles are rejected"),
+    Contract("validation.title-length", "validation", "low", "Titles longer than 200 characters are rejected"),
+    Contract("validation.title-ok", "validation", "high", "Valid titles are accepted"),
+    Contract("notify.toast-matches-outcome", "notification", "medium", "Toast kind matches whether the save succeeded"),
+    Contract("keyboard.escape-closes-dialog", "keyboard", "medium", "Escape closes the open dialog"),
+    Contract("layout.card-title-overflow", "ui-rendering", "low", "Task card content stays inside the card"),
+    Contract("export.csv-roundtrip", "export", "medium", "Exported CSV parses back to the visible task data"),
+    Contract("aggregate.column-count", "aggregation", "low", "Column badges equal the number of live tasks per status"),
+    Contract("sort.priority-order", "sorting", "medium", "Tasks are ordered HIGH > MEDIUM > LOW, then by id"),
+    Contract("search.", "search", "medium", "Search is a trimmed, case-insensitive title substring match"),
+    Contract("filter.status-membership", "filtering", "medium", "Status filter shows exactly the tasks with that status (ALL = every task)"),
+    Contract("delete.", "deletion", "high", "Delete removes exactly the confirmed task"),
+    Contract("undo.", "undo", "medium", "Undo restores the deleted task unchanged"),
+    Contract("duplicate.", "data-fidelity", "medium", "Duplicate copies every field"),
+    Contract("create.", "data-fidelity", "medium", "Created task stores exactly the submitted values"),
+    Contract("edit.", "state-transition", "high", "Edits persist and change only the edited field"),
+    Contract("bulk.", "state-transition", "high", "Bulk update changes every selected task"),
+    Contract("persistence.", "persistence", "high", "Persisted data matches the accepted writes"),
+    Contract("client.", "client-state", "medium", "UI reflects server data"),
+]
+
+
+def contract_for(fingerprint: str) -> Contract:
+    for c in CONTRACTS:
+        if fingerprint.startswith(c.prefix):
+            return c
+    return Contract("unknown", "unknown", "medium", "")

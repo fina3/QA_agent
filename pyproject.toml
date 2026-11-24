@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bugscout"
+version = "0.1.0"
+description = "CPU-only reinforcement learning for autonomous GUI QA on Namespace Devboxes"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "torch==2.5.1",
+  "stable-baselines3==2.4.0",
+  "gymnasium==1.0.0",
+  "numpy==1.26.4",
+  "playwright==1.49.1",
+  "fastapi==0.115.6",
+  "uvicorn==0.34.0",
+  "pydantic==2.10.4",
+  "pyyaml==6.0.2",
+  "httpx==0.28.1",
+  "matplotlib==3.9.4",
+  "psutil==6.1.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "ruff==0.8.4", "mypy==1.14.1", "types-PyYAML==6.0.12.20241230"]
+
+[project.scripts]
+bugscout = "bugscout.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bugscout*", "app*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["app/frontend", "artifacts", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "E741"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+warn_unused_ignores = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+exclude = ["tests/", "tools/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "browser: needs Playwright Chromium + a local TaskFlow server",
+  "slow: longer statistical/training checks",
+]
+addopts = "-m 'not browser'"

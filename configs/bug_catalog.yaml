@@ -1,0 +1,68 @@
+# INTERNAL — trusted controller / evaluator only. Never loaded by bugscout.rl or policies.
+# Each template maps to one behaviour knob in the app and to the oracle contract
+# fingerprint(s) it is expected to violate (used only for post-hoc root-cause mapping).
+version: bugcatalog-v1
+bugs:
+  B01: {family: validation, severity: medium, layer: backend, knob: create_title_untrimmed_check,
+        fingerprints: [validation.title-blank.create], detectable_in: [fast, browser],
+        summary: "Blank (whitespace-only) title accepted on create",
+        remediation: "Trim before the non-empty check"}
+  B02: {family: validation, severity: low, layer: backend, knob: create_title_limit_250,
+        fingerprints: [validation.title-length.create], detectable_in: [fast, browser],
+        summary: "201-250 character titles accepted on create",
+        remediation: "Enforce the 200-char contract"}
+  B03: {family: search, severity: medium, layer: backend, knob: search_case_sensitive,
+        fingerprints: [search.case-insensitive], detectable_in: [fast, browser],
+        summary: "Search is case-sensitive", remediation: "Compare casefolded strings"}
+  B04: {family: search, severity: low, layer: backend, knob: search_lstrip_only,
+        fingerprints: [search.whitespace-trim], detectable_in: [fast, browser],
+        summary: "Trailing whitespace in queries breaks matching", remediation: "strip() not lstrip()"}
+  B05: {family: filtering, severity: medium, layer: backend, knob: all_filter_drops_blocked,
+        fingerprints: [filter.status-membership.ALL], detectable_in: [fast, browser],
+        summary: "ALL filter hides BLOCKED tasks", remediation: "ALL must not filter"}
+  B06: {family: sorting, severity: medium, layer: backend, knob: sort_high_after_low,
+        fingerprints: [sort.priority-order], detectable_in: [fast, browser],
+        summary: "HIGH priority sorted after LOW", remediation: "Fix rank table"}
+  B07: {family: state-transition, severity: high, layer: backend, knob: status_edit_not_persisted,
+        fingerprints: [edit.persistence.status], detectable_in: [fast, browser],
+        summary: "Status edit shown in UI but not persisted", remediation: "Write status before responding"}
+  B08: {family: state-transition, severity: high, layer: backend, knob: bulk_skips_last,
+        fingerprints: [bulk.status-update.status], detectable_in: [fast, browser],
+        summary: "Bulk status change skips the last selected task", remediation: "Off-by-one in loop"}
+  B09: {family: deletion, severity: high, layer: backend, knob: delete_off_by_one,
+        fingerprints: [delete.wrong-target], detectable_in: [fast, browser],
+        summary: "Delete confirmation removes a different task", remediation: "Delete by requested id"}
+  B10: {family: undo, severity: medium, layer: backend, knob: undo_drops_tags,
+        fingerprints: [undo.restore-fidelity.tags], detectable_in: [fast, browser],
+        summary: "Undo restores task without its tags", remediation: "Restore full row"}
+  B11: {family: data-fidelity, severity: medium, layer: backend, knob: duplicate_drops_assignee,
+        fingerprints: [duplicate.field-fidelity.assignee], detectable_in: [fast, browser],
+        summary: "Duplicate drops the assignee", remediation: "Copy all fields"}
+  B12: {family: date, severity: medium, layer: backend, knob: create_due_date_minus_one,
+        fingerprints: [create.field-fidelity.due_date], detectable_in: [fast, browser],
+        summary: "Due date shifted one day earlier on create", remediation: "Do not convert local midnight to UTC"}
+  B13: {family: export, severity: medium, layer: backend, knob: csv_unquoted,
+        fingerprints: [export.csv-roundtrip], detectable_in: [fast, browser],
+        summary: "CSV export does not quote commas/quotes", remediation: "Use an RFC 4180 writer"}
+  B14: {family: ui-rendering, severity: low, layer: frontend, knob: card_title_nowrap,
+        fingerprints: [layout.card-title-overflow], detectable_in: [browser],
+        summary: "Long unbroken titles overflow the task card", remediation: "overflow-wrap: anywhere"}
+  B15: {family: notification, severity: medium, layer: frontend, knob: toast_success_on_reject,
+        fingerprints: [notify.toast-matches-outcome], detectable_in: [fast, browser],
+        summary: "Success toast shown for a rejected save", remediation: "Toast from response status"}
+  B16: {family: keyboard, severity: medium, layer: frontend, knob: escape_ignored,
+        fingerprints: [keyboard.escape-closes-dialog], detectable_in: [browser],
+        summary: "Escape does not close the dialog", remediation: "Handle keydown Escape"}
+  # --- added before final evaluation (sealed) ---
+  B17: {family: validation, severity: medium, layer: backend, knob: edit_title_untrimmed_check,
+        fingerprints: [validation.title-blank.edit], detectable_in: [fast, browser],
+        summary: "Blank title accepted when editing", remediation: "Share the create validator"}
+  B18: {family: state-transition, severity: high, layer: backend, knob: high_priority_resets_status,
+        fingerprints: [edit.side-effect.status], detectable_in: [fast, browser],
+        summary: "Setting HIGH priority resets status to BACKLOG", remediation: "Remove stray assignment"}
+  B19: {family: aggregation, severity: low, layer: backend, knob: counts_include_deleted,
+        fingerprints: [aggregate.column-count], detectable_in: [fast, browser],
+        summary: "Column count badges include deleted tasks", remediation: "Exclude soft-deleted rows"}
+  B20: {family: deletion, severity: high, layer: backend, knob: delete_same_title_collateral,
+        fingerprints: [delete.collateral-removal], detectable_in: [fast, browser],
+        summary: "Deleting a task also deletes tasks sharing its title", remediation: "Delete by id only"}
