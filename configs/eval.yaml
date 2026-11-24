@@ -1,11 +1,19 @@
 evaluation:
   min_episodes_per_policy: 30
   paired_scenarios: true
-  policies: [random, heuristic, coverage, dqn]
+  policies: [random, heuristic, coverage, explore, hybrid, dqn]
   outcome: verified_unique_defects_per_100_actions
   bootstrap_resamples: 2000
   order_seed: 2026
   baseline_seed: 7
+  # v2 hypotheses (pre-registered 2026-11-24, before the sealed2 bug templates were visible to the
+  # policy author). Primary: hybrid_vs_heuristic. Secondary: the rest. DQN-vs-all is always reported.
+  comparison_pairs:
+  - [hybrid, heuristic]
+  - [explore, random]
+  - [explore, coverage]
+  - [explore, heuristic]
+  - [hybrid, explore]
 artifacts:
   root: artifacts/runs
   save_trace_on_verified_bug: true

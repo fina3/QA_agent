@@ -89,7 +89,10 @@ def paired_bootstrap(eps_a: list[dict[str, Any]], eps_b: list[dict[str, Any]], r
 
 
 def summarize(episodes: list[dict[str, Any]], strata: dict[str, list[str]] | None = None,
-              reference: str = "dqn", resamples: int = 2000) -> dict[str, Any]:
+              reference: str = "dqn", resamples: int = 2000,
+              pairs: list[list[str]] | None = None) -> dict[str, Any]:
+    """Paired comparisons: ``reference`` vs every other policy, plus any explicit ``pairs`` [A, B]
+    (pre-registered hypotheses, e.g. hybrid vs heuristic)."""
     by_policy: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for e in episodes:
         by_policy[e["policy_name"]].append(e)
@@ -105,4 +108,8 @@ def summarize(episodes: list[dict[str, Any]], strata: dict[str, list[str]] | Non
             if name != reference:
                 out["comparisons"][f"{reference}_vs_{name}"] = paired_bootstrap(by_policy[reference], by_policy[name],
                                                                                 resamples)
+    for a, b in pairs or []:
+        key = f"{a}_vs_{b}"
+        if a in by_policy and b in by_policy and key not in out["comparisons"]:
+            out["comparisons"][key] = paired_bootstrap(by_policy[a], by_policy[b], resamples)
     return out

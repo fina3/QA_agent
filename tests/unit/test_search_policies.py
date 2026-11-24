@@ -1,0 +1,53 @@
+"""State-graph explorer and checklist+explorer hybrid: valid, deterministic, public-only."""
+
+import numpy as np
+
+from bugscout.rl.policies import CHECKLIST, HeuristicPolicy, HybridPolicy, StateGraphExplorer, make_policy, public_state_key
+from tests.conftest import scenario
+
+
+def _episode(env, policy, sc):
+    obs, _ = env.reset(options={"scenario": sc})
+    policy.reset(sc.public.episode_seed)
+    acts, done = [], False
+    while not done:
+        m = env.action_masks()
+        a = policy.act(obs, m)
+        assert m[a], "policy chose an invalid action"
+        acts.append(a)
+        obs, _, t1, t2, _ = env.step(a)
+        done = t1 or t2
+    return acts
+
+
+def test_explorer_valid_and_deterministic(fast_env):
+    sc = scenario(("B03", "B09"))
+    a1 = _episode(fast_env, make_policy("explore", seed=7), sc)
+    a2 = _episode(fast_env, make_policy("explore", seed=7), sc)
+    assert a1 == a2 and len(a1) == 35
+
+
+def test_explorer_prefers_untried_edges_and_avoids_noops(fast_env):
+    acts = _episode(fast_env, StateGraphExplorer(7), scenario(()))
+    assert len(set(acts)) >= 14  # broad coverage of the 18 actions within one budget
+    runs = max(len(list(g)) for _, g in __import__("itertools").groupby(acts))
+    assert runs <= 2  # no long repetition of the same action (W_CHAIN = 0)
+
+
+def test_hybrid_runs_checklist_then_explores(fast_env):
+    sc = scenario(("B05",), data_seed=13, episode_seed=29)
+    hyb = _episode(fast_env, HybridPolicy(7), sc)
+    heur = _episode(fast_env, HeuristicPolicy(7), sc)
+    h = HybridPolicy(7)
+    _episode(fast_env, h, sc)
+    assert len(h.explorer.prev) == 35  # the explorer saw every step, including the checklist phase
+    n_check = next(i for i in range(35) if hyb[i] != heur[i]) if hyb != heur else 35
+    assert n_check >= len(CHECKLIST) - 2  # identical to the checklist through the checklist phase
+
+
+def test_state_key_ignores_history_features(fast_env):
+    obs, _ = fast_env.reset(options={"scenario": scenario(())})
+    o2 = obs.copy()
+    o2[-10:] = 1.0  # history/progress features
+    assert public_state_key(obs) == public_state_key(o2)
+    assert isinstance(public_state_key(np.zeros_like(obs)), bytes)

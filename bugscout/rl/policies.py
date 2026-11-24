@@ -128,6 +128,130 @@ class DQNPolicy:
         return int(a)
 
 
+# ------------------------------------------------------------------ search-based exploration
+# Public app state = every observation feature *before* the per-action "tried" flags (UI layout,
+# dialog, filter/search, focused task fields, undo availability). History features are excluded so
+# that the same screen reached twice maps to the same graph node.
+_STATE_END = FEATURE_NAMES.index("tried_open_board")
+_CHANGED = FEATURE_NAMES.index("last_changed_ui")
+
+
+def public_state_key(obs: np.ndarray) -> bytes:
+    return bytes(np.round(obs[:_STATE_END] * 20).astype(np.uint8).tolist())
+
+
+class StateGraphExplorer:
+    """Online state-graph exploration (GUI fuzzing) over the public observation.
+
+    Within an episode it builds a graph: node = public state key, edge = (state, action) -> next
+    state. Each step it scores the valid actions by
+      * (state, action) novelty: edges never taken from this screen come first;
+      * sequence novelty: action pairs and triples (prev2, prev1, a) not yet tried, so that
+        multi-step interactions (e.g. X then Y on the same task) get explored systematically;
+      * frontier pull: optimism for untaken edges; for a known edge, the share of its successor's
+        actions not yet tried;
+      * depth-first chaining: repeat the previous action while it keeps landing on new screens
+        (e.g. cycling a control through all its values);
+      * a penalty for edges that previously changed nothing on screen.
+    Ties are broken by a seeded RNG. No learning, no access to anything but obs + mask."""
+
+    name = "explore"
+    # Weights frozen 2026-11-24 after tuning on train/validation only (W_CHAIN > 0 hurt both).
+    W_EDGE, W_PAIR, W_TRIPLE, W_FRONTIER, W_GLOBAL, W_NOOP, W_CHAIN = 3.0, 1.0, 0.5, 0.5, 0.25, 2.0, 0.0
+
+    def __init__(self, seed: int = 0) -> None:
+        self.seed = seed
+        self.reset(0)
+
+    def reset(self, episode_seed: int) -> None:
+        self.rng = random.Random(hash((self.seed, 9001, episode_seed)) & 0xFFFFFFFF)
+        self.edge: Counter[tuple[bytes, int]] = Counter()
+        self.succ: dict[tuple[bytes, int], bytes] = {}
+        self.noop: Counter[tuple[bytes, int]] = Counter()
+        self.tried_in: dict[bytes, set[int]] = {}
+        self.valid_in: dict[bytes, int] = {}
+        self.pairs: Counter[tuple[int, int]] = Counter()
+        self.triples: Counter[tuple[int, int, int]] = Counter()
+        self.global_counts: Counter[int] = Counter()
+        self.prev: list[int] = []
+        self.prev_state: bytes | None = None
+        self.visits: Counter[bytes] = Counter()
+        self.fresh = False  # the last action landed on a never-seen screen
+
+    # bookkeeping shared with the hybrid (which feeds checklist steps through ``observe``)
+    def _record_arrival(self, obs: np.ndarray, mask: np.ndarray) -> bytes:
+        s = public_state_key(obs)
+        self.valid_in[s] = int(mask.sum())
+        self.fresh = self.visits[s] == 0
+        self.visits[s] += 1
+        if self.prev_state is not None and self.prev:
+            e = (self.prev_state, self.prev[-1])
+            self.succ[e] = s
+            if obs[_CHANGED] < 0.5:
+                self.noop[e] += 1
+        return s
+
+    def _record_action(self, s: bytes, a: int) -> None:
+        self.edge[(s, a)] += 1
+        self.tried_in.setdefault(s, set()).add(a)
+        p1 = self.prev[-1] if self.prev else -1
+        p2 = self.prev[-2] if len(self.prev) > 1 else -1
+        self.pairs[(p1, a)] += 1
+        self.triples[(p2, p1, a)] += 1
+        self.global_counts[a] += 1
+        self.prev.append(a)
+        self.prev_state = s
+
+    def observe(self, obs: np.ndarray, mask: np.ndarray, a: int) -> None:
+        self._record_action(self._record_arrival(obs, mask), a)
+
+    def _score(self, s: bytes, a: int) -> float:
+        p1 = self.prev[-1] if self.prev else -1
+        p2 = self.prev[-2] if len(self.prev) > 1 else -1
+        sc = self.W_EDGE / (1 + self.edge[(s, a)])
+        sc += self.W_PAIR / (1 + self.pairs[(p1, a)]) + self.W_TRIPLE / (1 + self.triples[(p2, p1, a)])
+        nxt = self.succ.get((s, a))
+        if nxt is None:
+            sc += self.W_FRONTIER  # optimism: an untaken edge may lead to an unseen screen
+        else:
+            untried = self.valid_in.get(nxt, N_ACTIONS) - len(self.tried_in.get(nxt, ()))
+            sc += self.W_FRONTIER * max(untried, 0) / max(self.valid_in.get(nxt, N_ACTIONS), 1)
+        sc += self.W_GLOBAL / (1 + self.global_counts[a])
+        if self.fresh and a == p1:
+            sc += self.W_CHAIN  # depth-first: keep following an action while it keeps revealing new screens
+        sc -= self.W_NOOP * self.noop[(s, a)]
+        return sc
+
+    def act(self, obs: np.ndarray, mask: np.ndarray) -> int:
+        s = self._record_arrival(obs, mask)
+        valid = np.flatnonzero(mask).tolist()
+        best = max(valid, key=lambda a: (self._score(s, a), self.rng.random()))
+        self._record_action(s, best)
+        return int(best)
+
+
+class HybridPolicy:
+    """Run the manual checklist once, then spend the remaining budget on state-graph exploration.
+    The explorer watches the checklist phase, so it starts from what the checklist already tried."""
+
+    name = "hybrid"
+
+    def __init__(self, seed: int = 0) -> None:
+        self.checklist = HeuristicPolicy(seed)
+        self.explorer = StateGraphExplorer(seed)
+
+    def reset(self, episode_seed: int) -> None:
+        self.checklist.reset(episode_seed)
+        self.explorer.reset(episode_seed)
+
+    def act(self, obs: np.ndarray, mask: np.ndarray) -> int:
+        if self.checklist.i < len(CHECKLIST):
+            a = self.checklist.act(obs, mask)
+            self.explorer.observe(obs, mask, a)
+            return a
+        return self.explorer.act(obs, mask)
+
+
 def make_policy(name: str, *, seed: int = 0, model_path: str | None = None) -> Policy:
     if name == "random":
         return RandomValidPolicy(seed)
@@ -135,6 +259,10 @@ def make_policy(name: str, *, seed: int = 0, model_path: str | None = None) -> P
         return HeuristicPolicy(seed)
     if name == "coverage":
         return CoverageGuidedPolicy(seed)
+    if name == "explore":
+        return StateGraphExplorer(seed)
+    if name == "hybrid":
+        return HybridPolicy(seed)
     if name == "dqn":
         if not model_path:
             raise ValueError("--model is required for the dqn policy")

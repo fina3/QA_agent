@@ -252,7 +252,7 @@ def main(argv: list[str] | None = None) -> None:
     t.set_defaults(fn=cmd_train)
 
     e = sub.add_parser("evaluate")
-    e.add_argument("--policy", action="append", choices=["random", "heuristic", "coverage", "dqn"])
+    e.add_argument("--policy", action="append", choices=["random", "heuristic", "coverage", "explore", "hybrid", "dqn"])
     e.add_argument("--model")
     e.add_argument("--split", default="validation", choices=["train", "validation", "sealed"])
     e.add_argument("--episodes", type=int, default=None)
@@ -278,7 +278,7 @@ def main(argv: list[str] | None = None) -> None:
     pa.set_defaults(fn=cmd_parity)
 
     dm = sub.add_parser("demo", help="one live real-browser episode streamed to the dashboard")
-    dm.add_argument("--policy", default="dqn", choices=["random", "heuristic", "coverage", "dqn"])
+    dm.add_argument("--policy", default="dqn", choices=["random", "heuristic", "coverage", "explore", "hybrid", "dqn"])
     dm.add_argument("--model", default="artifacts/models/best.zip")
     dm.add_argument("--split", default="validation", choices=["validation", "sealed"])
     dm.add_argument("--scenario-index", type=int, default=0)

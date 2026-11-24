@@ -10,6 +10,15 @@ from bugscout.telemetry.aggregate import summarize
 from bugscout.telemetry.logging import read_jsonl
 
 
+def _default_pairs() -> list[list[str]]:
+    import yaml
+
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[2] / "configs" / "eval.yaml").read_text())
+    pairs: list[list[str]] = cfg["evaluation"].get("comparison_pairs", [])
+    return pairs
+
+
+
 def plot_training(run_dir: str | Path) -> Path | None:
     import matplotlib
 
@@ -59,7 +68,8 @@ def build_report(run_dir: str | Path) -> dict[str, Any]:
     run_dir = Path(run_dir)
     manifest = json.loads((run_dir / "manifest.json").read_text()) if (run_dir / "manifest.json").exists() else {}
     eps = read_jsonl(run_dir / "episodes.jsonl")
-    summary = summarize(eps, manifest.get("strata"), resamples=manifest.get("bootstrap_resamples", 2000))
+    summary = summarize(eps, manifest.get("strata"), resamples=manifest.get("bootstrap_resamples", 2000),
+                        pairs=manifest.get("comparison_pairs") or _default_pairs())
     summary["run_id"] = manifest.get("run_id", run_dir.name)
     summary["split"] = manifest.get("split")
     summary["executor"] = manifest.get("executor")

@@ -1,0 +1,15 @@
+# Search-based policies frozen BEFORE the sealed2 bug templates were merged or seen by the policy
+# author. The templates were written by an independent author in a separate git worktree.
+frozen_at: '2026-11-24T06:34:14Z'
+policies:
+  explore: StateGraphExplorer (bugscout/rl/policies.py), seed = evaluation.baseline_seed
+  hybrid: HybridPolicy = CHECKLIST once, then StateGraphExplorer for the remaining budget
+  weights: {W_EDGE: 3.0, W_PAIR: 1.0, W_TRIPLE: 0.5, W_FRONTIER: 0.5, W_GLOBAL: 0.25, W_NOOP: 2.0, W_CHAIN: 0.0}
+policies_py_sha256: e2e0fd1a23b4731aab3512ab62e9b46c265925081262e456d0fab8fc1b3194b4
+eval_yaml_sha256: abe36ae3162361d1e45f585f8371be5928cc6a657672576748720a205276c6e7
+dqn_checkpoint: dqn_s222 (unchanged, configs/frozen_candidates.yaml)
+tuning_data: [train (100 generated episodes, seed 424242), validation (30 episodes)]
+development_results_fast:   # verified defects / 100 actions
+  train:      {random: 4.40, coverage: 6.00, explore: 5.83, heuristic: 5.91, hybrid: 6.14, dqn: 2.37}
+  validation: {random: 3.14, coverage: 3.81, explore: 4.10, heuristic: 4.48, hybrid: 4.86, dqn: 4.48}
+primary_hypothesis: hybrid > heuristic on sealed2 (paired bootstrap, 95% CI excludes 0)
