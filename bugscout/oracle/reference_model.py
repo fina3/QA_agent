@@ -55,6 +55,8 @@ class RefServer:
         self.dup_source: dict[int, int] = {}
         self.prov_before_undo: dict[tuple[int, str], str] = {}
         self.last_undo_id: int | None = None
+        self.last_write: dict[int, str] = {}  # workflow of the latest accepted write to each row
+        self.diverged_before_undo: set[tuple[int, str]] = set()  # (id, field) already off while deleted
         self.load(snapshot, provenance="seed")
 
     def load(self, snapshot: dict[str, Any], provenance: str) -> None:
@@ -118,6 +120,7 @@ class RefServer:
                     str(p.get("assignee", "")).strip(), p.get("due_date") or None, tags)
         self.tasks[t.id] = t
         self._set_prov(t.id, (*FIELDS, "exists"), "create")
+        self.last_write[t.id] = "create"
         return True, t.view()
 
     def update(self, task_id: int, changes: dict[str, Any]) -> tuple[bool, dict[str, Any] | None]:
@@ -127,6 +130,7 @@ class RefServer:
         for k, v in changes.items():
             setattr(t, k, v.strip() if k == "title" else v)
         self._set_prov(task_id, tuple(changes), "edit")
+        self.last_write[task_id] = "edit"
         return True, t.view()
 
     def duplicate(self, task_id: int) -> None:
@@ -135,14 +139,32 @@ class RefServer:
         self.tasks[t.id] = t
         self._set_prov(t.id, (*FIELDS, "exists"), "duplicate")
         self.dup_source[t.id] = task_id
+        self.last_write[t.id] = "duplicate"
 
     def delete(self, task_id: int) -> None:
         self.tasks[task_id].deleted = True
         self.undo.append(task_id)
         self.prov[(task_id, "exists")] = "delete"
         self.deletes_since_sync += 1
+        self.last_write[task_id] = "delete"
+
+    def note_undo_preimage(self, pre_snapshot: dict[str, Any]) -> None:
+        """Trusted pre-image of the row the reference just restored: remember which fields had already
+        diverged while it was deleted (used only to name a discrepancy seen later)."""
+        tid = self.last_undo_id
+        if tid is None or tid not in self.tasks:
+            return
+        row = next((r for r in pre_snapshot.get("tasks", []) if int(r["id"]) == tid), None)
+        exp = self.tasks[tid].view()
+        for f in FIELDS:
+            key = (tid, f)
+            if row is not None and row[f] != exp[f]:
+                self.diverged_before_undo.add(key)
+            else:
+                self.diverged_before_undo.discard(key)
 
     def undo_last(self) -> bool:
+        self.last_undo_id = None
         if not self.undo:
             return False
         tid = self.undo.pop()
@@ -151,12 +173,14 @@ class RefServer:
         for f in FIELDS:
             self.prov_before_undo[(tid, f)] = self.prov.get((tid, f), "seed")
         self._set_prov(tid, (*FIELDS, "exists"), "undo")
+        self.last_write[tid] = "undo"
         return True
 
     def bulk(self, ids: list[int], status: str) -> None:
         for i in ids:
             self.tasks[i].status = status
             self._set_prov(i, ("status",), "bulk")
+            self.last_write[i] = "bulk"
 
 
 def _replace_or_move(tasks: list[dict[str, Any]], view: dict[str, Any]) -> list[dict[str, Any]]:

@@ -36,3 +36,8 @@ numbers are therefore optimistic for DQN. The sealed split is the unbiased compa
 - The sealed split has now been used. Any redesign needs a fresh sealed partition
   (`suite generate --split sealed --force` with a new seed and new templates), and this partition
   should be marked contaminated.
+- Fresh partition `sealed2` (`configs/splits/sealed_v2.yaml`, 40 ep, B21–B28, 4 clean, generator
+  seed 4242; catalog `bugcatalog-v2`). Templates were written by an author independent of policy
+  design; like `sealed`, it fails closed unless the evaluator unseals it. Strata: single-step vs
+  multi-step witnesses (`STRATA_SEALED2` in `bugscout/cli.py`). Never use it for training,
+  tuning or model selection; evaluate with `--split sealed2` once policies are frozen.

@@ -58,7 +58,10 @@ export interface Toast {
 
 declare global {
   interface Window {
-    __TF_UI?: { wrapTitles: boolean; toastFromResponse: boolean; escCloses: boolean }
+    __TF_UI?: {
+      wrapTitles: boolean; toastFromResponse: boolean; escCloses: boolean
+      boardResetsFilter?: boolean; escKeepsSearch?: boolean
+    }
     __tf: { pending: number; rev: number }
   }
 }

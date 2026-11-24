@@ -1,7 +1,7 @@
 # INTERNAL — trusted controller / evaluator only. Never loaded by bugscout.rl or policies.
 # Each template maps to one behaviour knob in the app and to the oracle contract
 # fingerprint(s) it is expected to violate (used only for post-hoc root-cause mapping).
-version: bugcatalog-v1
+version: bugcatalog-v2
 bugs:
   B01: {family: validation, severity: medium, layer: backend, knob: create_title_untrimmed_check,
         fingerprints: [validation.title-blank.create], detectable_in: [fast, browser],
@@ -66,3 +66,37 @@ bugs:
   B20: {family: deletion, severity: high, layer: backend, knob: delete_same_title_collateral,
         fingerprints: [delete.collateral-removal], detectable_in: [fast, browser],
         summary: "Deleting a task also deletes tasks sharing its title", remediation: "Delete by id only"}
+  # --- second held-out set (sealed2), authored independently of policy design ---
+  B21: {family: undo, severity: high, layer: backend, knob: undo_pops_oldest,
+        fingerprints: [undo.stack-order.exists], detectable_in: [fast, browser],
+        summary: "After several deletes, undo restores the oldest deletion instead of the latest",
+        remediation: "Pop the undo stack LIFO (ORDER BY seq DESC)"}
+  B22: {family: data-fidelity, severity: medium, layer: backend, knob: duplicate_reads_row_cache,
+        fingerprints: [duplicate.field-fidelity.title, duplicate.field-fidelity.status,
+                       duplicate.field-fidelity.priority], detectable_in: [fast, browser],
+        summary: "Duplicating an edited task copies stale values from a row cache that edits never invalidate",
+        remediation: "Copy from the current row or invalidate the cache on every write"}
+  B23: {family: aggregation, severity: low, layer: backend, knob: counts_follow_search,
+        fingerprints: [aggregate.count-scope.query], detectable_in: [fast, browser],
+        summary: "Column badges count only the tasks matching the active search",
+        remediation: "Compute counts over all live tasks, independent of the query"}
+  B24: {family: state-transition, severity: high, layer: backend, knob: done_clears_assignee,
+        fingerprints: [edit.side-effect.assignee], detectable_in: [fast, browser],
+        summary: "Moving a task to DONE in the edit dialog silently unassigns it",
+        remediation: "Remove the implicit unassign from the status transition"}
+  B25: {family: navigation, severity: medium, layer: frontend, knob: board_keeps_filter,
+        fingerprints: [client.view-state.filter], detectable_in: [fast, browser],
+        summary: "The Board button keeps the previous status filter instead of showing the full board",
+        remediation: "Reset the filter in the Board handler"}
+  B26: {family: export, severity: high, layer: backend, knob: export_ignores_project,
+        fingerprints: [export.row-membership.id], detectable_in: [fast, browser],
+        summary: "CSV export includes tasks from other projects",
+        remediation: "Scope the export query to the current project"}
+  B27: {family: data-fidelity, severity: medium, layer: backend, knob: bulk_coerces_high_priority,
+        fingerprints: [bulk.side-effect.priority], detectable_in: [fast, browser],
+        summary: "Bulk status update downgrades HIGH priority tasks to MEDIUM",
+        remediation: "Bulk must write the status field only"}
+  B28: {family: keyboard, severity: medium, layer: frontend, knob: escape_clears_search,
+        fingerprints: [keyboard.escape-preserves-view.search], detectable_in: [browser],
+        summary: "Closing a dialog with Escape also clears the active search",
+        remediation: "Escape handler must only close the dialog"}
