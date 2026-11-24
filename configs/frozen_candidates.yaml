@@ -1,0 +1,34 @@
+frozen_at: '2026-11-24T04:10:00Z'
+rule: primary candidate = seed with the highest validation defects/100 (checkpoint
+  chosen on validation only; sealed split untouched until this file was committed)
+primary: dqn_s222
+candidates:
+  dqn_s111:
+    train_run: 20261124T035603Z_train-s111_0072db
+    seed: 111
+    steps: 150000
+    best_step: 30000
+    validation_defects_per_100: 3.143
+    sha256: 029b8c054f12411f0af4ec5744cfc8d82be8518fcb5dc491fa4bac71800a1943
+    obs_schema: 2
+  dqn_s222:
+    train_run: 20261124T035815Z_train-s222_be9e9b
+    seed: 222
+    steps: 150000
+    best_step: 65000
+    validation_defects_per_100: 4.476
+    sha256: 275719c48aa4374f2500aba6cbbd24442051c9b2d0135138b14829711011648d
+    obs_schema: 2
+  dqn_s333:
+    train_run: 20261124T040027Z_train-s333_b3de5f
+    seed: 333
+    steps: 150000
+    best_step: 120000
+    validation_defects_per_100: 4.095
+    sha256: 7a42dc23a45cff5e8bef2b2f069503fea546e063c1718672c107db4d7ccfcb0e
+    obs_schema: 2
+sealed_manifest_sha256: c63b50b3483d7a4d284af8644a352ce2641b74c9beba0049507be32607420b92
+contamination_log:
+- obs schema v1 runs (train-s111_eda3ae, s222_60cec9, s333_a098fa, noshaping-s111_60d720)
+  were superseded by obs v2 after VALIDATION results only; sealed split was never
+  evaluated before this freeze
