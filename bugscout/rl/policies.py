@@ -252,6 +252,50 @@ class HybridPolicy:
         return self.explorer.act(obs, mask)
 
 
+class ModelPredictor:
+    """Greedy action from a trained SB3 / sb3-contrib model. MaskablePPO receives the public validity
+    mask (like the baselines); RecurrentPPO carries its LSTM state through the episode."""
+
+    def __init__(self, model: object, algo: str) -> None:
+        self.model, self.algo = model, algo
+        self.reset()
+
+    def reset(self) -> None:
+        self.state: object = None
+        self.start = True
+
+    def act(self, obs: np.ndarray, mask: np.ndarray) -> int:
+        m = self.model
+        if self.algo == "ppo":
+            a, _ = m.predict(obs, action_masks=mask, deterministic=True)  # type: ignore[attr-defined]
+        elif self.algo == "rppo":
+            a, self.state = m.predict(obs, state=self.state, episode_start=np.array([self.start]),  # type: ignore[attr-defined]
+                                      deterministic=True)
+        else:
+            a, _ = m.predict(obs, deterministic=True)  # type: ignore[attr-defined]
+        self.start = False
+        return int(a)
+
+
+class PPOPolicy:
+    """Frozen MaskablePPO ("ppo") or RecurrentPPO ("rppo") checkpoint, greedy."""
+
+    def __init__(self, model_path: str, algo: str) -> None:
+        from sb3_contrib import MaskablePPO, RecurrentPPO
+
+        self.name = algo
+        cls = MaskablePPO if algo == "ppo" else RecurrentPPO
+        self.model_path = model_path
+        self.sha256 = hashlib.sha256(Path(model_path).read_bytes()).hexdigest()
+        self.pred = ModelPredictor(cls.load(model_path, device="cpu"), algo)
+
+    def reset(self, episode_seed: int) -> None:
+        self.pred.reset()
+
+    def act(self, obs: np.ndarray, mask: np.ndarray) -> int:
+        return self.pred.act(obs, mask)
+
+
 def make_policy(name: str, *, seed: int = 0, model_path: str | None = None) -> Policy:
     if name == "random":
         return RandomValidPolicy(seed)
@@ -263,6 +307,10 @@ def make_policy(name: str, *, seed: int = 0, model_path: str | None = None) -> P
         return StateGraphExplorer(seed)
     if name == "hybrid":
         return HybridPolicy(seed)
+    if name in ("ppo", "rppo"):
+        if not model_path:
+            raise ValueError(f"a model path is required for the {name} policy")
+        return PPOPolicy(model_path, name)
     if name == "dqn":
         if not model_path:
             raise ValueError("--model is required for the dqn policy")

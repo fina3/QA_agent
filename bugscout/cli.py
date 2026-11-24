@@ -91,8 +91,9 @@ def cmd_suite_validate(a: argparse.Namespace) -> None:
 def cmd_train(a: argparse.Namespace) -> None:
     from bugscout.rl.train import train
 
-    train(a.config, _resolve_seed(a.seed), a.steps, shaping=not a.no_shaping,
-          tag="train" if not a.no_shaping else "train-noshaping")
+    algo = a.algo or "dqn"
+    tag = ("train" if algo == "dqn" else f"train-{algo}") + ("" if not a.no_shaping else "-noshaping")
+    train(a.config, _resolve_seed(a.seed), a.steps, shaping=not a.no_shaping, tag=tag, algo=algo)
 
 
 def _scenarios(split: str, episodes: int | None) -> list[Any]:
@@ -117,8 +118,10 @@ def cmd_evaluate(a: argparse.Namespace) -> None:
 
     ecfg = yaml.safe_load((ROOT / "configs" / "eval.yaml").read_text())["evaluation"]
     policies = a.policy or ecfg["policies"]
-    if "dqn" in policies and not a.model:
-        sys.exit("--model is required when evaluating the dqn policy")
+    models = {"dqn": a.model, "ppo": getattr(a, "ppo_model", None), "rppo": getattr(a, "rppo_model", None)}
+    for p_ in ("dqn", "ppo", "rppo"):
+        if p_ in policies and not models[p_]:
+            sys.exit(f"a checkpoint is required when evaluating the {p_} policy (--model / --ppo-model / --rppo-model)")
     if a.provider == "namespace":
         from bugscout.orchestration.coordinator import run_devbox_evaluation
 
@@ -129,15 +132,17 @@ def cmd_evaluate(a: argparse.Namespace) -> None:
     w = RunWriter(run_dir)
     scenarios = _scenarios(a.split, a.episodes)
     model_sha = sha256_file(a.model) if a.model else None
+    ckpt_shas = {p_: sha256_file(m) for p_, m in models.items() if m and p_ in policies}
     manifest = {"run_id": run_id, "kind": "evaluation", "started_at": utc_now(), "split": a.split,
                 "split_manifest_sha256": manifest_sha256(a.split), "executor": a.executor, "provider": a.provider,
                 "policies": policies, "episodes_per_policy": len(scenarios), "checkpoint": a.model,
-                "checkpoint_sha256": model_sha, "order_seed": ecfg["order_seed"], "baseline_seed": ecfg["baseline_seed"],
+                "checkpoint_sha256": model_sha, "checkpoints": {p_: models[p_] for p_ in ckpt_shas},
+                "checkpoint_sha256s": ckpt_shas, "order_seed": ecfg["order_seed"], "baseline_seed": ecfg["baseline_seed"],
                 "max_actions": 35, "bootstrap_resamples": ecfg["bootstrap_resamples"],
                 "bug_catalog_sha256": sha256_file(ROOT / "configs" / "bug_catalog.yaml"),
                 "strata": strata_for(a.split), **environment_info()}
     w.write_json("manifest.json", manifest)
-    mk = {p: functools.partial(make_policy, p, seed=ecfg["baseline_seed"], model_path=a.model) for p in policies}
+    mk = {p: functools.partial(make_policy, p, seed=ecfg["baseline_seed"], model_path=models.get(p)) for p in policies}
     cfg = EnvConfig(run_id=run_id, artifact_dir=str(run_dir))
     server = None
     try:
@@ -156,7 +161,7 @@ def cmd_evaluate(a: argparse.Namespace) -> None:
             bx.start_episode()
             manifest["browser_version"] = bx.browser_version
             w.write_json("manifest.json", manifest)
-        evaluate(env, mk, scenarios, w, order_seed=ecfg["order_seed"], checkpoint_sha256=model_sha,
+        evaluate(env, mk, scenarios, w, order_seed=ecfg["order_seed"], checkpoint_sha256=ckpt_shas,
                  trace_dir=run_dir / "traces" if a.executor == "browser" else None, progress=print)
         env.close()
     finally:
@@ -263,11 +268,15 @@ def main(argv: list[str] | None = None) -> None:
     t.add_argument("--seed", type=int, default=None)
     t.add_argument("--steps", type=int, default=None)
     t.add_argument("--no-shaping", action="store_true", help="shaping ablation: bug reward + costs only")
+    t.add_argument("--algo", choices=["dqn", "ppo", "rppo"], default=None,
+                   help="dqn (default), ppo = MaskablePPO, rppo = RecurrentPPO (LSTM)")
     t.set_defaults(fn=cmd_train)
 
     e = sub.add_parser("evaluate")
-    e.add_argument("--policy", action="append", choices=["random", "heuristic", "coverage", "explore", "hybrid", "dqn"])
+    e.add_argument("--policy", action="append", choices=["random", "heuristic", "coverage", "explore", "hybrid", "dqn", "ppo", "rppo"])
     e.add_argument("--model")
+    e.add_argument("--ppo-model", help="MaskablePPO checkpoint for --policy ppo")
+    e.add_argument("--rppo-model", help="RecurrentPPO checkpoint for --policy rppo")
     e.add_argument("--split", default="validation", choices=SPLIT_CHOICES)
     e.add_argument("--episodes", type=int, default=None)
     e.add_argument("--executor", default="fast", choices=["fast", "browser"])

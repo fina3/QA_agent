@@ -66,13 +66,15 @@ def run_episode(env: BugScoutEnv, policy: Policy, scenario: Scenario, writer: Ru
 
 
 def evaluate(env: BugScoutEnv, policies: Mapping[str, Callable[[], Policy]], scenarios: list[Scenario],
-             writer: RunWriter, *, order_seed: int = 0, checkpoint_sha256: str | None = None,
+             writer: RunWriter, *, order_seed: int = 0, checkpoint_sha256: str | Mapping[str, str] | None = None,
              trace_dir: Path | None = None, progress: Callable[[str], None] | None = None) -> list[dict[str, Any]]:
     """Every policy runs every scenario (paired). Execution order is shuffled per scenario so that
     infrastructure drift does not line up with one method."""
     import random
 
     fp2bug, catalog = load_scoring_catalog()
+    shas: Mapping[str, str] = (checkpoint_sha256 if isinstance(checkpoint_sha256, Mapping)
+                               else ({"dqn": checkpoint_sha256} if checkpoint_sha256 else {}))
     r = random.Random(order_seed)
     built = {name: mk() for name, mk in policies.items()}
     out: list[dict[str, Any]] = []
@@ -81,7 +83,7 @@ def evaluate(env: BugScoutEnv, policies: Mapping[str, Callable[[], Policy]], sce
         r.shuffle(names)
         for name in names:
             rec = run_episode(env, built[name], sc, writer, name,
-                              checkpoint_sha256 if name == "dqn" else None, trace_dir)
+                              shas.get(name), trace_dir)
             rec.update(score_episode(rec["executor"], sc.sealed.unseal(), rec.pop("findings"), fp2bug, catalog))
             writer.append("episodes.jsonl", rec)
             out.append(rec)

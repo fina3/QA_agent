@@ -1,0 +1,44 @@
+# Proposed defaults to benchmark (spec section 21) - not prevalidated hyperparameters.
+project: {name: bugscout, env_schema_version: 1, action_schema_version: 1, observation_schema_version: 1}
+app: {test_origin: "http://127.0.0.1:8000", viewport_width: 1440, viewport_height: 900, database: sqlite}
+rl:
+  algorithm: dqn
+  device: cpu
+  policy: MlpPolicy
+  net_arch: [64, 64]
+  total_timesteps: 60000
+  learning_rate: 0.0003
+  buffer_size: 50000
+  learning_starts: 1000
+  batch_size: 64
+  gamma: 0.99
+  train_freq: 4
+  gradient_steps: 1
+  target_update_interval: 1000
+  exploration_fraction: 0.30
+  exploration_initial_eps: 1.0
+  exploration_final_eps: 0.05
+ppo:                       # MaskablePPO / RecurrentPPO (sb3-contrib 2.4.0); untuned SB3-style defaults
+  learning_rate: 0.0003
+  n_steps: 1024
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.05
+  net_arch: [64, 64]
+  lstm_hidden_size: 64     # RecurrentPPO only
+qa:
+  max_actions_per_episode: 35
+  browser_episode_timeout_s: 120
+  unique_verified_bug_reward: 8.0
+  new_workflow_reward: 0.05
+  new_state_action_bucket_reward: 0.01
+  action_cost: -0.02
+  invalid_action_cost: -0.20
+  repeated_noop_cost: -0.10
+validation:
+  eval_freq: 5000          # deterministic validation every N training steps
+  episodes: 30             # fixed validation manifest (B11-B13)
+  max_false_positive_rate: 0.0

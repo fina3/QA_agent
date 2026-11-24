@@ -56,6 +56,16 @@ def main(argv: list[str] | None = None) -> int:
         if _sha(Path(model_path)) != job["model_sha256"]:
             print("FATAL checkpoint hash mismatch", file=sys.stderr)
             return 3
+    paths: dict[str, str] = {}
+    shas: dict[str, str] = {}
+    for pol, m in (job.get("models") or {}).items():
+        path = Path(a.job).parent / m["file"]
+        if _sha(path) != m["sha256"]:
+            print(f"FATAL checkpoint hash mismatch for {pol}", file=sys.stderr)
+            return 3
+        paths[pol], shas[pol] = str(path), m["sha256"]
+    if model_path and "dqn" not in paths:
+        paths["dqn"], shas["dqn"] = model_path, job["model_sha256"]
     scenarios = [Scenario(PublicScenario(s["split"], s["scenario_public_id"], s["data_seed"], s["episode_seed"]),
                           SealedBugs(tuple(s["bugs"]))) for s in job["scenarios"]]
     w = RunWriter(out)
@@ -69,8 +79,8 @@ def main(argv: list[str] | None = None) -> int:
         env = BugScoutEnv(EpisodeRunner(HttpController(server), bx, HttpProbe(server)), ExplicitScenarios(), cfg)
         bx.start_episode()
         info["browser_version"] = bx.browser_version
-        mk = {p: functools.partial(make_policy, p, seed=job["baseline_seed"], model_path=model_path) for p in job["policies"]}
-        eps = evaluate(env, mk, scenarios, w, order_seed=job["order_seed"], checkpoint_sha256=job.get("model_sha256"),
+        mk = {p: functools.partial(make_policy, p, seed=job["baseline_seed"], model_path=paths.get(p)) for p in job["policies"]}
+        eps = evaluate(env, mk, scenarios, w, order_seed=job["order_seed"], checkpoint_sha256=shas,
                        trace_dir=out / "traces", progress=lambda s: print(s, flush=True))
         for e in eps:
             e["worker_id"] = job["worker_id"]

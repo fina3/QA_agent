@@ -51,3 +51,25 @@ def test_state_key_ignores_history_features(fast_env):
     o2[-10:] = 1.0  # history/progress features
     assert public_state_key(obs) == public_state_key(o2)
     assert isinstance(public_state_key(np.zeros_like(obs)), bytes)
+
+
+def test_ppo_variants_train_and_act(fast_env, tmp_path):
+    """MaskablePPO honours the public mask; RecurrentPPO carries LSTM state across steps."""
+    from sb3_contrib import MaskablePPO, RecurrentPPO
+
+    from bugscout.rl.policies import PPOPolicy
+
+    for algo, cls, pol in (("ppo", MaskablePPO, "MlpPolicy"), ("rppo", RecurrentPPO, "MlpLstmPolicy")):
+        m = cls(pol, fast_env, n_steps=64, batch_size=32, n_epochs=1, seed=1, device="cpu")
+        m.learn(128)
+        path = tmp_path / f"{algo}.zip"
+        m.save(path)
+        p = PPOPolicy(str(path), algo)
+        acts = _episode(fast_env, p, scenario(("B03",))) if algo == "ppo" else None
+        if algo == "rppo":
+            obs, _ = fast_env.reset(options={"scenario": scenario(("B03",))})
+            p.reset(0)
+            p.act(obs, fast_env.action_masks())
+            assert p.pred.state is not None and not p.pred.start
+        else:
+            assert len(acts) == 35  # _episode asserts every chosen action was valid

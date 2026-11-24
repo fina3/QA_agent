@@ -10,6 +10,7 @@ requires-python = ">=3.11,<3.13"
 dependencies = [
   "torch==2.5.1",
   "stable-baselines3==2.4.0",
+  "sb3-contrib==2.4.0",
   "gymnasium==1.0.0",
   "numpy==1.26.4",
   "playwright==1.49.1",
@@ -42,6 +43,7 @@ ignore = ["RUF001", "RUF002", "RUF003", "E741"]
 
 [tool.ruff.lint.per-file-ignores]
 "app/backend/*.py" = ["B008"]  # FastAPI Body()/Header() defaults are idiomatic
+"bugscout/llm_agent.py" = ["E501"]  # prompt text
 
 [tool.mypy]
 python_version = "3.11"

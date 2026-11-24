@@ -38,14 +38,21 @@ torch.set_num_threads(2)
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def validate(model: DQN, env: BugScoutEnv, scenarios: FixedScenarioSource) -> dict[str, Any]:
+ALGORITHMS = ("dqn", "ppo", "rppo")  # ppo = MaskablePPO (sb3-contrib), rppo = RecurrentPPO (LSTM)
+
+
+def validate(model: Any, env: BugScoutEnv, scenarios: FixedScenarioSource, algo: str = "dqn") -> dict[str, Any]:
+    from bugscout.rl.policies import ModelPredictor
+
+    pred = ModelPredictor(model, algo)
     fp2bug, cat = load_scoring_catalog()
     eps = []
     for sc in scenarios:
         obs, _ = env.reset(options={"scenario": sc})
+        pred.reset()
         done, valid, steps = False, 0, 0
         while not done:
-            a, _ = model.predict(obs, deterministic=True)
+            a = pred.act(obs, env.action_masks())
             obs, _, term, trunc, info = env.step(int(a))
             valid += int(info["valid"])
             steps += 1
@@ -59,8 +66,9 @@ def validate(model: DQN, env: BugScoutEnv, scenarios: FixedScenarioSource) -> di
 
 class TrainingMonitor(BaseCallback):
     def __init__(self, writer: RunWriter, val_env: BugScoutEnv, val_scenarios: FixedScenarioSource,
-                 eval_freq: int, model_dir: Path, fp_ceiling: float) -> None:
+                 eval_freq: int, model_dir: Path, fp_ceiling: float, algo: str = "dqn") -> None:
         super().__init__()
+        self.algo = algo
         self.w, self.val_env, self.val_scenarios = writer, val_env, val_scenarios
         self.eval_freq, self.model_dir, self.fp_ceiling = eval_freq, model_dir, fp_ceiling
         self.ep_return = 0.0
@@ -80,7 +88,7 @@ class TrainingMonitor(BaseCallback):
                 "timestep": self.num_timesteps, "return": round(self.ep_return, 4),
                 "verified_unique": info["verified_total"], "workflows": len(env.hist.workflows),
                 "valid_fraction": round(sum(e["action_valid"] for e in env.step_events) / max(len(env.step_events), 1), 3),
-                "epsilon": round(float(self.model.exploration_rate), 4),  # type: ignore[attr-defined]
+                "epsilon": round(float(getattr(self.model, "exploration_rate", float("nan"))), 4),
                 "components": {k: round(v, 4) for k, v in self.ep_components.items()},
             })
             self.ep_return, self.ep_components = 0.0, {}
@@ -89,7 +97,7 @@ class TrainingMonitor(BaseCallback):
         return True
 
     def _validate(self) -> None:
-        m = validate(self.model, self.val_env, self.val_scenarios)  # type: ignore[arg-type]
+        m = validate(self.model, self.val_env, self.val_scenarios, self.algo)
         score = m["verified_unique_defects_per_100_actions"]
         rec = {"timestep": self.num_timesteps, "elapsed_s": round(time.monotonic() - self.t0, 1),
                "rss_mb": round(psutil.Process().memory_info().rss / 2**20, 1), **{k: m[k] for k in (
@@ -107,10 +115,30 @@ class TrainingMonitor(BaseCallback):
                   f"valid={m['mean_valid_action_fraction']} fp={m['false_positive_rate']}", flush=True)
 
 
+def _make_model(algo: str, env: BugScoutEnv, cfg: dict[str, Any], seed: int) -> Any:
+    p = cfg.get("ppo", {})
+    common = dict(env=env, learning_rate=p.get("learning_rate", 3e-4), n_steps=p.get("n_steps", 1024),
+                  batch_size=p.get("batch_size", 64), n_epochs=p.get("n_epochs", 10), gamma=p.get("gamma", 0.99),
+                  gae_lambda=p.get("gae_lambda", 0.95), clip_range=p.get("clip_range", 0.2),
+                  ent_coef=p.get("ent_coef", 0.01), device="cpu", verbose=0, seed=seed)
+    net = list(p.get("net_arch", [64, 64]))
+    if algo == "ppo":
+        from sb3_contrib import MaskablePPO
+
+        return MaskablePPO("MlpPolicy", policy_kwargs={"net_arch": net}, **common)
+    from sb3_contrib import RecurrentPPO
+
+    return RecurrentPPO("MlpLstmPolicy", policy_kwargs={"net_arch": net, "lstm_hidden_size": p.get("lstm_hidden_size", 64)},
+                        **common)
+
+
 def train(config_path: str, seed: int, steps: int | None, run_root: str = "artifacts/runs",
-          shaping: bool = True, tag: str = "train") -> Path:
+          shaping: bool = True, tag: str = "train", algo: str | None = None) -> Path:
     cfg = yaml.safe_load(Path(config_path).read_text())
     rl, qa = cfg["rl"], cfg["qa"]
+    algo = algo or rl.get("algorithm", "dqn")
+    if algo not in ALGORITHMS:
+        raise ValueError(f"unknown algorithm {algo}")
     total = int(steps or rl["total_timesteps"])
     run_id = new_run_id(f"{tag}-s{seed}")
     run_dir = Path(run_root) / run_id
@@ -129,7 +157,8 @@ def train(config_path: str, seed: int, steps: int | None, run_root: str = "artif
 
     meta = {
         "run_id": run_id, "kind": "train", "started_at": utc_now(), "seed": seed, "total_timesteps": total,
-        "algorithm": "DQN", "device": "cpu", "shaping": shaping, "config_path": config_path, "config": cfg,
+        "algorithm": {"dqn": "DQN", "ppo": "MaskablePPO", "rppo": "RecurrentPPO"}[algo], "device": "cpu",
+        "shaping": shaping, "config_path": config_path, "config": cfg,
         "reward": asdict(reward), "schemas": {"env": ENV_SCHEMA_VERSION, "obs": OBS_SCHEMA_VERSION,
                                               "action": ACTION_SCHEMA_VERSION, "obs_dim": OBS_DIM},
         "splits": {"train": manifest_sha256("train"), "validation": manifest_sha256("validation")},
@@ -137,9 +166,9 @@ def train(config_path: str, seed: int, steps: int | None, run_root: str = "artif
         "environment": environment_info(),
     }
     w.write_json("manifest.json", meta)
-    print(f"run {run_id}: DQN seed={seed} steps={total} shaping={shaping} cpu threads={torch.get_num_threads()}",
+    print(f"run {run_id}: {meta['algorithm']} seed={seed} steps={total} shaping={shaping} cpu threads={torch.get_num_threads()}",
           flush=True)
-    model = DQN(
+    model = _make_model(algo, env, cfg, seed) if algo != "dqn" else DQN(
         policy="MlpPolicy", env=env, learning_rate=rl["learning_rate"], buffer_size=rl["buffer_size"],
         learning_starts=rl["learning_starts"], batch_size=rl["batch_size"], gamma=rl["gamma"],
         train_freq=rl["train_freq"], gradient_steps=rl["gradient_steps"],
@@ -148,7 +177,7 @@ def train(config_path: str, seed: int, steps: int | None, run_root: str = "artif
         policy_kwargs={"net_arch": list(rl["net_arch"])}, device="cpu", verbose=0, seed=seed,
     )
     mon = TrainingMonitor(w, val_env, val_scen, int(cfg.get("validation", {}).get("eval_freq", 5000)), model_dir,
-                          float(cfg.get("validation", {}).get("max_false_positive_rate", 0.0)))
+                          float(cfg.get("validation", {}).get("max_false_positive_rate", 0.0)), algo)
     t0 = time.monotonic()
     model.learn(total_timesteps=total, callback=mon)
     wall = time.monotonic() - t0

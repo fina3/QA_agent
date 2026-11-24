@@ -1,0 +1,148 @@
+"""LLM tester policy (computer-use style): Claude looks at a screenshot of the real browser, reasons
+like a QA engineer and picks one of the same 18 semantic actions the other policies use.
+
+Fairness: the same action vocabulary, the same 35-action budget, and the same independent oracle
+scoring as every other policy. What differs is the input (a screenshot instead of 67 numbers, plus the
+agent's own running notes, the concrete values typed and the downloaded CSV, all of which a human
+tester would see) and the decision-maker (an LLM instead of a rule or a small network).
+
+The model runs through the local ``claude`` CLI (``claude -p``), i.e. the user's subscription; no
+API key is used. The agent never sees bug ids, the oracle or the catalog. Its own bug claims are
+logged separately so they can be compared with the oracle afterwards.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import re
+import subprocess
+import time
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from bugscout.rl.actions import A
+
+DESCRIPTIONS: dict[A, str] = {
+    A.OPEN_BOARD: "click the Board nav link (closes any open dialog; keeps search/filter)",
+    A.OPEN_TASK_FROM_VISIBLE_LIST: "open the FIRST visible task card in its edit dialog",
+    A.OPEN_NEXT_VISIBLE_TASK: "open the NEXT visible task card (cycles through cards) in its edit dialog",
+    A.CLOSE_DIALOG: "press the Escape key to close the open dialog",
+    A.CREATE_TASK_VALID: "create a task with a normal title, assignee, due date and two tags",
+    A.CREATE_TASK_EMPTY_TITLE: "try to create a task whose title is only spaces",
+    A.CREATE_TASK_LONG_TITLE: "try to create a task with a very long title (160-230 chars, one unbroken word)",
+    A.EDIT_TASK_TITLE: "in the open task dialog, change the title (variant: suffix/unicode/punctuation/blank/201 chars) and save",
+    A.SET_TASK_STATUS_NEXT: "in the open task dialog, move status to the next column and save",
+    A.SET_TASK_PRIORITY_HIGH: "in the open task dialog, set priority HIGH and save",
+    A.DUPLICATE_TASK: "in the open task dialog, click Duplicate",
+    A.DELETE_TASK_WITH_CONFIRM: "in the open task dialog, click Delete and confirm",
+    A.UNDO_LAST_DELETE: "click Undo for the last delete",
+    A.SEARCH_CASE_VARIANT: "search for a word from a visible title with its letter case flipped",
+    A.SEARCH_WITH_WHITESPACE: "search for a word from a visible title padded with spaces",
+    A.APPLY_STATUS_FILTER: "click the next status filter chip (cycles BACKLOG, IN_PROGRESS, BLOCKED, DONE, ALL)",
+    A.BULK_UPDATE_TWO_TASKS: "select two visible tasks with checkboxes and bulk-set their status",
+    A.RELOAD_AND_INSPECT: "reload the page, then export CSV (you will be shown the first lines of the CSV)",
+}
+
+PROMPT = """You are an expert QA engineer testing TaskFlow, a task-board web app, in a real browser.
+Goal: find as many REAL bugs as possible within a budget of {budget} actions. Each action you pick is
+performed for you with real clicks/typing. Bugs can be anywhere: wrong or lost data, the wrong task
+affected, counts that don't match, changes not persisted after reload, validation gaps, misleading
+messages, export problems, layout or keyboard problems, things that only break after a sequence of
+operations.
+
+This is step {step} of {budget}. Read the screenshot of the CURRENT screen with the Read tool:
+{shot}
+{csv}
+Your log so far (action -> what was typed/chosen -> your note):
+{history}
+
+Actions available right now (pick exactly one NAME):
+{actions}
+
+Think like a tester: what does this app promise? Which promises have you not tested yet? Did anything
+on screen contradict what should have happened after your last action? Prefer probes that verify an
+effect (e.g. change something, then reload/undo/filter/export to check it) and follow up on anything
+suspicious; don't repeat the same thing without a reason.
+
+Reply with ONLY one JSON object, no prose before or after:
+{{"action": "NAME", "reason": "<one sentence>", "observation": "<what on this screen matters, max 25 words>", "suspected_bug": "<a specific bug you now believe exists, or empty>"}}"""
+
+
+class LLMTesterPolicy:
+    name = "llm"
+
+    def __init__(self, executor: Any, work_dir: Path, *, model: str = "sonnet", seed: int = 7,
+                 budget: int = 35, timeout_s: int = 240) -> None:
+        self.ex, self.work_dir, self.model, self.seed = executor, Path(work_dir), model, seed
+        self.budget, self.timeout_s = budget, timeout_s
+        self.work_dir.mkdir(parents=True, exist_ok=True)
+        self.log_path = self.work_dir / "llm_steps.jsonl"
+        self._last: dict[str, Any] | None = None
+        orig = executor.execute
+
+        def execute(action: int, params: dict[str, Any]) -> Any:  # capture what was typed + CSV
+            out = orig(action, params)
+            self._last = {"params": params, "csv": out.csv_text}
+            return out
+
+        executor.execute = execute
+        self.reset(0)
+
+    def reset(self, episode_seed: int) -> None:
+        self.episode_seed = episode_seed
+        self.step = 0
+        self.history: list[str] = []
+        self.rng = random.Random(hash((self.seed, episode_seed)) & 0xFFFFFFFF)
+        self._last = None
+        self._pending: dict[str, Any] | None = None
+
+    def _ask(self, prompt: str) -> tuple[dict[str, Any] | None, str, float]:
+        t0 = time.monotonic()
+        try:
+            r = subprocess.run(["claude", "-p", prompt, "--model", self.model, "--allowedTools", "Read",
+                                "--output-format", "json"], cwd=self.work_dir, capture_output=True, text=True,
+                               timeout=self.timeout_s)
+            raw = json.loads(r.stdout).get("result", "") if r.stdout.strip() else r.stderr
+        except (subprocess.TimeoutExpired, json.JSONDecodeError) as e:
+            return None, f"{type(e).__name__}", time.monotonic() - t0
+        m = re.search(r"\{.*\}", raw, re.S)
+        try:
+            return (json.loads(m.group(0)) if m else None), raw, time.monotonic() - t0
+        except json.JSONDecodeError:
+            return None, raw, time.monotonic() - t0
+
+    def act(self, obs: np.ndarray, mask: np.ndarray) -> int:
+        # finish the previous log line with what was actually typed/chosen
+        if self._pending is not None and self._last is not None:
+            p = {k: v for k, v in self._last["params"].items() if k not in ("task_id", "ids", "index")}
+            self.history[-1] += f" -> {json.dumps(p, ensure_ascii=False)[:160]}"
+        self.step += 1
+        shot = self.work_dir / "shots" / f"e{self.episode_seed}_s{self.step:02d}.png"
+        self.ex.screenshot(str(shot))
+        csv = ""
+        if self._last and self._last.get("csv"):
+            lines = self._last["csv"].splitlines()
+            csv = "\nCSV downloaded by your last action (first lines):\n" + "\n".join(lines[:14]) + "\n"
+        valid = [A(i) for i in np.flatnonzero(mask)]
+        prompt = PROMPT.format(budget=self.budget, step=self.step, shot=shot.name if shot.parent == self.work_dir
+                               else str(shot.relative_to(self.work_dir)), csv=csv,
+                               history="\n".join(self.history) or "(nothing yet)",
+                               actions="\n".join(f"- {a.name}: {DESCRIPTIONS[a]}" for a in valid))
+        reply, raw, secs = self._ask(prompt)
+        names = {a.name: a for a in valid}
+        choice = names.get(str((reply or {}).get("action", "")).strip())
+        fallback = choice is None
+        if choice is None:  # unparseable/invalid reply: seeded random valid action, logged as fallback
+            choice = self.rng.choice(valid)
+        note = "" if fallback else f"{(reply or {}).get('reason', '')} | saw: {(reply or {}).get('observation', '')}"
+        self.history.append(f"{self.step}. {choice.name}" + (" (fallback)" if fallback else f" | {note}"))
+        self._pending = {"action": choice.name}
+        rec = {"episode_seed": self.episode_seed, "step": self.step, "screenshot": str(shot), "valid": [a.name for a in valid],
+               "action": choice.name, "fallback": fallback, "reply": reply, "raw": None if reply else raw[-500:],
+               "latency_s": round(secs, 1)}
+        with self.log_path.open("a") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return int(choice)

@@ -1,0 +1,14 @@
+# PPO candidates frozen before any held-out evaluation. Rule: highest validation defects/100 (same as DQN).
+frozen_at: '2026-11-24T18:06:27Z'
+config: configs/train_ppo_ent05.yaml   # ent_coef 0.05 (0.01 collapsed onto 1-2 actions; all 0.01 seeds <= 2.1 on validation)
+ppo:   # MaskablePPO, MlpPolicy [64,64]
+  primary: ppo_s111
+  validation_defects_per_100: {s111: 3.81, s222: 3.714, s333: 3.619}
+  run: 20261124T155249Z_train-ppo-s111_84f524
+  sha256: abf08818913d7ccfa009d486a2632d8ec51635877b5fa6fd9316703aa2bd9d0f
+rppo:  # RecurrentPPO, MlpLstmPolicy [64,64] + LSTM 64
+  primary: rppo_s111
+  validation_defects_per_100: {s111: 4.0, s222: 2.381, s333: 1.714}
+  run: 20261124T155249Z_train-rppo-s111_36d504
+  sha256: fafae4347da41a504983d72c008bca929eabf79f1392b826cfa87523cddc89b9
+ent_coef_0.01_runs: {ppo: [2.095, 1.619, 1.048], rppo: [1.714, 0.095, 1.143]}

@@ -300,13 +300,22 @@ def run_devbox_evaluation(a: Any) -> Path:
     if a.model:
         job_files["model.zip"] = Path(a.model)
         model_sha = sha256_file(a.model)
+    models: dict[str, dict[str, str]] = {}
+    if a.model:
+        models["dqn"] = {"file": "model.zip", "sha256": str(model_sha)}
+    for pol, attr in (("ppo", "ppo_model"), ("rppo", "rppo_model")):
+        path = getattr(a, attr, None)
+        if path and pol in policies:
+            job_files[f"model_{pol}.zip"] = Path(path)
+            models[pol] = {"file": f"model_{pol}.zip", "sha256": sha256_file(path)}
     job_doc = {"run_id": run_id, "policies": policies, "model_file": "model.zip" if a.model else None,
-               "model_sha256": model_sha, "order_seed": ecfg["order_seed"], "baseline_seed": ecfg["baseline_seed"],
+               "model_sha256": model_sha, "models": models, "order_seed": ecfg["order_seed"], "baseline_seed": ecfg["baseline_seed"],
                "episode_timeout_s": 120}
     manifest = {"run_id": run_id, "kind": "devbox-evaluation", "started_at": utc_now(), "live": live,
                 "provider": provider.kind, "split": a.split, "split_manifest_sha256": manifest_sha256(a.split),
                 "executor": "browser", "policies": policies, "episodes_per_policy": len(sc_docs), "workers": n,
-                "checkpoint": a.model, "checkpoint_sha256": model_sha, "bundle_sha256": sha256_file(bundle),
+                "checkpoint": a.model, "checkpoint_sha256": model_sha,
+                "checkpoint_sha256s": {k: v["sha256"] for k, v in models.items()}, "bundle_sha256": sha256_file(bundle),
                 "git_sha": git_sha(), "bug_catalog_sha256": sha256_file(ROOT / "configs" / "bug_catalog.yaml"),
                 "order_seed": ecfg["order_seed"], "baseline_seed": ecfg["baseline_seed"],
                 "max_actions": 35, "bootstrap_resamples": ecfg["bootstrap_resamples"],
