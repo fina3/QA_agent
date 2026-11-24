@@ -45,6 +45,8 @@ def diagnose(action: str, params: dict[str, Any], exp: dict[str, Any], ref: Refe
     """Returns (violations, mismatch_seen). ``ref`` is the reference *after* applying the action."""
     out: list[Violation] = []
     mismatch = False
+    if action == "UNDO_LAST_DELETE" and pre_snapshot is not None:
+        ref.server.note_undo_preimage(pre_snapshot)
 
     # 1. keyboard contract (only the browser adapter can observe this)
     if action == "CLOSE_DIALOG" and outcome.escape_left_open:
@@ -84,9 +86,12 @@ def diagnose(action: str, params: dict[str, Any], exp: dict[str, Any], ref: Refe
         want = csv_rows_for(actual_rows)
         if rows != want:
             mismatch = True
-            out.append(Violation("export.csv-roundtrip", "Exported CSV does not round-trip",
-                                 f"{len(want) - 1} rows matching task data",
-                                 f"{(len(rows) - 1) if rows else 'unparseable'} rows / field mismatch"))
+            out += _export_violations(rows, want)
+
+    # 5b. view state: the board shows the search/filter the user chose (Escape changes nothing)
+    view = _view_state_violations(action, obs, ref)
+    if view:
+        return out + view, True
 
     # 6. board contract
     exp_cards = ref.expected_cards()
@@ -98,6 +103,40 @@ def diagnose(action: str, params: dict[str, Any], exp: dict[str, Any], ref: Refe
     mismatch = True
     out += _localise(action, params, ref, obs, exp_cards, obs_cards, exp_counts, probe, pre_snapshot)
     return out, mismatch
+
+
+def _export_violations(rows: list[list[str]] | None, want: list[list[str]]) -> list[Violation]:
+    """Row membership (which tasks are exported) is checked separately from field fidelity."""
+    if rows and rows[0] == want[0]:
+        want_ids = [r[0] for r in want[1:]]
+        got_ids = [r[0] for r in rows[1:] if r]
+        if set(got_ids) != set(want_ids):
+            out = [Violation("export.row-membership.id", "Export rows are not the project's live tasks",
+                             f"ids {sorted(set(want_ids))}",
+                             f"extra {sorted(set(got_ids) - set(want_ids))}, "
+                             f"missing {sorted(set(want_ids) - set(got_ids))}")]
+            common = [r for r in rows[1:] if r and r[0] in set(want_ids)]
+            if common != [r for r in want[1:] if r[0] in set(got_ids)]:
+                out.append(Violation("export.csv-roundtrip", "Exported CSV does not round-trip",
+                                     "rows matching task data", "field mismatch"))
+            return out
+    return [Violation("export.csv-roundtrip", "Exported CSV does not round-trip",
+                      f"{len(want) - 1} rows matching task data",
+                      f"{(len(rows) - 1) if rows else 'unparseable'} rows / field mismatch")]
+
+
+def _view_state_violations(action: str, obs: PublicUIState, ref: ReferenceModel) -> list[Violation]:
+    out: list[Violation] = []
+    for name, got, want in (("search", obs.search, ref.client.search), ("filter", obs.filter, ref.client.filter)):
+        if got == want:
+            continue
+        if action == "CLOSE_DIALOG":
+            out.append(Violation(f"keyboard.escape-preserves-view.{name}", f"Closing the dialog changed the {name}",
+                                 repr(want), repr(got)))
+        else:
+            out.append(Violation(f"client.view-state.{name}", f"Board {name} differs from the one selected",
+                                 repr(want), repr(got)))
+    return out
 
 
 def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: PublicUIState,
@@ -115,6 +154,12 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
         if any(base_counts.get(s, 0) != own[s] for s in STATUSES):
             out.append(Violation("aggregate.column-count", "Column count badge disagrees with the column's tasks",
                                  str(own), str(base_counts)))
+        elif obs.search.strip() or obs.filter:
+            # badges are project-wide: the active query must not change them
+            _, scoped = probe.list_tasks(obs.search, obs.filter or "")
+            if any(scoped.get(s, 0) != base_counts.get(s, 0) for s in STATUSES):
+                out.append(Violation("aggregate.count-scope.query", "Column badges change with the active query",
+                                     str(base_counts), str(scoped)))
 
     if exp_cards == obs_cards and obs.modal == ref.client.modal:
         return out
@@ -127,6 +172,16 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
 
     if missing or extra or diffs:
         prov = ref.server.prov
+        # undo is LIFO: a task the reference restored is absent while a deletion that is still on the
+        # stack came back instead (possibly observed only later, once both are visible)
+        undone = [i for i in missing if ref.server.last_write.get(i) == "undo"]
+        wrong = [i for i in extra if i in ref.server.undo
+                 and not (action == "DELETE_TASK_WITH_CONFIRM" and i == params.get("task_id"))]
+        if undone and wrong:
+            out.append(Violation("undo.stack-order.exists", "Undo restored an older deletion, not the latest",
+                                 f"TF-{undone} restored", f"TF-{wrong} restored instead", [*undone, *wrong]))
+            missing = [i for i in missing if i not in undone]
+            extra = [i for i in extra if i not in wrong]
         # existence discrepancies are named after the workflow that last decided existence
         wrong_target = [i for i in extra if prov.get((i, "exists")) == "delete"]
         if wrong_target:
@@ -157,7 +212,7 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
             current_edit = (edited is not None and params.get("task_id") == i and i in pre
                             and pre[i][f] == exp[i][f])
             how = ref.server.prov.get((i, f), "seed")
-            if how == "undo" and i in pre and pre[i][f] != exp[i][f]:
+            if how == "undo" and (i, f) in ref.server.diverged_before_undo:
                 # the row was already divergent while deleted: undo restored it faithfully
                 how = ref.server.prov_before_undo.get((i, f), "seed")
             src = ref.server.dup_source.get(i)
@@ -165,6 +220,9 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
                 # faithful copy of a source whose own value had already diverged: blame the source
                 how = ref.server.prov.get((src, f), "seed")
             fp = field_fingerprint(f, how, current_edit, edited)
+            if f != "status" and ref.server.last_write.get(i) == "bulk":
+                # the row's latest accepted write was a bulk status change, which must not touch other fields
+                fp = f"bulk.side-effect.{f}"
             out.append(Violation(fp, f"TF-{i} {f} differs from the accepted write", repr(exp[i][f]),
                                  repr(act[i][f]), [i]))
         return _dedupe(out)

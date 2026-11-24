@@ -152,8 +152,9 @@ class Repository:
         rows = self.conn.execute("SELECT task_ids FROM undo_stack ORDER BY seq").fetchall()
         return [int(json.loads(r["task_ids"])[0]) for r in rows]
 
-    def pop_undo(self) -> list[int] | None:
-        row = self.conn.execute("SELECT seq, task_ids FROM undo_stack ORDER BY seq DESC LIMIT 1").fetchone()
+    def pop_undo(self, oldest_first: bool = False) -> list[int] | None:
+        order = "ASC" if oldest_first else "DESC"
+        row = self.conn.execute(f"SELECT seq, task_ids FROM undo_stack ORDER BY seq {order} LIMIT 1").fetchone()
         if row is None:
             return None
         self.conn.execute("DELETE FROM undo_stack WHERE seq=?", (row["seq"],))

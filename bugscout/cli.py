@@ -14,6 +14,16 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 STRATA = {"shared_family_unseen_template": ["B17", "B18", "B20"],
           "new_family": ["B14", "B15", "B16", "B19"]}
+# sealed2: by interaction depth of the documented witness (single action vs 2+ actions in combination)
+STRATA_SEALED2 = {"single_step": ["B23", "B26"],
+                  "multi_step": ["B21", "B22", "B24", "B25", "B27", "B28"]}
+STRATA_BY_SPLIT = {"sealed": STRATA, "sealed2": STRATA_SEALED2}
+BROWSER_ONLY_BY_SPLIT = {"sealed": ["B14", "B16"], "sealed2": ["B28"]}
+SPLIT_CHOICES = ["train", "validation", "sealed", "sealed2"]
+
+
+def strata_for(split: str) -> dict[str, list[str]] | None:
+    return STRATA_BY_SPLIT.get(split)
 
 
 def _resolve_seed(seed: int | None) -> int:
@@ -38,6 +48,10 @@ SUITES: dict[str, dict[str, Any]] = {
                "file": "sealed_eval.yaml",
                "note": "SEALED final evaluation. B14-B16 + 4 templates added before final evaluation (B17-B20). "
                        "Never used for training or model selection."},
+    "sealed2": {"pool": ["B21", "B22", "B23", "B24", "B25", "B26", "B27", "B28"], "k": (2, 4), "clean": 4,
+                "file": "sealed_v2.yaml",
+                "note": "SEALED v2 final evaluation (B21-B28), authored independently of policy design after the "
+                        "first sealed split was used. Never used for training or model selection."},
 }
 
 
@@ -58,9 +72,9 @@ def cmd_suite_generate(a: argparse.Namespace) -> None:
     eps = generate_manifest(a.split, s["pool"], a.episodes, a.seed, s["k"], clean=s["clean"])
     doc: dict[str, Any] = {"split": a.split, "version": f"split-{a.split}-v1", "generator_seed": a.seed,
                            "bug_pool": s["pool"], "note": s["note"], "episodes": eps}
-    if a.split == "sealed":
-        doc["strata"] = STRATA
-        doc["browser_only"] = ["B14", "B16"]
+    if a.split in STRATA_BY_SPLIT:
+        doc["strata"] = STRATA_BY_SPLIT[a.split]
+        doc["browser_only"] = BROWSER_ONLY_BY_SPLIT[a.split]
     path.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True))
     print(f"wrote {path} ({len(eps)} episodes) sha256={hashlib.sha256(path.read_bytes()).hexdigest()}")
 
@@ -82,12 +96,12 @@ def cmd_train(a: argparse.Namespace) -> None:
 
 
 def _scenarios(split: str, episodes: int | None) -> list[Any]:
-    from bugscout.scenarios import FixedScenarioSource, TrainScenarioSource
+    from bugscout.scenarios import SEALED_SPLITS, FixedScenarioSource, TrainScenarioSource
 
     if split == "train":
         src = TrainScenarioSource(seed=424242)
         return [src.next() for _ in range(episodes or 30)]
-    fixed = FixedScenarioSource(split, allow_sealed=(split == "sealed"), limit=episodes)
+    fixed = FixedScenarioSource(split, allow_sealed=(split in SEALED_SPLITS), limit=episodes)
     return list(fixed)
 
 
@@ -121,7 +135,7 @@ def cmd_evaluate(a: argparse.Namespace) -> None:
                 "checkpoint_sha256": model_sha, "order_seed": ecfg["order_seed"], "baseline_seed": ecfg["baseline_seed"],
                 "max_actions": 35, "bootstrap_resamples": ecfg["bootstrap_resamples"],
                 "bug_catalog_sha256": sha256_file(ROOT / "configs" / "bug_catalog.yaml"),
-                "strata": STRATA if a.split == "sealed" else None, **environment_info()}
+                "strata": strata_for(a.split), **environment_info()}
     w.write_json("manifest.json", manifest)
     mk = {p: functools.partial(make_policy, p, seed=ecfg["baseline_seed"], model_path=a.model) for p in policies}
     cfg = EnvConfig(run_id=run_id, artifact_dir=str(run_dir))
@@ -235,13 +249,13 @@ def main(argv: list[str] | None = None) -> None:
 
     su = sub.add_parser("suite").add_subparsers(dest="suite_cmd", required=True)
     g = su.add_parser("generate")
-    g.add_argument("--split", required=True, choices=["train", "validation", "sealed"])
+    g.add_argument("--split", required=True, choices=SPLIT_CHOICES)
     g.add_argument("--seed", type=int, default=111)
     g.add_argument("--episodes", type=int, default=30)
     g.add_argument("--force", action="store_true")
     g.set_defaults(fn=cmd_suite_generate)
     v = su.add_parser("validate")
-    v.add_argument("--split", required=True, choices=["train", "validation", "sealed"])
+    v.add_argument("--split", required=True, choices=SPLIT_CHOICES)
     v.set_defaults(fn=cmd_suite_validate)
 
     t = sub.add_parser("train")
@@ -254,7 +268,7 @@ def main(argv: list[str] | None = None) -> None:
     e = sub.add_parser("evaluate")
     e.add_argument("--policy", action="append", choices=["random", "heuristic", "coverage", "explore", "hybrid", "dqn"])
     e.add_argument("--model")
-    e.add_argument("--split", default="validation", choices=["train", "validation", "sealed"])
+    e.add_argument("--split", default="validation", choices=SPLIT_CHOICES)
     e.add_argument("--episodes", type=int, default=None)
     e.add_argument("--executor", default="fast", choices=["fast", "browser"])
     e.add_argument("--provider", default="local", choices=["local", "namespace"])
@@ -280,7 +294,7 @@ def main(argv: list[str] | None = None) -> None:
     dm = sub.add_parser("demo", help="one live real-browser episode streamed to the dashboard")
     dm.add_argument("--policy", default="dqn", choices=["random", "heuristic", "coverage", "explore", "hybrid", "dqn"])
     dm.add_argument("--model", default="artifacts/models/best.zip")
-    dm.add_argument("--split", default="validation", choices=["validation", "sealed"])
+    dm.add_argument("--split", default="validation", choices=["validation", "sealed", "sealed2"])
     dm.add_argument("--scenario-index", type=int, default=0)
     dm.add_argument("--step-delay", type=float, default=0.6)
     dm.add_argument("--live-dir", default="artifacts/live")

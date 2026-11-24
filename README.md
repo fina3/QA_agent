@@ -44,8 +44,8 @@ Local browser runs bind 127.0.0.1 ports. In a sandbox that blocks local binding,
 
 ```
 app serve --port 8000
-suite generate --split {validation,sealed} --seed N --episodes N    # refuses to overwrite frozen manifests
-suite validate --split {train,validation,sealed}                  # red/green reachability per template
+suite generate --split {validation,sealed,sealed2} --seed N --episodes N  # refuses to overwrite frozen manifests
+suite validate --split {train,validation,sealed,sealed2}          # red/green reachability per template
 train --config configs/train.yaml [--seed N] [--steps N] [--no-shaping]
 evaluate --policy random|heuristic|coverage|dqn [--model M] --split S --episodes N --executor fast|browser
          [--provider local|namespace --workers 2 --live]

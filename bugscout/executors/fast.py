@@ -27,7 +27,8 @@ class InProcessApp:
 
     def __init__(self) -> None:
         self.service: TaskService | None = None
-        self.ui_config = {"wrapTitles": True, "toastFromResponse": True, "escCloses": True}
+        self.ui_config = {"wrapTitles": True, "toastFromResponse": True, "escCloses": True,
+                          "boardResetsFilter": True, "escKeepsSearch": True}
 
     def reset(self, scenario_id: str, seed: int, backend_knobs: frozenset[str], frontend_knobs: frozenset[str]) -> None:
         if self.service is not None:
@@ -39,6 +40,8 @@ class InProcessApp:
             "wrapTitles": "card_title_nowrap" not in frontend_knobs,
             "toastFromResponse": "toast_success_on_reject" not in frontend_knobs,
             "escCloses": "escape_ignored" not in frontend_knobs,
+            "boardResetsFilter": "board_keeps_filter" not in frontend_knobs,
+            "escKeepsSearch": "escape_clears_search" not in frontend_knobs,  # keyboard: not modelled
         }
 
     # ---- HTTP-shaped API used by the client model (mirrors app/backend/routes.py) ----
@@ -56,7 +59,8 @@ class InProcessApp:
 
     def query(self, q: str, status: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
         s = self.svc()
-        return [t.public() for t in s.list_tasks(DEFAULT_PROJECT, q=q, status=status)], s.column_counts(DEFAULT_PROJECT)
+        return ([t.public() for t in s.list_tasks(DEFAULT_PROJECT, q=q, status=status)],
+                s.column_counts(DEFAULT_PROJECT, q=q))
 
     # ---- trusted probe interface (oracle only) ----
     def list_tasks(self, q: str, status: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
@@ -182,7 +186,9 @@ class FastActionExecutor:
         svc = self.app.svc()
         if a == A.OPEN_BOARD:
             c.modal, c.modal_task_id, c.modal_error = None, None, False
-            c.search, c.filter = "", None
+            c.search = ""
+            if self.app.ui_config["boardResetsFilter"]:
+                c.filter = None
             self._fetch()
         elif a in (A.OPEN_TASK_FROM_VISIBLE_LIST, A.OPEN_NEXT_VISIBLE_TASK):
             self._open_edit(params["task_id"])

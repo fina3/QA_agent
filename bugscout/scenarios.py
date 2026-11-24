@@ -19,8 +19,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SPLIT_DIR = ROOT / "configs" / "splits"
-SPLITS = ("train", "validation", "sealed")
-SPLIT_FILES = {"train": "train.yaml", "validation": "validation.yaml", "sealed": "sealed_eval.yaml"}
+SPLITS = ("train", "validation", "sealed", "sealed2")
+SPLIT_FILES = {"train": "train.yaml", "validation": "validation.yaml", "sealed": "sealed_eval.yaml",
+               "sealed2": "sealed_v2.yaml"}
+SEALED_SPLITS = frozenset({"sealed", "sealed2"})  # held out: only the evaluator may unseal these
 
 
 class SealedSplitError(Exception):
@@ -59,8 +61,8 @@ class Scenario:
 def load_split(split: str, *, allow_sealed: bool = False) -> dict[str, Any]:
     if split not in SPLITS:
         raise SealedSplitError(f"unknown split {split!r}")
-    if split == "sealed" and not allow_sealed:
-        raise SealedSplitError("sealed split requires the evaluator (allow_sealed=True)")
+    if split in SEALED_SPLITS and not allow_sealed:
+        raise SealedSplitError(f"{split} split requires the evaluator (allow_sealed=True)")
     data: dict[str, Any] = yaml.safe_load((SPLIT_DIR / SPLIT_FILES[split]).read_text())
     return data
 

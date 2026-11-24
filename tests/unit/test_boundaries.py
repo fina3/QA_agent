@@ -90,3 +90,23 @@ def test_holdout_partitions_disjoint():
     fam = {b: m["family"] for b, m in yaml.safe_load(open(ROOT / "configs/bug_catalog.yaml"))["bugs"].items()}
     train_fams = {fam[b] for b in tr}
     assert {b for b in se if fam[b] in train_fams} and {b for b in se if fam[b] not in train_fams}
+
+
+def test_sealed2_split_fails_closed_and_is_disjoint():
+    import yaml
+
+    with pytest.raises(SealedSplitError):
+        load_split("sealed2")
+    s2 = load_split("sealed2", allow_sealed=True)
+    pool = set(s2["bug_pool"])
+    assert pool == {f"B{i}" for i in range(21, 29)}
+    others = set(load_split("train")["bug_pool"]) | set(load_split("validation")["bug_pool"]) \
+        | set(load_split("sealed", allow_sealed=True)["bug_pool"])
+    assert not (pool & others)
+    assert all(set(e["bugs"]) <= pool for e in s2["episodes"])
+    assert sum(1 for e in s2["episodes"] if not e["bugs"]) == 4
+    cat = yaml.safe_load(open(ROOT / "configs/bug_catalog.yaml"))["bugs"]
+    fast = [b for b in pool if "fast" in cat[b]["detectable_in"]]
+    assert len(fast) >= 6
+    assert set(s2["browser_only"]) == pool - set(fast)
+    assert set().union(*map(set, s2["strata"].values())) == pool

@@ -30,11 +30,11 @@ def run_session(policy_name: str, model: str | None, split: str, scenario_index:
     from bugscout.rl.actions import ACTION_NAMES
     from bugscout.rl.env import BugScoutEnv, EnvConfig
     from bugscout.rl.policies import make_policy
-    from bugscout.scenarios import ExplicitScenarios, FixedScenarioSource
+    from bugscout.scenarios import SEALED_SPLITS, ExplicitScenarios, FixedScenarioSource
 
     live = Path(live_dir)
     live.mkdir(parents=True, exist_ok=True)
-    sc = list(FixedScenarioSource(split, allow_sealed=(split == "sealed")))[scenario_index]
+    sc = list(FixedScenarioSource(split, allow_sealed=(split in SEALED_SPLITS)))[scenario_index]
     pol = make_policy(policy_name, seed=7, model_path=model)
     session = f"demo-{int(time.time())}"
     out = Path(record_dir or f"artifacts/runs/{session}")

@@ -1,0 +1,44 @@
+"""Multi-bug attribution on the fast adapter: random-action episodes over random 2-4-template
+combinations drawn from the *whole* catalog. Every verified finding must map to a template that is
+active in that episode (no cross-attribution, no unmapped verified findings), and the clean app
+must produce no findings at all."""
+import random
+
+import pytest
+import yaml
+
+from tests.conftest import random_episode, scenario
+
+CAT = yaml.safe_load(open("configs/bug_catalog.yaml"))["bugs"]
+FP2BUG = {fp: b for b, m in CAT.items() for fp in m["fingerprints"]}
+
+
+def test_fingerprints_map_to_exactly_one_template():
+    fps = [fp for m in CAT.values() for fp in m["fingerprints"]]
+    assert len(fps) == len(set(fps))
+
+
+@pytest.mark.parametrize("chunk", range(4))
+def test_random_multi_bug_episodes_attribute_only_active_templates(fast_env, chunk):
+    rng = random.Random(f"multi-bug-attribution-{chunk}")
+    found: set[str] = set()
+    for _ in range(150):  # 4 x 150 = 600 episodes
+        bugs = tuple(sorted(rng.sample(sorted(CAT), rng.randint(2, 4))))
+        sc = scenario(bugs, data_seed=rng.randrange(1, 2**31), episode_seed=rng.randrange(1, 2**31))
+        random_episode(fast_env, sc, rng)
+        for f in fast_env.findings:
+            if f.oracle_status != "verified":
+                continue
+            owner = FP2BUG.get(f.fingerprint)
+            assert owner is not None, f"unmapped verified finding {f.fingerprint} with {bugs}: {f.steps_to_reproduce}"
+            assert owner in bugs, f"{f.fingerprint} -> inactive {owner} with {bugs}: {f.steps_to_reproduce}"
+            found.add(owner)
+    assert len(found) >= 10  # the sweep actually exercises many templates
+
+
+def test_clean_app_random_episodes_have_no_findings(fast_env):
+    rng = random.Random("multi-bug-clean")
+    for _ in range(150):
+        sc = scenario((), data_seed=rng.randrange(1, 2**31), episode_seed=rng.randrange(1, 2**31))
+        random_episode(fast_env, sc, rng)
+        assert fast_env.findings == [], [f.fingerprint for f in fast_env.findings]

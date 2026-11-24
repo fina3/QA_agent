@@ -31,14 +31,17 @@
   BLOCKED, DONE}; priority ∈ {LOW, MEDIUM, HIGH}; dates are ISO.
 - List: live tasks of the project. `q`: trimmed, case-insensitive title substring. `status`: exact,
   where `ALL`/empty means everything. Sorted by priority (HIGH>MEDIUM>LOW), then id. Column badges
-  count live tasks per status.
-- Duplicate copies every field (new id). Delete soft-deletes exactly the confirmed id and pushes it
-  on the undo stack. Undo restores it unchanged. Bulk sets the status on every selected id.
-- CSV export: RFC 4180, header + one row per live task ordered by id, tags joined by `;`.
+  count all live tasks of the project per status, independent of the active search and filter.
+- Duplicate copies every field's current value (new id). Delete soft-deletes exactly the confirmed id
+  and pushes it on the undo stack. Undo pops the stack (last deleted first) and restores that task
+  unchanged. Bulk sets the status, and nothing else, on every selected id. A single-task edit changes
+  only the fields that were submitted.
+- CSV export: RFC 4180, header + one row per live task of the project ordered by id, tags joined by `;`.
 - Client: every action first dismisses the toast. Create/duplicate/delete/undo/bulk/search/filter
   refetch; single-task edits apply the response optimistically (in place, or moved to the bottom of
   the new column if status changed). Edit drafts persist after a rejected save. A reload resets
-  search/filter/undo availability. Escape closes dialogs.
+  search/filter/undo availability. The Board button shows the whole board (no search, no filter).
+  Escape closes dialogs and changes nothing else.
 
 ## Episode flow
 1. `env.reset(scenario)`: the controller seeds a new DB from `(scenario_id, data_seed)` and installs
@@ -49,10 +52,12 @@
 3. Reward = 8·new verified unique fingerprints + 0.05·new workflow + 0.01·new (bucket, action)
    − 0.02 − 0.2·invalid − 0.1·(no-op streak ≥ 3). Truncated at 35 actions or 120 s.
 
-## Bug catalog (20 templates; `configs/bug_catalog.yaml`)
+## Bug catalog (28 templates; `configs/bug_catalog.yaml`)
 - Train: B01–B10 (validation, search, filtering, sorting, state-transition, deletion, undo).
 - Validation: B11–B13 (data-fidelity, date, export).
 - Sealed: B14–B16 (UI rendering, notification, keyboard), plus B17–B20 added before final
   evaluation: shared-family unseen templates (B17 validation, B18 state-transition, B20 deletion)
   and a new family (B19 aggregation).
 - Browser-only: B14 (DOM geometry), B16 (Escape key).
+- Sealed2: B21–B28, a second held-out set (`configs/splits/sealed_v2.yaml`) authored independently
+  of policy design after the first sealed split was used. Its contents are trusted/evaluator-only.

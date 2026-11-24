@@ -12,7 +12,10 @@ import type { ActivityItem, Draft, Filter, Modal, Project, Status, Task, Toast }
 // Synchronous settle counter used by the test harness to wait for a UI action to finish
 // (no sleeps). pending>0 while an action is in flight; rev increments when it has committed.
 window.__tf = window.__tf || { pending: 0, rev: 0 }
-const UI = window.__TF_UI || { wrapTitles: true, toastFromResponse: true, escCloses: true }
+const UI = {
+  wrapTitles: true, toastFromResponse: true, escCloses: true, boardResetsFilter: true, escKeepsSearch: true,
+  ...(window.__TF_UI || {}),
+}
 
 const EMPTY_DRAFT: Draft = {
   title: '', description: '', assignee: '', due_date: '', tags: '', priority: 'MEDIUM', status: 'BACKLOG',
@@ -69,6 +72,8 @@ export default function App() {
   const [activity, setActivity] = useState<ActivityItem[]>([])
   const modalRef = useRef<Modal>(null)
   modalRef.current = modal
+  const viewRef = useRef({ project, search, filter })
+  viewRef.current = { project, search, filter }
   dismissToast = () => setToast(null)
 
   const fetchBoard = useCallback(async (proj: string, q: string, f: Filter | null) => {
@@ -98,11 +103,19 @@ export default function App() {
         setToast(null)
         if (UI.escCloses) setModal(null)
       })
+      const v = viewRef.current
+      if (!UI.escKeepsSearch && v.search) {
+        // quick-find reset when leaving a dialog with the keyboard
+        void track(async () => {
+          flushSync(() => { setSearch(''); setSearchDraft('') })
+          await fetchBoard(v.project, '', v.filter)
+        })
+      }
       window.__tf.rev++
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [])
+  }, [fetchBoard])
 
   const rejectedToast = (): Toast =>
     UI.toastFromResponse ? { kind: 'error', text: 'Could not save task' } : { kind: 'success', text: 'Task saved' }
@@ -110,10 +123,11 @@ export default function App() {
   // ---------------------------------------------------------------- handlers
   const openBoard = () =>
     track(async () => {
+      const f = UI.boardResetsFilter ? null : filter
       flushSync(() => {
-        setModal(null); setSearch(''); setSearchDraft(''); setFilter(null); setProject('web')
+        setModal(null); setSearch(''); setSearchDraft(''); setFilter(f); setProject('web')
       })
-      await fetchBoard('web', '', null)
+      await fetchBoard('web', '', f)
     })
 
   const switchProject = (id: string) =>

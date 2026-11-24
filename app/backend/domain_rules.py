@@ -43,6 +43,8 @@ class TaskService:
         self.repo = repo
         self.clock = clock
         self.knobs = frozenset(knobs)
+        # read-through row cache (title/status/priority) filled by board queries
+        self._row_cache: dict[int, tuple[str, str, str]] = {}
 
     def _k(self, name: str) -> bool:
         return name in self.knobs
@@ -116,10 +118,15 @@ class TaskService:
             tasks = [t for t in tasks if t.status == status]
         elif status == "ALL" and self._k("all_filter_drops_blocked"):
             tasks = [t for t in tasks if t.status != "BLOCKED"]
+        for t in tasks:
+            self._row_cache.setdefault(t.id, (t.title, t.status, t.priority))
         return sorted(tasks, key=self._sort_key)
 
-    def column_counts(self, project_id: str) -> dict[str, int]:
-        tasks = self.repo.all_tasks(project_id, include_deleted=self._k("counts_include_deleted"))
+    def column_counts(self, project_id: str, q: str = "") -> dict[str, int]:
+        if q.strip() and self._k("counts_follow_search"):
+            tasks = self.list_tasks(project_id, q=q)
+        else:
+            tasks = self.repo.all_tasks(project_id, include_deleted=self._k("counts_include_deleted"))
         counts = {s: 0 for s in STATUSES}
         for t in tasks:
             counts[t.status] += 1
@@ -179,6 +186,8 @@ class TaskService:
             response_status = self._validate_enum(payload["status"], STATUSES, "status")
             if not self._k("status_edit_not_persisted"):
                 t.status = response_status
+            if response_status == "DONE" and self._k("done_clears_assignee"):
+                t.assignee = ""
         t.updated_at = self.clock.now()
         self.repo.update_task(t)
         self.repo.log(t.id, "update", before, t.public(), t.updated_at)
@@ -189,14 +198,17 @@ class TaskService:
 
     def duplicate(self, task_id: int) -> Task:
         src = self.get(task_id)
+        title, status, priority = src.title, src.status, src.priority
+        if self._k("duplicate_reads_row_cache") and src.id in self._row_cache:
+            title, status, priority = self._row_cache[src.id]
         now = self.clock.now()
         t = Task(
             id=self.repo.next_task_id(),
             project_id=src.project_id,
-            title=src.title,
+            title=title,
             description=src.description,
-            status=src.status,
-            priority=src.priority,
+            status=status,
+            priority=priority,
             assignee="" if self._k("duplicate_drops_assignee") else src.assignee,
             due_date=src.due_date,
             tags=list(src.tags),
@@ -231,7 +243,7 @@ class TaskService:
         return [v.id for v in victims]
 
     def undo(self) -> Task:
-        ids = self.repo.pop_undo()
+        ids = self.repo.pop_undo(oldest_first=self._k("undo_pops_oldest"))
         if not ids:
             raise NotFound("undo")
         restored: Task | None = None
@@ -262,6 +274,8 @@ class TaskService:
             t = self.get(task_id)
             before = t.public()
             t.status = status
+            if t.priority == "HIGH" and self._k("bulk_coerces_high_priority"):
+                t.priority = "MEDIUM"
             t.updated_at = now
             self.repo.update_task(t)
             self.repo.log(t.id, "bulk_status", before, t.public(), now)
@@ -269,7 +283,7 @@ class TaskService:
         return out
 
     def export_csv(self, project_id: str) -> str:
-        tasks = self.repo.all_tasks(project_id)
+        tasks = self.repo.all_tasks(None if self._k("export_ignores_project") else project_id)
         header = ["id", "title", "status", "priority", "assignee", "due_date", "tags"]
         rows = [
             [str(t.id), t.title, t.status, t.priority, t.assignee, t.due_date or "", ";".join(t.tags)]

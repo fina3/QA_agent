@@ -260,7 +260,7 @@ def split_round_robin(items: list[Any], n: int) -> list[list[Any]]:
 
 
 def run_devbox_evaluation(a: Any) -> Path:
-    from bugscout.cli import STRATA, _scenarios
+    from bugscout.cli import _scenarios, strata_for
     from bugscout.scenarios import manifest_sha256
     from bugscout.telemetry.report import build_report
 
@@ -310,7 +310,7 @@ def run_devbox_evaluation(a: Any) -> Path:
                 "git_sha": git_sha(), "bug_catalog_sha256": sha256_file(ROOT / "configs" / "bug_catalog.yaml"),
                 "order_seed": ecfg["order_seed"], "baseline_seed": ecfg["baseline_seed"],
                 "max_actions": 35, "bootstrap_resamples": ecfg["bootstrap_resamples"],
-                "strata": STRATA if a.split == "sealed" else None, "devbox": cfg.__dict__,
+                "strata": strata_for(a.split), "devbox": cfg.__dict__,
                 "coordinator_env": environment_info()}
     RunWriter(run_dir).write_json("manifest.json", manifest)
     co = Coordinator(provider, cfg, run_dir)
