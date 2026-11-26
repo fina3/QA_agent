@@ -95,3 +95,29 @@ def test_curiosity_reward_reaches_env_and_is_off_by_default():
         mask = env.action_masks()
         _, _, _, _, info = env.step(int(np.flatnonzero(mask)[0]))
         assert (info["reward_components"]["curiosity"] > 0) == (cur > 0)
+
+
+def test_temperature_sampler_valid_deterministic_and_greedy_limit(tmp_path):
+    from sb3_contrib import MaskablePPO
+    from stable_baselines3 import DQN
+
+    from bugscout.rl.env import make_fast_env
+    from bugscout.rl.policies import TemperatureSampler
+    from bugscout.scenarios import FixedScenarioSource
+
+    env = make_fast_env(FixedScenarioSource("validation", limit=2))
+    for algo, cls in (("dqn", DQN), ("ppo", MaskablePPO)):
+        path = tmp_path / f"{algo}.zip"
+        cls("MlpPolicy", env, device="cpu", seed=0).save(path)
+        obs, _ = env.reset(seed=0)
+        mask = env.action_masks()
+        runs = []
+        for _ in range(2):
+            s = TemperatureSampler(str(path), algo, 1.0, seed=7)
+            s.reset(42)
+            runs.append([s.act(obs, mask) for _ in range(20)])
+        assert runs[0] == runs[1] and all(mask[a] for a in runs[0])       # seeded + only valid actions
+        cold = TemperatureSampler(str(path), algo, 1e-4, seed=7)
+        sc = cold.scores(obs, mask)
+        best = int(np.flatnonzero(mask)[np.argmax(sc[mask])])
+        assert all(cold.act(obs, mask) == best for _ in range(10))        # T -> 0 is greedy over valid

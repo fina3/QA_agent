@@ -296,6 +296,52 @@ class PPOPolicy:
         return self.pred.act(obs, mask)
 
 
+class TemperatureSampler:
+    """DRIFT-Sampler (Harries et al., NeurIPS 2019 DRL workshop, sec 3.2): sample a ~
+    Softmax(score(s, a) / m) over the *valid* actions instead of acting greedily. Scores are the
+    model's Q-values (DQN) or policy logits (MaskablePPO), standardised over the valid actions so one
+    temperature grid fits both. m -> 0 recovers greedy; m -> inf approaches random-valid.
+    Unlike the greedy DQNPolicy, the sampler applies the public validity mask."""
+
+    def __init__(self, model_path: str, algo: str, temperature: float, seed: int = 0, name: str | None = None) -> None:
+        if algo not in ("dqn", "ppo"):
+            raise ValueError("TemperatureSampler supports dqn and ppo (MaskablePPO)")
+        self.algo, self.m, self.seed = algo, float(temperature), seed
+        self.name = name or f"{algo}@{temperature:g}"
+        self.model_path = model_path
+        self.sha256 = hashlib.sha256(Path(model_path).read_bytes()).hexdigest()
+        if algo == "dqn":
+            from stable_baselines3 import DQN
+
+            self.model = DQN.load(model_path, device="cpu")
+        else:
+            from sb3_contrib import MaskablePPO
+
+            self.model = MaskablePPO.load(model_path, device="cpu")
+        self.reset(0)
+
+    def reset(self, episode_seed: int) -> None:
+        self.rng = np.random.default_rng([self.seed, 31337, int(episode_seed) & 0xFFFFFFFF])
+
+    def scores(self, obs: np.ndarray, mask: np.ndarray) -> np.ndarray:
+        import torch
+
+        with torch.no_grad():
+            t = torch.as_tensor(obs, dtype=torch.float32).unsqueeze(0)
+            if self.algo == "dqn":
+                return self.model.q_net(t)[0].numpy().astype(np.float64)  # type: ignore[attr-defined]
+            dist = self.model.policy.get_distribution(t, action_masks=mask[None])  # type: ignore[attr-defined]
+            return dist.distribution.logits[0].numpy().astype(np.float64)
+
+    def act(self, obs: np.ndarray, mask: np.ndarray) -> int:
+        valid = np.flatnonzero(mask)
+        q = self.scores(obs, mask)[valid]
+        z = (q - q.mean()) / (q.std() + 1e-8)
+        logits = z / self.m
+        p = np.exp(logits - logits.max())
+        return int(valid[self.rng.choice(len(valid), p=p / p.sum())])
+
+
 def make_policy(name: str, *, seed: int = 0, model_path: str | None = None) -> Policy:
     if name == "random":
         return RandomValidPolicy(seed)

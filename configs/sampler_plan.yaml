@@ -1,0 +1,16 @@
+# Pre-registered before any sampler result. Source idea: Harries et al., "DRIFT: Deep Reinforcement
+# Learning for Functional Software Testing" (NeurIPS 2019 DRL workshop): DRIFT-Sampler acts by
+# a ~ Softmax(Q(s,a)/m) instead of greedily; m trades task efficiency against state coverage.
+#
+# Question: our greedy DQN/PPO collapse onto 1-2 actions. Does sampling from the SAME frozen models
+# at a tuned temperature recover coverage and beat greedy / random?
+models:
+  dqn: artifacts/models/dqn_s222.zip     # frozen earlier (configs/frozen_candidates.yaml)
+  ppo: artifacts/models/ppo_s111.zip     # frozen earlier (configs/frozen_ppo_candidates.yaml)
+  # curiosity PPO models (configs/curiosity_plan.yaml) get the same treatment once selected
+temperatures: [0.1, 0.25, 0.5, 1, 2]     # on standardised scores (z over valid actions)
+selection: per model, the temperature with the highest validation defects/100 (30 validation episodes)
+held_out: fast adapter, sealed2 then sealed (both already used -> EXPLORATORY)
+primary_comparison: [MODEL@T*, MODEL greedy] for each model
+secondary: [[MODEL@T*, random], [MODEL@T*, heuristic], [MODEL@T*, hybrid]]
+note: the sampler applies the public validity mask; greedy DQN does not (vanilla SB3 DQN)
