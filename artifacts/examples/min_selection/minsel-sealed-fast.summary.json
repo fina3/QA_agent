@@ -1,0 +1,249 @@
+{
+  "policies": {
+    "heuristic": {
+      "episodes": 40,
+      "total_actions": 1400,
+      "unique_root_causes": 64,
+      "verified_unique_defects_per_100_actions": 4.571,
+      "recall_detectable": 0.8,
+      "detectable_denominator": 80,
+      "false_positive_rate": 0.0,
+      "unmapped_verified_findings": 0,
+      "mean_actions_to_first_defect": 15.62,
+      "median_actions_to_first_defect": 20.0,
+      "actions_per_defect": 21.88,
+      "mean_workflows_covered": 21.52,
+      "mean_valid_action_fraction": 1.0,
+      "mean_episode_wall_clock_s": 0.024,
+      "distinct_templates_found": [
+        "B15",
+        "B17",
+        "B18",
+        "B19",
+        "B20"
+      ],
+      "per_bug_recall": {
+        "B15": {
+          "found": 14,
+          "of": 14,
+          "rate": 1.0
+        },
+        "B17": {
+          "found": 2,
+          "of": 10,
+          "rate": 0.2
+        },
+        "B18": {
+          "found": 7,
+          "of": 15,
+          "rate": 0.467
+        },
+        "B19": {
+          "found": 18,
+          "of": 18,
+          "rate": 1.0
+        },
+        "B20": {
+          "found": 23,
+          "of": 23,
+          "rate": 1.0
+        }
+      },
+      "harness_errors": 0
+    },
+    "ppo": {
+      "episodes": 40,
+      "total_actions": 1400,
+      "unique_root_causes": 47,
+      "verified_unique_defects_per_100_actions": 3.357,
+      "recall_detectable": 0.588,
+      "detectable_denominator": 80,
+      "false_positive_rate": 0.0,
+      "unmapped_verified_findings": 0,
+      "mean_actions_to_first_defect": 16.66,
+      "median_actions_to_first_defect": 18,
+      "actions_per_defect": 29.79,
+      "mean_workflows_covered": 21.15,
+      "mean_valid_action_fraction": 1.0,
+      "mean_episode_wall_clock_s": 0.025,
+      "distinct_templates_found": [
+        "B15",
+        "B18",
+        "B19",
+        "B20"
+      ],
+      "per_bug_recall": {
+        "B15": {
+          "found": 14,
+          "of": 14,
+          "rate": 1.0
+        },
+        "B17": {
+          "found": 0,
+          "of": 10,
+          "rate": 0.0
+        },
+        "B18": {
+          "found": 6,
+          "of": 15,
+          "rate": 0.4
+        },
+        "B19": {
+          "found": 15,
+          "of": 18,
+          "rate": 0.833
+        },
+        "B20": {
+          "found": 12,
+          "of": 23,
+          "rate": 0.522
+        }
+      },
+      "harness_errors": 0
+    },
+    "ppo_min": {
+      "episodes": 40,
+      "total_actions": 1400,
+      "unique_root_causes": 39,
+      "verified_unique_defects_per_100_actions": 2.786,
+      "recall_detectable": 0.487,
+      "detectable_denominator": 80,
+      "false_positive_rate": 0.0,
+      "unmapped_verified_findings": 0,
+      "mean_actions_to_first_defect": 10.64,
+      "median_actions_to_first_defect": 10,
+      "actions_per_defect": 35.9,
+      "mean_workflows_covered": 20.27,
+      "mean_valid_action_fraction": 1.0,
+      "mean_episode_wall_clock_s": 0.024,
+      "distinct_templates_found": [
+        "B15",
+        "B18",
+        "B19",
+        "B20"
+      ],
+      "per_bug_recall": {
+        "B15": {
+          "found": 14,
+          "of": 14,
+          "rate": 1.0
+        },
+        "B17": {
+          "found": 0,
+          "of": 10,
+          "rate": 0.0
+        },
+        "B18": {
+          "found": 6,
+          "of": 15,
+          "rate": 0.4
+        },
+        "B19": {
+          "found": 17,
+          "of": 18,
+          "rate": 0.944
+        },
+        "B20": {
+          "found": 2,
+          "of": 23,
+          "rate": 0.087
+        }
+      },
+      "harness_errors": 0
+    },
+    "random": {
+      "episodes": 40,
+      "total_actions": 1400,
+      "unique_root_causes": 27,
+      "verified_unique_defects_per_100_actions": 1.929,
+      "recall_detectable": 0.338,
+      "detectable_denominator": 80,
+      "false_positive_rate": 0.0,
+      "unmapped_verified_findings": 0,
+      "mean_actions_to_first_defect": 12.96,
+      "median_actions_to_first_defect": 12,
+      "actions_per_defect": 51.85,
+      "mean_workflows_covered": 26.82,
+      "mean_valid_action_fraction": 1.0,
+      "mean_episode_wall_clock_s": 0.018,
+      "distinct_templates_found": [
+        "B15",
+        "B17",
+        "B19",
+        "B20"
+      ],
+      "per_bug_recall": {
+        "B15": {
+          "found": 13,
+          "of": 14,
+          "rate": 0.929
+        },
+        "B17": {
+          "found": 1,
+          "of": 10,
+          "rate": 0.1
+        },
+        "B18": {
+          "found": 0,
+          "of": 15,
+          "rate": 0.0
+        },
+        "B19": {
+          "found": 11,
+          "of": 18,
+          "rate": 0.611
+        },
+        "B20": {
+          "found": 2,
+          "of": 23,
+          "rate": 0.087
+        }
+      },
+      "harness_errors": 0
+    }
+  },
+  "comparisons": {
+    "ppo_min_vs_ppo": {
+      "n_pairs": 40,
+      "diff_defects_per_100": -0.571,
+      "ci95": [
+        -1.286,
+        0.071
+      ],
+      "wins": 6,
+      "losses": 12,
+      "ties": 22,
+      "verdict": "inconclusive",
+      "label": "pre-registered"
+    },
+    "ppo_min_vs_random": {
+      "n_pairs": 40,
+      "diff_defects_per_100": 0.857,
+      "ci95": [
+        0.286,
+        1.5
+      ],
+      "wins": 15,
+      "losses": 4,
+      "ties": 21,
+      "verdict": "A better",
+      "label": "pre-registered"
+    },
+    "ppo_min_vs_heuristic": {
+      "n_pairs": 40,
+      "diff_defects_per_100": -1.786,
+      "ci95": [
+        -2.286,
+        -1.286
+      ],
+      "wins": 1,
+      "losses": 24,
+      "ties": 15,
+      "verdict": "B better",
+      "label": "pre-registered"
+    }
+  },
+  "run_id": "minsel-sealed-fast",
+  "split": "sealed",
+  "executor": "fast"
+}
