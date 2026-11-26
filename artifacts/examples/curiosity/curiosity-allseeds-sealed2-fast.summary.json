@@ -1,0 +1,348 @@
+{
+  "policies": {
+    "cur_nobug_s111": {
+      "episodes": 40,
+      "total_actions": 1400,
+      "unique_root_causes": 12,
+      "verified_unique_defects_per_100_actions": 0.857,
+      "recall_detectable": 0.133,
+      "detectable_denominator": 90,
+      "false_positive_rate": 0.0,
+      "unmapped_verified_findings": 0,
+      "mean_actions_to_first_defect": 24.58,
+      "median_actions_to_first_defect": 26.5,
+      "actions_per_defect": 116.67,
+      "mean_workflows_covered": 6.8,
+      "mean_valid_action_fraction": 1.0,
+      "mean_episode_wall_clock_s": 0.017,
+      "distinct_templates_found": [
+        "B22",
+        "B24"
+      ],
+      "per_bug_recall": {
+        "B21": {
+          "found": 0,
+          "of": 11,
+          "rate": 0.0
+        },
+        "B22": {
+          "found": 2,
+          "of": 17,
+          "rate": 0.118
+        },
+        "B23": {
+          "found": 0,
+          "of": 10,
+          "rate": 0.0
+        },
+        "B24": {
+          "found": 10,
+          "of": 13,
+          "rate": 0.769
+        },
+        "B25": {
+          "found": 0,
+          "of": 14,
+          "rate": 0.0
+        },
+        "B26": {
+          "found": 0,
+          "of": 12,
+          "rate": 0.0
+        },
+        "B27": {
+          "found": 0,
+          "of": 13,
+          "rate": 0.0
+        }
+      },
+      "harness_errors": 0
+    },
+    "cur_nobug_s222": {
+      "episodes": 40,
+      "total_actions": 1400,
+      "unique_root_causes": 0,
+      "verified_unique_defects_per_100_actions": 0.0,
+      "recall_detectable": 0.0,
+      "detectable_denominator": 90,
+      "false_positive_rate": 0.0,
+      "unmapped_verified_findings": 0,
+      "mean_actions_to_first_defect": null,
+      "median_actions_to_first_defect": null,
+      "actions_per_defect": null,
+      "mean_workflows_covered": 3.95,
+      "mean_valid_action_fraction": 1.0,
+      "mean_episode_wall_clock_s": 0.015,
+      "distinct_templates_found": [],
+      "per_bug_recall": {
+        "B21": {
+          "found": 0,
+          "of": 11,
+          "rate": 0.0
+        },
+        "B22": {
+          "found": 0,
+          "of": 17,
+          "rate": 0.0
+        },
+        "B23": {
+          "found": 0,
+          "of": 10,
+          "rate": 0.0
+        },
+        "B24": {
+          "found": 0,
+          "of": 13,
+          "rate": 0.0
+        },
+        "B25": {
+          "found": 0,
+          "of": 14,
+          "rate": 0.0
+        },
+        "B26": {
+          "found": 0,
+          "of": 12,
+          "rate": 0.0
+        },
+        "B27": {
+          "found": 0,
+          "of": 13,
+          "rate": 0.0
+        }
+      },
+      "harness_errors": 0
+    },
+    "cur_nobug_s333": {
+      "episodes": 40,
+      "total_actions": 1400,
+      "unique_root_causes": 0,
+      "verified_unique_defects_per_100_actions": 0.0,
+      "recall_detectable": 0.0,
+      "detectable_denominator": 90,
+      "false_positive_rate": 0.0,
+      "unmapped_verified_findings": 0,
+      "mean_actions_to_first_defect": null,
+      "median_actions_to_first_defect": null,
+      "actions_per_defect": null,
+      "mean_workflows_covered": 4,
+      "mean_valid_action_fraction": 1.0,
+      "mean_episode_wall_clock_s": 0.016,
+      "distinct_templates_found": [],
+      "per_bug_recall": {
+        "B21": {
+          "found": 0,
+          "of": 11,
+          "rate": 0.0
+        },
+        "B22": {
+          "found": 0,
+          "of": 17,
+          "rate": 0.0
+        },
+        "B23": {
+          "found": 0,
+          "of": 10,
+          "rate": 0.0
+        },
+        "B24": {
+          "found": 0,
+          "of": 13,
+          "rate": 0.0
+        },
+        "B25": {
+          "found": 0,
+          "of": 14,
+          "rate": 0.0
+        },
+        "B26": {
+          "found": 0,
+          "of": 12,
+          "rate": 0.0
+        },
+        "B27": {
+          "found": 0,
+          "of": 13,
+          "rate": 0.0
+        }
+      },
+      "harness_errors": 0
+    },
+    "cur_s111": {
+      "episodes": 40,
+      "total_actions": 1400,
+      "unique_root_causes": 0,
+      "verified_unique_defects_per_100_actions": 0.0,
+      "recall_detectable": 0.0,
+      "detectable_denominator": 90,
+      "false_positive_rate": 0.0,
+      "unmapped_verified_findings": 0,
+      "mean_actions_to_first_defect": null,
+      "median_actions_to_first_defect": null,
+      "actions_per_defect": null,
+      "mean_workflows_covered": 3.52,
+      "mean_valid_action_fraction": 1.0,
+      "mean_episode_wall_clock_s": 0.017,
+      "distinct_templates_found": [],
+      "per_bug_recall": {
+        "B21": {
+          "found": 0,
+          "of": 11,
+          "rate": 0.0
+        },
+        "B22": {
+          "found": 0,
+          "of": 17,
+          "rate": 0.0
+        },
+        "B23": {
+          "found": 0,
+          "of": 10,
+          "rate": 0.0
+        },
+        "B24": {
+          "found": 0,
+          "of": 13,
+          "rate": 0.0
+        },
+        "B25": {
+          "found": 0,
+          "of": 14,
+          "rate": 0.0
+        },
+        "B26": {
+          "found": 0,
+          "of": 12,
+          "rate": 0.0
+        },
+        "B27": {
+          "found": 0,
+          "of": 13,
+          "rate": 0.0
+        }
+      },
+      "harness_errors": 0
+    },
+    "cur_s222": {
+      "episodes": 40,
+      "total_actions": 1400,
+      "unique_root_causes": 18,
+      "verified_unique_defects_per_100_actions": 1.286,
+      "recall_detectable": 0.2,
+      "detectable_denominator": 90,
+      "false_positive_rate": 0.0,
+      "unmapped_verified_findings": 0,
+      "mean_actions_to_first_defect": 10.94,
+      "median_actions_to_first_defect": 8.5,
+      "actions_per_defect": 77.78,
+      "mean_workflows_covered": 13.78,
+      "mean_valid_action_fraction": 1.0,
+      "mean_episode_wall_clock_s": 0.019,
+      "distinct_templates_found": [
+        "B22",
+        "B23",
+        "B26"
+      ],
+      "per_bug_recall": {
+        "B21": {
+          "found": 0,
+          "of": 11,
+          "rate": 0.0
+        },
+        "B22": {
+          "found": 4,
+          "of": 17,
+          "rate": 0.235
+        },
+        "B23": {
+          "found": 10,
+          "of": 10,
+          "rate": 1.0
+        },
+        "B24": {
+          "found": 0,
+          "of": 13,
+          "rate": 0.0
+        },
+        "B25": {
+          "found": 0,
+          "of": 14,
+          "rate": 0.0
+        },
+        "B26": {
+          "found": 4,
+          "of": 12,
+          "rate": 0.333
+        },
+        "B27": {
+          "found": 0,
+          "of": 13,
+          "rate": 0.0
+        }
+      },
+      "harness_errors": 0
+    },
+    "cur_s333": {
+      "episodes": 40,
+      "total_actions": 1400,
+      "unique_root_causes": 12,
+      "verified_unique_defects_per_100_actions": 0.857,
+      "recall_detectable": 0.133,
+      "detectable_denominator": 90,
+      "false_positive_rate": 0.0,
+      "unmapped_verified_findings": 0,
+      "mean_actions_to_first_defect": 6.17,
+      "median_actions_to_first_defect": 5.0,
+      "actions_per_defect": 116.67,
+      "mean_workflows_covered": 16.43,
+      "mean_valid_action_fraction": 1.0,
+      "mean_episode_wall_clock_s": 0.019,
+      "distinct_templates_found": [
+        "B22",
+        "B23"
+      ],
+      "per_bug_recall": {
+        "B21": {
+          "found": 0,
+          "of": 11,
+          "rate": 0.0
+        },
+        "B22": {
+          "found": 2,
+          "of": 17,
+          "rate": 0.118
+        },
+        "B23": {
+          "found": 10,
+          "of": 10,
+          "rate": 1.0
+        },
+        "B24": {
+          "found": 0,
+          "of": 13,
+          "rate": 0.0
+        },
+        "B25": {
+          "found": 0,
+          "of": 14,
+          "rate": 0.0
+        },
+        "B26": {
+          "found": 0,
+          "of": 12,
+          "rate": 0.0
+        },
+        "B27": {
+          "found": 0,
+          "of": 13,
+          "rate": 0.0
+        }
+      },
+      "harness_errors": 0
+    }
+  },
+  "comparisons": {},
+  "run_id": "curiosity-allseeds-sealed2-fast",
+  "split": "sealed2",
+  "executor": "fast"
+}
