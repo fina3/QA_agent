@@ -20,3 +20,9 @@ evaluation:
   secondary: [[ppo_cur_nobug, ppo], [ppo_cur, random], [ppo_cur, heuristic], [ppo_cur, hybrid]]
   also_report: all three seeds of each variant on sealed2 (check-all-seeds), not just the selected one
 caveat: no fresh held-out split exists; a confirmatory claim needs a new blind split (sealed3).
+selected:   # best validation defects/100 per seed (best checkpoint); frozen before held-out evaluation
+  ppo_cur:       {seed: 333, validation: {s111: 2.095, s222: 2.667, s333: 3.619}, run: 20261126T065421Z_train-ppo-curious-s333_11ae8d,
+                  sha256: d951b24464a868c224a3602947d1190634df97d1fa1faa6c91bd78e0243c3474}
+  ppo_cur_nobug: {seed: 111, validation: {s111: 2.095, s222: 2.095, s333: 2.095}, tie_break: lowest seed,
+                  run: 20261126T065421Z_train-ppo-curious-nobug-s111_981756, sha256: c48aa4421e57d9702b3a7c5a738aa6aa7a52bc8b7121ab6a5f4378c5f6379fd2}
+  note: pure curiosity plateaued at 2.095 on all seeds (below random 3.14 on validation)
