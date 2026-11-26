@@ -14,3 +14,6 @@ held_out: fast adapter, sealed2 then sealed (both already used -> EXPLORATORY)
 primary_comparison: [MODEL@T*, MODEL greedy] for each model
 secondary: [[MODEL@T*, random], [MODEL@T*, heuristic], [MODEL@T*, hybrid]]
 note: the sampler applies the public validity mask; greedy DQN does not (vanilla SB3 DQN)
+selected:   # validation sweep run sampler-sweep-validation (defects/100; greedy dqn 4.476, ppo 3.81)
+  dqn: {temperature: 0.1, validation: 4.762, grid: {0.1: 4.762, 0.25: 4.286, 0.5: 4.095, 1: 4.286, 2: 3.619}}
+  ppo: {temperature: 1, validation: 4.19, grid: {0.1: 3.714, 0.25: 3.81, 0.5: 4.0, 1: 4.19, 2: 3.238}}
