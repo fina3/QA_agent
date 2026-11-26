@@ -1,0 +1,541 @@
+{
+ "run": "llm-pilot-sealed2-8",
+ "judge_model": "sonnet",
+ "extra_truth": [
+  "U0=(present in every instance, not an injected bug) after saving an edit to a single task in its dialog, the column count badges and the activity panel are not refreshed until the page is reloaded"
+ ],
+ "episodes": {
+  "sealed2-023": {
+   "injected": [
+    "B21",
+    "B24",
+    "B26",
+    "B27"
+   ],
+   "steps": 35,
+   "steps_with_claim": 33,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export includes tasks from other projects (TF-9 to TF-11) that are not on the board",
+      "label": "SUPPORTED",
+      "bug": "B26"
+     },
+     {
+      "claim": "Priority change on a task is not recorded in the activity log / single-task edits not shown in Activity until reload",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "Column counts ignore the active search filter",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column header counts ignore the active status filter and disagree with visible cards",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Status filter does not hide Backlog and In Progress cards under the Done filter",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk status update resets TF-1's priority from HIGH to MEDIUM",
+      "label": "SUPPORTED",
+      "bug": "B27"
+     },
+     {
+      "claim": "Bulk update applies to the wrong tasks (TF-7 instead of TF-12 / selected ones) or logs wrong IDs",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk update ignores the chosen target status / shows no change to Blocked",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed2-018": {
+   "injected": [
+    "B22",
+    "B28"
+   ],
+   "steps": 35,
+   "steps_with_claim": 25,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Search query with leading/trailing spaces is not trimmed and may return no results",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column header counts ignore the active search/filter and don't match visible cards",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "New task ID skips TF-12 to TF-14 (got TF-15)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After moving TF-15 to In Progress, column counts are stale and the move is not recorded in the activity log",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "Bulk status change may affect the wrong tasks or leave counts/persistence out of sync",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk update to the same status is reported as 'N tasks updated' and logged as bulk-updated despite no change",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk update may not persist after reload",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Status change via the dialog is logged only as a generic 'updated' entry",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Undo delete may restore TF-1 with lost fields such as the description",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Duplicating a task puts the copy in the wrong status (Blocked instead of the source's Backlog)",
+      "label": "SUPPORTED",
+      "bug": "B22"
+     },
+     {
+      "claim": "Duplicated task title has no copy marker",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed2-011": {
+   "injected": [
+    "B23",
+    "B25",
+    "B26",
+    "B27"
+   ],
+   "steps": 35,
+   "steps_with_claim": 32,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export includes tasks from other projects (extra rows, ids 10-12, not on the board)",
+      "label": "SUPPORTED",
+      "bug": "B26"
+     },
+     {
+      "claim": "Search may be case-sensitive or mishandle accented characters",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Search filter is not kept after reload",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Title validation may be missing (blank or over-long title could be saved)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "CSV export may not escape commas or quotes in titles",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "New task form is prefilled with or keeps stale assignee, tags or values",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk update counts and logs tasks whose status did not change (e.g. TF-13), overstating the toast and activity log",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Status filter leaves column count badges unfiltered, so counts don't match the cards shown",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Filtered view keeps stale column counts",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Project sidebar count ignores the active search or filter",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "CSV export omits newly created tasks (TF-14, TF-15) or is stale",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Undo delete may restore TF-8 with wrong status, lost fields or new id, or not at all; count and log may disagree",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed2-016": {
+   "injected": [
+    "B21",
+    "B23",
+    "B28"
+   ],
+   "steps": 35,
+   "steps_with_claim": 30,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Search may be case-sensitive or mishandle accented/unicode characters (case-flipped accented titles)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Created task gets wrong or skipped ID (TF-9 to TF-13); ids 10-12 never used",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Created task may lose assignee, tags or unicode title on persistence",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk update may not persist after reload, or skips activity entries or counts",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Whitespace-only titles may be accepted",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Generic 'Could not save task' toast shown on top of inline validation error",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Long titles are silently truncated on create (160/200 characters) with no validation, while edit rejects them",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Duplicate may drop tags, assignee or due date, or produce wrong id or count",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Status filter leaves hidden columns' counts showing stale values (4/4/1) while the columns show 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column counts and project badge don't reflect the active search consistently",
+      "label": "SUPPORTED",
+      "bug": "B23"
+     },
+     {
+      "claim": "CSV export may include all tasks or wrong statuses, or carry truncated title",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Editing a task (priority/status) is not recorded in the activity feed",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "Bulk status update changes the wrong tasks (TF-15 and TF-2 instead of selected TF-13 and TF-14)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed2-031": {
+   "injected": [
+    "B22",
+    "B23",
+    "B26",
+    "B27"
+   ],
+   "steps": 35,
+   "steps_with_claim": 32,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export includes tasks from other projects (TF-9..11)",
+      "label": "SUPPORTED",
+      "bug": "B26"
+     },
+     {
+      "claim": "Bulk update affects or logs the wrong tasks, or reports a wrong count",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Duplicate may copy the unsaved over-length title or drop tags, assignee or due date",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Sidebar project count follows the active search or filter instead of the project total",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column badge counts follow or ignore the active filter and disagree with the visible cards",
+      "label": "SUPPORTED",
+      "bug": "B23"
+     },
+     {
+      "claim": "Create may accept titles over 200 characters, or the unbroken word may overflow the card",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column count badges go stale after a single-task edit",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Single-task status edit is not logged correctly in Activity",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Case-insensitive search fails on accented characters",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Status filter may persist wrongly or be ignored by the CSV export",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed2-008": {
+   "injected": [
+    "B22",
+    "B24",
+    "B28"
+   ],
+   "steps": 35,
+   "steps_with_claim": 30,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Bulk status update reports 2 tasks updated but only moves one task / wrong tasks",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk status update applies to wrong tasks (TF-9, TF-8) instead of selected",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column count badges ignore the active search/status filter and show unfiltered totals",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column badge counts are not updated after a single-task status change in the edit dialog (Blocked shows 4 with 3 cards, Done not updated)",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "Long titles are silently truncated on save/create with no validation error or warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Search may be case-sensitive or mishandle unicode title",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Duplicating may drop tags, description, assignee, or reuse ID / land in wrong column",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Edit save may accept a blank title",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed2-036": {
+   "injected": [
+    "B24",
+    "B26"
+   ],
+   "steps": 35,
+   "steps_with_claim": 34,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badge counts ignore the active search filter and don't match visible cards",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Project count ignores the active search filter",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "New task ID skips numbers (TF-16 instead of TF-13/14)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk update may not persist or may change wrong tasks; Backlog count rose by only 1 for 2 tasks",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "TF-13 (IN_PROGRESS) appears in the CSV export but not on the board, so the export includes a task that doesn't belong to the project",
+      "label": "SUPPORTED",
+      "bug": "B26"
+     },
+     {
+      "claim": "Column badge counts go stale after a status change (Blocked still shows 5 after TF-3 moved)",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "Badge counts after bulk move to In Progress sum to 17 instead of 14",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk update logs a no-op activity entry for a task already In Progress (TF-6)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Undo delete may restore the wrong task or with changed status/ID/count",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Duplicate task keeps identical title with no 'copy' marker",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Task IDs may collide or leak across projects",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed2-013": {
+   "injected": [
+    "B24",
+    "B25",
+    "B26"
+   ],
+   "steps": 35,
+   "steps_with_claim": 33,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export includes tasks TF-10, TF-11 and TF-12 that are not on this project's board (from another project)",
+      "label": "SUPPORTED",
+      "bug": "B26"
+     },
+     {
+      "claim": "Column header counts ignore the active search/status filter and don't match visible cards",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Project badge count ignores the active search/filter",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column counts are stale after a status change via the edit dialog until reload",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "TF-13 status change to In Progress is missing from the activity log/panel",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "Long title (TF-15) is silently truncated on save",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Search may miss tasks whose titles contain 'review'",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk update may not persist or may change a different task",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Blank title may be accepted on save",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Duplicate may copy blank title or drop tags/assignee, or duplicate counts may be wrong",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  }
+ },
+ "totals": {
+  "episodes": 8,
+  "steps_with_claim_share": 0.889,
+  "distinct_claims": 83,
+  "distinct_claims_per_episode": 10.38,
+  "supported": 16,
+  "claim_precision": 0.193,
+  "injected_bugs_correctly_named": 9,
+  "injected_bugs": 25,
+  "claim_recall": 0.36,
+  "extra_truth_claims": 7
+ }
+}

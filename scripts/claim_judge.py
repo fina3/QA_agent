@@ -51,6 +51,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir")
     ap.add_argument("--model", default="sonnet")
+    ap.add_argument("--extra-truth", action="append", default=[],
+                    help="ID=summary of a confirmed real bug present in every instance (e.g. found outside the catalog)")
+    ap.add_argument("--out", default="claim_judgement.json")
     a = ap.parse_args()
     run = Path(a.run_dir)
     man = json.loads((run / "manifest.json").read_text())
@@ -65,10 +68,12 @@ def main() -> None:
         c = ((r.get("reply") or {}).get("suspected_bug") or "").strip()
         if c:
             by_ep[r["episode_seed"]].append(c)
-    out = {"run": run.name, "judge_model": a.model, "episodes": {}}
+    out = {"run": run.name, "judge_model": a.model, "extra_truth": a.extra_truth, "episodes": {}}
     for seed in sorted(steps):
         e = eps[seed]
-        truth = "\n".join(f"- {b}: {cat[b]['summary']}" for b in e["bugs"]) or "(none: this is a clean instance)"
+        extra = [x.split("=", 1) for x in a.extra_truth]
+        truth = "\n".join([f"- {b}: {cat[b]['summary']}" for b in e["bugs"]] + [f"- {i}: {t}" for i, t in extra]) \
+            or "(none: this is a clean instance)"
         claims = by_ep.get(seed, [])
         j = ask(JUDGE.format(truth=truth, claims="\n".join(f"{i+1}. {c}" for i, c in enumerate(claims)) or "(none)"),
                 a.model) if claims else {"claims": []}
@@ -91,7 +96,8 @@ def main() -> None:
         "injected_bugs_correctly_named": named, "injected_bugs": injected,
         "claim_recall": round(named / max(1, injected), 3),
     }
-    (run / "claim_judgement.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    out["totals"]["extra_truth_claims"] = sum(1 for c in sup if c.get("bug") not in cat)
+    (run / a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print(json.dumps(out["totals"], indent=1))
 
 

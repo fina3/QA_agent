@@ -1,0 +1,281 @@
+{
+ "run": "llm-pilot-sealed2-8-v2",
+ "judge_model": "sonnet",
+ "extra_truth": [
+  "U0=(present in every instance, not an injected bug) after saving an edit to a single task in its dialog, the column count badges and the activity panel are not refreshed until the page is reloaded"
+ ],
+ "episodes": {
+  "sealed2-023": {
+   "injected": [
+    "B21",
+    "B24",
+    "B26",
+    "B27"
+   ],
+   "steps": 35,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After a single-task status edit, column count badges are stale/wrong until reload",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "Second bulk status update affects the wrong task (logs/moves TF-2, not the selected TF-7/other task)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed2-018": {
+   "injected": [
+    "B22",
+    "B28"
+   ],
+   "steps": 35,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "New task got ID TF-15 although existing IDs run to TF-11; ID sequence skips numbers",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column header counts don't change under a status filter or search",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk status update to Done affects the wrong task (TF-11 instead of selected TF-16), likely matching by title/position rather than ID",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After a single-task status change, column header counts don't match the cards (stale badges)",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     }
+    ]
+   }
+  },
+  "sealed2-011": {
+   "injected": [
+    "B23",
+    "B25",
+    "B26",
+    "B27"
+   ],
+   "steps": 35,
+   "steps_with_claim": 10,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Activity log/column count badges not refreshed after saving a single-task edit in dialog until reload (Activity shows no entry for edit/move)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "With a status filter active, column header counts show unfiltered totals while columns show 'No tasks' (inconsistent with search behavior)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After moving TF-6 Blocked to Done, headers did not change and Activity has no TF-6 entry",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Blocked filter still shows TF-6 in Done column after move",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Bulk update logs 'bulk-updated' activity entries for tasks whose status did not change (TF-1, TF-14)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed2-016": {
+   "injected": [
+    "B21",
+    "B23",
+    "B28"
+   ],
+   "steps": 35,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Activity log shows 'No activity yet' after a successful task edit/priority change (activity panel not refreshed)",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "Long title silently truncated to about 160 characters with no warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "With a search/filter active, column header badge counts follow the filter (e.g. Backlog shows 1 while column shows 'No tasks'; other columns keep unfiltered counts)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After changing a task's status while a search is active, column count badges are stale (Blocked shows 0, In Progress shows 1 though the card is in Blocked)",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     }
+    ]
+   }
+  },
+  "sealed2-031": {
+   "injected": [
+    "B22",
+    "B23",
+    "B26",
+    "B27"
+   ],
+   "steps": 35,
+   "steps_with_claim": 10,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Bulk status update overwrites TF-2's priority (HIGH becomes MEDIUM) on card, CSV and dialog",
+      "label": "SUPPORTED",
+      "bug": "B27"
+     },
+     {
+      "claim": "After moving TF-5 from Blocked to Done under an active search filter, column badges are stale (Blocked still 1, Done 0) until reload",
+      "label": "SUPPORTED",
+      "bug": "B23"
+     },
+     {
+      "claim": "Activity log shows TF-7 as bulk-updated although it was already in Done (no-op change recorded)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed2-008": {
+   "injected": [
+    "B22",
+    "B24",
+    "B28"
+   ],
+   "steps": 35,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "New task id TF-16 skips TF-13 to TF-15 (id assignment wrong)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column count badges stale after moving a task's status in the edit dialog (until reload)",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "Activity log has no entry for the status change after edit save",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "Duplicating an edited TF-4 (HIGH) produces a duplicate with MEDIUM priority, not the original's priority",
+      "label": "SUPPORTED",
+      "bug": "B22"
+     },
+     {
+      "claim": "CSV export omits the duplicated task TF-17 though it is on the board (14 tasks vs 13 CSV rows)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed2-036": {
+   "injected": [
+    "B24",
+    "B26"
+   ],
+   "steps": 35,
+   "steps_with_claim": 11,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export includes task 13 'Design pricing table', which is not on the board (export and board disagree)",
+      "label": "SUPPORTED",
+      "bug": "B26"
+     },
+     {
+      "claim": "Column count badges ignore the active search filter",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After editing/moving a task (TF-9 to In Progress), column count badges are not updated until reload",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     },
+     {
+      "claim": "After editing/moving a task (TF-9), the activity log has no entry for the status change (panel not refreshed)",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     }
+    ]
+   }
+  },
+  "sealed2-013": {
+   "injected": [
+    "B24",
+    "B25",
+    "B26"
+   ],
+   "steps": 35,
+   "steps_with_claim": 13,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export includes tasks from other projects (TF-10 to TF-12 not on the board)",
+      "label": "SUPPORTED",
+      "bug": "B26"
+     },
+     {
+      "claim": "CSV export omits newly created TF-14 and duplicated TF-15 (stale/limited to ids 1-13)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Long title for TF-14 is silently truncated (~150 chars, ends in 'Quar') with no warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Editing a task title does not add an activity entry immediately; the feed updates only after reload",
+      "label": "SUPPORTED",
+      "bug": "U0"
+     }
+    ]
+   }
+  }
+ },
+ "totals": {
+  "episodes": 8,
+  "steps_with_claim_share": 0.254,
+  "distinct_claims": 31,
+  "distinct_claims_per_episode": 3.88,
+  "supported": 14,
+  "claim_precision": 0.452,
+  "injected_bugs_correctly_named": 5,
+  "injected_bugs": 25,
+  "claim_recall": 0.2,
+  "extra_truth_claims": 9
+ }
+}

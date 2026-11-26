@@ -1,0 +1,74 @@
+{
+  "policies": {
+    "llm": {
+      "episodes": 8,
+      "total_actions": 280,
+      "unique_root_causes": 12,
+      "verified_unique_defects_per_100_actions": 4.286,
+      "recall_detectable": 0.48,
+      "detectable_denominator": 25,
+      "false_positive_rate": 0.0,
+      "unmapped_verified_findings": 0,
+      "mean_actions_to_first_defect": 9.92,
+      "median_actions_to_first_defect": 4.5,
+      "actions_per_defect": 23.33,
+      "mean_workflows_covered": 25.12,
+      "mean_valid_action_fraction": 1.0,
+      "mean_episode_wall_clock_s": 217.407,
+      "distinct_templates_found": [
+        "B22",
+        "B23",
+        "B26",
+        "B27",
+        "B28"
+      ],
+      "per_bug_recall": {
+        "B21": {
+          "found": 0,
+          "of": 2,
+          "rate": 0.0
+        },
+        "B22": {
+          "found": 1,
+          "of": 3,
+          "rate": 0.333
+        },
+        "B23": {
+          "found": 3,
+          "of": 3,
+          "rate": 1.0
+        },
+        "B24": {
+          "found": 0,
+          "of": 4,
+          "rate": 0.0
+        },
+        "B25": {
+          "found": 0,
+          "of": 2,
+          "rate": 0.0
+        },
+        "B26": {
+          "found": 5,
+          "of": 5,
+          "rate": 1.0
+        },
+        "B27": {
+          "found": 2,
+          "of": 3,
+          "rate": 0.667
+        },
+        "B28": {
+          "found": 1,
+          "of": 3,
+          "rate": 0.333
+        }
+      },
+      "harness_errors": 0
+    }
+  },
+  "comparisons": {},
+  "run_id": "llm-pilot-sealed2-8-v2",
+  "split": "sealed2",
+  "executor": "browser"
+}

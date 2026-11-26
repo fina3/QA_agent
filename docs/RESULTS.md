@@ -127,6 +127,97 @@ The pilot is exploratory (n = 8). Every comparison is inconclusive: LLM vs hybri
 So an LLM judging bugs on its own has real insight but also a meaningful false-alarm rate. Pairing
 it with an oracle that confirms by replay is what makes its findings trustworthy.
 
+## 0c. Ideas from four papers, applied (2026-11-26)
+All four runs are **exploratory**. Both held-out splits (`sealed`, `sealed2`) had already been used, and the LLM
+comparison covers only 8 scenarios. Each idea was written into a plan file before its result existed. The plan file is
+listed in the table, and the evidence is under `artifacts/examples/`.
+
+| paper | idea applied | plan / evidence | outcome |
+|---|---|---|---|
+| WebRLED, arXiv 2504.19237 | curiosity reward (episodic × clipped global novelty) for PPO | `configs/curiosity_plan.yaml`, `examples/curiosity/` | **worse** (reward hacking) |
+| DRIFT, NeurIPS'19 DRL wkshp | DRIFT-Sampler: softmax(Q / T) instead of greedy | `configs/sampler_plan.yaml`, `examples/drift_sampler/` | **no effect** |
+| Wang et al., arXiv 2512.08944 | explicit abstention prompt + atomic-claim LLM judge | `configs/abstention_plan.yaml`, `examples/llm_pilot/` | **precision up; found a real uncatalogued bug** |
+| PROSE, arXiv 2609.16660 | select checkpoints by the weakest bug family (min), not the mean | `configs/min_selection_plan.yaml`, `examples/min_selection/` | **mixed** |
+
+The table values are verified unique defects per 100 actions, measured in the fast adapter.
+
+**Curiosity (WebRLED).** On sealed2:
+- plain PPO scored 2.00;
+- curiosity + bug reward scored 0.86 (CI [−1.71, −0.64], worse);
+- pure curiosity scored 0.86;
+- random scored 2.14.
+
+All six seeds were bad on sealed2, scoring between 0.00 and 1.29. On the old sealed split, curiosity + bug reward scored
+2.64 against 3.36 for plain PPO, which is inconclusive.
+
+The pure-curiosity policy uses only 5 of the 18 actions: OPEN_TASK 48% and SET_STATUS_NEXT 35%. Each status change moves
+the column counts, which creates a "new" public state, so novelty can be farmed without testing anything. WebRLED
+explores a URL/DOM state space that is far larger than our quantised 67-feature state, and in our state space this
+loophole dominates.
+
+**DRIFT-Sampler.** Temperatures were picked on validation: DQN T = 0.1 and PPO T = 1.
+
+| split | DQN greedy → sampled | PPO greedy → sampled | heuristic / hybrid |
+|---|---|---|---|
+| sealed2 | 2.57 → 2.57 | 2.00 → 2.50 | 3.79 / 3.86 |
+| sealed | 2.43 → 3.00 | 3.36 → 3.07 | 4.57 / 4.43 |
+
+None of the sampled-vs-greedy differences is significant. The weakness of the learned policies is the value they learned,
+not too little randomness.
+
+**Abstention + claim judge (Wang et al.).** The tester's own `suspected_bug` claims were judged against ground truth by
+`scripts/claim_judge.py`, with Sonnet as judge. The judge sees the injected bugs; the tester never does. Prompt v2 adds
+only the explicit instruction "leave it empty unless the evidence shows it". Everything else is held constant, including
+the hidden bulk-selection ids.
+
+| | v1 | v2 |
+|---|---|---|
+| steps carrying a claim | 89% | 25% |
+| distinct atomic claims / episode | 9.9 | 3.9 |
+| claim precision, injected bugs only | 10% (8/79) | 23% (7/31) |
+| claim precision, incl. confirmed bug U0 below | 19% (16/83) | **45%** (14/31) |
+| injected bugs correctly named (of 25) | 8–9 | 5–6 |
+| oracle defects/100 (what it actually triggered) | 4.64 | 4.29 (paired diff −0.36, CI [−1.79, 1.07]) |
+
+Two notes on these numbers:
+- The judge itself varies by about ±1 bug between repeated runs.
+- As the paper warns, the precision gain comes partly from saying less: v2 names fewer injected bugs. What the tester
+  actually triggers, as measured by the oracle, did not change significantly.
+
+**U0: a real bug found only by the LLM.** It is not in the catalog. In the clean app, saving an edit to one task in its
+dialog updates the card in place, but it refetches neither the column badges nor the activity panel. The cause is the
+optimistic update in `app/frontend/src/App.tsx`, the `api.update` branch.
+
+Confirmed in Chromium on clean instance `validation-002`. After moving a task from BACKLOG to IN_PROGRESS:
+- the badges read BACKLOG 1 / IN_PROGRESS 4 while the columns held 0 / 5 cards;
+- the activity panel stayed empty until reload.
+
+The oracle never checks badge/card agreement after a single edit, so no rule-based policy could be credited for it.
+Among the LLM's "false alarms", the most-repeated ones were this real bug. The other repeated ones are harness
+artefacts:
+- the CSV preview is cut to 14 lines, which produced "export omits task" claims;
+- the bulk ids were hidden.
+
+Repetition by itself was not evidence either way.
+
+**Min-aggregated checkpoint selection (PROSE).**
+- DQN: min and mean selection pick the same checkpoint, which is the frozen `dqn_s222`.
+- PPO: min selection picks s333@95k instead of s111@130k. On B13 the two differ by 3 vs 2 found out of 15 episodes.
+
+| split | ppo_min | ppo (mean pick) | verdict |
+|---|---|---|---|
+| sealed2 | 2.79 | 2.00 | CI [0.07, 1.50], better |
+| sealed | 2.79 | 3.36 | inconclusive |
+
+Not robust, and both picks still lose to heuristic.
+
+**Bottom line.** None of the RL-side ideas closes the gap to the checklist or the hybrid. The useful outcomes are on the
+LLM side:
+- the explicit abstention instruction cuts the claim noise about 3×;
+- the LLM tester found a real UI bug that is outside the catalog and invisible to every rule-based policy.
+
+The next oracle/catalog revision should add a check for badge/card agreement after an edit.
+
 ## 1. Primary result: sealed split, real browser, 2 Namespace Devboxes (LIVE)
 
 Run `20261124T040828Z_devbox-sealed-live_fe011a`:
