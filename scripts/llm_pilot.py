@@ -37,6 +37,7 @@ def main() -> None:
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--policies", default="llm,hybrid,heuristic")
     ap.add_argument("--run-id")
+    ap.add_argument("--prompt-version", default="v1", choices=["v1", "v2"])
     a = ap.parse_args()
     ecfg = yaml.safe_load((ROOT / "configs" / "eval.yaml").read_text())["evaluation"]
     policies = a.policies.split(",")
@@ -49,6 +50,7 @@ def main() -> None:
                 "split_manifest_sha256": manifest_sha256(a.split), "executor": "browser", "provider": "local",
                 "policies": policies, "episodes_per_policy": len(scenarios),
                 "scenario_ids": [s.public.scenario_public_id for s in scenarios], "llm_model": a.model,
+                "llm_prompt_version": a.prompt_version,
                 "llm_interface": "claude CLI -p (subscription, no API key); input = screenshot + own notes",
                 "order_seed": ecfg["order_seed"], "baseline_seed": ecfg["baseline_seed"], "max_actions": 35,
                 "wall_clock_cap_s": 3600, "bootstrap_resamples": ecfg["bootstrap_resamples"],
@@ -62,7 +64,8 @@ def main() -> None:
         env = BugScoutEnv(EpisodeRunner(HttpController(server), bx, HttpProbe(server)), ExplicitScenarios(), cfg)
         bx.start_episode()
         manifest["browser_version"] = bx.browser_version
-        mk = {p: (functools.partial(LLMTesterPolicy, bx, run_dir / "llm", model=a.model, seed=ecfg["baseline_seed"])
+        mk = {p: (functools.partial(LLMTesterPolicy, bx, run_dir / "llm", model=a.model, seed=ecfg["baseline_seed"],
+                                    prompt_version=a.prompt_version)
                   if p == "llm" else functools.partial(make_policy, p, seed=ecfg["baseline_seed"]))
               for p in policies}
         evaluate(env, mk, scenarios, w, order_seed=ecfg["order_seed"], trace_dir=run_dir / "traces",

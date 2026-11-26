@@ -67,17 +67,31 @@ on screen contradict what should have happened after your last action? Prefer pr
 effect (e.g. change something, then reload/undo/filter/export to check it) and follow up on anything
 suspicious; don't repeat the same thing without a reason.
 
-Reply with ONLY one JSON object, no prose before or after:
+{caution}Reply with ONLY one JSON object, no prose before or after:
 {{"action": "NAME", "reason": "<one sentence>", "observation": "<what on this screen matters, max 25 words>", "suspected_bug": "<a specific bug you now believe exists, or empty>"}}"""
+
+
+# v2 adds only an explicit abstention instruction (Wang et al., arXiv 2512.08944 sec 5.2: models
+# abstain reliably only when the prompt says so explicitly). Everything else is identical to v1.
+CAUTION = {
+    "v1": "",
+    "v2": """About suspected_bug: report a bug ONLY when what you can see (screenshot, CSV, your log) directly
+contradicts what should have happened. If you are not sure, leave it EMPTY - an empty field is much
+better than a wrong report. Do not repeat a bug you already reported in an earlier step; leave it empty
+instead. Disagreeing with a design choice is not a bug.
+
+""",
+}
 
 
 class LLMTesterPolicy:
     name = "llm"
 
     def __init__(self, executor: Any, work_dir: Path, *, model: str = "sonnet", seed: int = 7,
-                 budget: int = 35, timeout_s: int = 240) -> None:
+                 budget: int = 35, timeout_s: int = 240, prompt_version: str = "v1") -> None:
         self.ex, self.work_dir, self.model, self.seed = executor, Path(work_dir), model, seed
         self.budget, self.timeout_s = budget, timeout_s
+        self.caution = CAUTION[prompt_version]
         self.work_dir.mkdir(parents=True, exist_ok=True)
         self.log_path = self.work_dir / "llm_steps.jsonl"
         self._last: dict[str, Any] | None = None
@@ -130,7 +144,8 @@ class LLMTesterPolicy:
         prompt = PROMPT.format(budget=self.budget, step=self.step, shot=shot.name if shot.parent == self.work_dir
                                else str(shot.relative_to(self.work_dir)), csv=csv,
                                history="\n".join(self.history) or "(nothing yet)",
-                               actions="\n".join(f"- {a.name}: {DESCRIPTIONS[a]}" for a in valid))
+                               actions="\n".join(f"- {a.name}: {DESCRIPTIONS[a]}" for a in valid),
+                               caution=self.caution)
         reply, raw, secs = self._ask(prompt)
         names = {a.name: a for a in valid}
         choice = names.get(str((reply or {}).get("action", "")).strip())

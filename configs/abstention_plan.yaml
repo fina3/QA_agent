@@ -1,0 +1,15 @@
+# Pre-registered before the v2 run. Source: Wang et al., "Enhancing Reliability across Short and
+# Long-Form QA via Reinforcement Learning", arXiv 2512.08944. Training an LLM with GRPO (32 A100s) is
+# out of scope (no GPU, no paid API); two findings are applied at the prompt/eval level:
+#  sec 5.2  refusal/abstention generalises only when explicitly instructed -> prompt v2 adds ONLY an
+#           explicit "leave suspected_bug empty unless the evidence shows it" instruction.
+#  sec 3.3  atomic-claim decomposition + LLM judge; report claim precision AND claim count together
+#           (sec 5.3: accuracy can be gamed by saying less).
+baseline_run: artifacts/runs/llm-pilot-sealed2-8          # prompt v1 (2026-11-24)
+new_run: artifacts/runs/llm-pilot-sealed2-8-v2            # prompt v2, same 8 scenarios, same model (sonnet)
+held_constant: scenarios, model, 18 actions, 35 budget, oracle, hidden bulk ids (known v1 flaw, kept to isolate the change)
+judge: scripts/claim_judge.py, claude sonnet, same prompt for both runs; judge sees ground truth, tester never does
+outcomes:
+  primary: claim_precision (supported distinct claims / distinct claims)
+  guardrails: [oracle verified defects/100 must not drop materially, claim_recall (injected bugs correctly named), distinct claims per episode]
+caveat: n = 8 scenarios, one run each; LLM sampling is not seeded -> exploratory; sealed2 already used
