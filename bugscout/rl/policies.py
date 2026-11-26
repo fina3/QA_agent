@@ -307,10 +307,10 @@ def make_policy(name: str, *, seed: int = 0, model_path: str | None = None) -> P
         return StateGraphExplorer(seed)
     if name == "hybrid":
         return HybridPolicy(seed)
-    if name in ("ppo", "rppo"):
+    if name in ("ppo", "rppo", "ppo_cur", "ppo_cur_nobug"):  # ppo_cur*: MaskablePPO trained with curiosity
         if not model_path:
             raise ValueError(f"a model path is required for the {name} policy")
-        return PPOPolicy(model_path, name)
+        return PPOPolicy(model_path, "rppo" if name == "rppo" else "ppo")
     if name == "dqn":
         if not model_path:
             raise ValueError("--model is required for the dqn policy")

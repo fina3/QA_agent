@@ -118,8 +118,9 @@ def cmd_evaluate(a: argparse.Namespace) -> None:
 
     ecfg = yaml.safe_load((ROOT / "configs" / "eval.yaml").read_text())["evaluation"]
     policies = a.policy or ecfg["policies"]
-    models = {"dqn": a.model, "ppo": getattr(a, "ppo_model", None), "rppo": getattr(a, "rppo_model", None)}
-    for p_ in ("dqn", "ppo", "rppo"):
+    models = {"dqn": a.model, "ppo": getattr(a, "ppo_model", None), "rppo": getattr(a, "rppo_model", None),
+              "ppo_cur": getattr(a, "ppo_cur_model", None), "ppo_cur_nobug": getattr(a, "ppo_cur_nobug_model", None)}
+    for p_ in models:
         if p_ in policies and not models[p_]:
             sys.exit(f"a checkpoint is required when evaluating the {p_} policy (--model / --ppo-model / --rppo-model)")
     if a.provider == "namespace":
@@ -273,10 +274,13 @@ def main(argv: list[str] | None = None) -> None:
     t.set_defaults(fn=cmd_train)
 
     e = sub.add_parser("evaluate")
-    e.add_argument("--policy", action="append", choices=["random", "heuristic", "coverage", "explore", "hybrid", "dqn", "ppo", "rppo"])
+    e.add_argument("--policy", action="append", choices=["random", "heuristic", "coverage", "explore", "hybrid", "dqn", "ppo", "rppo",
+                                                         "ppo_cur", "ppo_cur_nobug"])
     e.add_argument("--model")
     e.add_argument("--ppo-model", help="MaskablePPO checkpoint for --policy ppo")
     e.add_argument("--rppo-model", help="RecurrentPPO checkpoint for --policy rppo")
+    e.add_argument("--ppo-cur-model", help="curiosity-trained MaskablePPO checkpoint for --policy ppo_cur")
+    e.add_argument("--ppo-cur-nobug-model", help="pure-curiosity MaskablePPO checkpoint for --policy ppo_cur_nobug")
     e.add_argument("--split", default="validation", choices=SPLIT_CHOICES)
     e.add_argument("--episodes", type=int, default=None)
     e.add_argument("--executor", default="fast", choices=["fast", "browser"])

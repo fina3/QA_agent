@@ -1,0 +1,22 @@
+# Pre-registered BEFORE any curiosity model finished training (written while runs were in progress).
+# Source idea: Gu et al., "Deep Reinforcement Learning for Automated Web GUI Testing" (WebRLED),
+# arXiv 2504.19237, sec 3.5: reward = episodic novelty x clipped global novelty (NGU style).
+#
+# Question: does training PPO on a curiosity reward (instead of bug reward + hand shaping) make
+# the learned policy transfer to unseen bugs better?
+code_commit: cb5b3c6
+variants:
+  ppo_cur:        configs/train_ppo_curious.yaml        # bug reward 8 + curiosity 0.2, hand shaping off
+  ppo_cur_nobug:  configs/train_ppo_curious_nobug.yaml  # curiosity only (the paper's setting)
+baseline_ppo:     artifacts/models/ppo_s111.zip         # frozen earlier (configs/frozen_ppo_candidates.yaml)
+seeds: [111, 222, 333]
+steps: 150000
+selection_rule: per variant, the seed whose best checkpoint has the highest validation defects/100 (same rule as DQN/PPO)
+evaluation:
+  executor: fast
+  splits: [sealed2, sealed]   # both already used -> results are EXPLORATORY, not confirmatory
+  policies: [random, heuristic, hybrid, ppo, ppo_cur, ppo_cur_nobug]
+  primary_comparison: [ppo_cur, ppo]          # did curiosity help RL at all?
+  secondary: [[ppo_cur_nobug, ppo], [ppo_cur, random], [ppo_cur, heuristic], [ppo_cur, hybrid]]
+  also_report: all three seeds of each variant on sealed2 (check-all-seeds), not just the selected one
+caveat: no fresh held-out split exists; a confirmatory claim needs a new blind split (sealed3).
