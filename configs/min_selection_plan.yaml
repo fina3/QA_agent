@@ -1,0 +1,12 @@
+# Pre-registered before scoring any checkpoint. Source: Fan et al., "Rewarding Reasoning, Not Answers:
+# Fixing and Bounding Test-Time RL on Medical QA" (PROSE), arXiv 2609.16660. Its GRPO/PRM training needs
+# GPUs and an LLM; the transferable finding is that MIN aggregation of a proxy score resists hacking
+# while MEAN aggregation can be saturated by excelling at easy parts.
+# Applied to: model selection. So far checkpoints were chosen by mean validation defects/100.
+pools:
+  dqn: [20261124T035603Z_train-s111_0072db, 20261124T035815Z_train-s222_be9e9b, 20261124T040027Z_train-s333_b3de5f]
+  ppo: [20261124T155249Z_train-ppo-s111_84f524, 20261124T155249Z_train-ppo-s222_066d62, 20261124T155249Z_train-ppo-s333_d96979]
+selection: scripts/min_select.py (min over B11-B13 per-template validation recall; ties -> mean -> earlier)
+held_out: fast adapter, sealed2 and sealed (both already used -> EXPLORATORY)
+primary: [dqn_min, dqn (frozen mean-selected s222)], [ppo_min, ppo (frozen mean-selected s111)]
+secondary: [X_min, random], [X_min, heuristic]

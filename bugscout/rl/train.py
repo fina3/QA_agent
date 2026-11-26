@@ -41,7 +41,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ALGORITHMS = ("dqn", "ppo", "rppo")  # ppo = MaskablePPO (sb3-contrib), rppo = RecurrentPPO (LSTM)
 
 
-def validate(model: Any, env: BugScoutEnv, scenarios: FixedScenarioSource, algo: str = "dqn") -> dict[str, Any]:
+def validate(model: Any, env: BugScoutEnv, scenarios: FixedScenarioSource, algo: str = "dqn",
+             return_episodes: bool = False) -> Any:
     from bugscout.rl.policies import ModelPredictor
 
     pred = ModelPredictor(model, algo)
@@ -61,7 +62,7 @@ def validate(model: Any, env: BugScoutEnv, scenarios: FixedScenarioSource, algo:
                "wall_clock_s": 0.0, "scenario_public_id": sc.public.scenario_public_id}
         rec.update(score_episode("fast", sc.sealed.unseal(), [f.to_json() for f in env.findings], fp2bug, cat))
         eps.append(rec)
-    return policy_metrics(eps)
+    return (policy_metrics(eps), eps) if return_episodes else policy_metrics(eps)
 
 
 class TrainingMonitor(BaseCallback):
