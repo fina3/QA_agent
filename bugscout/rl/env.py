@@ -17,7 +17,7 @@ from bugscout.harness import EpisodeRunner, describe_step, replay_prefix
 from bugscout.oracle.findings import Finding, make_finding
 from bugscout.rl.actions import ACTION_NAMES, CATEGORY, N_ACTIONS, A
 from bugscout.rl.observations import OBS_DIM, PublicHistory, build_observation, state_bucket
-from bugscout.rl.rewards import RewardConfig, compute
+from bugscout.rl.rewards import RewardConfig, compute, novelty
 from bugscout.scenarios import Scenario, ScenarioSource
 
 ENV_SCHEMA_VERSION = 1
@@ -68,6 +68,7 @@ class BugScoutEnv(gym.Env):
         self.hist = PublicHistory(max_steps=self.config.max_steps)
         self.findings, self.step_events, self._steps_text = [], [], []
         self._seen, self._verified = set(), set()
+        self._ep_counts: dict[bytes, int] = {}
         self._t0 = time.monotonic()
         return build_observation(state, self.hist), {"episode_id": self.episode_id,
                                                      "scenario_public_id": self.scenario.public.scenario_public_id}
@@ -139,8 +140,21 @@ class BugScoutEnv(gym.Env):
         h.last_action, h.last_valid, h.last_changed = action, rec.valid, changed
         h.step += 1
 
+        obs = build_observation(after, h)
+        nov = 0.0
+        if self.config.reward.curiosity:
+            from bugscout.rl.policies import public_state_key
+
+            key = public_state_key(obs)
+            self._ep_counts[key] = self._ep_counts.get(key, 0) + 1
+            gc = getattr(self, "_global_counts", None)
+            if gc is None:
+                gc = self._global_counts = {}
+            gc[key] = gc.get(key, 0) + 1
+            nov = novelty(self._ep_counts[key], gc[key], self.config.reward.curiosity_max_scale)
         reward, comp = compute(self.config.reward, valid=rec.valid, new_verified=new_verified,
-                               new_workflow=new_workflow, new_bucket=new_bucket, noop_streak=h.noop_streak)
+                               new_workflow=new_workflow, new_bucket=new_bucket, noop_streak=h.noop_streak,
+                               novelty=nov)
         terminated = harness_error is not None  # infrastructure fault: episode cannot continue
         truncated = (h.step >= self.config.max_steps or
                      (time.monotonic() - self._t0) > self.config.wall_clock_cap_s) and not terminated
@@ -158,7 +172,7 @@ class BugScoutEnv(gym.Env):
         info = {"episode_id": self.episode_id, "valid": rec.valid, "reward_components": comp,
                 "new_verified": new_verified, "verified_total": len(self._verified),
                 "harness_error": harness_error}
-        return build_observation(after, h), reward, terminated, truncated, info
+        return obs, reward, terminated, truncated, info
 
     def finalize_episode(self) -> list[Finding]:
         """Deferred confirmation (browser): reset the app and replay each candidate's action prefix."""

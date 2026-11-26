@@ -73,3 +73,25 @@ def test_ppo_variants_train_and_act(fast_env, tmp_path):
             assert p.pred.state is not None and not p.pred.start
         else:
             assert len(acts) == 35  # _episode asserts every chosen action was valid
+
+
+def test_curiosity_novelty_decays_episodic_and_global():
+    from bugscout.rl.rewards import novelty
+
+    assert novelty(1, 1, 5.0) == 5.0                 # brand-new state: full bonus
+    assert novelty(4, 1, 5.0) == 2.5                 # revisited in-episode: 1/sqrt(n)
+    assert novelty(1, 10_000, 5.0) < 1.05            # globally familiar: factor clipped near 1, not 0
+    assert novelty(1, 10_000, 5.0) >= 1.0
+
+
+def test_curiosity_reward_reaches_env_and_is_off_by_default():
+    from bugscout.rl.env import EnvConfig, make_fast_env
+    from bugscout.rl.rewards import RewardConfig
+    from bugscout.scenarios import FixedScenarioSource
+
+    for cur in (0.0, 0.2):
+        env = make_fast_env(FixedScenarioSource("validation", limit=2), EnvConfig(reward=RewardConfig(curiosity=cur)))
+        env.reset(seed=0)
+        mask = env.action_masks()
+        _, _, _, _, info = env.step(int(np.flatnonzero(mask)[0]))
+        assert (info["reward_components"]["curiosity"] > 0) == (cur > 0)

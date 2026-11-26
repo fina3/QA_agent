@@ -140,6 +140,8 @@ def train(config_path: str, seed: int, steps: int | None, run_root: str = "artif
     if algo not in ALGORITHMS:
         raise ValueError(f"unknown algorithm {algo}")
     total = int(steps or rl["total_timesteps"])
+    if float(qa.get("curiosity_reward", 0.0)):
+        tag += "-curious" + ("-nobug" if float(qa["unique_verified_bug_reward"]) == 0 else "")
     run_id = new_run_id(f"{tag}-s{seed}")
     run_dir = Path(run_root) / run_id
     model_dir = run_dir / "models"
@@ -147,7 +149,8 @@ def train(config_path: str, seed: int, steps: int | None, run_root: str = "artif
     w = RunWriter(run_dir)
     reward = RewardConfig(qa["unique_verified_bug_reward"], qa["new_workflow_reward"],
                           qa["new_state_action_bucket_reward"], qa["action_cost"], qa["invalid_action_cost"],
-                          qa["repeated_noop_cost"], shaping=shaping)
+                          qa["repeated_noop_cost"], shaping=shaping, curiosity=float(qa.get("curiosity_reward", 0.0)),
+                          curiosity_max_scale=float(qa.get("curiosity_max_scale", 5.0)))
     env_cfg = EnvConfig(max_steps=qa["max_actions_per_episode"], reward=reward, run_id=run_id, confirm="immediate")
     env = make_fast_env(TrainScenarioSource(seed), env_cfg)
     check_env(env, warn=True, skip_render_check=True)

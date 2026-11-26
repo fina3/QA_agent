@@ -45,7 +45,8 @@ def test_invalid_action_is_penalised_noop(fast_env):
 
 def test_reward_components_and_ablation():
     r, c = compute(RewardConfig(), valid=True, new_verified=1, new_workflow=True, new_bucket=True, noop_streak=0)
-    assert c == {"new_bug": 8.0, "coverage": 0.05, "state_action": 0.01, "step_cost": -0.02, "invalid": 0.0, "noop": 0.0}
+    assert c == {"new_bug": 8.0, "coverage": 0.05, "state_action": 0.01, "step_cost": -0.02, "invalid": 0.0, "noop": 0.0,
+                 "curiosity": 0.0}
     r2, c2 = compute(RewardConfig(shaping=False), valid=True, new_verified=0, new_workflow=True, new_bucket=True,
                      noop_streak=3)
     assert c2["coverage"] == 0 and c2["state_action"] == 0 and c2["noop"] == -0.1
