@@ -11,6 +11,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import io
+import unicodedata
 from collections.abc import Iterable
 
 from .models import (
@@ -45,6 +46,8 @@ class TaskService:
         self.knobs = frozenset(knobs)
         # read-through row cache (title/status/priority) filled by board queries
         self._row_cache: dict[int, tuple[str, str, str]] = {}
+        # board query cache: (project, q, status) -> (tasks, counts)
+        self._board_cache: dict[tuple[str, str, str], tuple[list[Task], dict[str, int]]] = {}
 
     def _k(self, name: str) -> bool:
         return name in self.knobs
@@ -59,6 +62,8 @@ class TaskService:
         limit = 250 if self._k("create_title_limit_250") else TITLE_MAX
         if len(title) > limit:
             raise ValidationError("title", f"Title must be at most {TITLE_MAX} characters")
+        if self._k("create_rejects_markup_chars") and any(ch in title for ch in '"<>'):
+            raise ValidationError("title", "Title contains unsupported characters")
         return title
 
     def _validate_title_edit(self, raw: object) -> str:
@@ -69,6 +74,8 @@ class TaskService:
             raise ValidationError("title", "Title is required")
         if len(title) > TITLE_MAX:
             raise ValidationError("title", f"Title must be at most {TITLE_MAX} characters")
+        if self._k("edit_title_ascii_fold"):
+            title = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode("ascii").strip()
         return title
 
     @staticmethod
@@ -120,7 +127,25 @@ class TaskService:
             tasks = [t for t in tasks if t.status != "BLOCKED"]
         for t in tasks:
             self._row_cache.setdefault(t.id, (t.title, t.status, t.priority))
+        if status and status != "ALL" and self._k("status_filter_id_order"):
+            return sorted(tasks, key=lambda t: t.id)
         return sorted(tasks, key=self._sort_key)
+
+    def board(self, project_id: str, q: str = "", status: str = "") -> tuple[list[Task], dict[str, int]]:
+        """One board query: the visible tasks plus the column badges."""
+        key = (project_id, q, status)
+        cached = self._k("board_cache_skips_edit") and not q and not status  # the default board view
+        if cached and key in self._board_cache:
+            tasks, counts = self._board_cache[key]
+            return list(tasks), dict(counts)
+        tasks = self.list_tasks(project_id, q=q, status=status)
+        counts = self.column_counts(project_id, q=q)
+        if cached:
+            self._board_cache[key] = (list(tasks), dict(counts))
+        return tasks, counts
+
+    def _invalidate(self) -> None:
+        self._board_cache.clear()
 
     def column_counts(self, project_id: str, q: str = "") -> dict[str, int]:
         if q.strip() and self._k("counts_follow_search"):
@@ -162,6 +187,7 @@ class TaskService:
         )
         self.repo.insert_task(t)
         self.repo.log(t.id, "create", None, t.public(), now)
+        self._invalidate()
         return t
 
     def update(self, task_id: int, payload: dict[str, object]) -> Task:
@@ -217,6 +243,7 @@ class TaskService:
         )
         self.repo.insert_task(t)
         self.repo.log(t.id, "duplicate", {"source": src.id}, t.public(), now)
+        self._invalidate()
         return t
 
     def delete(self, task_id: int) -> list[int]:
@@ -240,12 +267,17 @@ class TaskService:
             self.repo.update_task(v)
             self.repo.log(v.id, "delete", before, None, now)
         self.repo.push_undo([victims[0].id])
+        self._invalidate()
         return [v.id for v in victims]
 
     def undo(self) -> Task:
         ids = self.repo.pop_undo(oldest_first=self._k("undo_pops_oldest"))
         if not ids:
             raise NotFound("undo")
+        if self._k("undo_drains_stack"):
+            while (more := self.repo.pop_undo()) is not None:
+                ids += more
+        self._invalidate()
         restored: Task | None = None
         now = self.clock.now()
         for task_id in ids:
@@ -280,13 +312,20 @@ class TaskService:
             self.repo.update_task(t)
             self.repo.log(t.id, "bulk_status", before, t.public(), now)
             out.append(t)
+        self._invalidate()
         return out
+
+    def _export_title(self, title: str) -> str:
+        if self._k("export_clips_titles") and len(title) > 100:
+            return title[:99] + "\u2026"  # spreadsheet-friendly cell width
+        return title
 
     def export_csv(self, project_id: str) -> str:
         tasks = self.repo.all_tasks(None if self._k("export_ignores_project") else project_id)
         header = ["id", "title", "status", "priority", "assignee", "due_date", "tags"]
         rows = [
-            [str(t.id), t.title, t.status, t.priority, t.assignee, t.due_date or "", ";".join(t.tags)]
+            [str(t.id), self._export_title(t.title), t.status, t.priority, t.assignee, t.due_date or "",
+             ";".join(t.tags)]
             for t in tasks
         ]
         if self._k("csv_unquoted"):

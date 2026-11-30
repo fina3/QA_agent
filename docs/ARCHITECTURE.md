@@ -52,7 +52,7 @@
 3. Reward = 8·new verified unique fingerprints + 0.05·new workflow + 0.01·new (bucket, action)
    − 0.02 − 0.2·invalid − 0.1·(no-op streak ≥ 3). Truncated at 35 actions or 120 s.
 
-## Bug catalog (28 templates; `configs/bug_catalog.yaml`)
+## Bug catalog (36 templates; `configs/bug_catalog.yaml`)
 - Train: B01–B10 (validation, search, filtering, sorting, state-transition, deletion, undo).
 - Validation: B11–B13 (data-fidelity, date, export).
 - Sealed: B14–B16 (UI rendering, notification, keyboard), plus B17–B20 added before final
@@ -61,3 +61,5 @@
 - Browser-only: B14 (DOM geometry), B16 (Escape key).
 - Sealed2: B21–B28, a second held-out set (`configs/splits/sealed_v2.yaml`) authored independently
   of policy design after the first sealed split was used. Its contents are trusted/evaluator-only.
+- Sealed3: B29–B36, a third held-out set (`configs/splits/sealed_v3.yaml`) authored independently
+  of policy design after sealed2 was used. Its contents are trusted/evaluator-only.

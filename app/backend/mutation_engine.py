@@ -15,7 +15,8 @@ import yaml
 
 CATALOG_PATH = Path(__file__).resolve().parents[2] / "configs" / "bug_catalog.yaml"
 FRONTEND_KNOBS = frozenset({"card_title_nowrap", "toast_success_on_reject", "escape_ignored",
-                            "board_keeps_filter", "escape_clears_search"})
+                            "board_keeps_filter", "escape_clears_search",
+                            "edit_form_sticky_priority", "escape_keeps_toast"})
 
 
 class UnknownMutation(Exception):

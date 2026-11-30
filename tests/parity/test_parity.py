@@ -11,7 +11,8 @@ from bugscout.scenarios import InProcessController
 
 pytestmark = pytest.mark.browser
 BUG_SETS = [(), ("B07",), ("B01", "B15"), ("B09",), ("B06", "B03"), ("B14", "B16"), ("B10", "B11", "B12"),
-            ("B13", "B19", "B20"), ("B17", "B18"), ("B04", "B05", "B08"), ("B02",)]
+            ("B13", "B19", "B20"), ("B17", "B18"), ("B04", "B05", "B08"), ("B02",),
+            ("B29", "B31", "B35"), ("B30", "B33"), ("B32", "B34")]
 
 
 def test_parity_within_tolerance():

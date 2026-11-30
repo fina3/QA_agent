@@ -28,7 +28,8 @@ class InProcessApp:
     def __init__(self) -> None:
         self.service: TaskService | None = None
         self.ui_config = {"wrapTitles": True, "toastFromResponse": True, "escCloses": True,
-                          "boardResetsFilter": True, "escKeepsSearch": True}
+                          "boardResetsFilter": True, "escKeepsSearch": True, "freshEditPriority": True,
+                          "escDismissesToast": True}
 
     def reset(self, scenario_id: str, seed: int, backend_knobs: frozenset[str], frontend_knobs: frozenset[str]) -> None:
         if self.service is not None:
@@ -42,6 +43,8 @@ class InProcessApp:
             "escCloses": "escape_ignored" not in frontend_knobs,
             "boardResetsFilter": "board_keeps_filter" not in frontend_knobs,
             "escKeepsSearch": "escape_clears_search" not in frontend_knobs,  # keyboard: not modelled
+            "freshEditPriority": "edit_form_sticky_priority" not in frontend_knobs,
+            "escDismissesToast": "escape_keeps_toast" not in frontend_knobs,  # keyboard: not modelled
         }
 
     # ---- HTTP-shaped API used by the client model (mirrors app/backend/routes.py) ----
@@ -58,9 +61,8 @@ class InProcessApp:
             return 404, {"field": "id", "message": "Not found"}
 
     def query(self, q: str, status: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
-        s = self.svc()
-        return ([t.public() for t in s.list_tasks(DEFAULT_PROJECT, q=q, status=status)],
-                s.column_counts(DEFAULT_PROJECT, q=q))
+        tasks, counts = self.svc().board(DEFAULT_PROJECT, q=q, status=status)
+        return [t.public() for t in tasks], counts
 
     # ---- trusted probe interface (oracle only) ----
     def list_tasks(self, q: str, status: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
@@ -86,6 +88,7 @@ class ClientState:
     can_undo: bool = False
     original: dict[str, Any] = field(default_factory=dict)   # edit dialog: values at open time
     draft: dict[str, Any] = field(default_factory=dict)      # edit dialog: fields the user changed
+    last_priority: str | None = None                         # last priority saved from the edit dialog
 
 
 def _parse_tags(tags: list[str]) -> list[str]:
@@ -157,6 +160,8 @@ class FastActionExecutor:
         assert cur is not None
         self.c.modal, self.c.modal_task_id, self.c.modal_error = "edit", task_id, False
         self.c.original, self.c.draft = dict(cur), {}
+        if not self.app.ui_config["freshEditPriority"] and self.c.last_priority is not None:
+            self.c.draft["priority"] = self.c.last_priority
 
     def _submit_edit(self, task_id: int, change: dict[str, Any]) -> None:
         cur = self._task(task_id)
@@ -166,6 +171,8 @@ class FastActionExecutor:
         changed = {k: v for k, v in self.c.draft.items() if self.c.original.get(k) != v}
         code, body = self.app.call(self.app.svc().update, task_id, changed)
         if code == 200:
+            if "priority" in changed:
+                self.c.last_priority = changed["priority"]
             updated = body.public()
             if cur["status"] == updated["status"]:
                 self.c.tasks = [updated if t["id"] == task_id else t for t in self.c.tasks]

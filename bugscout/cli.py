@@ -17,9 +17,12 @@ STRATA = {"shared_family_unseen_template": ["B17", "B18", "B20"],
 # sealed2: by interaction depth of the documented witness (single action vs 2+ actions in combination)
 STRATA_SEALED2 = {"single_step": ["B23", "B26"],
                   "multi_step": ["B21", "B22", "B24", "B25", "B27", "B28"]}
-STRATA_BY_SPLIT = {"sealed": STRATA, "sealed2": STRATA_SEALED2}
-BROWSER_ONLY_BY_SPLIT = {"sealed": ["B14", "B16"], "sealed2": ["B28"]}
-SPLIT_CHOICES = ["train", "validation", "sealed", "sealed2"]
+# sealed3: same stratification rule as sealed2 (interaction depth of the documented witness)
+STRATA_SEALED3 = {"single_step": ["B32", "B34"],
+                  "multi_step": ["B29", "B30", "B31", "B33", "B35", "B36"]}
+STRATA_BY_SPLIT = {"sealed": STRATA, "sealed2": STRATA_SEALED2, "sealed3": STRATA_SEALED3}
+BROWSER_ONLY_BY_SPLIT = {"sealed": ["B14", "B16"], "sealed2": ["B28"], "sealed3": ["B36"]}
+SPLIT_CHOICES = ["train", "validation", "sealed", "sealed2", "sealed3"]
 
 
 def strata_for(split: str) -> dict[str, list[str]] | None:
@@ -52,6 +55,10 @@ SUITES: dict[str, dict[str, Any]] = {
                 "file": "sealed_v2.yaml",
                 "note": "SEALED v2 final evaluation (B21-B28), authored independently of policy design after the "
                         "first sealed split was used. Never used for training or model selection."},
+    "sealed3": {"pool": ["B29", "B30", "B31", "B32", "B33", "B34", "B35", "B36"], "k": (2, 4), "clean": 4,
+                "file": "sealed_v3.yaml",
+                "note": "SEALED v3 final evaluation (B29-B36), authored independently of policy design after "
+                        "sealed2 was used. Never used for training or model selection."},
 }
 
 
@@ -307,7 +314,7 @@ def main(argv: list[str] | None = None) -> None:
     dm = sub.add_parser("demo", help="one live real-browser episode streamed to the dashboard")
     dm.add_argument("--policy", default="dqn", choices=["random", "heuristic", "coverage", "explore", "hybrid", "dqn"])
     dm.add_argument("--model", default="artifacts/models/best.zip")
-    dm.add_argument("--split", default="validation", choices=["validation", "sealed", "sealed2"])
+    dm.add_argument("--split", default="validation", choices=["validation", "sealed", "sealed2", "sealed3"])
     dm.add_argument("--scenario-index", type=int, default=0)
     dm.add_argument("--step-delay", type=float, default=0.6)
     dm.add_argument("--live-dir", default="artifacts/live")

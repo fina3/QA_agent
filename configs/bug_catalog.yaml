@@ -1,7 +1,7 @@
 # INTERNAL — trusted controller / evaluator only. Never loaded by bugscout.rl or policies.
 # Each template maps to one behaviour knob in the app and to the oracle contract
 # fingerprint(s) it is expected to violate (used only for post-hoc root-cause mapping).
-version: bugcatalog-v2
+version: bugcatalog-v3
 bugs:
   B01: {family: validation, severity: medium, layer: backend, knob: create_title_untrimmed_check,
         fingerprints: [validation.title-blank.create], detectable_in: [fast, browser],
@@ -100,3 +100,36 @@ bugs:
         fingerprints: [keyboard.escape-preserves-view.search], detectable_in: [browser],
         summary: "Closing a dialog with Escape also clears the active search",
         remediation: "Escape handler must only close the dialog"}
+  # --- third held-out set (sealed3), authored independently of policy design ---
+  B29: {family: data-corruption, severity: high, layer: backend, knob: edit_title_ascii_fold,
+        fingerprints: [edit.persistence.title], detectable_in: [fast, browser],
+        summary: "Saving an edited title strips accents and drops non-ASCII characters (create is unaffected)",
+        remediation: "Remove the ASCII normalisation from the edit validator; store the trimmed input as-is"}
+  B30: {family: undo, severity: high, layer: backend, knob: undo_drains_stack,
+        fingerprints: [undo.over-restore.exists], detectable_in: [fast, browser],
+        summary: "After several deletes, one undo restores every task still on the undo stack",
+        remediation: "Pop exactly one undo entry per request"}
+  B31: {family: stale-view, severity: high, layer: backend, knob: board_cache_skips_edit,
+        fingerprints: [query.stale-read], detectable_in: [fast, browser],
+        summary: "The default board query is cached and single-task edits do not invalidate it, so an edit seems to revert after Board or reload",
+        remediation: "Invalidate the board cache on every write (or drop the cache)"}
+  B32: {family: validation, severity: medium, layer: backend, knob: create_rejects_markup_chars,
+        fingerprints: [validation.title-ok.create], detectable_in: [fast, browser],
+        summary: "Creating a task whose title contains a double quote is rejected as unsupported characters",
+        remediation: "Escape on output instead of rejecting valid input"}
+  B33: {family: export, severity: medium, layer: backend, knob: export_clips_titles,
+        fingerprints: [export.field-fidelity.title], detectable_in: [fast, browser],
+        summary: "CSV export clips titles longer than 100 characters to 99 characters plus an ellipsis",
+        remediation: "Export the stored title verbatim"}
+  B34: {family: ordering, severity: medium, layer: backend, knob: status_filter_id_order,
+        fingerprints: [sort.filtered-order], detectable_in: [fast, browser],
+        summary: "With a single-status filter active the column is ordered by id, ignoring priority",
+        remediation: "Apply the shared priority sort key on the filtered query path too"}
+  B35: {family: form-state, severity: high, layer: frontend, knob: edit_form_sticky_priority,
+        fingerprints: [edit.side-effect.priority], detectable_in: [fast, browser],
+        summary: "The edit dialog pre-selects the last priority saved from the dialog, so saving another change on a different task also overwrites its priority",
+        remediation: "Initialise the edit form from the opened task only (sticky defaults belong to the create form)"}
+  B36: {family: keyboard, severity: low, layer: frontend, knob: escape_keeps_toast,
+        fingerprints: [keyboard.escape-dismisses-toast], detectable_in: [browser],
+        summary: "Closing a dialog with Escape leaves the current toast on screen",
+        remediation: "Escape handler must dismiss the toast like every other action"}

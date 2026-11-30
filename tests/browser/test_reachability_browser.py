@@ -1,4 +1,5 @@
-"""Browser-only templates (B14 layout, B16 and B28 keyboard) plus backend/frontend templates, red/green in Chromium."""
+"""Browser-only templates (B14 layout, B16, B28 and B36 keyboard) plus backend/frontend templates, red/green in
+Chromium."""
 import pytest
 import yaml
 
@@ -10,7 +11,8 @@ pytestmark = pytest.mark.browser
 CAT = yaml.safe_load(open("configs/bug_catalog.yaml"))["bugs"]
 
 
-@pytest.mark.parametrize("bug", ["B14", "B16", "B07", "B15", "B28", "B25", "B21"])
+@pytest.mark.parametrize("bug", ["B14", "B16", "B07", "B15", "B28", "B25", "B21", "B36", "B35", "B31", "B30",
+                                 "B33"])
 def test_browser_red_green(server, bug):
     bx = BrowserActionExecutor(server)
     runner = EpisodeRunner(HttpController(server), bx, HttpProbe(server))
