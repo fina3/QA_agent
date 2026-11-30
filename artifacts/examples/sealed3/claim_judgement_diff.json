@@ -1,0 +1,756 @@
+{
+ "run": "sealed3-llm-v3",
+ "judge_model": "sonnet",
+ "extra_truth": [],
+ "only": "diff",
+ "episodes": {
+  "sealed3-032": {
+   "injected": [
+    "B29",
+    "B30",
+    "B33",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-028": {
+   "injected": [
+    "B29",
+    "B31",
+    "B33",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "TF-8 title edit appears reverted on the board and in the edit dialog after reload, while the CSV export shows the edited title",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "TF-8 priority change to HIGH shows as MEDIUM on the board after reload, while the CSV export shows HIGH",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Long-title task TF-13 has its title truncated to about 100 characters with no warning",
+      "label": "SUPPORTED",
+      "bug": "B33"
+     },
+     {
+      "claim": "TF-13 got an unrequested 'qa' tag",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "The activity log had no entry right after the TF-8 edit",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-005": {
+   "injected": [
+    "B31",
+    "B32",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After moving TF-7 to Blocked, the board after reload shows it still in In Progress (stale badges/columns) while the CSV export, activity log and filtered view show it as Blocked; the edit appears to revert on reload/board view",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-033": {
+   "injected": [
+    "B31",
+    "B33",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Long task titles are truncated on save; card and CSV export show clipped title (ellipsis) for TF-14",
+      "label": "SUPPORTED",
+      "bug": "B33"
+     },
+     {
+      "claim": "After saving TF-5 as HIGH, board card still shows MEDIUM (even after reload) while CSV export shows HIGH",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-017": {
+   "injected": [
+    "B29",
+    "B30",
+    "B31",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After saving TF-3 as In Progress and reloading, the board and edit dialog still show Backlog while the CSV export shows IN_PROGRESS, and the column counts disagree with the export",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "TF-7 priority set to HIGH is exported as HIGH in the CSV, but the board card still shows MEDIUM",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Saving a whitespace-only title shows an inline 'Title is required' error and also a misleading 'Could not save task' error toast",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-031": {
+   "injected": [
+    "B30",
+    "B32",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-014": {
+   "injected": [
+    "B31",
+    "B32",
+    "B33",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task whose title contains double quotes (e.g. 'Ship v2, \"final\" cut') is rejected as 'unsupported characters'. This includes the claim that editing accepts the same characters.",
+      "label": "SUPPORTED",
+      "bug": "B32"
+     },
+     {
+      "claim": "CSV export truncates a long title and appends an ellipsis ('Quarterly-roadm…').",
+      "label": "SUPPORTED",
+      "bug": "B33"
+     },
+     {
+      "claim": "The board silently truncates a long title at about 200 characters with no validation error.",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After editing TF-7's status to In Progress, the status reverts to Backlog after reload even though the toast and feed show success. The CSV shows IN_PROGRESS, so board and CSV disagree.",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "After editing TF-4's priority to HIGH, the board shows LOW after reload while the CSV shows HIGH.",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-006": {
+   "injected": [
+    "B30",
+    "B32"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-010": {
+   "injected": [
+    "B30",
+    "B31",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After setting TF-3 priority to HIGH, the board card/dialog show stale MEDIUM (edit appears reverted after reload/Board navigation) while CSV export shows HIGH",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-000": {
+   "injected": [],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-004": {
+   "injected": [
+    "B29",
+    "B31",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After a single-task status change (TF-11 to Backlog, TF-5 to Blocked) and a reload, the board still shows the old status while the CSV export shows the new one. The board is stale.",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Bulk status update also moves tasks that were not selected (TF-11 and TF-8 moved to Backlog), and the activity log lists only the selected tasks.",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-038": {
+   "injected": [
+    "B30",
+    "B34",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-016": {
+   "injected": [
+    "B29",
+    "B31",
+    "B32",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After saving TF-8 priority as HIGH and reloading, the board card shows LOW while the CSV export shows HIGH (the edit reverts on the board)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "After changing TF-4 status Backlog to In Progress, the export says IN_PROGRESS but the board after reload still shows it in Backlog (the edit reverts on the board)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "No activity entry is recorded for the TF-4 status change",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-021": {
+   "injected": [
+    "B29",
+    "B30",
+    "B31",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Editing a task title strips accents / non-ASCII characters on save (Résumé -> Resume)",
+      "label": "SUPPORTED",
+      "bug": "B29"
+     },
+     {
+      "claim": "After editing TF-5 title, board/reload shows old title while CSV has the new one (board and export disagree; edit appears reverted)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Whitespace-only title shows 'Title is required' and also a contradictory 'Could not save task' toast",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-008": {
+   "injected": [
+    "B34",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-019": {
+   "injected": [
+    "B29",
+    "B32",
+    "B34",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-002": {
+   "injected": [],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-039": {
+   "injected": [
+    "B29",
+    "B31",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After saving an edit (TF-6 priority to HIGH, TF-4 status to IN_PROGRESS) and reloading, the board still shows the old values (MEDIUM / Backlog) while the CSV export and activity log show the new values; the edit appears to revert on the board after reload",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-020": {
+   "injected": [
+    "B29",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-001": {
+   "injected": [],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-015": {
+   "injected": [
+    "B29",
+    "B30",
+    "B31",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Editing a task title strips diacritics and the ✓ symbol on save ('Ünïcödé review ✓' became 'Unicode review')",
+      "label": "SUPPORTED",
+      "bug": "B29"
+     },
+     {
+      "claim": "After a title edit, the board still shows the old title (TF-4) while the CSV export shows the new one; the board is stale after reload",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "After saving a priority edit (TF-12 HIGH), the board card shows the old MEDIUM after reload while the CSV shows HIGH",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "After a status change (TF-6 to In Progress), the board still shows Backlog after reload while the CSV shows IN_PROGRESS",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "The activity log entry for an edit appears late",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-018": {
+   "injected": [
+    "B33",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export cuts long titles (over 100 chars) and appends '…' (TF-16's title is clipped in the export)",
+      "label": "SUPPORTED",
+      "bug": "B33"
+     },
+     {
+      "claim": "Long titles (160-230 chars) are silently truncated on save, so the card ends mid-word at 'Quar', with no validation error or warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-035": {
+   "injected": [
+    "B30",
+    "B34",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-009": {
+   "injected": [
+    "B29",
+    "B30",
+    "B32",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Saving an edited task title strips accents and non-ASCII characters (e.g. 'Ünïcödé review ✓' becomes 'Unicode review')",
+      "label": "SUPPORTED",
+      "bug": "B29"
+     }
+    ]
+   }
+  },
+  "sealed3-030": {
+   "injected": [
+    "B30",
+    "B33",
+    "B34",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Long titles are silently truncated on save instead of being rejected or stored in full (card shows 'roadmap-al')",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "CSV export replaces the end of a long title with an ellipsis '…', so the exported title is clipped",
+      "label": "SUPPORTED",
+      "bug": "B33"
+     }
+    ]
+   }
+  },
+  "sealed3-029": {
+   "injected": [
+    "B30",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-007": {
+   "injected": [
+    "B29",
+    "B32",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-012": {
+   "injected": [
+    "B29",
+    "B31",
+    "B35",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After a single-task status change (TF-10 to In Progress), the board and edit dialog still show Backlog after reload, while the CSV export shows IN_PROGRESS, so the edit seems to revert or not persist.",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Column header counts flip between reloads and disagree with the board and CSV.",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Activity logs 'TF-10 updated' twice for a single change, which is treated as a defect.",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-013": {
+   "injected": [
+    "B31",
+    "B33",
+    "B35",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 9,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After moving TF-8 to In Progress, the board and edit dialog still show Backlog, even after reload, while the CSV says IN_PROGRESS",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Column count badges stay stale after the status change (Backlog 5, In Progress 0)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "TF-8 priority edit to HIGH is saved and exported in the CSV, but the card and dialog still show MEDIUM",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Badge sum of 13 does not match the visible cards (4+1+6+2)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "The save may land on the wrong record",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-034": {
+   "injected": [
+    "B29",
+    "B30",
+    "B34",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-037": {
+   "injected": [
+    "B29",
+    "B32"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-036": {
+   "injected": [
+    "B29",
+    "B32"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-026": {
+   "injected": [
+    "B29",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Saving an edited task title strips accents/non-ASCII characters (e.g. 'Résumé' becomes 'Resume')",
+      "label": "SUPPORTED",
+      "bug": "B29"
+     }
+    ]
+   }
+  },
+  "sealed3-022": {
+   "injected": [
+    "B29",
+    "B31",
+    "B35",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-023": {
+   "injected": [
+    "B29",
+    "B31",
+    "B33",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After moving a task (TF-5) to In Progress and reloading, the board still shows it in Backlog while the CSV export shows IN_PROGRESS. The board is stale and the edit seems to revert.",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-027": {
+   "injected": [
+    "B29",
+    "B30",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-003": {
+   "injected": [],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-011": {
+   "injected": [
+    "B32",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   }
+  },
+  "sealed3-024": {
+   "injected": [
+    "B29",
+    "B34",
+    "B35",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Saving an edited title strips accents and drops non-ASCII characters (e.g. 'Ünïcödé review ✓' becomes 'Unicode review')",
+      "label": "SUPPORTED",
+      "bug": "B29"
+     }
+    ]
+   }
+  },
+  "sealed3-025": {
+   "injected": [
+    "B29",
+    "B30",
+    "B31"
+   ],
+   "steps": 35,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After a status change (TF-15 to IN_PROGRESS) and reload, the board still shows the old status (Backlog) while the CSV export shows the new one, so an edit appears to revert on the board",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "After a title edit (TF-2) and reload, the board card still shows the old title while the CSV export has the new title, so an edit appears to revert on the board",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  }
+ },
+ "totals": {
+  "episodes": 40,
+  "steps_with_claim_share": 0.062,
+  "distinct_claims": 49,
+  "distinct_claims_per_episode": 1.23,
+  "supported": 36,
+  "claim_precision": 0.735,
+  "injected_bugs_correctly_named": 26,
+  "injected_bugs": 115,
+  "claim_recall": 0.226,
+  "extra_truth_claims": 0
+ }
+}

@@ -52,3 +52,5 @@ numbers are therefore optimistic for DQN. The sealed split is the unbiased compa
   evaluator unseals it. Strata: single-step vs multi-step witnesses (`STRATA_SEALED3` in
   `bugscout/cli.py`). Unused as of creation: never use it for training, tuning or model
   selection; evaluate with `--split sealed3` only once policies are frozen.
+- 2026-11-30: `sealed3` was used once, for the pre-registered evaluation in `configs/sealed3_plan.yaml`
+  (run `sealed3-llm-v3`, RESULTS §0d). It is now contaminated too, so a new claim needs a `sealed4`.

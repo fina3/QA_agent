@@ -1,0 +1,107 @@
+{
+  "run_id": "sealed3-llm-v3",
+  "kind": "llm-pilot",
+  "started_at": "2026-11-30T08:24:29.597822+00:00",
+  "split": "sealed3",
+  "split_manifest_sha256": "663cfcbe5a519dab3a436b97be896150007946f0497480065e239b9e30a0076e",
+  "executor": "browser",
+  "provider": "local",
+  "policies": [
+    "llm",
+    "hybrid",
+    "heuristic",
+    "random"
+  ],
+  "episodes_per_policy": 40,
+  "scenario_ids": [
+    "sealed3-028",
+    "sealed3-029",
+    "sealed3-021",
+    "sealed3-039",
+    "sealed3-005",
+    "sealed3-002",
+    "sealed3-022",
+    "sealed3-030",
+    "sealed3-003",
+    "sealed3-024",
+    "sealed3-013",
+    "sealed3-037",
+    "sealed3-033",
+    "sealed3-027",
+    "sealed3-004",
+    "sealed3-031",
+    "sealed3-000",
+    "sealed3-036",
+    "sealed3-006",
+    "sealed3-016",
+    "sealed3-015",
+    "sealed3-011",
+    "sealed3-014",
+    "sealed3-034",
+    "sealed3-010",
+    "sealed3-017",
+    "sealed3-035",
+    "sealed3-018",
+    "sealed3-026",
+    "sealed3-020",
+    "sealed3-001",
+    "sealed3-019",
+    "sealed3-038",
+    "sealed3-012",
+    "sealed3-023",
+    "sealed3-032",
+    "sealed3-007",
+    "sealed3-009",
+    "sealed3-025",
+    "sealed3-008"
+  ],
+  "llm_model": "sonnet",
+  "llm_prompt_version": "v3",
+  "llm_interface": "claude CLI -p (subscription, no API key); input = screenshot + own notes",
+  "order_seed": 2026,
+  "baseline_seed": 7,
+  "max_actions": 35,
+  "wall_clock_cap_s": 3600,
+  "bootstrap_resamples": 2000,
+  "comparison_pairs": [
+    [
+      "llm",
+      "hybrid"
+    ],
+    [
+      "llm",
+      "heuristic"
+    ],
+    [
+      "llm",
+      "random"
+    ],
+    [
+      "hybrid",
+      "heuristic"
+    ],
+    [
+      "hybrid",
+      "random"
+    ],
+    [
+      "heuristic",
+      "random"
+    ]
+  ],
+  "bug_catalog_sha256": "e55de30d187764050fb07f2a9ab2b3ac89cef28e8538eff2c3438b5db03766b7",
+  "python": "3.11.9",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "torch": "2.5.1",
+  "cuda_available": false,
+  "torch_threads": 4,
+  "stable_baselines3": "2.4.0",
+  "gymnasium": "1.0.0",
+  "numpy": "1.26.4",
+  "requirements_lock_sha256": "6bf749bfac215311f3d84a896223f25003d8ef6a6d746a47483ff85bc1ac6082",
+  "npm_lock_sha256": "34ac505932eae6dea48cb946665257dabfe1f57fc00d32409b5684866f8f2319",
+  "git_sha": "365b3c540c393dab19b9077dc024dfbbb2d73417-dirty",
+  "browser_version": "131.0.6778.33",
+  "finished_at": "2026-11-30T10:57:58.225011+00:00"
+}

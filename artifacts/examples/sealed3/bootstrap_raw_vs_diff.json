@@ -1,0 +1,27 @@
+{
+ "A": "artifacts/runs/sealed3-llm-v3/claim_judgement.json",
+ "B": "artifacts/runs/sealed3-llm-v3/claim_judgement_diff.json",
+ "scenarios": 40,
+ "precision": {
+  "A": 0.235,
+  "B": 0.735,
+  "diff_B_minus_A": 0.5,
+  "ci95": [
+   0.408,
+   0.617
+  ]
+ },
+ "claim_recall": {
+  "A": 0.226,
+  "B": 0.226,
+  "diff_B_minus_A": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "distinct_claims": {
+  "A": 179,
+  "B": 49
+ }
+}

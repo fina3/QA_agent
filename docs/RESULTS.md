@@ -1,5 +1,10 @@
 # Results and conclusions (2026-11-24)
 
+> **Update (2026-11-30, section 0d, pre-registered, fresh blind split sealed3):** replay verification
+> against a known-good build raised the LLM tester's claim precision from 23.5% to 73.5% (CI +41 to +62
+> points) without losing any correctly named bug. On defects/100, hybrid still beat the LLM tester
+> (3.86 vs 3.07, CI [-1.50, -0.07]).
+
 > **Update (v2, section 0):** a checklist + state-graph exploration hybrid beat the checklist on a
 > fresh, independently authored held-out set in real Chromium: +0.36 defects/100 actions,
 > 95% CI [+0.07, +0.71]. The DQN finding below still stands.
@@ -12,6 +17,77 @@ This is a measured negative result for the learning component, not for the infra
 All numbers below come from files under `artifacts/runs/` (paths given). Prediction window for
 every episode: *using the public UI state of a freshly seeded TaskFlow at episode start, a policy
 gets 35 actions starting at reset*.
+
+## 0d. Replay-verified LLM tester on a fresh blind split, sealed3 (2026-11-30, PRE-REGISTERED)
+
+**Setup.** The plan is `configs/sealed3_plan.yaml`. It was committed in 1e07796, with the tester and verifier frozen at
+ae9742d, before the new templates entered the repo.
+
+- **New templates:** an independent agent wrote B29–B36 and the `sealed3` split in its own git worktree (b940534):
+  40 scenarios, 4 of them clean, generator seed 7331, sha256 `663cfcbe…076e`. It was merged without its contents being read.
+- **Tester:** the LLM tester v3 (sonnet), with
+  - the v2 abstention prompt;
+  - the full CSV, up to 60 lines;
+  - the tasks each action touched, named by visible title.
+- **Comparators:** hybrid, heuristic and random.
+- **Conditions:** real Chromium, run locally, 35 actions per episode, the same scenarios and the same oracle for
+  every policy.
+- **Verifier:** after the run, `scripts/replay_verify.py` replays the tester's actions on the build under test and on
+  the reference build with no mutations. A fresh model judges each claim against both builds, labelled X/Y in random
+  order. Bug ids, the catalog and the oracle are never used.
+- **Judge:** `scripts/claim_judge.py` scores the raw and verified claim sets against the sealed3 catalog.
+
+Run `sealed3-llm-v3`; evidence is in `artifacts/examples/sealed3/`. The manifest's `-dirty` git sha comes from the
+run script, which was still uncommitted at launch; it was committed unchanged as 13ac9da.
+
+**H1 (primary): replay verification makes the tester's bug reports trustworthy. CONFIRMED.**
+
+| claims | distinct claims | judged precision | injected bugs correctly named |
+|---|---|---|---|
+| raw (all `suspected_bug`) | 179 | 23.5% | 26 / 115 |
+| **diff-verified** (bug shows on the build under test, not on the reference) | **49** | **73.5%** | **26 / 115** |
+| solo-verified (bug shows on the build under test; reference ignored) | 150 | 24.7% | 24 / 115 |
+
+- Precision rose by +50.0 points, 95% CI [+40.8, +61.7] (paired bootstrap over scenarios).
+- Claim recall changed by +0.0, CI [0, 0]: the filter removed no correctly named bug.
+- The 4 clean scenarios had 0 diff-verified claims.
+- Without the reference build, verification does nothing. The verifier confirms almost every claim on the build
+  under test alone (273 of 331).
+- Most of the 13 diff-verified claims the judge marked unsupported are of two kinds:
+  - **verifier mistakes:** title truncation at 200 characters, which both builds do;
+  - **side effects of injected bugs** that the strict judge did not credit: stale activity entries next to the
+    B31 cache bug, and an unrequested tag.
+- Correctly named bugs:
+  - B31 (stale cached board) in 25 claims;
+  - B29 (edits strip non-ASCII) in 5;
+  - B33 (export clips titles) in 5;
+  - B32 (quotes rejected) in 1.
+
+**H2 (primary): the LLM tester vs hybrid on oracle-verified defects/100. HYBRID BETTER.**
+
+| policy | defects / 100 actions | recall |
+|---|---|---|
+| hybrid | 3.86 | 54 / 115 |
+| heuristic | 3.64 | 51 / 115 |
+| random | 3.57 | 50 / 115 |
+| llm (v3) | 3.07 | 43 / 115 |
+
+- llm vs hybrid: −0.79, CI [−1.50, −0.07], so hybrid is better.
+- llm vs heuristic: −0.57, inconclusive.
+- llm vs random: −0.50, inconclusive.
+- hybrid vs heuristic: +0.21, inconclusive.
+
+Where the LLM is weak:
+- B36, toast left after Escape: 10/16 for the LLM, 16/16 for hybrid.
+- B32, quotes rejected: 1/11. It almost never types a quote, and random does best here at 9/11.
+
+B30 (undo-all) and B35 (form-state priority) were found by nobody, apart from random once each.
+
+**Conclusion.** On bugs nobody tuned for, the LLM tester does not trigger more bugs than a checklist. Its
+advantage on the 8-scenario sealed2 pilot (sec 0b/0c) did not hold. What does hold is the pipeline: the LLM
+explores, and differential replay against a known-good build keeps 27% of its claims, about 74% of them correct,
+without losing a single correctly named bug. That turns a noisy tester into a usable bug report. The precision
+numbers rest on an LLM judge, which varies by about one claim between reruns (sec 0c). The oracle numbers do not.
 
 ## 0. Follow-up (v2): search-based policies on a fresh held-out set
 

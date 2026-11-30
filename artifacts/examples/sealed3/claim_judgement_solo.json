@@ -1,0 +1,1281 @@
+{
+ "run": "sealed3-llm-v3",
+ "judge_model": "sonnet",
+ "extra_truth": [],
+ "only": "solo",
+ "episodes": {
+  "sealed3-032": {
+   "injected": [
+    "B29",
+    "B30",
+    "B33",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After moving a task between columns, column count badges are stale/wrong and activity log stays empty",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "New task gets ID TF-16 instead of next sequential TF-13, skipping IDs",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "With a status filter active, other columns show 'No tasks' while badges still show unfiltered counts",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-028": {
+   "injected": [
+    "B29",
+    "B31",
+    "B33",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 11,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Edited title (TF-8) not persisted on board after reload: card shows old title while CSV export shows edited title",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Activity log lacked an entry right after the edit",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column count badges ignore active search/filter and show full-board totals",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Long title TF-13 silently truncated (~100 chars, ends 'alignment-Quar') with no warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "TF-13 received an unrequested 'qa' tag",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "TF-8 priority change to HIGH not persisted on board after reload (card shows MEDIUM) while CSV shows HIGH",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-005": {
+   "injected": [
+    "B31",
+    "B32",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 10,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search filter (columns show 'No tasks' but badges show counts)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Editing a task (TF-15 title, TF-7 move) shows success but the activity log has no entry for the edit",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After moving TF-7 to Blocked and reloading, the default board and its badges still show TF-7 in In Progress (stale), while the CSV export and filtered views show it as Blocked",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-033": {
+   "injected": [
+    "B31",
+    "B33",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts ignore the active search filter (counts shown while columns say 'No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Long task titles are truncated on save / in CSV export with an ellipsis (data lost)",
+      "label": "SUPPORTED",
+      "bug": "B33"
+     },
+     {
+      "claim": "After saving a task edit (TF-5 priority to HIGH), the board card still shows the old value (MEDIUM) after reload while the CSV export shows the new value",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-017": {
+   "injected": [
+    "B29",
+    "B30",
+    "B31",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 10,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After moving TF-3 Backlog to In Progress, column count badges are stale (1/3 vs actual 0/4)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity log records no entry for the TF-3 move",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After saving TF-3 as In Progress and reloading, board and edit dialog show Backlog while CSV export says IN_PROGRESS",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "TF-7 priority set to HIGH, CSV shows HIGH but board card still shows MEDIUM",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "New task got ID TF-13 after TF-9, skipping IDs 10-12",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Whitespace-only title shows inline 'Title is required' plus a misleading 'Could not save task' toast",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Long title silently truncated at 200 characters with no warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Changing TF-7 priority adds no 'TF-7 updated' entry to the Activity log",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-031": {
+   "injected": [
+    "B30",
+    "B32",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Task IDs skip from TF-10 to TF-14 (TF-11 to TF-13 skipped) when a new task is created",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Failed whitespace-title save shows a 'Could not save task' toast alongside the inline error",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-014": {
+   "injected": [
+    "B31",
+    "B32",
+    "B33",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 9,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task whose title contains double quotes (and a comma) is rejected as 'unsupported characters' (the edit path accepts the same characters)",
+      "label": "SUPPORTED",
+      "bug": "B32"
+     },
+     {
+      "claim": "CSV export cuts a long title and appends an ellipsis ('Quarterly-roadm…')",
+      "label": "SUPPORTED",
+      "bug": "B33"
+     },
+     {
+      "claim": "The board silently truncates a long title at about 200 characters, with no validation error",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Editing TF-7's status to In Progress reverts to Backlog after reload, while the CSV shows IN_PROGRESS",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "TF-4's priority edit to HIGH shows as LOW on the board after reload, while the CSV shows HIGH",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "The Backlog header count stays at 3 with only 2 cards shown, and the board shows 12 cards against a badge of 13",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "The activity feed has no TF-7 update entry",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-006": {
+   "injected": [
+    "B30",
+    "B32"
+   ],
+   "steps": 35,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts do not match visible cards while a search filter is active (counts ignore the filter)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column header counts do not update after changing a task's status via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-010": {
+   "injected": [
+    "B30",
+    "B31",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges/headers ignore the active search and show unfiltered totals",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Edited priority (TF-3 to HIGH) is not reflected in the board/dialog and reverts to MEDIUM after reload, although CSV export and activity log show the edit",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-000": {
+   "injected": [],
+   "steps": 35,
+   "steps_with_claim": 9,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts ignore the active search/status filter, contradicting 'No tasks' shown in columns",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity log has no entry for the TF-8 priority edit",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Long task title silently truncated to 200 characters with no validation or warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-004": {
+   "injected": [
+    "B29",
+    "B31",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 15,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts ignore the active search/filter and show unfiltered totals that don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Search chip shows the untrimmed query",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After a status change the column header counts don't update and the Done filter still shows a task moved to Backlog (stale board)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "After a status change and reload, the board still shows the old status while the CSV export shows the new one (board and export disagree)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Bulk status update affects tasks other than the selected ones",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-038": {
+   "injected": [
+    "B30",
+    "B34",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts don't update after moving a task between statuses",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity log has no entry after task update/edit despite 'Task updated' toast",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "With a status filter active, column header counts show unfiltered counts while columns show 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-016": {
+   "injected": [
+    "B29",
+    "B31",
+    "B32",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Activity log does not record task updates (priority or status changes); the panel still says 'No activity yet'",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After saving TF-8 as HIGH and reloading, the card shows LOW while the CSV export shows HIGH",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "After moving TF-4 to In Progress, the board after reload still shows it in Backlog while the CSV export says IN_PROGRESS",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "After the TF-4 status move, the column badge counts are stale (Backlog says 3 but has 2 cards, In Progress says 2 but has 3)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "A title longer than 200 characters is silently truncated on save with no validation message",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-021": {
+   "injected": [
+    "B29",
+    "B30",
+    "B31",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 14,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts don't match visible cards/ignore active search filter",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "New task given ID TF-12 instead of TF-9, skipping IDs",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Editing a task title strips accents (Résumé -> Resume)",
+      "label": "SUPPORTED",
+      "bug": "B29"
+     },
+     {
+      "claim": "After editing title, board still shows old title while CSV export has the new one (edit appears reverted/stale)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Column header counts stale after single-task status change",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Whitespace-only title shows both 'Title is required' and 'Could not save task' toast",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-008": {
+   "injected": [
+    "B34",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Task ID counter skips from TF-10 to TF-14 (IDs 11-13 consumed by rejected/hidden creates)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column header counts stale after a status change from the dialog (e.g. In Progress/Blocked/Backlog counts don't update)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Filtered In Progress view still shows a Blocked card after the status change",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity log has no entry for TF-7's status change",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-019": {
+   "injected": [
+    "B29",
+    "B32",
+    "B34",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges go stale after a status change (e.g., Backlog shows count with no/fewer cards, In Progress count mismatches cards)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity log records no entry for the status change / 'TF-4 updated' after editing from the dialog",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-002": {
+   "injected": [],
+   "steps": 35,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search filter and show unfiltered totals, contradicting the visible cards ('No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After moving a task between columns, column counters are stale (Backlog/In Progress counts don't match the cards)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Moving a task (TF-6) status change produces no entry in the activity feed",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Failed task creations (blank or overlong title) consume task ids, skipping ids (TF-8 to TF-12)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-039": {
+   "injected": [
+    "B29",
+    "B31",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 11,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Create silently truncates titles over 160 characters, although the limit is 200 and edit validates it",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After saving TF-6 priority HIGH and reloading, the board card still shows MEDIUM while the CSV export shows HIGH",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "After moving TF-4 to In Progress, the board still shows TF-4 in Backlog while the CSV and activity log show IN_PROGRESS",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Column count badges do not match the cards shown after the TF-4 move (Backlog 4 with 3 cards, In Progress 2 with 3 cards)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-020": {
+   "injected": [
+    "B29",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Titles longer than 160 characters are silently truncated on create (and edit) with no validation error or warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Create truncates over-length titles while edit accepts a 166-character title (inconsistent length handling)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-001": {
+   "injected": [],
+   "steps": 35,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts ignore the active search filter (In Progress shows 4 with no tasks, Backlog 3 with 1 card)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Blank/whitespace title shows inline 'Title is required' plus contradictory 'Could not save task' error toast",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column header counts stale after changing a task's status via the edit dialog (Backlog 1 with no cards, In Progress 4 with 5 cards)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity log has no entry for a status change made via the edit dialog despite 'Task updated' toast",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-015": {
+   "injected": [
+    "B29",
+    "B30",
+    "B31",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 11,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore active search/status filter and show unfiltered totals",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Editing a task title strips diacritics and the ✓ symbol on save (e.g. 'Ünïcödé review ✓' saved as 'Unicode review')",
+      "label": "SUPPORTED",
+      "bug": "B29"
+     },
+     {
+      "claim": "After editing, the board shows old values (title/priority/status) after reload while the CSV/server has the new values (stale cached board)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Titles longer than 200 characters are silently truncated with no validation message",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column count badges are stale after changing a task's status through the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity log entry for the edit appears late",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-018": {
+   "injected": [
+    "B33",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges don't update after moving a task between columns (Backlog/In Progress)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity log stays empty after status change",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Long titles are truncated with an ellipsis in the CSV export (card ends mid-word), with no warning",
+      "label": "SUPPORTED",
+      "bug": "B33"
+     },
+     {
+      "claim": "Editing a task title via the edit dialog adds no 'updated' entry to the activity log",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-035": {
+   "injected": [
+    "B30",
+    "B34",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts ignore the active search/filter and don't match visible cards",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "New task gets ID TF-15 although highest was TF-11, skipping IDs",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Create accepts over-length title and silently truncates it, inconsistent with edit validation",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column header counts stale after single-task status change (6 cards read 5, 2 cards read 3)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity log has no entry for the TF-15 status change",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-009": {
+   "injected": [
+    "B29",
+    "B30",
+    "B32",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts are stale after a status change (Backlog 3 with 2 cards, In Progress 2 with 3 cards) until reload",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity log stays empty after a task update",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Saving an edited title strips accents and non-ASCII characters (e.g. 'Ünïcödé review ✓' becomes 'Unicode review')",
+      "label": "SUPPORTED",
+      "bug": "B29"
+     },
+     {
+      "claim": "Long task title is silently truncated to 160 characters on create with no validation or warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-030": {
+   "injected": [
+    "B30",
+    "B33",
+    "B34",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Long titles are silently truncated on save; card shows 'roadmap-al' and CSV title ends with an ellipsis, with no validation or warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Moving TF-4 from Blocked to Done leaves column badges stale (4/1/3/3), omits an activity log entry, and the Blocked filter still shows the Done task",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Changing TF-13's priority to HIGH saved but produced no 'TF-13 updated' activity log entry",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-029": {
+   "injected": [
+    "B30",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "New task gets ID TF-12 instead of TF-9, skipping IDs and leaving a gap in the sequence",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column header counts ignore the active search and don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Creating a task with a very long title silently truncates it to about 157 characters, with no validation error, unlike the edit dialog's 200-character limit",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Changing TF-5's status from In Progress to Blocked in the edit dialog doesn't update column counts and adds no Activity log entry",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-007": {
+   "injected": [
+    "B29",
+    "B32",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 12,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts ignore the active search or status filter and show unfiltered totals",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Creating a task with a title over 200 characters silently truncates it and reports success, while edit rejects it",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After TF-4's status changed to In Progress, column header counts did not update",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity feed has no entry for TF-4's status change made through the edit dialog until a reload",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-012": {
+   "injected": [
+    "B29",
+    "B31",
+    "B35",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 11,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Long title (over 160 characters) is silently truncated on save with no warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After a single-task status change (TF-10 to In Progress), the board and edit dialog still show Backlog after reload or Board navigation, while the CSV export shows IN_PROGRESS, so the edit seems to revert (stale cached board)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Column header counts are stale after a single-task status change (Backlog 5 with 4 cards, In Progress 3 with 4 cards) and flip between reloads",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "Activity log has no entry for the TF-10 status change",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-013": {
+   "injected": [
+    "B31",
+    "B33",
+    "B35",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 13,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "New task got id TF-15 although existing ids ran 1-11, so ids 12-14 were skipped",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After a status change the board still shows TF-8 in Backlog (and under the Backlog filter). The CSV and saved data say IN_PROGRESS, even after reload",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "After a status change the column count badges stay stale (Backlog 5, In Progress 0)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "The edit dialog and card show stale values (Backlog/MEDIUM) while the saved data and CSV show IN_PROGRESS/HIGH",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  },
+  "sealed3-034": {
+   "injected": [
+    "B29",
+    "B30",
+    "B34",
+    "B35"
+   ],
+   "steps": 35,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts show unfiltered totals while columns display 'No tasks' when a status filter or search is active",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-037": {
+   "injected": [
+    "B29",
+    "B32"
+   ],
+   "steps": 35,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column counts stay stale after changing a task's status in the edit dialog (Backlog 5/In Progress 6 vs cards 4/7)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Activity log has no new entry for the status change",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-036": {
+   "injected": [
+    "B29",
+    "B32"
+   ],
+   "steps": 35,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts ignore the active search filter (headers show full counts while cards are filtered)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "New task ID skips TF-13 to TF-15 (got TF-16 after TF-12), inconsistent ID assignment",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-026": {
+   "injected": [
+    "B29",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 9,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Saving an edited task title strips accents/non-ASCII characters (Résumé -> Resume)",
+      "label": "SUPPORTED",
+      "bug": "B29"
+     },
+     {
+      "claim": "CSV export also shows the accent loss",
+      "label": "SUPPORTED",
+      "bug": "B29"
+     },
+     {
+      "claim": "Column header counts ignore the active search/filter and contradict visible cards",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "New task id skips numbers (TF-15 when TF-12 expected)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Long title silently truncated to ~160 characters on create with no validation message",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column count badges do not update after moving a task between columns",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-022": {
+   "injected": [
+    "B29",
+    "B31",
+    "B35",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search/filter (badges show counts while columns display 'No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Long title silently truncated to 200 characters (ends 'alignment-Quar') with no warning",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After editing TF-9 status, column badges are stale and activity log has no entry for the change",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-023": {
+   "injected": [
+    "B29",
+    "B31",
+    "B33",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts are stale or mismatched with the cards shown after a status change (Backlog 1 with no cards, In Progress 2 with 3 cards)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "The Activity log stays empty after the 'Task updated' toast",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After moving TF-5 to In Progress and reloading, the board still shows it in Backlog while the CSV export shows IN_PROGRESS, so the edit appears to revert on the board",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "With the search active, column header counts still show unfiltered totals while the columns display 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-027": {
+   "injected": [
+    "B29",
+    "B30",
+    "B34"
+   ],
+   "steps": 35,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Task title longer than 200 characters is silently truncated to 200 characters on create, with no validation error",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-003": {
+   "injected": [],
+   "steps": 35,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore active search/filter and don't match visible cards",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Create silently truncates an over-limit title (~160 chars) while edit rejects the same length with a validation error, so the two paths are inconsistent",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-011": {
+   "injected": [
+    "B32",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts ignore the active search filter and don't match visible cards",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Titles longer than 160 characters are silently truncated mid-word on create with no warning or validation error",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Editing a task title shows a 'Task updated' toast but no 'TF-14 updated' entry appears in the activity log",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-024": {
+   "injected": [
+    "B29",
+    "B34",
+    "B35",
+    "B36"
+   ],
+   "steps": 35,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts ignore the active search/filter and show unfiltered totals while columns show 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Search chip keeps padded spaces instead of trimming",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Saving an edited title strips accents and drops non-ASCII characters (e.g., 'Ünïcödé review ✓' becomes 'Unicode review')",
+      "label": "SUPPORTED",
+      "bug": "B29"
+     },
+     {
+      "claim": "TF-8 'Résumé upload parser' still keeps its accents",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After changing a task's status in the edit dialog, column header counts are stale (Backlog 4 but 3 cards, In Progress 1 but 2 cards)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     }
+    ]
+   }
+  },
+  "sealed3-025": {
+   "injected": [
+    "B29",
+    "B30",
+    "B31"
+   ],
+   "steps": 35,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "New task got ID TF-15 instead of TF-12; ID counter skipped numbers",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Column count badges don't update after a single-task status change (Backlog 3 vs 2 cards, In Progress 4 vs 5)",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "Status change to In Progress logged no status-change entry in the activity log",
+      "label": "UNSUPPORTED",
+      "bug": ""
+     },
+     {
+      "claim": "After moving TF-15 to In Progress and reloading, board still shows it in Backlog while CSV export shows IN_PROGRESS (stale board vs export)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     },
+     {
+      "claim": "After TF-2 title edit and reload, board card shows old title while CSV export has new title (stale board vs export)",
+      "label": "SUPPORTED",
+      "bug": "B31"
+     }
+    ]
+   }
+  }
+ },
+ "totals": {
+  "episodes": 40,
+  "steps_with_claim_share": 0.195,
+  "distinct_claims": 150,
+  "distinct_claims_per_episode": 3.75,
+  "supported": 37,
+  "claim_precision": 0.247,
+  "injected_bugs_correctly_named": 24,
+  "injected_bugs": 115,
+  "claim_recall": 0.209,
+  "extra_truth_claims": 0
+ }
+}

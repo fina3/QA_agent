@@ -1,0 +1,697 @@
+[1/40] heuristic sealed3-028 root_causes=['B31'] unmapped=[]
+[1/40] random    sealed3-028 root_causes=['B29', 'B33', 'B34'] unmapped=[]
+[1/40] hybrid    sealed3-028 root_causes=['B31'] unmapped=[]
+[1/40] llm       sealed3-028 root_causes=['B31', 'B33'] unmapped=[]
+[2/40] llm       sealed3-029 root_causes=[] unmapped=[]
+[2/40] random    sealed3-029 root_causes=[] unmapped=[]
+[2/40] heuristic sealed3-029 root_causes=[] unmapped=[]
+[2/40] hybrid    sealed3-029 root_causes=[] unmapped=[]
+[3/40] llm       sealed3-021 root_causes=['B31', 'B36'] unmapped=[]
+[3/40] hybrid    sealed3-021 root_causes=['B31', 'B36'] unmapped=[]
+[3/40] heuristic sealed3-021 root_causes=['B31', 'B36'] unmapped=[]
+[3/40] random    sealed3-021 root_causes=['B31'] unmapped=[]
+[4/40] random    sealed3-039 root_causes=['B36'] unmapped=[]
+[4/40] heuristic sealed3-039 root_causes=['B31', 'B36'] unmapped=[]
+[4/40] llm       sealed3-039 root_causes=['B31', 'B36'] unmapped=[]
+[4/40] hybrid    sealed3-039 root_causes=['B31', 'B36'] unmapped=[]
+[5/40] heuristic sealed3-005 root_causes=['B31'] unmapped=[]
+[5/40] random    sealed3-005 root_causes=['B31', 'B32', 'B34'] unmapped=[]
+[5/40] hybrid    sealed3-005 root_causes=['B31'] unmapped=[]
+[5/40] llm       sealed3-005 root_causes=['B31', 'B34'] unmapped=[]
+[6/40] heuristic sealed3-002 root_causes=[] unmapped=[]
+[6/40] hybrid    sealed3-002 root_causes=[] unmapped=[]
+[6/40] llm       sealed3-002 root_causes=[] unmapped=[]
+[6/40] random    sealed3-002 root_causes=[] unmapped=[]
+[7/40] random    sealed3-022 root_causes=['B31', 'B36'] unmapped=[]
+[7/40] hybrid    sealed3-022 root_causes=['B31', 'B36'] unmapped=[]
+[7/40] llm       sealed3-022 root_causes=['B31', 'B36'] unmapped=[]
+[7/40] heuristic sealed3-022 root_causes=['B31', 'B36'] unmapped=[]
+[8/40] llm       sealed3-030 root_causes=['B33'] unmapped=[]
+[8/40] random    sealed3-030 root_causes=['B33', 'B34'] unmapped=[]
+[8/40] hybrid    sealed3-030 root_causes=['B33', 'B34', 'B36'] unmapped=[]
+[8/40] heuristic sealed3-030 root_causes=['B33', 'B34', 'B36'] unmapped=[]
+[9/40] hybrid    sealed3-003 root_causes=[] unmapped=[]
+[9/40] llm       sealed3-003 root_causes=[] unmapped=[]
+[9/40] heuristic sealed3-003 root_causes=[] unmapped=[]
+[9/40] random    sealed3-003 root_causes=[] unmapped=[]
+[10/40] random    sealed3-024 root_causes=['B34'] unmapped=[]
+[10/40] hybrid    sealed3-024 root_causes=['B34', 'B36'] unmapped=[]
+[10/40] llm       sealed3-024 root_causes=['B29', 'B36'] unmapped=[]
+[10/40] heuristic sealed3-024 root_causes=['B34', 'B36'] unmapped=[]
+[11/40] random    sealed3-013 root_causes=['B33', 'B36'] unmapped=[]
+[11/40] llm       sealed3-013 root_causes=['B31', 'B36'] unmapped=[]
+[11/40] hybrid    sealed3-013 root_causes=['B31', 'B33', 'B36'] unmapped=[]
+[11/40] heuristic sealed3-013 root_causes=['B31', 'B36'] unmapped=[]
+[12/40] random    sealed3-037 root_causes=['B32'] unmapped=[]
+[12/40] hybrid    sealed3-037 root_causes=['B32'] unmapped=[]
+[12/40] llm       sealed3-037 root_causes=[] unmapped=[]
+[12/40] heuristic sealed3-037 root_causes=['B32'] unmapped=[]
+[13/40] llm       sealed3-033 root_causes=['B31', 'B33', 'B36'] unmapped=[]
+[13/40] random    sealed3-033 root_causes=['B31', 'B33', 'B36'] unmapped=[]
+[13/40] hybrid    sealed3-033 root_causes=['B31', 'B33', 'B36'] unmapped=[]
+[13/40] heuristic sealed3-033 root_causes=['B31', 'B33', 'B36'] unmapped=[]
+[14/40] random    sealed3-027 root_causes=['B34'] unmapped=[]
+[14/40] heuristic sealed3-027 root_causes=['B29', 'B34'] unmapped=[]
+[14/40] hybrid    sealed3-027 root_causes=['B29', 'B34'] unmapped=[]
+[14/40] llm       sealed3-027 root_causes=['B34'] unmapped=[]
+[15/40] random    sealed3-004 root_causes=['B31'] unmapped=[]
+[15/40] heuristic sealed3-004 root_causes=['B31'] unmapped=[]
+[15/40] hybrid    sealed3-004 root_causes=['B31'] unmapped=[]
+[15/40] llm       sealed3-004 root_causes=['B31'] unmapped=[]
+[16/40] llm       sealed3-031 root_causes=[] unmapped=[]
+[16/40] hybrid    sealed3-031 root_causes=['B32', 'B36'] unmapped=[]
+[16/40] heuristic sealed3-031 root_causes=['B32', 'B36'] unmapped=[]
+[16/40] random    sealed3-031 root_causes=['B32'] unmapped=[]
+[17/40] llm       sealed3-000 root_causes=[] unmapped=[]
+[17/40] hybrid    sealed3-000 root_causes=[] unmapped=[]
+[17/40] heuristic sealed3-000 root_causes=[] unmapped=[]
+[17/40] random    sealed3-000 root_causes=[] unmapped=[]
+[18/40] hybrid    sealed3-036 root_causes=['B32'] unmapped=[]
+[18/40] random    sealed3-036 root_causes=['B29', 'B32'] unmapped=[]
+[18/40] heuristic sealed3-036 root_causes=[] unmapped=[]
+[18/40] llm       sealed3-036 root_causes=[] unmapped=[]
+[19/40] random    sealed3-006 root_causes=['B32'] unmapped=[]
+[19/40] heuristic sealed3-006 root_causes=[] unmapped=[]
+[19/40] llm       sealed3-006 root_causes=[] unmapped=[]
+[19/40] hybrid    sealed3-006 root_causes=[] unmapped=[]
+[20/40] heuristic sealed3-016 root_causes=['B31'] unmapped=[]
+[20/40] llm       sealed3-016 root_causes=['B31'] unmapped=[]
+[20/40] hybrid    sealed3-016 root_causes=['B31'] unmapped=[]
+[20/40] random    sealed3-016 root_causes=['B31', 'B34'] unmapped=[]
+[21/40] hybrid    sealed3-015 root_causes=['B31', 'B36'] unmapped=[]
+[21/40] heuristic sealed3-015 root_causes=['B31', 'B36'] unmapped=[]
+[21/40] llm       sealed3-015 root_causes=['B31', 'B36'] unmapped=[]
+[21/40] random    sealed3-015 root_causes=[] unmapped=[]
+[22/40] llm       sealed3-011 root_causes=[] unmapped=[]
+[22/40] hybrid    sealed3-011 root_causes=['B32', 'B36'] unmapped=[]
+[22/40] heuristic sealed3-011 root_causes=['B32', 'B36'] unmapped=[]
+[22/40] random    sealed3-011 root_causes=['B32', 'B36'] unmapped=[]
+[23/40] llm       sealed3-014 root_causes=['B31', 'B32', 'B33', 'B34'] unmapped=[]
+[23/40] hybrid    sealed3-014 root_causes=['B31', 'B33', 'B34'] unmapped=[]
+[23/40] random    sealed3-014 root_causes=['B31', 'B32'] unmapped=[]
+[23/40] heuristic sealed3-014 root_causes=['B31', 'B33'] unmapped=[]
+[24/40] llm       sealed3-034 root_causes=['B34'] unmapped=[]
+[24/40] hybrid    sealed3-034 root_causes=['B34'] unmapped=[]
+[24/40] random    sealed3-034 root_causes=['B34'] unmapped=[]
+[24/40] heuristic sealed3-034 root_causes=['B34'] unmapped=[]
+[25/40] heuristic sealed3-010 root_causes=['B31', 'B36'] unmapped=[]
+[25/40] llm       sealed3-010 root_causes=['B31'] unmapped=[]
+[25/40] hybrid    sealed3-010 root_causes=['B31', 'B36'] unmapped=[]
+[25/40] random    sealed3-010 root_causes=['B31', 'B36'] unmapped=[]
+[26/40] random    sealed3-017 root_causes=['B36'] unmapped=[]
+[26/40] llm       sealed3-017 root_causes=['B31', 'B36'] unmapped=[]
+[26/40] hybrid    sealed3-017 root_causes=['B31', 'B36'] unmapped=[]
+[26/40] heuristic sealed3-017 root_causes=['B31', 'B36'] unmapped=[]
+[27/40] heuristic sealed3-035 root_causes=['B34'] unmapped=[]
+[27/40] hybrid    sealed3-035 root_causes=['B34'] unmapped=[]
+[27/40] random    sealed3-035 root_causes=['B34'] unmapped=[]
+[27/40] llm       sealed3-035 root_causes=[] unmapped=[]
+[28/40] heuristic sealed3-018 root_causes=[] unmapped=[]
+[28/40] llm       sealed3-018 root_causes=['B33'] unmapped=[]
+[28/40] hybrid    sealed3-018 root_causes=['B33'] unmapped=[]
+[28/40] random    sealed3-018 root_causes=[] unmapped=[]
+[29/40] llm       sealed3-026 root_causes=['B29', 'B34'] unmapped=[]
+[29/40] hybrid    sealed3-026 root_causes=['B34'] unmapped=[]
+[29/40] random    sealed3-026 root_causes=['B34'] unmapped=[]
+[29/40] heuristic sealed3-026 root_causes=['B34'] unmapped=[]
+[30/40] llm       sealed3-020 root_causes=[] unmapped=[]
+[30/40] hybrid    sealed3-020 root_causes=['B29'] unmapped=[]
+[30/40] heuristic sealed3-020 root_causes=['B29'] unmapped=[]
+[30/40] random    sealed3-020 root_causes=['B29'] unmapped=[]
+[31/40] hybrid    sealed3-001 root_causes=[] unmapped=[]
+[31/40] llm       sealed3-001 root_causes=[] unmapped=[]
+[31/40] heuristic sealed3-001 root_causes=[] unmapped=[]
+[31/40] random    sealed3-001 root_causes=[] unmapped=[]
+[32/40] llm       sealed3-019 root_causes=['B34'] unmapped=[]
+[32/40] random    sealed3-019 root_causes=['B36'] unmapped=[]
+[32/40] hybrid    sealed3-019 root_causes=['B34', 'B36'] unmapped=[]
+[32/40] heuristic sealed3-019 root_causes=['B32', 'B34', 'B36'] unmapped=[]
+[33/40] random    sealed3-038 root_causes=[] unmapped=[]
+[33/40] heuristic sealed3-038 root_causes=['B34'] unmapped=[]
+[33/40] hybrid    sealed3-038 root_causes=['B34'] unmapped=[]
+[33/40] llm       sealed3-038 root_causes=['B34'] unmapped=[]
+[34/40] heuristic sealed3-012 root_causes=['B31', 'B36'] unmapped=[]
+[34/40] hybrid    sealed3-012 root_causes=['B31', 'B36'] unmapped=[]
+[34/40] llm       sealed3-012 root_causes=['B31'] unmapped=[]
+[34/40] random    sealed3-012 root_causes=['B31', 'B36'] unmapped=[]
+[35/40] heuristic sealed3-023 root_causes=['B31', 'B33', 'B36'] unmapped=[]
+[35/40] hybrid    sealed3-023 root_causes=['B31', 'B33', 'B36'] unmapped=[]
+[35/40] llm       sealed3-023 root_causes=['B31', 'B36'] unmapped=[]
+[35/40] random    sealed3-023 root_causes=['B33', 'B36'] unmapped=[]
+[36/40] heuristic sealed3-032 root_causes=[] unmapped=[]
+[36/40] llm       sealed3-032 root_causes=[] unmapped=[]
+[36/40] hybrid    sealed3-032 root_causes=[] unmapped=[]
+[36/40] random    sealed3-032 root_causes=[] unmapped=[]
+[37/40] llm       sealed3-007 root_causes=['B36'] unmapped=[]
+[37/40] random    sealed3-007 root_causes=['B32', 'B36'] unmapped=[]
+[37/40] heuristic sealed3-007 root_causes=['B36'] unmapped=[]
+[37/40] hybrid    sealed3-007 root_causes=['B36'] unmapped=[]
+[38/40] heuristic sealed3-009 root_causes=[] unmapped=[]
+[38/40] llm       sealed3-009 root_causes=['B29'] unmapped=[]
+[38/40] random    sealed3-009 root_causes=['B30', 'B32'] unmapped=[]
+[38/40] hybrid    sealed3-009 root_causes=[] unmapped=[]
+[39/40] heuristic sealed3-025 root_causes=['B31'] unmapped=[]
+[39/40] hybrid    sealed3-025 root_causes=['B31'] unmapped=[]
+[39/40] random    sealed3-025 root_causes=['B31'] unmapped=[]
+[39/40] llm       sealed3-025 root_causes=['B31'] unmapped=[]
+[40/40] hybrid    sealed3-008 root_causes=['B34'] unmapped=[]
+[40/40] random    sealed3-008 root_causes=['B34', 'B35'] unmapped=[]
+[40/40] heuristic sealed3-008 root_causes=['B34'] unmapped=[]
+[40/40] llm       sealed3-008 root_causes=['B34'] unmapped=[]
+{"heuristic": 3.643, "hybrid": 3.857, "llm": 3.071, "random": 3.571}
+llm_vs_hybrid {'n_pairs': 40, 'diff_defects_per_100': -0.786, 'ci95': [-1.5, -0.071], 'wins': 5, 'losses': 13, 'ties': 22, 'verdict': 'B better', 'label': 'pre-registered'}
+llm_vs_heuristic {'n_pairs': 40, 'diff_defects_per_100': -0.571, 'ci95': [-1.357, 0.214], 'wins': 6, 'losses': 11, 'ties': 23, 'verdict': 'inconclusive', 'label': 'pre-registered'}
+llm_vs_random {'n_pairs': 40, 'diff_defects_per_100': -0.5, 'ci95': [-1.286, 0.286], 'wins': 9, 'losses': 16, 'ties': 15, 'verdict': 'inconclusive', 'label': 'pre-registered'}
+hybrid_vs_heuristic {'n_pairs': 40, 'diff_defects_per_100': 0.214, 'ci95': [-0.071, 0.5], 'wins': 4, 'losses': 1, 'ties': 35, 'verdict': 'inconclusive', 'label': 'pre-registered'}
+hybrid_vs_random {'n_pairs': 40, 'diff_defects_per_100': 0.286, 'ci95': [-0.5, 1.071], 'wins': 14, 'losses': 8, 'ties': 18, 'verdict': 'inconclusive', 'label': 'pre-registered'}
+heuristic_vs_random {'n_pairs': 40, 'diff_defects_per_100': 0.071, 'ci95': [-0.786, 0.929], 'wins': 11, 'losses': 8, 'ties': 21, 'verdict': 'inconclusive', 'label': 'pre-registered'}
+run dir: ~/bugscout/artifacts/runs/sealed3-llm-v3
+sealed3-028 replayed; 15 claims
+sealed3-029 replayed; 8 claims
+sealed3-021 replayed; 14 claims
+sealed3-039 replayed; 12 claims
+sealed3-005 replayed; 13 claims
+sealed3-002 replayed; 10 claims
+sealed3-022 replayed; 8 claims
+sealed3-030 replayed; 5 claims
+sealed3-003 replayed; 6 claims
+sealed3-024 replayed; 10 claims
+sealed3-013 replayed; 14 claims
+sealed3-037 replayed; 3 claims
+sealed3-033 replayed; 8 claims
+sealed3-027 replayed; 2 claims
+sealed3-004 replayed; 16 claims
+sealed3-031 replayed; 6 claims
+sealed3-000 replayed; 9 claims
+sealed3-036 replayed; 5 claims
+sealed3-006 replayed; 5 claims
+sealed3-016 replayed; 8 claims
+sealed3-015 replayed; 12 claims
+sealed3-011 replayed; 5 claims
+sealed3-014 replayed; 13 claims
+sealed3-034 replayed; 7 claims
+sealed3-010 replayed; 7 claims
+sealed3-017 replayed; 13 claims
+sealed3-035 replayed; 9 claims
+sealed3-018 replayed; 5 claims
+sealed3-026 replayed; 10 claims
+sealed3-020 replayed; 5 claims
+sealed3-001 replayed; 4 claims
+sealed3-019 replayed; 4 claims
+sealed3-038 replayed; 3 claims
+sealed3-012 replayed; 12 claims
+sealed3-023 replayed; 4 claims
+sealed3-032 replayed; 6 claims
+sealed3-007 replayed; 14 claims
+sealed3-009 replayed; 6 claims
+sealed3-025 replayed; 9 claims
+sealed3-008 replayed; 6 claims
+sealed3-028 7 YES NO The title edit on TF-8 is not persisted in the board view after reload
+sealed3-028 4 YES NO After reload the TF-8 card shows the old title 'Interview support team
+sealed3-028 5 YES NO The TF-8 title edit does not persist. After reload the card and edit d
+sealed3-028 11 YES YES Column count badges ignore the active search: Backlog/Blocked/Done sho
+sealed3-028 12 YES YES Column count badges ignore the active search/filter and show full-boar
+sealed3-028 13 YES YES Column badge counts ignore the active search. Badges show 1/5/1/1 (tot
+sealed3-028 14 YES YES Column badge counts ignore the active search/status filter: with searc
+sealed3-028 19 NO NO New task got ID TF-12 after a board of 8 tasks. The failed whitespace-
+sealed3-028 23 YES YES Long title task TF-13 is silently truncated (ends 'alignment-Quar') wi
+sealed3-028 28 NO NO TF-8 gained a 'qa' tag that nobody added. It appeared after the bulk s
+sealed3-028 26 YES NO The long-title task TF-13 was saved with its title silently truncated 
+sealed3-028 29 NO NO TF-8 and TF-13 gained a 'qa' tag nobody added; tags appear to be added
+sealed3-028 35 YES NO TF-8's priority edit to HIGH is lost on the board after reload (card s
+sealed3-028 34 YES NO TF-8's priority change to HIGH is not persisted consistently. After re
+sealed3-028 33 NO NO Tasks gain a 'qa' tag that nobody added: TF-8, TF-6 and TF-13 all carr
+sealed3-029 6 YES YES With a search active, column header counts (Backlog 3, In Progress 1, 
+sealed3-029 7 YES YES Column header counts ignore the active search. Backlog says 3 but show
+sealed3-029 2 YES YES The new task was assigned ID TF-12 instead of the next sequential ID T
+sealed3-029 12 YES YES New task got ID TF-12 although only TF-1..TF-8 existed, so IDs TF-9 to
+sealed3-029 14 YES YES Creating a task with a very long title (160-230 chars) silently trunca
+sealed3-029 15 YES YES Creating a task with a very long title silently truncates it to about 
+sealed3-029 20 NO NO Bulk-updating two tasks (TF-6 and TF-7) wrote three Activity entries, 
+sealed3-029 34 YES YES After changing TF-5 from In Progress to Blocked in the edit dialog, th
+sealed3-021 2 YES YES Column header counts don't match the visible cards under an active sea
+sealed3-021 3 YES YES Column header counts and the sidebar badge do not reflect the active s
+sealed3-021 5 YES YES The new task was given ID TF-12 although only 8 tasks existed, so IDs 
+sealed3-021 7 YES YES The new task was assigned ID TF-12 instead of TF-9. IDs 9-11 were skip
+sealed3-021 9 YES NO Editing a task title strips accents. 'Résumé upload parser (rev)' was 
+sealed3-021 10 YES NO Editing TF-5's title saves it with the accents stripped ('Resume uploa
+sealed3-021 12 YES YES Column header counts are stale after a single-task status change. In P
+sealed3-021 11 YES NO Saving the TF-5 title edit leaves the board with the old title 'Résumé
+sealed3-021 16 YES NO Whitespace-only title shows 'Title is required' and also a 'Could not 
+sealed3-021 13 YES NO TF-5 title edit is inconsistent. The board shows 'Résumé upload parser
+sealed3-021 21 YES YES With a search active, column header counts ignore the search filter an
+sealed3-021 22 YES YES With a search active, column header counts show unfiltered totals (1/3
+sealed3-021 23 YES YES Column header counts ignore the active search and status filter. They 
+sealed3-039 17 YES YES Create accepts an over-200-character title (the same title was rejecte
+sealed3-021 35 YES NO Editing TF-5's title to 'Résumé upload parser (rev)' strips the accent
+sealed3-039 16 UNCLEAR UNCLEAR Creating a task with a very long title (about 200 characters or more) 
+sealed3-039 18 YES YES Title length validation is inconsistent. Edit rejects a title over 200
+sealed3-039 20 YES YES Creating a task with a long title (the form allows up to 200 character
+sealed3-039 21 YES YES Creating a task with a title over 160 characters is accepted ('Task cr
+sealed3-039 25 YES YES Creating a task with a title over 160 characters is accepted (the limi
+sealed3-039 30 YES NO After setting TF-6 priority to HIGH and reloading, the board card stil
+sealed3-039 26 YES YES Creating a task with a long title (over 160 characters, within the 200
+sealed3-039 31 YES NO TF-6 priority is inconsistent: the board card shows MEDIUM after the H
+sealed3-039 32 YES YES After moving TF-4 to In Progress, the column count badges did not upda
+sealed3-039 33 YES NO The board contradicts the CSV export and the saved edits. TF-4's statu
+sealed3-039 35 YES NO Saved edits are not applied consistently. After reload, the UI and dia
+sealed3-005 7 YES YES Column count badges ignore the active search filter: In Progress shows
+sealed3-005 10 YES YES Editing TF-15's title showed 'Task updated', but the activity log has 
+sealed3-005 23 YES NO TF-7 was set to Blocked and the last CSV lists it as BLOCKED, but the 
+sealed3-005 24 YES NO After moving TF-7 to Blocked, the board shows it in In Progress while 
+sealed3-005 22 YES YES After moving TF-7 to Blocked, the column badges stay 3/1/2/6 (In Progr
+sealed3-005 25 YES NO TF-7's move to Blocked is not reflected on the board after reload: it 
+sealed3-005 27 NO NO TF-7's status change to Blocked is not applied consistently after relo
+sealed3-005 28 NO NO After reloading, the board showed TF-7 in In Progress with badges 3/1/
+sealed3-005 26 YES NO After a reload, the board showed TF-7 in In Progress with badges 3/1/2
+sealed3-005 31 NO NO TF-7's status is inconsistent. After saving it as Blocked, the CSV and
+sealed3-005 33 YES NO After moving TF-7 to Blocked, the board after reload shows it in In Pr
+sealed3-005 34 YES NO After a reload, the board shows TF-7 (moved to Blocked) back in In Pro
+sealed3-005 35 YES NO After a reload, TF-7 appears in In Progress with badges 3/1/2/6. The C
+sealed3-002 3 YES YES With search 'FEATURE' active, the column count badges still show unfil
+sealed3-002 2 YES YES Column header counts ignore the active search. Backlog shows 2, In Pro
+sealed3-002 4 YES YES Column counters (2/4/1/1) ignore the active search and contradict the 
+sealed3-002 10 YES YES Column counters ignore the active search filter. Backlog shows 1, Bloc
+sealed3-002 12 YES YES While a search filter is active, the column counters still show unfilt
+sealed3-002 19 NO NO A bulk update to In Progress on TF-4 and TF-1, which were already In P
+sealed3-002 20 YES YES After moving TF-6 from Backlog to In Progress, the column counters are
+sealed3-002 21 YES YES Task ids 9-11 were skipped: the new task got TF-12 although only 8 tas
+sealed3-002 23 NO NO After a single-task status change (TF-6 Backlog to In Progress), the c
+sealed3-022 6 YES YES Column count badges ignore the active search. Backlog shows 1, In Prog
+sealed3-002 35 YES YES Failed task creations (blank title, 200+ character title) consume task
+sealed3-022 12 YES YES The long title was silently truncated to 200 characters. TF-14's title
+sealed3-022 13 YES YES Column badge counts ignore the active filter or search. Filtered-out c
+sealed3-022 18 YES YES After editing TF-9's status to In Progress, the column badges are stal
+sealed3-022 30 YES YES A 230-character title is silently truncated to 200 characters ('...ali
+sealed3-022 24 YES YES TF-14's long title is silently truncated to 200 characters, with no wa
+sealed3-022 19 NO NO Column count badges go stale after a single-task status change. TF-9 m
+sealed3-030 9 YES NO A long title is silently truncated on save instead of being rejected o
+sealed3-022 33 UNCLEAR UNCLEAR Bulk update writes a 'bulk-updated' activity entry for TF-13, which wa
+sealed3-030 16 YES YES After moving TF-4 from Blocked to Done, the column badges stay at 4/1/
+sealed3-030 18 YES YES Long task titles are silently truncated. TF-14's title was created at 
+sealed3-030 31 YES YES Changing TF-13's priority to HIGH was saved, but the activity log has 
+sealed3-030 32 UNCLEAR UNCLEAR Changing TF-13's priority to HIGH is not recorded in the activity log.
+sealed3-003 9 YES YES Column count badges ignore the active search and filter. They show 2/2
+sealed3-003 20 YES YES Create accepts an over-limit title and silently truncates it (TF-14 en
+sealed3-003 27 YES YES With the Backlog status filter active, the Blocked and Done column bad
+sealed3-003 29 NO NO With the Backlog filter active, the Blocked and Done column badges sti
+sealed3-024 9 YES YES With a search active, the column count badges show unfiltered totals (
+sealed3-003 21 YES YES Creating a task with a title over the limit silently truncates it to a
+sealed3-003 34 YES YES Creating a task with a title over 160 characters silently truncates it
+sealed3-024 12 YES YES Column header counts ignore the active search/filter: headers show 3/1
+sealed3-024 10 YES YES Column header counts ignore the active search: Backlog 3, Blocked 1 an
+sealed3-024 16 YES NO Saving a task title with non-ASCII characters (Ünïcödé review ✓) chang
+sealed3-024 17 YES NO Saving a title containing non-ASCII characters (accents, ✓) silently s
+sealed3-024 14 NO NO Column counts ignore the active search and filter: with search 'pricin
+sealed3-024 19 YES NO Title 'Ünïcödé review ✓' saved as 'Unicode review': accents and the ✓ 
+sealed3-024 35 YES YES Column header counts ignore the active search. With 'ROADMAP' only 1 c
+sealed3-024 23 UNCLEAR UNCLEAR Bulk-setting status on TF-9, which was already Backlog, still logs a '
+sealed3-024 25 YES YES After changing TF-3's status in the edit dialog, the column header cou
+sealed3-013 3 YES YES The new task was assigned id TF-15 although the existing ids ran 1-11 
+sealed3-013 24 YES YES After changing a task's status, the column count badges are not update
+sealed3-013 16 YES YES New task got ID TF-15 although the highest existing ID was TF-11 (IDs 
+sealed3-013 25 YES NO After moving TF-8 to In Progress, the board still shows it in Backlog 
+sealed3-013 26 YES NO After moving TF-8 to In Progress, the board, column counts and edit di
+sealed3-013 27 YES YES The In Progress column badge shows 0 although it holds TF-8, and the B
+sealed3-013 28 YES NO Status change on TF-8 is not applied consistently. The board still sho
+sealed3-013 30 YES NO Column count badges go stale after a status change. In Progress shows 
+sealed3-013 31 YES NO After a status change, TF-8 shows in Backlog on the board but IN_PROGR
+sealed3-013 29 YES NO Moving TF-8 to In Progress is saved to the server (CSV says IN_PROGRES
+sealed3-013 32 YES NO Status and priority edits on TF-8 are saved but not reflected on the b
+sealed3-013 34 YES NO TF-8 edits (status IN_PROGRESS, priority HIGH) are saved and exported 
+sealed3-013 33 UNCLEAR NO After editing TF-8 (status to In Progress, priority to High), the boar
+sealed3-013 35 YES NO TF-8 edits are saved but not shown on the board. The CSV export lists 
+sealed3-037 12 UNCLEAR UNCLEAR Editing TF-3's title saves with a 'Task updated' toast, but the Activi
+sealed3-037 34 YES YES After changing TF-7's status to In Progress in the edit dialog, the co
+sealed3-037 35 YES YES After a status change made in the edit dialog, the column counts staye
+sealed3-033 17 YES NO Long task titles are silently truncated on save. TF-14's title appears
+sealed3-033 14 YES YES Column header counts ignore the active search filter: Backlog shows 3,
+sealed3-033 23 NO NO Bulk status update applied while the Backlog filter was active changed
+sealed3-033 22 NO NO Bulk update under a status filter changes the wrong task: I selected T
+sealed3-033 21 NO NO Under the Backlog filter, bulk update affected the wrong task. I selec
+sealed3-033 31 UNCLEAR UNCLEAR Editing TF-5's priority shows 'Task updated', but the activity log has
+sealed3-033 32 YES NO After saving TF-5 as HIGH, the board card still shows MEDIUM while the
+sealed3-033 33 YES NO After setting TF-5 to HIGH, the board card still shows MEDIUM after re
+sealed3-004 6 YES YES Column header counts ignore the active search. Backlog shows 4 and Blo
+sealed3-027 35 YES YES Creating a task with a title longer than 200 characters (the long-titl
+sealed3-004 7 YES YES Column header counts ignore the active search filter: they show 4/3/3/
+sealed3-027 24 YES YES TF-13's title was silently truncated to 200 characters. The CSV and th
+sealed3-004 8 YES YES While a search is active, the column header counts (4/3/3/2) stay at t
+sealed3-004 9 YES YES Column header counts ignore the active search and filter. They show 4/
+sealed3-004 10 YES YES Column header counts ignore the active search and filter. They show 4/
+sealed3-004 12 YES YES Column header counts (4/3/3/2) ignore the active search. Done header s
+sealed3-004 13 YES YES Column header counts ignore the active search and filter. With search 
+sealed3-004 15 YES YES Column header counts ignore the active search and status filter. They 
+sealed3-004 16 YES YES Column header counts do not update after a task status change. TF-11 m
+sealed3-004 17 YES NO After moving TF-11 to Backlog and reloading, the board still shows TF-
+sealed3-004 32 YES YES Column header counts ignore the active search filter: with search 'DAS
+sealed3-004 23 YES NO Bulk status update affects tasks other than the selected ones. Selecti
+sealed3-004 33 YES YES Column header counts ignore the active search. They show unfiltered to
+sealed3-004 27 UNCLEAR UNCLEAR Bulk status update affects unselected tasks. Setting TF-1 and TF-7 to 
+sealed3-004 34 YES NO The board and the CSV disagree on TF-5's status. After moving TF-5 to 
+sealed3-031 13 YES YES Task IDs jump from TF-10 to TF-14 when the new task is created, skippi
+sealed3-004 35 YES NO After reload the board shows TF-5 in In Progress, but the CSV exports 
+sealed3-031 16 UNCLEAR UNCLEAR Task IDs are not sequential: after TF-10 the newly created task got TF
+sealed3-031 17 UNCLEAR UNCLEAR Task IDs are not sequential: the new task got TF-14 although the highe
+sealed3-031 15 YES YES New task got ID TF-14 although the highest existing ID was TF-10, so I
+sealed3-031 30 YES YES Task IDs skip from TF-10 to TF-14. IDs 11-13 appear to be consumed by 
+sealed3-000 8 YES YES Column header counts ignore the active search filter: Backlog shows 6 
+sealed3-031 28 UNCLEAR UNCLEAR New task got ID TF-14 although the highest existing ID was TF-10, so I
+sealed3-000 15 YES YES With the Backlog status filter active, the In Progress and Done column
+sealed3-000 9 YES YES Activity log has no entry for the TF-8 priority edit, although other c
+sealed3-000 16 YES YES Column count badges ignore the active status filter or search. Backlog
+sealed3-000 24 YES YES The long title for TF-15 was silently truncated to 200 characters ('..
+sealed3-000 29 YES YES With a status filter active, the hidden columns still show nonzero cou
+sealed3-000 33 YES YES The long title (160-230 chars) was silently truncated to 200 chars, en
+sealed3-000 34 YES YES Column count badges ignore the active search or filter. Backlog shows 
+sealed3-036 7 NO NO Column header counts don't reflect the active search. Backlog shows 3 
+sealed3-000 35 YES YES A long task title is silently truncated to 200 characters, ending mid-
+sealed3-036 8 YES YES Column header counts ignore the active search. With 'Optimize' applied
+sealed3-036 13 YES YES The new task was given ID TF-16 although the highest existing ID was T
+sealed3-036 28 YES YES Task IDs skip TF-13 to TF-15: the new task got TF-16 after TF-12, so I
+sealed3-036 35 UNCLEAR UNCLEAR Bulk update logs 'bulk-updated' activity entries and a '2 tasks update
+sealed3-006 14 YES YES While a search filter is active, the column header counts (Backlog 4, 
+sealed3-006 13 YES YES While a search filter is active, column header counts (Backlog 4, Done
+sealed3-006 23 YES YES After changing TF-7's status to In Progress in the edit dialog, the co
+sealed3-006 25 NO NO After moving TF-7 to In Progress, the column header counts stayed stal
+sealed3-006 35 YES YES While a search is active, the column header counts still show the unfi
+sealed3-016 6 YES NO After reload, TF-8's card shows priority LOW while the CSV export show
+sealed3-016 5 YES YES Activity log does not record the task update. After changing TF-8's pr
+sealed3-016 7 YES NO After saving TF-8 as HIGH and reloading, the card shows LOW while the 
+sealed3-016 10 YES YES After moving TF-4 from Backlog to In Progress, the column badges are s
+sealed3-016 8 YES NO After saving TF-8 as HIGH and reloading, the card still shows LOW whil
+sealed3-016 20 YES YES A long task title is silently truncated to 200 characters at 'alignmen
+sealed3-016 11 YES NO Status change for TF-4 (Backlog to In Progress) is not consistently pe
+sealed3-016 34 YES YES A task title longer than 200 characters is silently truncated on save 
+sealed3-015 7 YES YES With a search or status filter active, column count badges show unfilt
+sealed3-015 6 YES YES Column count badges ignore the active search. Backlog 2, Blocked 4 and
+sealed3-015 9 YES YES Column count badges ignore the active search and status filter. With o
+sealed3-015 11 YES NO Editing a task title strips diacritics and the ✓ symbol: 'Ünïcödé revi
+sealed3-015 12 YES NO The board and the CSV disagree on TF-4's title: the board shows 'Inter
+sealed3-015 13 YES NO Saving the TF-4 title edit 'Ünïcödé review ✓' lost it. The board still
+sealed3-015 23 YES NO After saving TF-12 as HIGH, the board card shows MEDIUM after reload, 
+sealed3-015 17 YES YES A task title longer than 200 characters is silently truncated mid-word
+sealed3-015 26 YES YES After changing TF-6's status through the edit dialog, the column count
+sealed3-015 28 YES NO Edits (title, priority, status) are applied on the server and exported
+sealed3-015 27 YES NO After moving TF-6 to In Progress, the board shows it in Backlog while 
+sealed3-011 11 YES YES Column header counts (In Progress 3, Blocked 2, Done 4) don't match th
+sealed3-015 31 NO NO Edits (TF-4 title, TF-12 priority, TF-6 status) are not applied consis
+sealed3-011 21 YES YES Creating a task with a title longer than 160 characters silently trunc
+sealed3-011 18 YES YES The long title is silently cut to 160 characters, mid-word ending in '
+sealed3-011 23 YES YES Editing TF-14's title shows a 'Task updated' toast, but no 'TF-14 upda
+sealed3-014 4 YES NO Validation wrongly rejects a title with ordinary punctuation (comma an
+sealed3-011 32 YES YES A long title (over 160 chars) is silently truncated mid-word to 160 ch
+sealed3-014 10 NO NO Creating a task with a title containing a comma and double quotes ('Sh
+sealed3-014 5 YES NO Creating a task titled 'Ship v2, "final" cut' is rejected with 'Title 
+sealed3-014 11 NO NO Title validation is inconsistent. Creating a task with a title contain
+sealed3-014 14 YES NO The long title for TF-16 is silently truncated with no validation erro
+sealed3-014 12 YES NO Title validation is inconsistent. Creating a task titled 'Ship v2, "fi
+sealed3-014 15 UNCLEAR UNCLEAR Long title for TF-16 is silently truncated at about 200 characters on 
+sealed3-014 19 YES NO After reload, TF-7 shows in Backlog on the board, but the CSV export s
+sealed3-014 18 YES YES After moving TF-7 to In Progress, the Backlog header count stays at 3 
+sealed3-014 21 YES NO Editing TF-7's status to In Progress shows 'Task updated' and a feed e
+sealed3-014 20 YES NO Moving TF-7 to In Progress is logged as 'TF-7 updated' and the CSV exp
+sealed3-014 24 UNCLEAR UNCLEAR Long titles are silently truncated to about 200 characters on create, 
+sealed3-014 35 YES NO TF-4's priority is inconsistent: after the edit to HIGH and a reload, 
+sealed3-034 14 YES YES Column header counts ignore the active search or status filter. They s
+sealed3-034 6 YES YES With the Backlog filter active, the In Progress (2) and Blocked (1) co
+sealed3-034 32 YES YES With a status filter active, the column header counts still show total
+sealed3-034 21 UNCLEAR UNCLEAR Bulk-setting status to Backlog logged 'TF-13 bulk-updated' for a task 
+sealed3-034 16 NO NO Activity feed has no entry for the TF-1 priority change specifically, 
+sealed3-034 34 YES YES With a status filter active, the column headers still show unfiltered 
+sealed3-034 35 YES YES With a status filter or search active, the column headers keep showing
+sealed3-010 7 YES YES With a search active, the column count badges still show unfiltered to
+sealed3-010 21 YES YES Column header counts ignore the active search. The Backlog header says
+sealed3-010 29 YES NO After setting TF-3 to HIGH, the board card still shows MEDIUM, while t
+sealed3-010 12 UNCLEAR UNCLEAR Bulk status update on TF-2 and TF-11 appears to have wiped TF-11's tag
+sealed3-010 31 YES NO TF-3's priority change to HIGH is not kept. The CSV export showed HIGH
+sealed3-010 30 YES NO Setting TF-3 priority to HIGH is not reflected in the UI. The card and
+sealed3-010 35 NO NO After saving TF-3 as HIGH, the card and dialog kept showing MEDIUM thr
+sealed3-017 3 YES YES After moving TF-3 from Backlog to In Progress, the column count badges
+sealed3-017 4 YES NO After reload, the board shows TF-3 in Backlog, but the CSV export list
+sealed3-017 7 YES NO The status change for TF-3 is stored inconsistently. The CSV export (a
+sealed3-017 5 YES NO After saving TF-3 as In Progress and reloading, the board and edit dia
+sealed3-017 13 YES YES New task got ID TF-13 right after TF-9, so IDs 10-12 were skipped. Tas
+sealed3-017 15 YES NO Whitespace-only title shows 'Title is required' inline and also a misl
+sealed3-017 10 NO NO TF-3 was moved to In Progress and now shows there, yet Activity shows 
+sealed3-017 20 UNCLEAR UNCLEAR Activity log has TF-3 'updated' but the In Progress move was not recor
+sealed3-017 17 YES YES The long title is silently cut off at 200 characters. TF-14 is saved a
+sealed3-017 22 YES NO TF-7 priority was set to HIGH and the CSV exports HIGH, but the board 
+sealed3-017 35 UNCLEAR UNCLEAR Single-task edits (status or priority changes) don't create activity l
+sealed3-017 21 YES YES Changing TF-7's priority to HIGH shows 'Task updated' but adds no 'TF-
+sealed3-017 23 YES NO TF-7 was set to HIGH priority, and the CSV export lists HIGH, but the 
+sealed3-035 7 YES YES Column header counts ignore the active search. In Progress says 5, Blo
+sealed3-035 9 YES YES Column header counts (5/3/2) don't match the visible cards ('No tasks'
+sealed3-035 13 YES YES The new task was assigned ID TF-15 although the highest existing ID wa
+sealed3-035 12 YES YES The new task got ID TF-15 although the highest existing ID was TF-11, 
+sealed3-035 14 NO NO New task got ID TF-15 although the highest existing ID was TF-11; IDs 
+sealed3-035 24 YES YES With a status filter active, the hidden columns show 'No tasks' while 
+sealed3-035 21 YES YES Creating a task accepts a title over 200 characters (TF-16 saved with 
+sealed3-035 20 YES YES Creating a task with an over-length title succeeds, and the card shows
+sealed3-035 35 YES YES After a single-task status change, the column header counts are stale.
+sealed3-018 3 YES YES After moving TF-7 from Backlog to In Progress, the column counts did n
+sealed3-018 20 NO NO New task IDs skip numbers: the first created task got TF-15 right afte
+sealed3-018 14 YES NO A long title (160-230 chars) is silently truncated on save. The CSV ex
+sealed3-018 4 YES YES After moving TF-7 from Backlog to In Progress, the column count badges
+sealed3-026 3 YES NO Saving a task title strips the accents. 'Résumé upload parser (rev)' w
+sealed3-026 4 YES NO Saving a task title strips accents: 'Résumé upload parser (rev)' is st
+sealed3-018 22 YES YES Editing a task's title through the edit dialog shows 'Task updated' bu
+sealed3-026 5 YES YES Column header counts ignore the active search: In Progress shows 3, Bl
+sealed3-026 11 YES NO Saving the title 'Résumé upload parser (rev)' stores 'Resume upload pa
+sealed3-026 9 YES YES The new task got id TF-15 although only 11 tasks existed, so ids 12-14
+sealed3-026 28 YES YES Column count badges ignore the active search and filter. Backlog shows
+sealed3-026 15 YES YES A long title is silently truncated to about 160 characters when the ta
+sealed3-026 31 YES YES After moving TF-15 from Backlog to In Progress, the column count badge
+sealed3-026 35 YES YES Column count badges ignore the active search: they show 4/3/6/1 while 
+sealed3-026 25 UNCLEAR UNCLEAR Bulk update of two tasks hit TF-17, the duplicate, instead of TF-15, t
+sealed3-020 13 YES YES The long title was silently truncated to 160 characters on create (end
+sealed3-020 14 YES YES Long titles are silently truncated to 160 characters on create and edi
+sealed3-020 15 YES YES Creating a task silently truncates a title over 160 characters mid-wor
+sealed3-020 27 UNCLEAR UNCLEAR Bulk status update applied to the wrong task: the selected 'Quarterly-
+sealed3-001 6 YES YES Column header counts ignore the active search. In Progress shows count
+sealed3-020 32 UNCLEAR UNCLEAR Bulk update of the task titled 'Quarterly-roadmap...' moved TF-14 to B
+sealed3-001 20 YES YES After changing TF-12's status to In Progress through the edit dialog, 
+sealed3-001 12 YES YES Blank/whitespace title validation shows an inline 'Title is required' 
+sealed3-019 3 YES YES After moving TF-8 to In Progress, the column count badges are stale. B
+sealed3-001 21 YES YES After the single-task status change from the edit dialog, the board be
+sealed3-019 17 YES YES After a status change from the edit dialog, the column badges go stale
+sealed3-038 3 YES YES After moving TF-5 from Backlog to In Progress, the column header count
+sealed3-019 19 UNCLEAR UNCLEAR After a status change made in the edit dialog (TF-4 to In Progress), t
+sealed3-038 35 YES YES With a status filter active, column headers show unfiltered counts (In
+sealed3-019 18 NO NO After a status change followed by a reload, column badges and the acti
+sealed3-012 16 YES YES The long task title was silently truncated to 160 characters on save. 
+sealed3-038 27 YES YES Editing TF-16's priority to HIGH shows a 'Task updated' toast but adds
+sealed3-012 17 YES YES A title over 160 characters is silently truncated on save. The title i
+sealed3-012 19 UNCLEAR UNCLEAR A title longer than 160 characters is silently truncated, ending at 'r
+sealed3-012 21 YES YES After a single-task status change, column header counts are stale (Bac
+sealed3-012 22 YES NO After the single-task status change to IN_PROGRESS, TF-10 still sits i
+sealed3-012 24 YES YES After a single-task status change, the column header counts are stale 
+sealed3-012 23 YES NO Changing a single task's status via the edit dialog is not applied. TF
+sealed3-012 25 YES NO A single-task status change to In Progress on TF-10 is not reflected c
+sealed3-012 27 YES NO Single-task status change via the dialog does not persist or move the 
+sealed3-012 26 YES NO Single-task status change saves nothing: TF-10 stays in Backlog after 
+sealed3-012 28 YES NO Single-task status change on TF-10 (Backlog to In Progress) is not app
+sealed3-023 3 YES YES Column counts are stale after a status change. Backlog shows 1 with no
+sealed3-012 29 YES NO Setting a single task's status (TF-10 to In Progress) does not apply o
+sealed3-023 4 YES NO After moving TF-5 to In Progress and reloading, the board shows it in 
+sealed3-023 5 YES NO After moving TF-5 to In Progress and reloading, the board and edit dia
+sealed3-032 3 YES YES After moving TF-12 from Backlog to In Progress, the column count badge
+sealed3-023 13 YES YES With the search active, column header counts still show unfiltered tot
+sealed3-032 8 YES YES New task was assigned ID TF-16 instead of the next sequential TF-13, s
+sealed3-032 18 YES YES With the Backlog status filter active, other columns show 'No tasks' w
+sealed3-032 16 YES YES With the Backlog filter active, the other columns show 'No tasks' whil
+sealed3-032 20 YES YES Status filter hides cards in other columns but the column badges still
+sealed3-007 6 YES YES Column count badges ignore the active search. In Progress and Blocked 
+sealed3-032 31 YES YES With a status filter active, the other columns show 'No tasks' while t
+sealed3-007 7 YES YES Column header counts ignore the active search filter. With only 1 task
+sealed3-007 10 YES YES Column header counts ignore the active search/filter: with search 'roa
+sealed3-007 15 YES YES Creating a task with an over-long title silently truncates it and repo
+sealed3-007 11 YES YES Column header counts ignore the active search: Blocked and In Progress
+sealed3-007 16 YES YES Creating a task with a title over 200 characters silently truncates it
+sealed3-007 18 YES YES After TF-4's status changed to In Progress, the column header counts d
+sealed3-007 17 YES YES Creating a task with a title over 200 characters silently truncates it
+sealed3-007 21 NO NO Column header counts do not reflect active search results: with search
+sealed3-007 22 YES YES With a status filter active, the column header counts are not filtered
+sealed3-007 19 YES YES Creating a task with a title over 200 characters silently truncates it
+sealed3-007 24 YES YES With a status filter active, the column header counts for the filtered
+sealed3-009 3 YES YES Column header counts are stale after a status change. Backlog shows 3 
+sealed3-007 25 YES YES Column headers keep the unfiltered counts while a status filter or sea
+sealed3-007 31 UNCLEAR UNCLEAR Creating a task with a 201+ character title silently truncates it to 2
+sealed3-009 19 YES NO Saving a task title with non-ASCII characters ('Ünïcödé review ✓') sil
+sealed3-009 4 YES YES After moving TF-4 to In Progress, the column headers showed stale coun
+sealed3-009 29 NO NO TF-15's long title looks truncated at 'roadmap-al' on the card, so the
+sealed3-009 33 YES NO Unicode characters in titles are silently stripped on save: 'Ünïcödé r
+sealed3-025 5 YES YES The new task got ID TF-15 even though the highest existing ID was TF-1
+sealed3-025 15 YES NO The TF-15 status change to IN_PROGRESS is not shown consistently after
+sealed3-025 14 YES YES After moving TF-15 from Backlog to In Progress, the column badges did 
+sealed3-009 30 YES YES A long task title is silently truncated to 160 characters on create. T
+sealed3-025 17 YES YES Column count badges do not update after a single-task status change. B
+sealed3-025 22 UNCLEAR UNCLEAR A bulk status update on TF-11, which was already In Progress, is still
+sealed3-025 16 UNCLEAR NO After moving TF-15 to In Progress and reloading, the board and edit di
+sealed3-025 26 YES NO After the TF-2 title edit and a reload, the board card still shows the
+sealed3-025 25 UNCLEAR NO Editing a task title shows 'Task updated' but writes no TF-2 entry to 
+sealed3-025 27 UNCLEAR UNCLEAR The TF-2 title edit is inconsistent. The activity log says 'TF-2 updat
+sealed3-008 13 YES YES Task IDs skip from TF-10 to TF-14. The rejected empty-title creates, o
+sealed3-008 12 YES YES The new task was numbered TF-14 although the highest existing ID was T
+sealed3-008 24 YES YES After changing TF-4 to Blocked, the column counts did not update: Bloc
+sealed3-008 14 UNCLEAR UNCLEAR Task IDs skip from TF-10 to TF-14 when a new task is created, and the 
+sealed3-008 31 YES YES After a single-task status change from the dialog, the column header c
+sealed3-008 25 YES YES After moving TF-4 to Blocked, column header counts stayed stale (In Pr
+{"claims": 331, "solo_verified": 273, "diff_verified": 87, "unparsed": 0}
+sealed3-032 ['B29', 'B30', 'B33', 'B35'] 6 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-028 ['B29', 'B31', 'B33', 'B34'] 15 -> [('S', 'B31'), ('S', 'B31'), ('U', ''), ('U', ''), ('S', 'B33'), ('U', ''), ('U', '')]
+sealed3-005 ['B31', 'B32', 'B34'] 13 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B31')]
+sealed3-033 ['B31', 'B33', 'B36'] 8 -> [('U', ''), ('S', 'B33'), ('U', ''), ('U', ''), ('U', ''), ('S', 'B31')]
+sealed3-017 ['B29', 'B30', 'B31', 'B36'] 13 -> [('S', 'B31'), ('S', 'B31'), ('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-031 ['B30', 'B32', 'B36'] 6 -> [('U', ''), ('U', '')]
+sealed3-014 ['B31', 'B32', 'B33', 'B34'] 13 -> [('S', 'B32'), ('S', 'B33'), ('U', ''), ('S', 'B31'), ('S', 'B31'), ('U', '')]
+sealed3-006 ['B30', 'B32'] 5 -> [('U', ''), ('U', '')]
+sealed3-010 ['B30', 'B31', 'B36'] 7 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B31')]
+sealed3-000 [] 9 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-004 ['B29', 'B31', 'B35'] 16 -> [('U', ''), ('U', ''), ('S', 'B31'), ('S', 'B31'), ('U', '')]
+sealed3-038 ['B30', 'B34', 'B35'] 3 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-016 ['B29', 'B31', 'B32', 'B34'] 8 -> [('U', ''), ('S', 'B31'), ('S', 'B31'), ('U', ''), ('U', '')]
+sealed3-021 ['B29', 'B30', 'B31', 'B36'] 14 -> [('U', ''), ('U', ''), ('S', 'B29'), ('S', 'B31'), ('U', ''), ('U', '')]
+sealed3-008 ['B34', 'B35'] 6 -> [('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-019 ['B29', 'B32', 'B34', 'B36'] 4 -> [('U', ''), ('U', '')]
+sealed3-002 [] 10 -> [('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-039 ['B29', 'B31', 'B36'] 12 -> [('U', ''), ('U', ''), ('S', 'B31'), ('S', 'B31'), ('S', 'B31')]
+sealed3-020 ['B29', 'B35'] 5 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-001 [] 4 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-015 ['B29', 'B30', 'B31', 'B36'] 12 -> [('U', ''), ('S', 'B29'), ('S', 'B31'), ('U', ''), ('S', 'B31'), ('S', 'B31'), ('U', ''), ('U', '')]
+sealed3-018 ['B33', 'B35'] 5 -> [('U', ''), ('U', ''), ('S', 'B33'), ('U', ''), ('U', '')]
+sealed3-035 ['B30', 'B34', 'B35'] 9 -> [('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-009 ['B29', 'B30', 'B32', 'B35'] 6 -> [('U', ''), ('U', ''), ('S', 'B29'), ('U', ''), ('U', '')]
+sealed3-030 ['B30', 'B33', 'B34', 'B36'] 5 -> [('S', 'B33'), ('U', ''), ('U', '')]
+sealed3-029 ['B30', 'B35'] 8 -> [('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-007 ['B29', 'B32', 'B36'] 14 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-012 ['B29', 'B31', 'B35', 'B36'] 12 -> [('U', ''), ('S', 'B31'), ('S', 'B31'), ('S', 'B31'), ('U', ''), ('U', '')]
+sealed3-013 ['B31', 'B33', 'B35', 'B36'] 14 -> [('U', ''), ('S', 'B31'), ('S', 'B31'), ('S', 'B31'), ('S', 'B31')]
+sealed3-034 ['B29', 'B30', 'B34', 'B35'] 7 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-037 ['B29', 'B32'] 3 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-036 ['B29', 'B32'] 5 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-026 ['B29', 'B34'] 10 -> [('S', 'B29'), ('S', 'B29'), ('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-022 ['B29', 'B31', 'B35', 'B36'] 8 -> [('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-023 ['B29', 'B31', 'B33', 'B36'] 4 -> [('U', ''), ('U', ''), ('S', 'B31'), ('U', '')]
+sealed3-027 ['B29', 'B30', 'B34'] 2 -> [('U', '')]
+sealed3-003 [] 6 -> [('U', ''), ('U', '')]
+sealed3-011 ['B32', 'B36'] 5 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-024 ['B29', 'B34', 'B35', 'B36'] 10 -> [('U', ''), ('U', ''), ('S', 'B29'), ('U', ''), ('U', ''), ('U', '')]
+sealed3-025 ['B29', 'B30', 'B31'] 9 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B31'), ('U', ''), ('U', ''), ('S', 'B31')]
+{
+ "episodes": 40,
+ "steps_with_claim_share": 0.236,
+ "distinct_claims": 179,
+ "distinct_claims_per_episode": 4.47,
+ "supported": 42,
+ "claim_precision": 0.235,
+ "injected_bugs_correctly_named": 26,
+ "injected_bugs": 115,
+ "claim_recall": 0.226,
+ "extra_truth_claims": 0
+}
+sealed3-032 ['B29', 'B30', 'B33', 'B35'] 0 -> []
+sealed3-028 ['B29', 'B31', 'B33', 'B34'] 6 -> [('S', 'B31'), ('S', 'B31'), ('S', 'B33'), ('U', ''), ('U', '')]
+sealed3-005 ['B31', 'B32', 'B34'] 7 -> [('S', 'B31')]
+sealed3-033 ['B31', 'B33', 'B36'] 3 -> [('S', 'B33'), ('S', 'B31')]
+sealed3-017 ['B29', 'B30', 'B31', 'B36'] 6 -> [('S', 'B31'), ('S', 'B31'), ('U', '')]
+sealed3-031 ['B30', 'B32', 'B36'] 0 -> []
+sealed3-014 ['B31', 'B32', 'B33', 'B34'] 8 -> [('S', 'B32'), ('S', 'B33'), ('U', ''), ('S', 'B31'), ('S', 'B31')]
+sealed3-006 ['B30', 'B32'] 0 -> []
+sealed3-010 ['B30', 'B31', 'B36'] 3 -> [('S', 'B31')]
+sealed3-000 [] 0 -> []
+sealed3-004 ['B29', 'B31', 'B35'] 4 -> [('S', 'B31'), ('U', '')]
+sealed3-038 ['B30', 'B34', 'B35'] 0 -> []
+sealed3-016 ['B29', 'B31', 'B32', 'B34'] 4 -> [('S', 'B31'), ('S', 'B31'), ('U', '')]
+sealed3-021 ['B29', 'B30', 'B31', 'B36'] 6 -> [('S', 'B29'), ('S', 'B31'), ('U', '')]
+sealed3-008 ['B34', 'B35'] 0 -> []
+sealed3-019 ['B29', 'B32', 'B34', 'B36'] 0 -> []
+sealed3-002 [] 0 -> []
+sealed3-039 ['B29', 'B31', 'B36'] 4 -> [('S', 'B31')]
+sealed3-020 ['B29', 'B35'] 0 -> []
+sealed3-001 [] 0 -> []
+sealed3-015 ['B29', 'B30', 'B31', 'B36'] 6 -> [('S', 'B29'), ('S', 'B31'), ('S', 'B31'), ('S', 'B31'), ('U', '')]
+sealed3-018 ['B33', 'B35'] 1 -> [('S', 'B33'), ('U', '')]
+sealed3-035 ['B30', 'B34', 'B35'] 0 -> []
+sealed3-009 ['B29', 'B30', 'B32', 'B35'] 2 -> [('S', 'B29')]
+sealed3-030 ['B30', 'B33', 'B34', 'B36'] 1 -> [('U', ''), ('S', 'B33')]
+sealed3-029 ['B30', 'B35'] 0 -> []
+sealed3-007 ['B29', 'B32', 'B36'] 0 -> []
+sealed3-012 ['B29', 'B31', 'B35', 'B36'] 7 -> [('S', 'B31'), ('S', 'B31'), ('U', '')]
+sealed3-013 ['B31', 'B33', 'B35', 'B36'] 9 -> [('S', 'B31'), ('S', 'B31'), ('S', 'B31'), ('U', ''), ('U', '')]
+sealed3-034 ['B29', 'B30', 'B34', 'B35'] 0 -> []
+sealed3-037 ['B29', 'B32'] 0 -> []
+sealed3-036 ['B29', 'B32'] 0 -> []
+sealed3-026 ['B29', 'B34'] 3 -> [('S', 'B29')]
+sealed3-022 ['B29', 'B31', 'B35', 'B36'] 0 -> []
+sealed3-023 ['B29', 'B31', 'B33', 'B36'] 2 -> [('S', 'B31')]
+sealed3-027 ['B29', 'B30', 'B34'] 0 -> []
+sealed3-003 [] 0 -> []
+sealed3-011 ['B32', 'B36'] 0 -> []
+sealed3-024 ['B29', 'B34', 'B35', 'B36'] 3 -> [('S', 'B29')]
+sealed3-025 ['B29', 'B30', 'B31'] 2 -> [('S', 'B31'), ('S', 'B31')]
+{
+ "episodes": 40,
+ "steps_with_claim_share": 0.062,
+ "distinct_claims": 49,
+ "distinct_claims_per_episode": 1.23,
+ "supported": 36,
+ "claim_precision": 0.735,
+ "injected_bugs_correctly_named": 26,
+ "injected_bugs": 115,
+ "claim_recall": 0.226,
+ "extra_truth_claims": 0
+}
+sealed3-032 ['B29', 'B30', 'B33', 'B35'] 6 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-028 ['B29', 'B31', 'B33', 'B34'] 11 -> [('S', 'B31'), ('U', ''), ('U', ''), ('U', ''), ('U', ''), ('S', 'B31')]
+sealed3-005 ['B31', 'B32', 'B34'] 10 -> [('U', ''), ('U', ''), ('S', 'B31')]
+sealed3-033 ['B31', 'B33', 'B36'] 4 -> [('U', ''), ('S', 'B33'), ('S', 'B31')]
+sealed3-017 ['B29', 'B30', 'B31', 'B36'] 10 -> [('U', ''), ('U', ''), ('S', 'B31'), ('S', 'B31'), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-031 ['B30', 'B32', 'B36'] 3 -> [('U', ''), ('U', '')]
+sealed3-014 ['B31', 'B32', 'B33', 'B34'] 9 -> [('S', 'B32'), ('S', 'B33'), ('U', ''), ('S', 'B31'), ('S', 'B31'), ('U', ''), ('U', '')]
+sealed3-006 ['B30', 'B32'] 4 -> [('U', ''), ('U', '')]
+sealed3-010 ['B30', 'B31', 'B36'] 5 -> [('U', ''), ('S', 'B31')]
+sealed3-000 [] 9 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-004 ['B29', 'B31', 'B35'] 15 -> [('U', ''), ('U', ''), ('S', 'B31'), ('S', 'B31'), ('U', '')]
+sealed3-038 ['B30', 'B34', 'B35'] 3 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-016 ['B29', 'B31', 'B32', 'B34'] 8 -> [('U', ''), ('S', 'B31'), ('S', 'B31'), ('S', 'B31'), ('U', '')]
+sealed3-021 ['B29', 'B30', 'B31', 'B36'] 14 -> [('U', ''), ('U', ''), ('S', 'B29'), ('S', 'B31'), ('U', ''), ('U', '')]
+sealed3-008 ['B34', 'B35'] 5 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-019 ['B29', 'B32', 'B34', 'B36'] 2 -> [('U', ''), ('U', '')]
+sealed3-002 [] 8 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-039 ['B29', 'B31', 'B36'] 11 -> [('U', ''), ('S', 'B31'), ('S', 'B31'), ('S', 'B31')]
+sealed3-020 ['B29', 'B35'] 3 -> [('U', ''), ('U', '')]
+sealed3-001 [] 4 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-015 ['B29', 'B30', 'B31', 'B36'] 11 -> [('U', ''), ('S', 'B29'), ('S', 'B31'), ('U', ''), ('U', ''), ('U', '')]
+sealed3-018 ['B33', 'B35'] 4 -> [('U', ''), ('U', ''), ('S', 'B33'), ('U', '')]
+sealed3-035 ['B30', 'B34', 'B35'] 8 -> [('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-009 ['B29', 'B30', 'B32', 'B35'] 5 -> [('U', ''), ('U', ''), ('S', 'B29'), ('U', '')]
+sealed3-030 ['B30', 'B33', 'B34', 'B36'] 4 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-029 ['B30', 'B35'] 7 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-007 ['B29', 'B32', 'B36'] 12 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-012 ['B29', 'B31', 'B35', 'B36'] 11 -> [('U', ''), ('S', 'B31'), ('S', 'B31'), ('U', '')]
+sealed3-013 ['B31', 'B33', 'B35', 'B36'] 13 -> [('U', ''), ('S', 'B31'), ('S', 'B31'), ('S', 'B31')]
+sealed3-034 ['B29', 'B30', 'B34', 'B35'] 5 -> [('U', '')]
+sealed3-037 ['B29', 'B32'] 2 -> [('U', ''), ('U', '')]
+sealed3-036 ['B29', 'B32'] 3 -> [('U', ''), ('U', '')]
+sealed3-026 ['B29', 'B34'] 9 -> [('S', 'B29'), ('S', 'B29'), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed3-022 ['B29', 'B31', 'B35', 'B36'] 6 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-023 ['B29', 'B31', 'B33', 'B36'] 4 -> [('U', ''), ('U', ''), ('S', 'B31'), ('U', '')]
+sealed3-027 ['B29', 'B30', 'B34'] 2 -> [('U', '')]
+sealed3-003 [] 5 -> [('U', ''), ('U', '')]
+sealed3-011 ['B32', 'B36'] 5 -> [('U', ''), ('U', ''), ('U', '')]
+sealed3-024 ['B29', 'B34', 'B35', 'B36'] 8 -> [('U', ''), ('U', ''), ('S', 'B29'), ('U', ''), ('U', '')]
+sealed3-025 ['B29', 'B30', 'B31'] 5 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B31'), ('S', 'B31')]
+{
+ "episodes": 40,
+ "steps_with_claim_share": 0.195,
+ "distinct_claims": 150,
+ "distinct_claims_per_episode": 3.75,
+ "supported": 37,
+ "claim_precision": 0.247,
+ "injected_bugs_correctly_named": 24,
+ "injected_bugs": 115,
+ "claim_recall": 0.209,
+ "extra_truth_claims": 0
+}
+ALL_DONE
