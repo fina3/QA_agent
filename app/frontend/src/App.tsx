@@ -7,13 +7,14 @@ import { ToastView } from './components/Toast'
 import { Sidebar } from './components/Sidebar'
 import { TopBar } from './components/TopBar'
 import { ActivityLog } from './components/ActivityLog'
-import type { ActivityItem, Draft, Filter, Modal, Project, Status, Task, Toast } from './types'
+import type { ActivityItem, Draft, Filter, Modal, Priority, Project, Status, Task, Toast } from './types'
 
 // Synchronous settle counter used by the test harness to wait for a UI action to finish
 // (no sleeps). pending>0 while an action is in flight; rev increments when it has committed.
 window.__tf = window.__tf || { pending: 0, rev: 0 }
 const UI = {
   wrapTitles: true, toastFromResponse: true, escCloses: true, boardResetsFilter: true, escKeepsSearch: true,
+  freshEditPriority: true, escDismissesToast: true,
   ...(window.__TF_UI || {}),
 }
 
@@ -74,6 +75,8 @@ export default function App() {
   modalRef.current = modal
   const viewRef = useRef({ project, search, filter })
   viewRef.current = { project, search, filter }
+  // last priority picked in the edit dialog (pre-selected as the default for the next form)
+  const lastPriority = useRef<Priority | null>(null)
   dismissToast = () => setToast(null)
 
   const fetchBoard = useCallback(async (proj: string, q: string, f: Filter | null) => {
@@ -100,7 +103,7 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || !modalRef.current) return
       flushSync(() => {
-        setToast(null)
+        if (UI.escDismissesToast) setToast(null)
         if (UI.escCloses) setModal(null)
       })
       const v = viewRef.current
@@ -137,8 +140,9 @@ export default function App() {
     })
 
   const openTask = (t: Task) => syncCommit(() => {
-    const d = toDraft(t)
-    setModal({ kind: 'edit', taskId: t.id, error: null, draft: d, original: d, confirming: false })
+    const o = toDraft(t)
+    const d = !UI.freshEditPriority && lastPriority.current ? { ...o, priority: lastPriority.current } : o
+    setModal({ kind: 'edit', taskId: t.id, error: null, draft: d, original: o, confirming: false })
   })
 
   const openCreate = () => syncCommit(() => setModal({ kind: 'create', error: null, draft: { ...EMPTY_DRAFT } }))
@@ -175,6 +179,7 @@ export default function App() {
           if (d.priority !== o.priority) payload.priority = d.priority
           if (d.status !== o.status) payload.status = d.status
           const updated = await api.update(m.taskId, payload)
+          if (payload.priority) lastPriority.current = payload.priority as Priority
           flushSync(() => {
             // Optimistic client update, no refetch: the response replaces the card in place, or,
             // if its status changed, moves it to the bottom of its new column.

@@ -8,7 +8,7 @@ export CUDA_VISIBLE_DEVICES :=
 export OMP_NUM_THREADS := 2
 
 .PHONY: bootstrap frontend lint test test-browser test-parity reachability smoke train-smoke train \
-        eval-local eval-sealed-fast eval-sealed2-fast eval-devbox demo dashboard cleanup
+        eval-local eval-sealed-fast eval-sealed2-fast eval-sealed3-fast eval-devbox demo dashboard cleanup
 
 bootstrap:            ## create .venv, install pinned deps + Chromium, build the frontend if npm exists
 	python3.11 -m venv .venv
@@ -41,6 +41,7 @@ reachability:         ## red/green witness for every template in every split
 	$(PY) -m bugscout.cli suite validate --split validation
 	$(PY) -m bugscout.cli suite validate --split sealed
 	$(PY) -m bugscout.cli suite validate --split sealed2
+	$(PY) -m bugscout.cli suite validate --split sealed3
 
 smoke:                ## unit tests, 5k-step CPU training, 2 real-browser episodes per policy
 	$(PY) -m pytest -q -p no:warnings tests/unit -x
@@ -61,6 +62,9 @@ eval-sealed-fast:
 
 eval-sealed2-fast:    ## second held-out split (B21-B28); only once policies are frozen
 	$(PY) -m bugscout.cli evaluate --split sealed2 --executor fast --model $(MODEL)
+
+eval-sealed3-fast:    ## third held-out split (B29-B36); only once policies are frozen
+	$(PY) -m bugscout.cli evaluate --split sealed3 --executor fast --model $(MODEL)
 
 eval-devbox:          ## DRY RUN (LocalProvider) unless LIVE=1 and ALLOW_NAMESPACE_BILLING=1
 	$(PY) -m bugscout.cli evaluate --split $(or $(SPLIT),sealed2) --executor browser --provider namespace --workers $(WORKERS) \

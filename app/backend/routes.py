@@ -44,8 +44,8 @@ def build_public_app(state: AppState) -> FastAPI:
     @api.get("/tasks")
     def list_tasks(project: str = DEFAULT_PROJECT, q: str = "", status: str = "") -> dict[str, Any]:
         with state.lock:
-            tasks = state.service.list_tasks(project, q=q, status=status)
-            return {"tasks": [t.public() for t in tasks], "counts": state.service.column_counts(project, q=q)}
+            tasks, counts = state.service.board(project, q=q, status=status)
+            return {"tasks": [t.public() for t in tasks], "counts": counts}
 
     @api.post("/tasks", status_code=201)
     def create(payload: dict[str, Any] = Body(...), project: str = DEFAULT_PROJECT) -> dict[str, Any]:
@@ -109,6 +109,8 @@ def build_public_app(state: AppState) -> FastAPI:
             "escCloses": "escape_ignored" not in state.frontend_knobs,
             "boardResetsFilter": "board_keeps_filter" not in state.frontend_knobs,
             "escKeepsSearch": "escape_clears_search" not in state.frontend_knobs,
+            "freshEditPriority": "edit_form_sticky_priority" not in state.frontend_knobs,
+            "escDismissesToast": "escape_keeps_toast" not in state.frontend_knobs,
         }
         return Response(f"window.__TF_UI={json.dumps(cfg)};", media_type="application/javascript",
                         headers={"Cache-Control": "no-store"})

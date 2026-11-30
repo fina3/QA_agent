@@ -36,6 +36,29 @@ def test_random_multi_bug_episodes_attribute_only_active_templates(fast_env, chu
     assert len(found) >= 10  # the sweep actually exercises many templates
 
 
+@pytest.mark.parametrize("split", ["sealed2", "sealed3"])
+def test_held_out_templates_attribute_only_active_templates(fast_env, split):
+    """Over-samples one held-out partition: every episode has 1-2 of its templates plus 1-3 others."""
+    from bugscout.cli import SUITES
+
+    pool = [b for b in SUITES[split]["pool"] if "fast" in CAT[b]["detectable_in"]]
+    rng = random.Random(f"multi-bug-attribution-{split}")
+    found: set[str] = set()
+    for _ in range(150):
+        own = rng.sample(pool, rng.randint(1, 2))
+        bugs = tuple(sorted(set(own) | set(rng.sample(sorted(set(CAT) - set(own)), rng.randint(1, 3)))))
+        sc = scenario(bugs, data_seed=rng.randrange(1, 2**31), episode_seed=rng.randrange(1, 2**31))
+        random_episode(fast_env, sc, rng)
+        for f in fast_env.findings:
+            if f.oracle_status != "verified":
+                continue
+            owner = FP2BUG.get(f.fingerprint)
+            assert owner is not None, f"unmapped verified finding {f.fingerprint} with {bugs}: {f.steps_to_reproduce}"
+            assert owner in bugs, f"{f.fingerprint} -> inactive {owner} with {bugs}: {f.steps_to_reproduce}"
+            found.add(owner)
+    assert len(found & set(pool)) >= len(pool) // 2
+
+
 def test_clean_app_random_episodes_have_no_findings(fast_env):
     rng = random.Random("multi-bug-clean")
     for _ in range(150):

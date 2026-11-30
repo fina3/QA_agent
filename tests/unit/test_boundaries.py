@@ -110,3 +110,34 @@ def test_sealed2_split_fails_closed_and_is_disjoint():
     assert len(fast) >= 6
     assert set(s2["browser_only"]) == pool - set(fast)
     assert set().union(*map(set, s2["strata"].values())) == pool
+
+
+def test_sealed3_split_fails_closed_and_is_disjoint():
+    import yaml
+
+    with pytest.raises(SealedSplitError):
+        load_split("sealed3")
+    s3 = load_split("sealed3", allow_sealed=True)
+    pool = set(s3["bug_pool"])
+    assert pool == {f"B{i}" for i in range(29, 37)}
+    others = set(load_split("train")["bug_pool"]) | set(load_split("validation")["bug_pool"]) \
+        | set(load_split("sealed", allow_sealed=True)["bug_pool"]) \
+        | set(load_split("sealed2", allow_sealed=True)["bug_pool"])
+    assert not (pool & others)
+    eps = s3["episodes"]
+    assert len(eps) == 40 and s3["generator_seed"] == 7331
+    assert all(set(e["bugs"]) <= pool for e in eps)
+    assert sum(1 for e in eps if not e["bugs"]) == 4
+    assert all(2 <= len(e["bugs"]) <= 4 for e in eps if e["bugs"])
+    assert set().union(*(set(e["bugs"]) for e in eps)) == pool  # every template is exercised
+    cat = yaml.safe_load(open(ROOT / "configs/bug_catalog.yaml"))["bugs"]
+    fast = [b for b in pool if "fast" in cat[b]["detectable_in"]]
+    assert len(fast) >= 6
+    assert set(s3["browser_only"]) == pool - set(fast)
+    assert set().union(*map(set, s3["strata"].values())) == pool
+    # the manifest is frozen: regenerating from the recorded seed reproduces it exactly
+    from bugscout.cli import SUITES
+    from bugscout.scenarios import generate_manifest
+
+    s = SUITES["sealed3"]
+    assert generate_manifest("sealed3", s["pool"], 40, s3["generator_seed"], s["k"], clean=s["clean"]) == eps

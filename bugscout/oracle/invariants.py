@@ -15,7 +15,7 @@ from typing import Any
 from bugscout.executors.base import STATUSES, PublicUIState, StepOutcome, TrustedProbe
 
 from .fingerprinting import field_fingerprint, search_fingerprint
-from .reference_model import FIELDS, ReferenceModel, csv_rows_for, parse_csv, title_verdict
+from .reference_model import FIELDS, PROJECT, ReferenceModel, csv_rows_for, parse_csv, title_verdict
 
 
 @dataclass
@@ -72,18 +72,21 @@ def diagnose(action: str, params: dict[str, Any], exp: dict[str, Any], ref: Refe
                                  "accepted" if observed_accepted else "rejected"))
             return out, True
 
-    # 4. notification contract
+    # 4. notification contract (Escape, like any other action, dismisses the toast)
     if obs.toast_kind != exp["toast"]:
         mismatch = True
-        out.append(Violation("notify.toast-matches-outcome", "Toast does not match the save outcome",
-                             f"toast={exp['toast']}", f"toast={obs.toast_kind}"))
+        if action == "CLOSE_DIALOG":
+            out.append(Violation("keyboard.escape-dismisses-toast", "Toast still shown after Escape",
+                                 f"toast={exp['toast']}", f"toast={obs.toast_kind}"))
+        else:
+            out.append(Violation("notify.toast-matches-outcome", "Toast does not match the save outcome",
+                                 f"toast={exp['toast']}", f"toast={obs.toast_kind}"))
 
     # 5. export contract
     if outcome.csv_text is not None:
-        # internal consistency: the export must round-trip to the server's own live data
+        # internal consistency: the export must round-trip to the server's own stored live data
         rows = parse_csv(outcome.csv_text)
-        actual_rows, _ = probe.list_tasks("", "")
-        want = csv_rows_for(actual_rows)
+        want = csv_rows_for(_stored_live_rows(probe.snapshot()))
         if rows != want:
             mismatch = True
             out += _export_violations(rows, want)
@@ -105,20 +108,30 @@ def diagnose(action: str, params: dict[str, Any], exp: dict[str, Any], ref: Refe
     return out, mismatch
 
 
+def _stored_live_rows(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
+    """Live rows of the project under test, from the trusted snapshot."""
+    return [r for r in snapshot.get("tasks", []) if r.get("project_id", PROJECT) == PROJECT and not r.get("deleted")]
+
+
 def _export_violations(rows: list[list[str]] | None, want: list[list[str]]) -> list[Violation]:
-    """Row membership (which tasks are exported) is checked separately from field fidelity."""
-    if rows and rows[0] == want[0]:
-        want_ids = [r[0] for r in want[1:]]
-        got_ids = [r[0] for r in rows[1:] if r]
-        if set(got_ids) != set(want_ids):
-            out = [Violation("export.row-membership.id", "Export rows are not the project's live tasks",
-                             f"ids {sorted(set(want_ids))}",
-                             f"extra {sorted(set(got_ids) - set(want_ids))}, "
-                             f"missing {sorted(set(want_ids) - set(got_ids))}")]
-            common = [r for r in rows[1:] if r and r[0] in set(want_ids)]
-            if common != [r for r in want[1:] if r[0] in set(got_ids)]:
-                out.append(Violation("export.csv-roundtrip", "Exported CSV does not round-trip",
-                                     "rows matching task data", "field mismatch"))
+    """Row membership (which tasks are exported) is checked separately from field fidelity, which is
+    named per column. A file that does not parse into well-formed rows fails the round-trip contract."""
+    header = want[0]
+    if rows and rows[0] == header and all(len(r) == len(header) for r in rows[1:]):
+        out: list[Violation] = []
+        want_by = {r[0]: r for r in want[1:]}
+        got_by = {r[0]: r for r in rows[1:]}
+        if set(got_by) != set(want_by) or len(got_by) != len(rows) - 1:
+            out.append(Violation("export.row-membership.id", "Export rows are not the project's live tasks",
+                                 f"ids {sorted(want_by)}",
+                                 f"extra {sorted(set(got_by) - set(want_by))}, "
+                                 f"missing {sorted(set(want_by) - set(got_by))}"))
+        for k, name in enumerate(header[1:], start=1):
+            bad = sorted((i for i in set(got_by) & set(want_by) if got_by[i][k] != want_by[i][k]), key=int)
+            if bad:
+                out.append(Violation(f"export.field-fidelity.{name}", f"Exported {name} differs from the stored value",
+                                     repr(want_by[bad[0]][k]), repr(got_by[bad[0]][k]), [int(i) for i in bad]))
+        if out:
             return out
     return [Violation("export.csv-roundtrip", "Exported CSV does not round-trip",
                       f"{len(want) - 1} rows matching task data",
@@ -145,6 +158,15 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
               pre_snapshot: dict[str, Any] | None) -> list[Violation]:
     out: list[Violation] = []
     base_rows, base_counts = probe.list_tasks("", "")
+
+    # read coherence: the board query serves what is stored (compared with the trusted snapshot).
+    # A stale read explains everything else observed on this step.
+    stored, served = _by_id(_stored_live_rows(probe.snapshot())), _by_id(base_rows)
+    stale = sorted(i for i in set(stored) | set(served)
+                   if i not in stored or i not in served or any(stored[i][f] != served[i][f] for f in FIELDS))
+    if stale:
+        return [Violation("query.stale-read", "Board query serves data that differs from what is stored",
+                          "query rows equal stored rows", f"TF-{stale} differ", stale)]
 
     # counts: internal consistency of the badges with the server's own task list
     if obs.counts != exp_counts:
@@ -181,6 +203,11 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
             out.append(Violation("undo.stack-order.exists", "Undo restored an older deletion, not the latest",
                                  f"TF-{undone} restored", f"TF-{wrong} restored instead", [*undone, *wrong]))
             missing = [i for i in missing if i not in undone]
+            extra = [i for i in extra if i not in wrong]
+        elif wrong and ref.server.last_undo_id is not None:
+            # the latest deletion came back as it should, but deletions still on the stack came back too
+            out.append(Violation("undo.over-restore.exists", "Undo also restored earlier deletions",
+                                 f"only TF-{ref.server.last_undo_id} restored", f"TF-{wrong} restored too", wrong))
             extra = [i for i in extra if i not in wrong]
         # existence discrepancies are named after the workflow that last decided existence
         wrong_target = [i for i in extra if prov.get((i, "exists")) == "delete"]
@@ -243,9 +270,14 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
     flt = obs.filter
     if flt:
         rows_f, _ = probe.list_tasks("", flt)
-        if [r["id"] for r in rows_f] != [r["id"] for r in ref.server.query("", flt)]:
-            out.append(Violation(f"filter.status-membership.{flt}", f"Filter {flt} shows the wrong tasks",
-                                 str([r["id"] for r in ref.server.query('', flt)]), str([r["id"] for r in rows_f])))
+        got_f, want_f = [r["id"] for r in rows_f], [r["id"] for r in ref.server.query("", flt)]
+        if got_f != want_f:
+            if sorted(got_f) == sorted(want_f):
+                out.append(Violation("sort.filtered-order", f"Filter {flt} shows the right tasks in the wrong order",
+                                     str(want_f), str(got_f)))
+            else:
+                out.append(Violation(f"filter.status-membership.{flt}", f"Filter {flt} shows the wrong tasks",
+                                     str(want_f), str(got_f)))
             return out
     if q.strip() and flt:
         rows_qf, _ = probe.list_tasks(q, flt)
