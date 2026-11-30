@@ -1,0 +1,32 @@
+# Pre-registered BEFORE the sealed3 templates were merged or seen by the policy author.
+# B29-B36 + split sealed3 are written by an independent agent in its own git worktree; the policy
+# author has not read them. sealed3 is used exactly once, with everything below frozen.
+#
+# Question: is an LLM tester whose bug claims are filtered by replay verification a trustworthy bug
+# finder on bugs nobody tuned for? (follow-up to RESULTS sec 0c)
+code_commit: ae9742d        # tester v3 + verifier + judge + bootstrap, frozen
+split: sealed3                    # 40 scenarios (incl. 4 clean), B29-B36, never used before
+executor: browser (local Chromium, as the llm pilots; not Namespace)
+tester:
+  policy: llm (bugscout/llm_agent.py, prompt v3 = v2 abstention wording + full CSV (<=60 lines) + touched tasks named by title)
+  model: sonnet via `claude -p` (subscription), 35 actions, same 18 actions as every policy, wall-clock cap 1 h/episode
+comparators: [hybrid, heuristic, random]    # frozen since 4ea4f80, seed 7, same scenarios, same order seed
+verifier:
+  script: scripts/replay_verify.py (sonnet, seed 2027, 3 workers)
+  method: replay the tester's actions on a fresh build under test and on the no-mutation reference build; a fresh
+          model judges the claim against both builds' evidence, labelled X/Y in random order
+  filters: {diff: "SUT YES and reference NO (primary)", solo: "SUT YES (secondary)"}
+judge: scripts/claim_judge.py (sonnet), ground truth = sealed3 catalog summaries; run on raw, diff and solo claim sets
+hypotheses:
+  H1_primary: judged claim precision of diff-verified claims is higher than of raw claims (same run).
+              Test: paired bootstrap over scenarios (2000 resamples, seed 2026) of the precision difference
+              (pooled supported/distinct per resample); "higher" if the 95% CI excludes 0.
+  H2_primary: oracle verified defects/100, llm vs hybrid, paired bootstrap (build_report). Two-sided, no direction predicted.
+guardrails:
+  - claim recall (injected bugs correctly named / injected) raw vs diff-verified: the cost of filtering
+  - distinct claims per scenario, raw vs diff-verified
+  - diff-verified claims on the 4 clean scenarios (should be ~0)
+secondary_pairs: [[llm, heuristic], [llm, random], [hybrid, heuristic]]
+reporting: every number above is reported whatever its direction; judge noise (about +-1 claim between reruns, sec 0c) is stated
+not_changed_after_seeing_results: prompt, verifier prompt, filters, judge prompt, scenarios, budgets
+known_limitation: a bug also present in the reference build (e.g. U0) can never be diff-verified
