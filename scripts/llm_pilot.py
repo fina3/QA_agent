@@ -37,7 +37,7 @@ def main() -> None:
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--policies", default="llm,hybrid,heuristic")
     ap.add_argument("--run-id")
-    ap.add_argument("--prompt-version", default="v1", choices=["v1", "v2"])
+    ap.add_argument("--prompt-version", default="v1", choices=["v1", "v2", "v3"])
     a = ap.parse_args()
     ecfg = yaml.safe_load((ROOT / "configs" / "eval.yaml").read_text())["evaluation"]
     policies = a.policies.split(",")

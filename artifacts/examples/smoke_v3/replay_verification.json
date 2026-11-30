@@ -1,0 +1,277 @@
+{
+ "run": "smoke-v3-validation",
+ "verifier_model": "sonnet",
+ "seed": 2027,
+ "claims": [
+  {
+   "scenario": "validation-009",
+   "episode_seed": 1941737803,
+   "step": 8,
+   "claim": "Column count badges ignore the active search. Backlog shows 2 and Blocked shows 3, but both columns display 'No tasks', and In Progress shows 3 with only 1 card visible.",
+   "sut_label": "X",
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show identical behaviour after searching 'CHECKOUT': the badges stay at BACKLOG 2, IN_PROGRESS 3, BLOCKED 3, DONE 1 while only one card is visible, so the badges ignore the active search in each build."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-009",
+   "episode_seed": 1941737803,
+   "step": 15,
+   "claim": "A long task title is silently truncated to 200 characters (it ends in 'Quar') with no validation error or warning, so the saved title differs from what was typed.",
+   "sut_label": "Y",
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show the long task saved as a title that ends in 'Quar' (200 chars) on the board and in the CSV, with no error or warning toast after the last action, so the reported truncation appears identically in each."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-009",
+   "episode_seed": 1941737803,
+   "step": 18,
+   "claim": "Column header counts ignore the active status filter. With the Backlog filter on, In Progress shows 3 and Blocked shows 5 while their columns say 'No tasks'. Separately, TF-13's 200+ char title is silently truncated to 200 chars without any warning.",
+   "sut_label": "Y",
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the Backlog filter is applied, the IN_PROGRESS and BLOCKED badges still show 3 and 5 while those columns show no cards, which is the reported badge/filter mismatch."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-009",
+   "episode_seed": 1941737803,
+   "step": 22,
+   "claim": "After a single-task status change to Done, column header counts are stale (Done 0 with 1 card, Blocked 5 with 4 cards), and a Done task is shown while the Blocked filter is active.",
+   "sut_label": "X",
+   "verdict": {},
+   "raw": "5/0 vs 4/1 cards, and a Done card shown under the BLOCKED filter). Correcting:\n\n{\"X\": \"YES\", \"Y\": \"YES\", \"why\": \"Both builds after the last action show badges BLOCKED 5 / DONE 0 while rendering 4 Blocked cards and 1 Done card, with a Done card visible under the BLOCKED filter, exactly as reported.\"}",
+   "sut": "",
+   "ref": "",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-009",
+   "episode_seed": 1941737803,
+   "step": 25,
+   "claim": "The second bulk update (TF-6 and TF-3 to Blocked) also moved TF-5 from Done to Blocked, so a task that wasn't selected was changed.",
+   "sut_label": "X",
+   "verdict": {
+    "X": "NO",
+    "Y": "NO",
+    "why": "In both builds the final screen and CSV show TF-5 'Optimize hero image sizes' still DONE, with TF-3 and TF-6 BLOCKED, so no unselected task was moved to Blocked. The evidence covers only the state after the last bulk update (action 23), not the second one (action 15) the report describes."
+   },
+   "raw": null,
+   "sut": "NO",
+   "ref": "NO",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-009",
+   "episode_seed": 1941737803,
+   "step": 26,
+   "claim": "Titles longer than 200 characters are silently truncated on create. TF-13's title ends mid-word in 'Quar' with no warning or validation error.",
+   "sut_label": "Y",
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show TF-13's title in BACKLOG cut off mid-word at 'Quar' (200 chars) with no toast or validation message, so both match the reported truncation."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-009",
+   "episode_seed": 1941737803,
+   "step": 29,
+   "claim": "A title of 160-230 characters is silently truncated to 200 characters ('...alignment-Quar') on save. No validation error or warning is shown, and the card and CSV both hold the cut-off title.",
+   "sut_label": "X",
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show the same 200-character cut-off title ending '...alignment-Quar' on the card and in the CSV, with no validation message (toast none), so the reported truncation is present in both."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-015",
+   "episode_seed": 1482482854,
+   "step": 3,
+   "claim": "After moving TF-6 from Backlog to In Progress, the column badges are stale: Backlog shows 1 with no tasks, and In Progress shows 3 with 4 cards. The activity feed also stays empty.",
+   "sut_label": "X",
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-state shows Backlog badge 1 with 0 cards and In Progress badge 3 with 4 cards, which is the stale-badge bug (the activity feed isn't in the evidence)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-015",
+   "episode_seed": 1482482854,
+   "step": 7,
+   "claim": "Column count badges ignore the active search. Backlog shows 2 with one card visible, and In Progress, Blocked and Done show 2, 1 and 4 with 'No tasks'.",
+   "sut_label": "X",
+   "verdict": {},
+   "raw": "That matches the reported symptom literally in both builds.\n\nCorrected answer:\n\n{\"X\": \"YES\", \"Y\": \"YES\", \"why\": \"In both builds, after searching 'WEBHOOKS' only one Backlog card is shown and the other columns are empty, yet the badges still read 2, 2, 1 and 4, which matches the reported behaviour.\"}",
+   "sut": "",
+   "ref": "",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-015",
+   "episode_seed": 1482482854,
+   "step": 8,
+   "claim": "Column count badges ignore the active search and show unfiltered totals (Backlog says 2 with one card visible; the other columns say 2/1/4 with 'No tasks').",
+   "sut_label": "Y",
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show identical evidence: with the search '  webhooks  ' active and only one Backlog card visible, the badges still read 2/2/1/4, which are the unfiltered totals, so the reported bug is demonstrated on both."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-015",
+   "episode_seed": 1482482854,
+   "step": 9,
+   "claim": "Column count badges do not reflect the active search filter: with search 'webhooks' only 1 card is visible, but the badges show 2/2/1/4. Also the search chip keeps the padded spaces inside the quotes.",
+   "sut_label": "Y",
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show badges of 2/2/1/4 while the search '  webhooks  ' leaves only 1 card visible, and both keep the padded spaces in the search box, so the reported behaviour appears identically in each."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-015",
+   "episode_seed": 1482482854,
+   "step": 13,
+   "claim": "Creating a task saves the due date one day earlier than entered (entered 2026-03-25, TF-13 shows Due 2026-03-24).",
+   "sut_label": "X",
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Build X's new task 'Plain follow-up task' shows due 2026-03-24, one day earlier than the entered 2026-03-25, while build Y shows 2026-03-25 for the same task."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "validation-015",
+   "episode_seed": 1482482854,
+   "step": 20,
+   "claim": "Creating a task shifts the due date back one day: TF-13 was entered with due 2026-03-25 but is saved and exported as 2026-03-24.",
+   "sut_label": "X",
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Build X's CSV export and board show TF-13 ('Plain follow-up task') due 2026-03-24, while Build Y shows 2026-03-25 on both, which matches the reported entry date, so only X demonstrates the one-day shift."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "validation-015",
+   "episode_seed": 1482482854,
+   "step": 25,
+   "claim": "Running a search silently clears the active Backlog status filter. No status chip is highlighted after searching, although Backlog was selected just before.",
+   "sut_label": "X",
+   "verdict": {
+    "X": "NO",
+    "Y": "NO",
+    "why": "In both builds the status filter was already 'none' before the last action (SEARCH_CASE_VARIANT), so no Backlog filter was active to be cleared, and the search behaved identically and correctly (only 'Benchmark search latency' shown, case-insensitive)."
+   },
+   "raw": null,
+   "sut": "NO",
+   "ref": "NO",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "validation-015",
+   "episode_seed": 1482482854,
+   "step": 31,
+   "claim": "Creating a task saves its due date one day earlier than entered (entered 2026-03-25, TF-13 shows and exports 2026-03-24).",
+   "sut_label": "Y",
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "The report says 2026-03-25 was entered. Build X shows TF-13 'Plain follow-up task' due 2026-03-25 on screen and in the CSV, which is correct. Build Y shows 2026-03-24 in both places, which is the one-day-early bug. The entered date comes from the report, not from the action log."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "validation-015",
+   "episode_seed": 1482482854,
+   "step": 35,
+   "claim": "Column count badges do not reflect the active search. They show unfiltered totals (4/2/0/6) while the visible cards are 1/0/0/0. The search chip also keeps the padding spaces, so the query is not trimmed.",
+   "sut_label": "Y",
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show the same behaviour after the last action: badges stay at unfiltered totals 4/2/0/6 while only 1 card is visible, and the search box keeps its padding spaces ('  follow-up  '), so the reported symptoms appear on each (the differing due date is unrelated)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  }
+ ],
+ "totals": {
+  "claims": 16,
+  "solo_verified": 12,
+  "diff_verified": 3,
+  "unparsed": 2
+ }
+}

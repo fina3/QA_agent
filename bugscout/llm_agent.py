@@ -75,6 +75,7 @@ suspicious; don't repeat the same thing without a reason.
 # abstain reliably only when the prompt says so explicitly). Everything else is identical to v1.
 CAUTION = {
     "v1": "",
+    "v3": None,  # filled below: v3 = v2 wording + two input fixes (see V3_INPUT_FIXES)
     "v2": """About suspected_bug: report a bug ONLY when what you can see (screenshot, CSV, your log) directly
 contradicts what should have happened. If you are not sure, leave it EMPTY - an empty field is much
 better than a wrong report. Do not repeat a bug you already reported in an earlier step; leave it empty
@@ -82,6 +83,12 @@ instead. Disagreeing with a design choice is not a bug.
 
 """,
 }
+CAUTION["v3"] = CAUTION["v2"]
+# v3 also fixes two input defects of v1/v2 that caused false alarms in the v2 run (RESULTS sec 0c):
+# the CSV was cut to 14 lines ("export omits task") and the tasks touched by an action were hidden
+# (bulk ids stripped). v3 shows up to 60 CSV lines with the total line count, and names the tasks an
+# action touched by their visible titles. No ids, oracle data or bug information are added.
+CSV_LINES = {"v1": 14, "v2": 14, "v3": 60}
 
 
 class LLMTesterPolicy:
@@ -92,14 +99,17 @@ class LLMTesterPolicy:
         self.ex, self.work_dir, self.model, self.seed = executor, Path(work_dir), model, seed
         self.budget, self.timeout_s = budget, timeout_s
         self.caution = CAUTION[prompt_version]
+        self.csv_lines = CSV_LINES[prompt_version]
+        self.show_titles = prompt_version == "v3"
         self.work_dir.mkdir(parents=True, exist_ok=True)
         self.log_path = self.work_dir / "llm_steps.jsonl"
         self._last: dict[str, Any] | None = None
         orig = executor.execute
 
         def execute(action: int, params: dict[str, Any]) -> Any:  # capture what was typed + CSV
+            titles = {c.id: c.title for c in executor.observe().cards} if self.show_titles else {}
             out = orig(action, params)
-            self._last = {"params": params, "csv": out.csv_text}
+            self._last = {"params": params, "csv": out.csv_text, "titles": titles}
             return out
 
         executor.execute = execute
@@ -132,6 +142,13 @@ class LLMTesterPolicy:
         # finish the previous log line with what was actually typed/chosen
         if self._pending is not None and self._last is not None:
             p = {k: v for k, v in self._last["params"].items() if k not in ("task_id", "ids", "index")}
+            if self.show_titles:  # name the touched tasks by the titles the user saw (never by id)
+                t = self._last.get("titles", {})
+                prm = self._last["params"]
+                if "task_id" in prm:
+                    p["task"] = t.get(prm["task_id"], "?")
+                if "ids" in prm:
+                    p["tasks"] = [t.get(i, "?") for i in prm["ids"]]
             self.history[-1] += f" -> {json.dumps(p, ensure_ascii=False)[:160]}"
         self.step += 1
         shot = self.work_dir / "shots" / f"e{self.episode_seed}_s{self.step:02d}.png"
@@ -139,7 +156,13 @@ class LLMTesterPolicy:
         csv = ""
         if self._last and self._last.get("csv"):
             lines = self._last["csv"].splitlines()
-            csv = "\nCSV downloaded by your last action (first lines):\n" + "\n".join(lines[:14]) + "\n"
+            if not self.show_titles:  # v1/v2: unchanged wording
+                more = " (first lines)"
+            elif len(lines) > self.csv_lines:
+                more = f" ({len(lines)} lines in total; first {self.csv_lines} shown)"
+            else:
+                more = f" (all {len(lines)} lines)"
+            csv = f"\nCSV downloaded by your last action{more}:\n" + "\n".join(lines[:self.csv_lines]) + "\n"
         valid = [A(i) for i in np.flatnonzero(mask)]
         prompt = PROMPT.format(budget=self.budget, step=self.step, shot=shot.name if shot.parent == self.work_dir
                                else str(shot.relative_to(self.work_dir)), csv=csv,

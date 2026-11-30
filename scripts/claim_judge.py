@@ -18,12 +18,14 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 JUDGE = """You are grading the bug reports written by an automated tester of a task-board web app.
 GROUND TRUTH - the only bugs injected into this app instance:
@@ -54,10 +56,18 @@ def main() -> None:
     ap.add_argument("--extra-truth", action="append", default=[],
                     help="ID=summary of a confirmed real bug present in every instance (e.g. found outside the catalog)")
     ap.add_argument("--out", default="claim_judgement.json")
+    ap.add_argument("--only", choices=["diff", "solo"],
+                    help="judge only the claims that scripts/replay_verify.py verified (diff or solo filter)")
+    ap.add_argument("--verification", default="replay_verification.json")
     a = ap.parse_args()
     run = Path(a.run_dir)
     man = json.loads((run / "manifest.json").read_text())
-    split_file = {"sealed2": "sealed_v2.yaml", "sealed": "sealed_eval.yaml"}[man["split"]]
+    from bugscout.scenarios import SPLIT_FILES
+    split_file = SPLIT_FILES[man["split"]]
+    allowed = None
+    if a.only:
+        ver = json.loads((run / a.verification).read_text())["claims"]
+        allowed = {(c["episode_seed"], c["step"]) for c in ver if c[f"{a.only}_verified"]}
     eps = {int(e["episode_seed"]): e for e in yaml.safe_load((ROOT / "configs/splits" / split_file).read_text())["episodes"]}
     cat = yaml.safe_load((ROOT / "configs/bug_catalog.yaml").read_text())["bugs"]
     by_ep: dict[int, list[str]] = defaultdict(list)
@@ -66,9 +76,9 @@ def main() -> None:
         r = json.loads(line)
         steps[r["episode_seed"]] += 1
         c = ((r.get("reply") or {}).get("suspected_bug") or "").strip()
-        if c:
+        if c and (allowed is None or (r["episode_seed"], r["step"]) in allowed):
             by_ep[r["episode_seed"]].append(c)
-    out = {"run": run.name, "judge_model": a.model, "extra_truth": a.extra_truth, "episodes": {}}
+    out = {"run": run.name, "judge_model": a.model, "extra_truth": a.extra_truth, "only": a.only, "episodes": {}}
     for seed in sorted(steps):
         e = eps[seed]
         extra = [x.split("=", 1) for x in a.extra_truth]
