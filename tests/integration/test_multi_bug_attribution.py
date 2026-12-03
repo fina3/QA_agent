@@ -37,7 +37,7 @@ def test_random_multi_bug_episodes_attribute_only_active_templates(fast_env, chu
     assert len(found) >= 10  # the sweep actually exercises many templates
 
 
-@pytest.mark.parametrize("split", ["sealed2", "sealed3"])
+@pytest.mark.parametrize("split", ["sealed2", "sealed3", "sealed4"])
 def test_held_out_templates_attribute_only_active_templates(fast_env, split):
     """Over-samples one held-out partition: every episode has 1-2 of its templates plus 1-3 others."""
     from bugscout.cli import SUITES

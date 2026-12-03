@@ -14,7 +14,8 @@ import type { ActivityItem, Draft, Filter, Modal, Priority, Project, Status, Tas
 window.__tf = window.__tf || { pending: 0, rev: 0 }
 const UI = {
   wrapTitles: true, toastFromResponse: true, escCloses: true, boardResetsFilter: true, escKeepsSearch: true,
-  freshEditPriority: true, escDismissesToast: true,
+  freshEditPriority: true, escDismissesToast: true, createKeepsView: true, undoDisables: true,
+  bulkClearsSelection: true,
   ...(window.__TF_UI || {}),
 }
 
@@ -77,6 +78,8 @@ export default function App() {
   viewRef.current = { project, search, filter }
   // last priority picked in the edit dialog (pre-selected as the default for the next form)
   const lastPriority = useRef<Priority | null>(null)
+  // ids sent with the last bulk update (kept so a follow-up bulk action can target the same tasks)
+  const lastBulk = useRef<number[]>([])
   dismissToast = () => setToast(null)
 
   const fetchBoard = useCallback(async (proj: string, q: string, f: Filter | null) => {
@@ -167,7 +170,8 @@ export default function App() {
             due_date: d.due_date || null, tags: parseTags(d.tags), priority: d.priority, status: d.status,
           })
           flushSync(() => { setModal(null); setToast({ kind: 'success', text: 'Task created' }) })
-          await fetchBoard(project, search, filter)
+          // show the new task: reload the board
+          await fetchBoard(project, UI.createKeepsView ? search : '', UI.createKeepsView ? filter : null)
         } else {
           const d = m.draft, o = m.original
           const payload: Record<string, unknown> = {}
@@ -230,7 +234,7 @@ export default function App() {
     track(async () => {
       try {
         await api.undo()
-        flushSync(() => { setCanUndo(false); setToast({ kind: 'success', text: 'Task restored' }) })
+        flushSync(() => { setCanUndo(!UI.undoDisables); setToast({ kind: 'success', text: 'Task restored' }) })
       } catch {
         flushSync(() => { setCanUndo(false); setToast({ kind: 'error', text: 'Nothing to undo' }) })
       }
@@ -257,7 +261,12 @@ export default function App() {
     track(async () => {
       if (selected.length === 0) return
       const n = selected.length
-      await api.bulk(selected, bulkStatus)
+      const visible = new Set(tasks.map((t) => t.id))
+      const ids = UI.bulkClearsSelection
+        ? selected
+        : [...selected, ...lastBulk.current.filter((id) => visible.has(id) && !selected.includes(id))]
+      await api.bulk(ids, bulkStatus)
+      lastBulk.current = ids
       flushSync(() => setToast({ kind: 'success', text: `${n} tasks updated` }))
       await fetchBoard(project, search, filter)
     })

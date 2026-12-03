@@ -1,7 +1,7 @@
 # INTERNAL — trusted controller / evaluator only. Never loaded by bugscout.rl or policies.
 # Each template maps to one behaviour knob in the app and to the oracle contract
 # fingerprint(s) it is expected to violate (used only for post-hoc root-cause mapping).
-version: bugcatalog-v3
+version: bugcatalog-v4
 bugs:
   B01: {family: validation, severity: medium, layer: backend, knob: create_title_untrimmed_check,
         fingerprints: [validation.title-blank.create], detectable_in: [fast, browser],
@@ -133,3 +133,37 @@ bugs:
         fingerprints: [keyboard.escape-dismisses-toast], detectable_in: [browser],
         summary: "Closing a dialog with Escape leaves the current toast on screen",
         remediation: "Escape handler must dismiss the toast like every other action"}
+  # --- fourth held-out set (sealed4), authored independently of policy design ---
+  B37: {family: validation, severity: medium, layer: backend, knob: edit_title_legacy_limit,
+        fingerprints: [validation.title-ok.edit], detectable_in: [fast, browser],
+        summary: "Editing a task rejects titles of 161-200 characters (the edit path still checks a legacy 160-character column width; create is unaffected)",
+        remediation: "Validate edits against the shared 200-character TITLE_MAX"}
+  B38: {family: data-loss, severity: high, layer: backend, knob: undo_restores_first_revision,
+        fingerprints: [undo.restore-fidelity.title, undo.restore-fidelity.status, undo.restore-fidelity.priority,
+                       undo.restore-fidelity.assignee, undo.restore-fidelity.due_date], detectable_in: [fast, browser],
+        summary: "Undo rebuilds the restored task from its oldest audit record, so edits made before the deletion are lost",
+        remediation: "Restore from the image recorded by the delete (latest audit entry), not the first one"}
+  B39: {family: stale-view, severity: medium, layer: frontend, knob: create_refetch_unscoped,
+        fingerprints: [client.view-scope], detectable_in: [fast, browser],
+        summary: "After creating a task the board is reloaded without the active search/filter while the search pill and filter chip stay displayed",
+        remediation: "Refetch with the current search and filter after create"}
+  B40: {family: ordering, severity: medium, layer: backend, knob: sort_recent_first_within_priority,
+        fingerprints: [sort.tie-break], detectable_in: [fast, browser],
+        summary: "Within a priority band tasks are ordered most-recently-updated first instead of by id, so a created/edited/restored task jumps to the top of its band",
+        remediation: "Use the contract sort key (priority rank, then id)"}
+  B41: {family: export, severity: medium, layer: backend, knob: export_priority_from_row_cache,
+        fingerprints: [export.field-fidelity.priority], detectable_in: [fast, browser],
+        summary: "CSV export takes priority from a read-through row cache that edits never invalidate, so an edited priority exports as its old value",
+        remediation: "Export the stored priority (or invalidate the row cache on every write)"}
+  B42: {family: ui-state, severity: low, layer: frontend, knob: undo_button_stays_enabled,
+        fingerprints: [client.undo-availability], detectable_in: [fast, browser],
+        summary: "After a successful undo the Undo button stays enabled",
+        remediation: "Disable Undo after it is used (setCanUndo(false) on success too)"}
+  B43: {family: wrong-item, severity: high, layer: frontend, knob: bulk_selection_sticky,
+        fingerprints: [bulk.unselected-target], detectable_in: [fast, browser],
+        summary: "A bulk update also re-applies the new status to the still-visible tasks of the previous bulk update, although only the newly ticked tasks are selected",
+        remediation: "Send exactly the current selection; clear any remembered ids after a bulk update"}
+  B44: {family: data-corruption, severity: medium, layer: backend, knob: create_smart_quotes,
+        fingerprints: [create.field-fidelity.title], detectable_in: [fast, browser],
+        summary: "Creating a task rewrites straight double quotes in the title as typographic quotes",
+        remediation: "Store the submitted (trimmed) title verbatim; typography belongs in rendering, if anywhere"}

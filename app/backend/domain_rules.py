@@ -11,6 +11,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import io
+import json
 import unicodedata
 from collections.abc import Iterable
 
@@ -72,11 +73,24 @@ class TaskService:
         title = raw if self._k("edit_title_untrimmed_check") else raw.strip()
         if len(title) == 0:
             raise ValidationError("title", "Title is required")
-        if len(title) > TITLE_MAX:
+        # the edit path re-checks against the old column width (VARCHAR(160)) left over from before the migration
+        if len(title) > (160 if self._k("edit_title_legacy_limit") else TITLE_MAX):
             raise ValidationError("title", f"Title must be at most {TITLE_MAX} characters")
         if self._k("edit_title_ascii_fold"):
             title = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode("ascii").strip()
         return title
+
+    @staticmethod
+    def _smart_quotes(title: str) -> str:
+        """Typographic quotes for display ("a" -> “a”)."""
+        out, opening = [], True
+        for ch in title:
+            if ch == '"':
+                out.append("\u201c" if opening else "\u201d")
+                opening = not opening
+            else:
+                out.append(ch)
+        return "".join(out)
 
     @staticmethod
     def _validate_enum(value: object, allowed: tuple[str, ...], name: str) -> str:
@@ -129,6 +143,10 @@ class TaskService:
             self._row_cache.setdefault(t.id, (t.title, t.status, t.priority))
         if status and status != "ALL" and self._k("status_filter_id_order"):
             return sorted(tasks, key=lambda t: t.id)
+        if self._k("sort_recent_first_within_priority"):
+            # most recently touched first inside each priority band
+            recent = sorted(tasks, key=lambda t: t.updated_at, reverse=True)
+            return sorted(recent, key=lambda t: self._sort_key(t)[0])
         return sorted(tasks, key=self._sort_key)
 
     def board(self, project_id: str, q: str = "", status: str = "") -> tuple[list[Task], dict[str, int]]:
@@ -166,6 +184,8 @@ class TaskService:
     # ------------------------------------------------------------------ commands
     def create(self, project_id: str, payload: dict[str, object]) -> Task:
         title = self._validate_title_create(payload.get("title"))
+        if self._k("create_smart_quotes"):
+            title = self._smart_quotes(title)
         priority = self._validate_enum(payload.get("priority", "MEDIUM"), PRIORITIES, "priority")
         status = self._validate_enum(payload.get("status", "BACKLOG"), STATUSES, "status")
         due = self._validate_date(payload.get("due_date"))
@@ -284,6 +304,8 @@ class TaskService:
             t = self.repo.get_task(task_id, include_deleted=True)
             if t is None:
                 continue
+            if self._k("undo_restores_first_revision"):
+                self._restore_revision(t, first=True)
             t.deleted_at = None
             t.updated_at = now
             if self._k("undo_drops_tags"):
@@ -294,6 +316,19 @@ class TaskService:
         if restored is None:
             raise NotFound("undo")
         return restored
+
+    def _restore_revision(self, t: Task, first: bool) -> None:
+        """Rebuild a row from its audit trail (the image recorded before a write, or after a create/copy)."""
+        history = self.repo.history(t.id)
+        if not history:
+            return
+        entry = history[0] if first else history[-1]
+        before, after = json.loads(entry.before_json), json.loads(entry.after_json)
+        image = before if isinstance(before, dict) and "title" in before else after
+        if not isinstance(image, dict) or "title" not in image:
+            return
+        t.title, t.status, t.priority = image["title"], image["status"], image["priority"]
+        t.assignee, t.due_date, t.tags = image["assignee"], image["due_date"], list(image["tags"])
 
     def bulk_status(self, task_ids: list[int], status: str) -> list[Task]:
         status = self._validate_enum(status, STATUSES, "status")
@@ -320,12 +355,17 @@ class TaskService:
             return title[:99] + "\u2026"  # spreadsheet-friendly cell width
         return title
 
+    def _export_priority(self, t: Task) -> str:
+        if self._k("export_priority_from_row_cache") and t.id in self._row_cache:
+            return self._row_cache[t.id][2]  # avoids a second lookup per row
+        return t.priority
+
     def export_csv(self, project_id: str) -> str:
         tasks = self.repo.all_tasks(None if self._k("export_ignores_project") else project_id)
         header = ["id", "title", "status", "priority", "assignee", "due_date", "tags"]
         rows = [
-            [str(t.id), self._export_title(t.title), t.status, t.priority, t.assignee, t.due_date or "",
-             ";".join(t.tags)]
+            [str(t.id), self._export_title(t.title), t.status, self._export_priority(t), t.assignee,
+             t.due_date or "", ";".join(t.tags)]
             for t in tasks
         ]
         if self._k("csv_unquoted"):

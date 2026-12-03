@@ -62,6 +62,7 @@ declare global {
       wrapTitles: boolean; toastFromResponse: boolean; escCloses: boolean
       boardResetsFilter?: boolean; escKeepsSearch?: boolean
       freshEditPriority?: boolean; escDismissesToast?: boolean
+      createKeepsView?: boolean; undoDisables?: boolean; bulkClearsSelection?: boolean
     }
     __tf: { pending: number; rev: number }
   }

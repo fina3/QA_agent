@@ -29,7 +29,8 @@ class InProcessApp:
         self.service: TaskService | None = None
         self.ui_config = {"wrapTitles": True, "toastFromResponse": True, "escCloses": True,
                           "boardResetsFilter": True, "escKeepsSearch": True, "freshEditPriority": True,
-                          "escDismissesToast": True}
+                          "escDismissesToast": True, "createKeepsView": True, "undoDisables": True,
+                          "bulkClearsSelection": True}
 
     def reset(self, scenario_id: str, seed: int, backend_knobs: frozenset[str], frontend_knobs: frozenset[str]) -> None:
         if self.service is not None:
@@ -45,6 +46,9 @@ class InProcessApp:
             "escKeepsSearch": "escape_clears_search" not in frontend_knobs,  # keyboard: not modelled
             "freshEditPriority": "edit_form_sticky_priority" not in frontend_knobs,
             "escDismissesToast": "escape_keeps_toast" not in frontend_knobs,  # keyboard: not modelled
+            "createKeepsView": "create_refetch_unscoped" not in frontend_knobs,
+            "undoDisables": "undo_button_stays_enabled" not in frontend_knobs,
+            "bulkClearsSelection": "bulk_selection_sticky" not in frontend_knobs,
         }
 
     # ---- HTTP-shaped API used by the client model (mirrors app/backend/routes.py) ----
@@ -89,6 +93,7 @@ class ClientState:
     original: dict[str, Any] = field(default_factory=dict)   # edit dialog: values at open time
     draft: dict[str, Any] = field(default_factory=dict)      # edit dialog: fields the user changed
     last_priority: str | None = None                         # last priority saved from the edit dialog
+    last_bulk: list[int] = field(default_factory=list)       # ids sent with the last bulk update
 
 
 def _parse_tags(tags: list[str]) -> list[str]:
@@ -104,8 +109,8 @@ class FastActionExecutor:
         self.c = ClientState()
 
     # ------------------------------------------------------------------ client logic
-    def _fetch(self) -> None:
-        tasks, counts = self.app.query(self.c.search, self.c.filter or "")
+    def _fetch(self, scoped: bool = True) -> None:
+        tasks, counts = self.app.query(self.c.search if scoped else "", (self.c.filter or "") if scoped else "")
         self.c.tasks = tasks
         self.c.counts = counts
 
@@ -150,7 +155,7 @@ class FastActionExecutor:
         if code == 200:
             self.c.modal = None
             self.c.toast_kind = "success"
-            self._fetch()
+            self._fetch(scoped=self.app.ui_config["createKeepsView"])
         else:
             self.c.modal_error = True
             self.c.toast_kind = self._rejected_toast()
@@ -223,7 +228,7 @@ class FastActionExecutor:
             self._fetch()
         elif a == A.UNDO_LAST_DELETE:
             code, _ = self.app.call(svc.undo)
-            c.can_undo = False
+            c.can_undo = code == 200 and not self.app.ui_config["undoDisables"]
             c.toast_kind = "success" if code == 200 else "error"
             self._fetch()
         elif a in (A.SEARCH_CASE_VARIANT, A.SEARCH_WITH_WHITESPACE):
@@ -233,7 +238,12 @@ class FastActionExecutor:
             c.filter = params["filter"]
             self._fetch()
         elif a == A.BULK_UPDATE_TWO_TASKS:
-            self.app.call(svc.bulk_status, list(params["ids"]), params["status"])
+            ids = list(params["ids"])
+            if not self.app.ui_config["bulkClearsSelection"]:
+                visible = {t["id"] for t in c.tasks}
+                ids += [i for i in c.last_bulk if i in visible and i not in ids]
+            self.app.call(svc.bulk_status, ids, params["status"])
+            c.last_bulk = ids
             c.toast_kind = "success"
             self._fetch()
         elif a == A.RELOAD_AND_INSPECT:
