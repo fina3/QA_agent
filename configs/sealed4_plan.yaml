@@ -1,0 +1,48 @@
+# Pre-registered BEFORE the sealed4 templates (B37-B44) are merged or seen by the system author.
+# B37-B44 + split sealed4 are written by an independent agent in its own git worktree.
+# sealed4 is used exactly once, with everything below frozen.
+#
+# Question: does separating exploration (hybrid), semantic observation (LLM) and verification
+# (differential replay) beat an end-to-end LLM tester, and what does each component contribute?
+code_commit: 40a944a   # observer, frozen rules, tester v3, verifier, judge, metrics: all frozen here
+split: sealed4           # 40 scenarios incl. 4 clean, never used before
+executor: browser (local Chromium; Namespace not used in this phase)
+run: scripts/run_qa4.sh sealed4 40 sealed4-qa4   (one detached run, caffeinate)
+conditions:
+  A: {driver: hybrid, observer: "frozen rule-based oracle (bugscout/oracle_frozen, copied at 259eed2, before B37-B44 existed)", replay: no}
+  B: {driver: "LLM tester v3 (sonnet)", observer: "the LLM tester's own claims", replay: diff}
+  C: {driver: hybrid, observer: "LLM observer (bugscout/observer.py, sonnet, v3 abstention wording)", replay: no}
+  D: {driver: hybrid, observer: "LLM observer", replay: diff}
+  note: A, C and D come from ONE hybrid-driven run (hybrid is deterministic and both observers are passive),
+        so they are paired on identical action sequences. heuristic and random run as reference drivers.
+budgets: 35 driver actions per episode for every driver; observer = 1 LLM call per driver action (35/episode),
+         the same number of calls as the LLM tester; replay actions and verifier calls are counted separately
+verifier: scripts/replay_verify.py (sonnet, seed 2027) - SUT vs no-mutation reference build, X/Y blinded
+judge: scripts/claim_judge.py (sonnet) against the sealed4 catalog summaries; the same judge for A-D
+       (A's claims are the frozen rules' violation texts)
+metrics (scripts/qa_conditions.py):
+  - bugs triggered / 100 driver actions (scoring oracle)
+  - correct reports / 100 driver actions (judge SUPPORTED for an injected bug of that scenario, distinct)
+  - precision (supported / distinct claims), recall (correctly reported / injected)
+  - actions to first correct report; scenarios with >= 1 correct report
+  - LLM calls, tokens, API-equivalent USD (claude CLI estimate; the subscription is not billed per call), USD per correct report
+  - wall-clock seconds incl. LLM latency, replay and verifier time; correct reports per hour
+  - replay actions (reported separately, never added to the driver budget)
+  - unplanted: episodes where the native bug U0 was triggered (scoring oracle); claims reproducing on both builds (listed for review)
+hypotheses (paired bootstrap over scenarios, 2000 resamples, seed 2026; "supported" = 95% CI excludes 0 in the stated direction):
+  H1: hybrid triggers more bugs / 100 actions than the LLM driver (build_report pair hybrid_obs vs llm)
+  H2: the LLM observer reports injected bugs the frozen rules miss: recall(A or C) - recall(A) > 0
+  H3: replay raises precision (D - C > 0) without substantially lowering recall
+      (pre-set: recall loss D - C point estimate no worse than -0.05)
+  H4: the combined system gives more correct reports than the end-to-end LLM: correct reports per scenario D - B > 0;
+      per-USD and per-hour figures reported alongside (point estimates)
+reporting: every number is reported whatever its direction; judge noise (about +-1 claim between reruns) is stated;
+           the replay filter cannot pass bugs present in both builds (U0-like), so unplanted bugs are counted separately
+not_changed_after_seeing_results: prompts, observer, verifier, judge, filters, scenarios, budgets, metrics code
+disclosure: |
+  The blind author's hand-back report (before merge) revealed three coarse facts about sealed4:
+  all 8 templates are fast-detectable, 2 have single-step and 6 multi-step witnesses, and the harness
+  now also takes a trusted pre-image snapshot for the bulk-update action (which suggests one template
+  involves bulk updates). Nothing about the system was changed after receiving it: the code was
+  committed (40a944a) after the report arrived, but its content had been finished and smoke-tested
+  before it (smoke run started before the report; the only post-report edits are this plan file).
