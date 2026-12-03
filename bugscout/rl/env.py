@@ -179,14 +179,18 @@ class BugScoutEnv(gym.Env):
         if self.config.confirm != "deferred" or self.scenario is None:
             return self.findings
         actions = list(self.runner.actions)
-        for f in self.findings:
-            if f.oracle_status != "candidate":
-                continue
-            prefix = actions[: f.step_index + 1]
-            fps = replay_prefix(lambda: self.runner, self.scenario, prefix, close=False)
-            f.reproduction_attempts = 1
-            f.reproduction_successes = int(fps is not None and f.fingerprint in fps)
-            f.oracle_status = "verified" if f.reproduction_successes else "unconfirmed"
+        self.runner.confirming = True  # passive observers ignore confirmation replays
+        try:
+            for f in self.findings:
+                if f.oracle_status != "candidate":
+                    continue
+                prefix = actions[: f.step_index + 1]
+                fps = replay_prefix(lambda: self.runner, self.scenario, prefix, close=False)
+                f.reproduction_attempts = 1
+                f.reproduction_successes = int(fps is not None and f.fingerprint in fps)
+                f.oracle_status = "verified" if f.reproduction_successes else "unconfirmed"
+        finally:
+            self.runner.confirming = False
         return self.findings
 
     def render(self) -> str:  # type: ignore[override]

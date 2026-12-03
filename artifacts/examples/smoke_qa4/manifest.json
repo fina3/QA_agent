@@ -1,0 +1,65 @@
+{
+  "run_id": "smoke-qa4",
+  "kind": "qa-four-conditions",
+  "started_at": "2026-12-03T21:44:23.545887+00:00",
+  "split": "sealed3",
+  "split_manifest_sha256": "663cfcbe5a519dab3a436b97be896150007946f0497480065e239b9e30a0076e",
+  "executor": "browser",
+  "provider": "local",
+  "policies": [
+    "llm",
+    "hybrid_obs",
+    "heuristic",
+    "random"
+  ],
+  "episodes_per_policy": 2,
+  "scenario_ids": [
+    "sealed3-028",
+    "sealed3-029"
+  ],
+  "llm_model": "sonnet",
+  "llm_prompt_version": "v3",
+  "observer": "bugscout/observer.py (LLM), bugscout/oracle_frozen (rules)",
+  "order_seed": 2026,
+  "baseline_seed": 7,
+  "max_actions": 35,
+  "wall_clock_cap_s": 3600,
+  "bootstrap_resamples": 2000,
+  "comparison_pairs": [
+    [
+      "hybrid_obs",
+      "llm"
+    ],
+    [
+      "hybrid_obs",
+      "heuristic"
+    ],
+    [
+      "hybrid_obs",
+      "random"
+    ],
+    [
+      "llm",
+      "heuristic"
+    ],
+    [
+      "llm",
+      "random"
+    ]
+  ],
+  "bug_catalog_sha256": "e55de30d187764050fb07f2a9ab2b3ac89cef28e8538eff2c3438b5db03766b7",
+  "python": "3.11.9",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "torch": "2.5.1",
+  "cuda_available": false,
+  "torch_threads": 4,
+  "stable_baselines3": "2.4.0",
+  "gymnasium": "1.0.0",
+  "numpy": "1.26.4",
+  "requirements_lock_sha256": "6bf749bfac215311f3d84a896223f25003d8ef6a6d746a47483ff85bc1ac6082",
+  "npm_lock_sha256": "34ac505932eae6dea48cb946665257dabfe1f57fc00d32409b5684866f8f2319",
+  "git_sha": "259eed21d61d275507d4133f07dcc37a6bad301f-dirty",
+  "browser_version": "131.0.6778.33",
+  "finished_at": "2026-12-03T21:59:18.442160+00:00"
+}

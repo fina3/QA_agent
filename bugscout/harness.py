@@ -44,12 +44,19 @@ class EpisodeRunner:
         self.step_index = 0
         self.nav_index = -1
         self.actions: list[int] = []
+        # passive extra checkers (e.g. the frozen rule-based observer): fed the same evidence as the
+        # oracle, their violations go to ``on_extra``; they never affect scoring, state or resync
+        self.extra_oracles: dict[str, Any] = {}
+        self.confirming = False  # True while the evaluator replays prefixes to confirm findings
+        self.on_extra: Callable[[str, int, str, dict[str, Any], list[Violation]], None] | None = None
 
     def reset(self, scenario: Scenario) -> PublicUIState:
         self.scenario = scenario
         self.controller.reset(scenario)
         self.state = self.executor.start_episode()
         self.oracle.reset(self.probe.snapshot())
+        for o in self.extra_oracles.values():
+            o.reset(self.probe.snapshot())
         self.step_index = 0
         self.nav_index = -1
         self.actions = []
@@ -78,6 +85,10 @@ class EpisodeRunner:
                 elif action in (A.OPEN_BOARD, A.RELOAD_AND_INSPECT):
                     self.nav_index = -1
                 rec.violations = self.oracle.check(ACTION_NAMES[action], params, self.state, outcome, self.probe, pre)
+                for name, o in self.extra_oracles.items():
+                    vs = o.check(ACTION_NAMES[action], params, self.state, outcome, self.probe, pre)
+                    if vs and self.on_extra is not None and not self.confirming:
+                        self.on_extra(name, self.step_index, ACTION_NAMES[action], params, vs)
         rec.state_after = self.state
         self.step_index += 1
         return rec

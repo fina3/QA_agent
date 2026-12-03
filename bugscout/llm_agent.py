@@ -16,13 +16,13 @@ from __future__ import annotations
 import json
 import random
 import re
-import subprocess
 import time
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
+from bugscout import llm_cli
 from bugscout.rl.actions import A
 
 DESCRIPTIONS: dict[A, str] = {
@@ -122,21 +122,20 @@ class LLMTesterPolicy:
         self.rng = random.Random(hash((self.seed, episode_seed)) & 0xFFFFFFFF)
         self._last = None
         self._pending: dict[str, Any] | None = None
+        self.t0 = time.monotonic()
+        self._meta: dict[str, Any] = {}
 
     def _ask(self, prompt: str) -> tuple[dict[str, Any] | None, str, float]:
-        t0 = time.monotonic()
-        try:
-            r = subprocess.run(["claude", "-p", prompt, "--model", self.model, "--allowedTools", "Read",
-                                "--output-format", "json"], cwd=self.work_dir, capture_output=True, text=True,
-                               timeout=self.timeout_s)
-            raw = json.loads(r.stdout).get("result", "") if r.stdout.strip() else r.stderr
-        except (subprocess.TimeoutExpired, json.JSONDecodeError) as e:
-            return None, f"{type(e).__name__}", time.monotonic() - t0
+        # cost/token logging goes through bugscout.llm_cli; reply parsing is unchanged from v1-v3
+        raw, self._meta = llm_cli.call(prompt, model=self.model, cwd=self.work_dir, timeout_s=self.timeout_s)
+        secs = self._meta["latency_s"]
+        if self._meta.get("error"):
+            return None, self._meta["error"], secs
         m = re.search(r"\{.*\}", raw, re.S)
         try:
-            return (json.loads(m.group(0)) if m else None), raw, time.monotonic() - t0
+            return (json.loads(m.group(0)) if m else None), raw, secs
         except json.JSONDecodeError:
-            return None, raw, time.monotonic() - t0
+            return None, raw, secs
 
     def act(self, obs: np.ndarray, mask: np.ndarray) -> int:
         # finish the previous log line with what was actually typed/chosen
@@ -180,7 +179,8 @@ class LLMTesterPolicy:
         self._pending = {"action": choice.name}
         rec = {"episode_seed": self.episode_seed, "step": self.step, "screenshot": str(shot), "valid": [a.name for a in valid],
                "action": choice.name, "fallback": fallback, "reply": reply, "raw": None if reply else raw[-500:],
-               "latency_s": round(secs, 1)}
+               "latency_s": round(secs, 1), "claim_after": self.step - 1,
+               "t_s": round(time.monotonic() - self.t0, 1), "llm": self._meta}
         with self.log_path.open("a") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return int(choice)

@@ -28,9 +28,8 @@ from __future__ import annotations
 import argparse
 import json
 import random
-import re
-import subprocess
 import sys
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -39,6 +38,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from bugscout import llm_cli  # noqa: E402
 from bugscout.executors.base import PublicUIState  # noqa: E402
 from bugscout.executors.browser import AppServer, BrowserActionExecutor, HttpController, HttpProbe  # noqa: E402
 from bugscout.harness import EpisodeRunner  # noqa: E402
@@ -124,27 +124,8 @@ def evidence_block(label: str, ev: dict[int, dict[str, Any]], k: int) -> str:
     return "\n".join(parts)
 
 
-def ask(prompt: str, model: str, cwd: Path) -> tuple[dict[str, Any], str]:
-    try:
-        r = subprocess.run(["claude", "-p", prompt, "--model", model, "--allowedTools", "Read", "--output-format", "json"],
-                           cwd=cwd, capture_output=True, text=True, timeout=600)
-        raw = json.loads(r.stdout).get("result", "") if r.stdout.strip() else r.stderr
-    except (subprocess.TimeoutExpired, json.JSONDecodeError) as e:
-        return {}, type(e).__name__
-    return last_verdict(raw), raw[-300:]
-
-
 def last_verdict(raw: str) -> dict[str, Any]:
-    """The LAST JSON object with X and Y in the reply (models sometimes correct themselves)."""
-    dec = json.JSONDecoder()
-    for i in reversed([m.start() for m in re.finditer(r"\{", raw)]):
-        try:
-            obj, _ = dec.raw_decode(raw[i:])
-        except json.JSONDecodeError:
-            continue
-        if isinstance(obj, dict) and "X" in obj and "Y" in obj:
-            return obj
-    return {}
+    return llm_cli.last_json(raw, ("X", "Y")) or {}
 
 
 def main() -> None:
@@ -154,35 +135,41 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--seed", type=int, default=2027)
     ap.add_argument("--out", default="replay_verification.json")
+    ap.add_argument("--steps", default="llm/llm_steps.jsonl",
+                    help="claim log inside RUN_DIR (tester: llm/llm_steps.jsonl; observer: observer/observer_steps.jsonl)")
     a = ap.parse_args()
     run = Path(a.run_dir)
     man = json.loads((run / "manifest.json").read_text())
     scen = {s.public.episode_seed: s for s in FixedScenarioSource(man["split"], allow_sealed=True)}
     steps: dict[int, list[dict[str, Any]]] = defaultdict(list)
-    for line in (run / "llm" / "llm_steps.jsonl").read_text().splitlines():
+    for line in (run / a.steps).read_text().splitlines():
         r = json.loads(line)
         steps[r["episode_seed"]].append(r)
-    vdir = run / "verify"
+    vdir = run / ("verify" if a.steps.startswith("llm/") else "verify_" + Path(a.steps).parent.name)
     vdir.mkdir(exist_ok=True)
     jobs: list[dict[str, Any]] = []
+    replay_cost: dict[int, dict[str, Any]] = {}
     server = AppServer().start()
     try:
         for seed, recs in steps.items():
             recs.sort(key=lambda r: r["step"])
             actions = [int(A[r["action"]]) for r in recs]
-            claims = [(r["step"], ((r.get("reply") or {}).get("suspected_bug") or "").strip()) for r in recs]
-            claims = [(s, c) for s, c in claims if c]
+            # k = number of actions after which the screen the claim is about was shown
+            claims = [(r["step"], r.get("claim_after", r["step"] - 1), ((r.get("reply") or {}).get("suspected_bug") or "").strip())
+                      for r in recs]
+            claims = [(s, k, c) for s, k, c in claims if c]
             if not claims:
                 continue
-            keep = {k for s, _ in claims for k in (s - 2, s - 1) if k >= 0}
+            keep = {j for _, k, _ in claims for j in (k - 1, k) if j >= 0}
             sc = scen[seed]
             ref = Scenario(sc.public, SealedBugs(()))  # known-good reference build: same data, no mutations
             sid = sc.public.scenario_public_id
+            t_r = time.monotonic()
             ev_sut = replay(server, sc, actions[:max(keep)], keep, vdir, f"{sid}_sut")
             ev_ref = replay(server, ref, actions[:max(keep)], keep, vdir, f"{sid}_ref")
+            replay_cost[seed] = {"actions": 2 * max(keep), "seconds": round(time.monotonic() - t_r, 1)}
             names = [r["action"] for r in recs]
-            for s, c in claims:
-                k = s - 1
+            for s, k, c in claims:
                 rng = random.Random(f"{a.seed}:{seed}:{s}")
                 sut_label = rng.choice("XY")
                 ref_label = "Y" if sut_label == "X" else "X"
@@ -196,7 +183,9 @@ def main() -> None:
         server.stop()
 
     def run_job(j: dict[str, Any]) -> dict[str, Any]:
-        v, raw = ask(j.pop("prompt"), a.model, vdir)
+        raw, meta = llm_cli.call(j.pop("prompt"), model=a.model, cwd=vdir)
+        v = llm_cli.last_json(raw, ("X", "Y")) or {}
+        j["llm"] = meta
         ref_label = "Y" if j["sut_label"] == "X" else "X"
         sut, ref = str(v.get(j["sut_label"], "")).upper(), str(v.get(ref_label, "")).upper()
         j.update(verdict=v, raw=None if v else raw, sut=sut, ref=ref,
@@ -208,10 +197,15 @@ def main() -> None:
         results = list(pool.map(run_job, jobs))
     results.sort(key=lambda j: (j["scenario"], j["step"]))
     n = len(results)
-    out = {"run": run.name, "verifier_model": a.model, "seed": a.seed, "claims": results,
+    out = {"run": run.name, "steps_file": a.steps, "verifier_model": a.model, "seed": a.seed, "claims": results,
+           "replay_cost": {str(k): v for k, v in replay_cost.items()},
            "totals": {"claims": n, "solo_verified": sum(j["solo_verified"] for j in results),
                       "diff_verified": sum(j["diff_verified"] for j in results),
-                      "unparsed": sum(1 for j in results if not j["verdict"])}}
+                      "unparsed": sum(1 for j in results if not j["verdict"]),
+                      "replay_actions": sum(v["actions"] for v in replay_cost.values()),
+                      "replay_seconds": round(sum(v["seconds"] for v in replay_cost.values()), 1),
+                      "verifier_llm_seconds": round(sum(j["llm"]["latency_s"] for j in results), 1),
+                      "verifier_cost_usd": round(sum(j["llm"].get("cost_usd") or 0 for j in results), 4)}}
     (run / a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print(json.dumps(out["totals"]))
 

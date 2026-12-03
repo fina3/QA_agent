@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import subprocess
 import sys
 from collections import defaultdict
@@ -38,15 +37,17 @@ The tester's bug claims, in the order written (one per line, many are repeats or
 2. Label each: SUPPORTED if it describes one of the ground-truth bugs above (give its id), otherwise
    UNSUPPORTED (wrong, a design opinion, or a real-looking behaviour that is not in the ground truth).
    Be strict: a claim is SUPPORTED only if a developer reading it would be pointed at that injected bug.
-Reply with ONLY JSON: {{"claims": [{{"claim": "<short>", "label": "SUPPORTED"|"UNSUPPORTED", "bug": "<id or empty>"}}]}}"""
+3. For each distinct claim, list the numbers of the tester's lines it came from.
+Reply with ONLY JSON:
+{{"claims": [{{"claim": "<short>", "label": "SUPPORTED"|"UNSUPPORTED", "bug": "<id or empty>", "src": [<line numbers>]}}]}}"""
 
 
 def ask(prompt: str, model: str) -> dict:
     r = subprocess.run(["claude", "-p", prompt, "--model", model, "--output-format", "json"],
                        capture_output=True, text=True, timeout=600)
-    raw = json.loads(r.stdout).get("result", "")
-    m = re.search(r"\{.*\}", raw, re.S)
-    return json.loads(m.group(0)) if m else {"claims": [], "error": raw[-300:]}
+    raw = json.loads(r.stdout).get("result", "") if r.stdout.strip() else r.stderr
+    from bugscout.llm_cli import last_json
+    return last_json(raw, ("claims",)) or {"claims": [], "error": raw[-300:]}
 
 
 def main() -> None:
@@ -59,6 +60,7 @@ def main() -> None:
     ap.add_argument("--only", choices=["diff", "solo"],
                     help="judge only the claims that scripts/replay_verify.py verified (diff or solo filter)")
     ap.add_argument("--verification", default="replay_verification.json")
+    ap.add_argument("--steps", default="llm/llm_steps.jsonl", help="claim log inside RUN_DIR (same schema for tester, observer, rules)")
     a = ap.parse_args()
     run = Path(a.run_dir)
     man = json.loads((run / "manifest.json").read_text())
@@ -72,13 +74,15 @@ def main() -> None:
     cat = yaml.safe_load((ROOT / "configs/bug_catalog.yaml").read_text())["bugs"]
     by_ep: dict[int, list[str]] = defaultdict(list)
     steps: dict[int, int] = defaultdict(int)
-    for line in (run / "llm" / "llm_steps.jsonl").read_text().splitlines():
+    src_steps: dict[int, list[int]] = defaultdict(list)
+    for line in (run / a.steps).read_text().splitlines():
         r = json.loads(line)
         steps[r["episode_seed"]] += 1
         c = ((r.get("reply") or {}).get("suspected_bug") or "").strip()
         if c and (allowed is None or (r["episode_seed"], r["step"]) in allowed):
             by_ep[r["episode_seed"]].append(c)
-    out = {"run": run.name, "judge_model": a.model, "extra_truth": a.extra_truth, "only": a.only, "episodes": {}}
+            src_steps[r["episode_seed"]].append(r.get("claim_after", r["step"] - 1))
+    out = {"run": run.name, "steps_file": a.steps, "judge_model": a.model, "extra_truth": a.extra_truth, "only": a.only, "episodes": {}}
     for seed in sorted(steps):
         e = eps[seed]
         extra = [x.split("=", 1) for x in a.extra_truth]
@@ -87,8 +91,9 @@ def main() -> None:
         claims = by_ep.get(seed, [])
         j = ask(JUDGE.format(truth=truth, claims="\n".join(f"{i+1}. {c}" for i, c in enumerate(claims)) or "(none)"),
                 a.model) if claims else {"claims": []}
-        out["episodes"][e["scenario_public_id"]] = {"injected": e["bugs"], "steps": steps[seed],
-                                                     "steps_with_claim": len(claims), "judgement": j}
+        out["episodes"][e["scenario_public_id"]] = {"injected": e["bugs"], "steps": steps[seed], "episode_seed": seed,
+                                                     "steps_with_claim": len(claims), "judgement": j,
+                                                     "claim_after": src_steps.get(seed, [])}
         print(e["scenario_public_id"], e["bugs"], len(claims), "->",
               [(c.get("label", "?")[0], c.get("bug", "")) for c in j.get("claims", [])], flush=True)
     atoms = [c for v in out["episodes"].values() for c in v["judgement"].get("claims", [])]
