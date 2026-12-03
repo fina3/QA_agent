@@ -2,6 +2,7 @@
 import pytest
 
 from bugscout.rl.actions import A
+from bugscout.telemetry.scoring import NATIVE_FP
 from tests.conftest import scenario
 
 pytestmark = pytest.mark.browser
@@ -12,7 +13,7 @@ def run(r, actions, sc=None):
     recs = [r.step(int(a)) for a in actions]
     for rec in recs:
         assert rec.valid and rec.outcome.harness_error is None, rec
-        assert rec.violations == [], rec.violations
+        assert [v for v in rec.violations if v.fingerprint not in NATIVE_FP] == [], rec.violations  # U0 is real
     return recs, r.state
 
 

@@ -69,6 +69,15 @@ def _run(make_runner: Callable[[], EpisodeRunner], sc: Scenario, seq: list[A]) -
         r.executor.close()
 
 
+def _native() -> set[str]:
+    from bugscout.telemetry.scoring import NATIVE_FP
+
+    return set(NATIVE_FP)
+
+
+NATIVE = _native()
+
+
 def find_witness(bug: str, expected: list[str], make_runner: Callable[[], EpisodeRunner],
                  tries: int = 200) -> dict[str, Any] | None:
     seq = SEQUENCES[bug]
@@ -79,7 +88,7 @@ def find_witness(bug: str, expected: list[str], make_runner: Callable[[], Episod
         if not hit:
             continue
         green = _run(make_runner, Scenario(pub, SealedBugs(())), seq)
-        if any(green):
+        if any(g - NATIVE for g in green):  # native bugs (U0) are real in every build, so allowed in green
             continue
         return {"bug": bug, "sequence": [a.name for a in seq], "data_seed": pub.data_seed,
                 "episode_seed": pub.episode_seed, "red_fingerprints": sorted(set().union(*red)),

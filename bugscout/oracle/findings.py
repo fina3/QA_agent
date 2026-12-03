@@ -6,7 +6,7 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from bugscout.executors.base import PublicUIState, StepOutcome, TrustedProbe
+from bugscout.executors.base import STATUSES, PublicUIState, StepOutcome, TrustedProbe
 
 from .contracts import contract_for
 from .invariants import Violation, diagnose
@@ -39,6 +39,22 @@ class Finding:
         return asdict(self)
 
 
+SINGLE_EDITS = ("EDIT_TASK_TITLE", "SET_TASK_STATUS_NEXT", "SET_TASK_PRIORITY_HIGH")
+
+
+def stale_badges(obs: PublicUIState, probe: TrustedProbe) -> list[Violation]:
+    """Contract client.stale-badges (U0, RESULTS sec 0c): after an accepted edit the column badges show
+    the server's project-wide counts. Checked after ``diagnose`` and without resync, so it can never
+    mask or alter the diagnosis of anything else; skipped if the server's own counts are inconsistent."""
+    rows, counts = probe.list_tasks("", "")
+    own = {s: sum(r["status"] == s for r in rows) for s in STATUSES}
+    shown = dict(zip(STATUSES, obs.counts, strict=True))
+    if any(counts.get(s, 0) != own[s] for s in STATUSES) or all(counts.get(s, 0) == shown[s] for s in STATUSES):
+        return []
+    return [Violation("client.stale-badges", "Column badges were not refreshed after an accepted edit",
+                      str(counts), str(shown))]
+
+
 class Oracle:
     """Trusted. Holds the reference model; sees public observations and read-only probes."""
 
@@ -55,6 +71,8 @@ class Oracle:
         violations, mismatch = diagnose(action, params, exp, self.ref, obs, outcome, probe, pre_snapshot)
         if mismatch or violations:
             self._resync(obs, probe)
+        if action in SINGLE_EDITS and exp.get("accepted"):
+            violations += stale_badges(obs, probe)
         return violations
 
     def _resync(self, obs: PublicUIState, probe: TrustedProbe) -> None:

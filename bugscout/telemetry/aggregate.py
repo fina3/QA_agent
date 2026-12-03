@@ -36,6 +36,7 @@ def policy_metrics(eps: list[dict[str, Any]]) -> dict[str, Any]:
         "detectable_denominator": int(detectable),
         "false_positive_rate": round(_sum(eps, "unverified_reports") / reports, 3) if reports else 0.0,
         "unmapped_verified_findings": int(_sum(eps, "unmapped_verified")),
+        "episodes_with_native_bug": sum(1 for e in eps if e.get("native_found")),
         "mean_actions_to_first_defect": round(statistics.mean(firsts), 2) if firsts else None,
         "median_actions_to_first_defect": statistics.median(firsts) if firsts else None,
         "actions_per_defect": round(actions / rc, 2) if rc else None,

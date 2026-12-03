@@ -27,6 +27,7 @@ CONTRACTS: list[Contract] = [
     Contract("aggregate.count-scope", "aggregation", "low", "Column badges count every live task regardless of search/filter"),
     Contract("undo.stack-order", "undo", "high", "Undo restores the most recently deleted task"),
     Contract("bulk.side-effect", "state-transition", "high", "Bulk update changes only the status"),
+    Contract("client.stale-badges", "client-state", "medium", "Column badges reflect accepted edits without a reload"),
     Contract("client.view-state", "client-state", "medium", "The board shows the search/filter the user selected"),
     Contract("keyboard.escape-dismisses-toast", "keyboard", "low", "Escape closes the dialog and dismisses the toast"),
     Contract("export.field-fidelity", "export", "medium", "Every exported field equals the stored value"),

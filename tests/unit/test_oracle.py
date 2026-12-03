@@ -4,14 +4,15 @@ import pytest
 
 from bugscout.executors.base import StepOutcome
 from bugscout.rl.actions import A
+from bugscout.telemetry.scoring import NATIVE_FP
 from tests.conftest import random_episode, scenario
 
 
-def test_clean_app_has_zero_findings(fast_env):
+def test_clean_app_has_only_native_findings(fast_env):
     rng = random.Random(123)
     for ep in range(120):
         random_episode(fast_env, scenario((), data_seed=ep + 1, episode_seed=ep + 100), rng)
-        assert fast_env.findings == [], fast_env.render()
+        assert [f for f in fast_env.findings if f.fingerprint not in NATIVE_FP] == [], fast_env.render()
 
 
 @pytest.mark.parametrize("bug", ["B03", "B07", "B09", "B13", "B18"])
@@ -22,7 +23,7 @@ def test_findings_map_only_to_active_bug(fast_env, bug):
     rng = random.Random(bug)
     for ep in range(60):
         random_episode(fast_env, scenario((bug,), data_seed=ep + 7, episode_seed=ep + 70), rng)
-        assert {f.fingerprint for f in fast_env.findings} <= fps
+        assert {f.fingerprint for f in fast_env.findings} - set(NATIVE_FP) <= fps
         assert all(f.oracle_status == "verified" for f in fast_env.findings)
 
 

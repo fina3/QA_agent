@@ -4,6 +4,7 @@ import pytest
 import yaml
 
 from bugscout.reachability import SEQUENCES, fast_runner_factory, find_witness
+from bugscout.telemetry.scoring import NATIVE_FP
 
 CAT = yaml.safe_load(open("configs/bug_catalog.yaml"))["bugs"]
 FAST_BUGS = [b for b, m in CAT.items() if "fast" in m["detectable_in"]]
@@ -20,4 +21,4 @@ def test_red_green(bug):
     w = find_witness(bug, CAT[bug]["fingerprints"], fast_runner_factory())
     assert w is not None, f"{bug} not reachable with {SEQUENCES[bug]}"
     assert set(w["red_fingerprints"]) & set(CAT[bug]["fingerprints"])
-    assert w["green_fingerprints"] == []
+    assert [f for f in w["green_fingerprints"] if f not in NATIVE_FP] == []  # U0 is real in every build

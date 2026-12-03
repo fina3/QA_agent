@@ -7,6 +7,7 @@ import random
 import pytest
 import yaml
 
+from bugscout.telemetry.scoring import NATIVE_FP
 from tests.conftest import random_episode, scenario
 
 CAT = yaml.safe_load(open("configs/bug_catalog.yaml"))["bugs"]
@@ -27,7 +28,7 @@ def test_random_multi_bug_episodes_attribute_only_active_templates(fast_env, chu
         sc = scenario(bugs, data_seed=rng.randrange(1, 2**31), episode_seed=rng.randrange(1, 2**31))
         random_episode(fast_env, sc, rng)
         for f in fast_env.findings:
-            if f.oracle_status != "verified":
+            if f.oracle_status != "verified" or f.fingerprint in NATIVE_FP:  # real bug of every build (U0)
                 continue
             owner = FP2BUG.get(f.fingerprint)
             assert owner is not None, f"unmapped verified finding {f.fingerprint} with {bugs}: {f.steps_to_reproduce}"
@@ -50,7 +51,7 @@ def test_held_out_templates_attribute_only_active_templates(fast_env, split):
         sc = scenario(bugs, data_seed=rng.randrange(1, 2**31), episode_seed=rng.randrange(1, 2**31))
         random_episode(fast_env, sc, rng)
         for f in fast_env.findings:
-            if f.oracle_status != "verified":
+            if f.oracle_status != "verified" or f.fingerprint in NATIVE_FP:  # real bug of every build (U0)
                 continue
             owner = FP2BUG.get(f.fingerprint)
             assert owner is not None, f"unmapped verified finding {f.fingerprint} with {bugs}: {f.steps_to_reproduce}"
@@ -59,9 +60,14 @@ def test_held_out_templates_attribute_only_active_templates(fast_env, split):
     assert len(found & set(pool)) >= len(pool) // 2
 
 
-def test_clean_app_random_episodes_have_no_findings(fast_env):
+def test_clean_app_random_episodes_have_only_native_findings(fast_env):
+    """The clean app has exactly one known real bug (U0, configs/native_bugs.yaml) and nothing else."""
     rng = random.Random("multi-bug-clean")
+    native = 0
     for _ in range(150):
         sc = scenario((), data_seed=rng.randrange(1, 2**31), episode_seed=rng.randrange(1, 2**31))
         random_episode(fast_env, sc, rng)
-        assert fast_env.findings == [], [f.fingerprint for f in fast_env.findings]
+        other = [f.fingerprint for f in fast_env.findings if f.fingerprint not in NATIVE_FP]
+        assert other == [], other
+        native += any(f.fingerprint in NATIVE_FP for f in fast_env.findings)
+    assert native > 0  # random episodes do edit tasks, so U0 must show up

@@ -1,0 +1,6 @@
+# Real bugs of the clean TaskFlow app (present in EVERY build, not injected). Scored separately as
+# "native" (unplanted) findings: never counted as an injected root cause, never unmapped.
+native:
+  U0: {fingerprints: [client.stale-badges], found_by: "LLM tester, 2026-11-26 (RESULTS sec 0c)",
+       summary: "After a single-task edit the column count badges (and the activity panel) are not refreshed until reload",
+       repro: scripts/check_stale_counts.py}
