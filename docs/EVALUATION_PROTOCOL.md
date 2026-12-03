@@ -54,3 +54,12 @@ numbers are therefore optimistic for DQN. The sealed split is the unbiased compa
   selection; evaluate with `--split sealed3` only once policies are frozen.
 - 2026-11-30: `sealed3` was used once, for the pre-registered evaluation in `configs/sealed3_plan.yaml`
   (run `sealed3-llm-v3`, RESULTS §0d). It is now contaminated too, so a new claim needs a `sealed4`.
+- Fresh partition `sealed4` (`configs/splits/sealed_v4.yaml`, 40 ep, B37–B44, 2–4 templates per
+  bug episode, 4 clean, generator seed 8191; catalog `bugcatalog-v4`). Templates were written by an
+  author independent of policy design, who did not read the policy, LLM-tester or observer code, the
+  run/claim scripts or RESULTS; template details live only in the trusted catalog. Like the earlier
+  sealed splits it fails closed unless the evaluator unseals it. Strata: single-step vs multi-step
+  witnesses (`STRATA_SEALED4` in `bugscout/cli.py`). The oracle gained general contract checks with
+  this partition; a frozen pre-sealed4 oracle can be run alongside for comparison. Unused as of
+  creation: never use it for training, tuning or model selection; evaluate with `--split sealed4`
+  only once policies are frozen.

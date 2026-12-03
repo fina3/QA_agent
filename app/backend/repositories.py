@@ -144,6 +144,12 @@ class Repository:
             for r in rows
         ]
 
+    def history(self, task_id: int) -> list[Activity]:
+        """Audit trail of one task, oldest first."""
+        rows = self.conn.execute("SELECT * FROM activity WHERE task_id=? ORDER BY id", (task_id,)).fetchall()
+        return [Activity(r["id"], r["task_id"], r["action"], r["actor"], r["before_json"], r["after_json"], r["at"])
+                for r in rows]
+
     # undo ---------------------------------------------------------------
     def push_undo(self, task_ids: Iterable[int]) -> None:
         self.conn.execute("INSERT INTO undo_stack(task_ids) VALUES (?)", (json.dumps(list(task_ids)),))

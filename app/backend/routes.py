@@ -111,6 +111,9 @@ def build_public_app(state: AppState) -> FastAPI:
             "escKeepsSearch": "escape_clears_search" not in state.frontend_knobs,
             "freshEditPriority": "edit_form_sticky_priority" not in state.frontend_knobs,
             "escDismissesToast": "escape_keeps_toast" not in state.frontend_knobs,
+            "createKeepsView": "create_refetch_unscoped" not in state.frontend_knobs,
+            "undoDisables": "undo_button_stays_enabled" not in state.frontend_knobs,
+            "bulkClearsSelection": "bulk_selection_sticky" not in state.frontend_knobs,
         }
         return Response(f"window.__TF_UI={json.dumps(cfg)};", media_type="application/javascript",
                         headers={"Cache-Control": "no-store"})

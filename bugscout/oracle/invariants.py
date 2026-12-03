@@ -15,7 +15,7 @@ from typing import Any
 from bugscout.executors.base import STATUSES, PublicUIState, StepOutcome, TrustedProbe
 
 from .fingerprinting import field_fingerprint, search_fingerprint
-from .reference_model import FIELDS, PROJECT, ReferenceModel, csv_rows_for, parse_csv, title_verdict
+from .reference_model import FIELDS, PROJECT, RANK, ReferenceModel, csv_rows_for, parse_csv, title_verdict
 
 
 @dataclass
@@ -59,12 +59,18 @@ def diagnose(action: str, params: dict[str, Any], exp: dict[str, Any], ref: Refe
                              "title wraps inside the card", f"overflow on {list(outcome.overflow_ids)}",
                              list(outcome.overflow_ids)))
 
-    # 3. validation contract for writes with a title
-    if exp["accepted"] is not None and action in ("CREATE_TASK_VALID", "CREATE_TASK_EMPTY_TITLE",
-                                                  "CREATE_TASK_LONG_TITLE", "EDIT_TASK_TITLE"):
+    # 3. validation contract for writes with a title (an edit dialog re-sends a title the user typed
+    #    earlier in the same dialog with every later Save, so those saves are title writes too)
+    title = params.get("title") if action in ("CREATE_TASK_VALID", "CREATE_TASK_EMPTY_TITLE",
+                                              "CREATE_TASK_LONG_TITLE", "EDIT_TASK_TITLE") else None
+    if action in EDIT_FIELD and title is None:
+        typed = ref.client.draft.get("title")
+        if typed is not None and typed != ref.client.original.get("title"):
+            title = typed
+    if exp["accepted"] is not None and title is not None:
         observed_accepted = obs.modal is None
         if observed_accepted != exp["accepted"]:
-            verdict = title_verdict(params.get("title", ""))
+            verdict = title_verdict(title)
             kind = "create" if action.startswith("CREATE") else "edit"
             fp = f"validation.title-{verdict}.{kind}"
             out.append(Violation(fp, f"Title ({verdict}) was {'accepted' if observed_accepted else 'rejected'} on {kind}",
@@ -95,6 +101,12 @@ def diagnose(action: str, params: dict[str, Any], exp: dict[str, Any], ref: Refe
     view = _view_state_violations(action, obs, ref)
     if view:
         return out + view, True
+
+    # 5c. undo availability: the Undo control is offered exactly while the contract allows an undo
+    if obs.can_undo != ref.client.can_undo:
+        mismatch = True
+        out.append(Violation("client.undo-availability", "Undo availability does not match the undo history",
+                             f"can_undo={ref.client.can_undo}", f"can_undo={obs.can_undo}"))
 
     # 6. board contract
     exp_cards = ref.expected_cards()
@@ -234,6 +246,15 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
                                  f"TF-{i} present", [i]))
         edited = EDIT_FIELD.get(action)
         pre = {int(r["id"]): r for r in (pre_snapshot or {}).get("tasks", [])}
+        if action == "BULK_UPDATE_TWO_TASKS" and pre:
+            # rows outside the selection that were consistent just before this bulk update and changed during it
+            chosen = {int(x) for x in params.get("ids", [])}
+            hit = sorted({i for i, f in diffs if i not in chosen and i in pre
+                          and all(pre[i][g] == exp[i][g] for g in FIELDS)})
+            if hit:
+                out.append(Violation("bulk.unselected-target", "Bulk update changed tasks that were not selected",
+                                     f"only TF-{sorted(chosen)} updated", f"TF-{hit} updated too", hit))
+                diffs = [(i, f) for i, f in diffs if i not in hit]
         for i, f in diffs:
             # A side effect means *this* edit changed a field that was consistent just before it.
             current_edit = (edited is not None and params.get("task_id") == i and i in pre
@@ -256,8 +277,13 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
 
     # data is right; check ordering, then the query components one at a time
     if [r["id"] for r in base_rows] != [r["id"] for r in ref_rows]:
-        out.append(Violation("sort.priority-order", "Tasks are not ordered by priority",
-                             str([r["id"] for r in ref_rows]), str([r["id"] for r in base_rows])))
+        if [RANK[r["priority"]] for r in base_rows] == [RANK[r["priority"]] for r in ref_rows]:
+            # priority bands are right; tasks inside a band are not in id order
+            out.append(Violation("sort.tie-break", "Tasks of equal priority are not ordered by id",
+                                 str([r["id"] for r in ref_rows]), str([r["id"] for r in base_rows])))
+        else:
+            out.append(Violation("sort.priority-order", "Tasks are not ordered by priority",
+                                 str([r["id"] for r in ref_rows]), str([r["id"] for r in base_rows])))
         return out
     q = obs.search
     if q.strip():
@@ -284,6 +310,16 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
         if [r["id"] for r in rows_qf] != [r["id"] for r in ref.server.query(q, flt)]:
             out.append(Violation("search.filter-composition", "Search + filter combination is wrong", "", ""))
             return out
+    # scope: with the server right, every card shown must satisfy the search/filter the board shows
+    # (cards the contract itself keeps on screen, e.g. an edited card that moved column, are exempt)
+    exp_ids = {c["id"] for c in exp_cards}
+    needle = q.strip().lower()
+    off = sorted(c["id"] for c in obs_cards if c["id"] not in exp_ids
+                 and ((needle and needle not in c["title"].lower()) or (flt and flt != "ALL" and c["status"] != flt)))
+    if off:
+        out.append(Violation("client.view-scope", "Board shows tasks outside the active search/filter",
+                             f"only tasks matching search={q!r} filter={flt!r}", f"TF-{off} shown", off))
+        return out
     if not out:
         out.append(Violation("client.view-consistency", "Board differs from server data with no server fault",
                              str([c["id"] for c in exp_cards]), str([c["id"] for c in obs_cards])))

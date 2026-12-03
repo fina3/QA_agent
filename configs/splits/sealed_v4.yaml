@@ -1,0 +1,294 @@
+split: sealed4
+version: split-sealed4-v1
+generator_seed: 8191
+bug_pool:
+- B37
+- B38
+- B39
+- B40
+- B41
+- B42
+- B43
+- B44
+note: SEALED v4 final evaluation (B37-B44), authored independently of policy design
+  after sealed3 was used. Never used for training or model selection.
+episodes:
+- scenario_public_id: sealed4-003
+  data_seed: 1845316319
+  episode_seed: 1407272729
+  bugs: []
+- scenario_public_id: sealed4-010
+  data_seed: 1416629938
+  episode_seed: 1734272427
+  bugs:
+  - B38
+  - B41
+  - B42
+- scenario_public_id: sealed4-031
+  data_seed: 553514839
+  episode_seed: 1860514421
+  bugs:
+  - B38
+  - B39
+  - B43
+- scenario_public_id: sealed4-039
+  data_seed: 256022127
+  episode_seed: 820243923
+  bugs:
+  - B38
+  - B40
+  - B42
+  - B43
+- scenario_public_id: sealed4-035
+  data_seed: 1170833091
+  episode_seed: 771402034
+  bugs:
+  - B43
+  - B44
+- scenario_public_id: sealed4-006
+  data_seed: 610753730
+  episode_seed: 854777941
+  bugs:
+  - B38
+  - B41
+- scenario_public_id: sealed4-013
+  data_seed: 1883779632
+  episode_seed: 1268382608
+  bugs:
+  - B38
+  - B41
+- scenario_public_id: sealed4-027
+  data_seed: 1303777206
+  episode_seed: 635444729
+  bugs:
+  - B39
+  - B41
+  - B43
+  - B44
+- scenario_public_id: sealed4-034
+  data_seed: 1829890599
+  episode_seed: 1875422816
+  bugs:
+  - B40
+  - B42
+- scenario_public_id: sealed4-024
+  data_seed: 1941056391
+  episode_seed: 1772718093
+  bugs:
+  - B38
+  - B39
+  - B43
+- scenario_public_id: sealed4-017
+  data_seed: 1623269339
+  episode_seed: 457939698
+  bugs:
+  - B38
+  - B42
+- scenario_public_id: sealed4-030
+  data_seed: 873586596
+  episode_seed: 504407985
+  bugs:
+  - B38
+  - B41
+  - B42
+- scenario_public_id: sealed4-001
+  data_seed: 1873427189
+  episode_seed: 646834705
+  bugs: []
+- scenario_public_id: sealed4-015
+  data_seed: 1824216253
+  episode_seed: 923455161
+  bugs:
+  - B39
+  - B40
+  - B43
+- scenario_public_id: sealed4-037
+  data_seed: 514420547
+  episode_seed: 618310296
+  bugs:
+  - B39
+  - B41
+  - B43
+  - B44
+- scenario_public_id: sealed4-008
+  data_seed: 150117669
+  episode_seed: 233857782
+  bugs:
+  - B39
+  - B40
+  - B43
+  - B44
+- scenario_public_id: sealed4-036
+  data_seed: 1023932455
+  episode_seed: 1816982959
+  bugs:
+  - B37
+  - B39
+  - B40
+- scenario_public_id: sealed4-000
+  data_seed: 1047219018
+  episode_seed: 809238919
+  bugs: []
+- scenario_public_id: sealed4-032
+  data_seed: 594729890
+  episode_seed: 755331793
+  bugs:
+  - B39
+  - B40
+  - B42
+  - B44
+- scenario_public_id: sealed4-026
+  data_seed: 2059049197
+  episode_seed: 649860691
+  bugs:
+  - B42
+  - B44
+- scenario_public_id: sealed4-011
+  data_seed: 285764211
+  episode_seed: 54665780
+  bugs:
+  - B37
+  - B39
+  - B42
+  - B44
+- scenario_public_id: sealed4-009
+  data_seed: 673809573
+  episode_seed: 1328492551
+  bugs:
+  - B38
+  - B39
+- scenario_public_id: sealed4-029
+  data_seed: 563450793
+  episode_seed: 572388794
+  bugs:
+  - B40
+  - B42
+  - B43
+- scenario_public_id: sealed4-012
+  data_seed: 1424790206
+  episode_seed: 2078058628
+  bugs:
+  - B41
+  - B43
+- scenario_public_id: sealed4-005
+  data_seed: 965850438
+  episode_seed: 1582779070
+  bugs:
+  - B37
+  - B38
+  - B44
+- scenario_public_id: sealed4-002
+  data_seed: 835181197
+  episode_seed: 531180283
+  bugs: []
+- scenario_public_id: sealed4-019
+  data_seed: 34180524
+  episode_seed: 153898373
+  bugs:
+  - B38
+  - B41
+  - B43
+  - B44
+- scenario_public_id: sealed4-018
+  data_seed: 50641303
+  episode_seed: 236973704
+  bugs:
+  - B38
+  - B41
+- scenario_public_id: sealed4-033
+  data_seed: 309948288
+  episode_seed: 53873658
+  bugs:
+  - B39
+  - B40
+  - B41
+  - B42
+- scenario_public_id: sealed4-016
+  data_seed: 1795523723
+  episode_seed: 1868007014
+  bugs:
+  - B37
+  - B38
+  - B39
+  - B42
+- scenario_public_id: sealed4-023
+  data_seed: 615254808
+  episode_seed: 747249690
+  bugs:
+  - B38
+  - B43
+- scenario_public_id: sealed4-020
+  data_seed: 363282490
+  episode_seed: 1584696811
+  bugs:
+  - B38
+  - B41
+  - B42
+  - B43
+- scenario_public_id: sealed4-004
+  data_seed: 1274275776
+  episode_seed: 415438313
+  bugs:
+  - B41
+  - B44
+- scenario_public_id: sealed4-021
+  data_seed: 1866687124
+  episode_seed: 1010459653
+  bugs:
+  - B40
+  - B41
+  - B43
+  - B44
+- scenario_public_id: sealed4-007
+  data_seed: 1899461902
+  episode_seed: 1267505937
+  bugs:
+  - B41
+  - B44
+- scenario_public_id: sealed4-028
+  data_seed: 941516634
+  episode_seed: 34601254
+  bugs:
+  - B41
+  - B42
+- scenario_public_id: sealed4-038
+  data_seed: 594468487
+  episode_seed: 1926961239
+  bugs:
+  - B37
+  - B38
+  - B39
+  - B43
+- scenario_public_id: sealed4-022
+  data_seed: 223608251
+  episode_seed: 235567306
+  bugs:
+  - B37
+  - B38
+  - B39
+  - B40
+- scenario_public_id: sealed4-014
+  data_seed: 1457445968
+  episode_seed: 875693195
+  bugs:
+  - B39
+  - B40
+- scenario_public_id: sealed4-025
+  data_seed: 1776491609
+  episode_seed: 626763451
+  bugs:
+  - B39
+  - B40
+  - B42
+strata:
+  single_step:
+  - B40
+  - B44
+  multi_step:
+  - B37
+  - B38
+  - B39
+  - B41
+  - B42
+  - B43
+browser_only: []
