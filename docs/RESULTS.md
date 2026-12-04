@@ -1,5 +1,10 @@
 # Results and conclusions (2026-11-24)
 
+> **Update (2026-12-04, section 0e, pre-registered, fresh blind split sealed4):** hybrid exploration, an
+> LLM observer and replay verification together beat an end-to-end LLM tester: more correct bug reports
+> per scenario (+0.43, CI [+0.18, +0.68]) at 93% precision and lower cost. The frozen rule oracle still
+> had the best recall at zero LLM cost; the LLM observer added +6.5 pts of recall on top of it.
+
 > **Update (2026-11-30, section 0d, pre-registered, fresh blind split sealed3):** replay verification
 > against a known-good build raised the LLM tester's claim precision from 23.5% to 73.5% (CI +41 to +62
 > points) without losing any correctly named bug. On defects/100, hybrid still beat the LLM tester
@@ -17,6 +22,72 @@ This is a measured negative result for the learning component, not for the infra
 All numbers below come from files under `artifacts/runs/` (paths given). Prediction window for
 every episode: *using the public UI state of a freshly seeded TaskFlow at episode start, a policy
 gets 35 actions starting at reset*.
+
+## 0e. Four-condition QA study on a fresh blind split, sealed4 (2026-12-04, PRE-REGISTERED)
+
+**Setup.**
+- **Plan:** `configs/sealed4_plan.yaml`, committed in 2977040; the code was frozen at 40a944a, before the templates were merged.
+- **Templates:** B37–B44 and the `sealed4` split (40 scenarios, 4 of them clean, seed 8191) were written by an independent
+  agent in its own worktree (df00029).
+- **Conditions:**
+  - A: hybrid drives; a frozen copy of the rule oracle, taken before B37–B44 existed, reports.
+  - B: the LLM tester v3 drives and reports; claims are diff-verified by replay.
+  - C: hybrid drives; the LLM observer reports.
+  - D: as C, with replay diff-verification.
+- **Pairing:** A, C and D share one hybrid run, so the comparison is on identical actions.
+- **Execution:** real Chromium, run locally. Run `sealed4-qa4`; evidence is in `artifacts/examples/sealed4/`.
+
+| metric | A rules | B LLM-driven + replay | C hybrid + LLM observer | D hybrid + LLM observer + replay |
+|---|---|---|---|---|
+| bugs triggered / 100 driver actions (oracle) | 4.36 | 3.21 | 4.36 | 4.36 |
+| correct reports / 100 driver actions | **3.29** | 1.64 | 2.86 | 2.86 |
+| precision (judged) | 53% | **92%** | 25% | **93%** |
+| recall (injected bugs correctly reported) | **43%** (46/107) | 21% (23/107) | 37% (40/107) | 37% (40/107) |
+| distinct claims | 87 | 25 | 160 | 43 |
+| mean driver actions to first correct report | **15.3** | 21.8 | 22.5 | 22.5 |
+| LLM calls (incl. verifier) | 0 | 1,549 | 1,400 | 1,596 |
+| API-equivalent USD (subscription, not billed) | 0 | 142.8 | 131.9 | 146.9 |
+| USD per correct report | 0 | 6.21 | 3.30 | 3.67 |
+| correct reports per hour (incl. LLM, replay, verifier) | 533 | 8.0 | 19.4 | 17.0 |
+| replay actions (separate from the budget) | 0 | 2,120 | 0 | 2,014 |
+
+B's raw, unverified claims had 16.6% precision and 22.4% recall, so replay cost B one correctly named bug and D none.
+
+**Hypotheses.** All four were supported. Each test is a paired bootstrap over 40 scenarios.
+
+- **H1 (exploration):** hybrid triggers more bugs than the LLM driver: +1.14 per 100 actions, CI [+0.50, +1.79], W/L/T 16/2/22.
+  Hybrid also beat the checklist (+0.50, CI [+0.07, +1.00]) and random (+2.07).
+- **H2 (semantic detection):** the LLM observer adds bugs the frozen rules miss. Recall of A or C minus recall of A is
+  +6.5 pts, CI [+2.7, +10.9]. The observer alone caught 7 bug instances the rules missed, and the rules alone caught
+  13 the observer missed.
+- **H3 (replay):** precision D − C is +68 pts, CI [+61, +76], with a recall change of 0.0.
+- **H4 (combined vs end-to-end):** D produces more correct reports per scenario than B: +0.43, CI [+0.18, +0.68].
+  It is also cheaper (USD 3.67 vs 6.21 per correct report) and faster (17 vs 8 correct reports per hour).
+
+**Reading.**
+- **Splitting the roles worked.** Hybrid explores better than the LLM, and an LLM watching hybrid reports more real
+  bugs than an LLM driving. With replay, more than 9 in 10 of its reports are correct.
+- **The cheapest reporter was also the most complete.** The frozen rules (A) had the highest recall and the fastest
+  first report, at no LLM cost. They were written for B01–B36, and their general contracts carried over to most new
+  bugs. The LLM observer's value is the extra 6.5 pts of recall, from bugs the rules could not express.
+- **Nobody found B37.** B43 was found mostly by random (6/15).
+
+**Caveats.**
+1. **Git-context leak, found after the run.** `claude -p` was started inside the repo, so the CLI put recent commit
+   titles into the model's context. One title names the native bug U0, and several tester replies say they saw it.
+   - No commit title describes B37–B44, and no reply cites ids, the catalog or config files.
+   - In 7 of about 2,800 calls the model used extra tool turns; what it read is not logged.
+   - Planted-bug results stand. **LLM-side unplanted/U0 counts in sealed3 and sealed4 are contaminated.**
+   - The original U0 discovery (2026-11-26) predates any commit mentioning it.
+   - Fix for the next study: run the CLI from a directory outside any git repo.
+2. **Harness text error.** The action description says OPEN_BOARD "keeps search/filter", but the app clears them.
+   - This produced about 111 observer notes on OPEN_BOARD steps and many "Board clears my search" claims.
+   - Replay rejected all of them, because both builds behave the same way. They still lower C's raw precision.
+   - Fix in the next study.
+3. **Judge noise.** Precision and recall come from an LLM judge, which varies by about one claim between reruns.
+   A's claims are rule-violation texts. Its 53% precision is mostly U0 and duplicate wordings, which the strict
+   judge counts as unsupported.
+4. **One lost observation.** One observer call hung and was killed by hand (see the run log). That observation was lost.
 
 ## 0d. Replay-verified LLM tester on a fresh blind split, sealed3 (2026-11-30, PRE-REGISTERED)
 

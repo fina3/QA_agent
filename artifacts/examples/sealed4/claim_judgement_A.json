@@ -1,0 +1,1823 @@
+{
+ "run": "sealed4-qa4",
+ "steps_file": "rule_observer/hybrid_obs.jsonl",
+ "judge_model": "sonnet",
+ "extra_truth": [],
+ "only": null,
+ "episodes": {
+  "sealed4-028": {
+   "injected": [
+    "B41",
+    "B42"
+   ],
+   "steps": 5,
+   "episode_seed": 34601254,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "CSV export shows a priority that differs from the stored value (stored HIGH, exported LOW)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       3,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    22,
+    27,
+    29
+   ]
+  },
+  "sealed4-033": {
+   "injected": [
+    "B39",
+    "B40",
+    "B41",
+    "B42"
+   ],
+   "steps": 17,
+   "episode_seed": 53873658,
+   "steps_with_claim": 17,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Task ordering is wrong: tasks are not ordered HIGH > MEDIUM > LOW and then by id within a priority band",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       3,
+       4,
+       5,
+       6,
+       8,
+       9,
+       10,
+       12,
+       14,
+       15,
+       16,
+       17
+      ]
+     },
+     {
+      "claim": "CSV export shows a priority that differs from the stored value",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       7,
+       11,
+       13
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    17,
+    19,
+    21,
+    22,
+    23,
+    23,
+    24,
+    25,
+    29,
+    29,
+    31,
+    31,
+    33,
+    34,
+    35
+   ]
+  },
+  "sealed4-011": {
+   "injected": [
+    "B37",
+    "B39",
+    "B42",
+    "B44"
+   ],
+   "steps": 4,
+   "episode_seed": 54665780,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Creating a task stores the title with straight double quotes changed to typographic quotes",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Board shows the unfiltered task list when only the filtered result [10] is expected, with no server fault",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    28,
+    35
+   ]
+  },
+  "sealed4-019": {
+   "injected": [
+    "B38",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 3,
+   "episode_seed": 153898373,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit without a reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Undo of a deletion does not restore the task unchanged: TF-7 priority comes back as a different value from the accepted write",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    22
+   ]
+  },
+  "sealed4-008": {
+   "injected": [
+    "B39",
+    "B40",
+    "B43",
+    "B44"
+   ],
+   "steps": 14,
+   "episode_seed": 233857782,
+   "steps_with_claim": 14,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Within a priority band, tasks are not ordered by id; some jump to the top of their band",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       11,
+       12,
+       13,
+       14
+      ]
+     },
+     {
+      "claim": "Created task title has straight double quotes rewritten as typographic quotes",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       10
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    17,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    28,
+    30,
+    33,
+    35
+   ]
+  },
+  "sealed4-022": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B40"
+   ],
+   "steps": 12,
+   "episode_seed": 235567306,
+   "steps_with_claim": 12,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Within a priority band, tasks are not ordered by id: recently created or updated tasks jump to the top of their band",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       1,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     {
+      "claim": "Column badges are not refreshed after an accepted edit without a reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    9,
+    11,
+    19,
+    22,
+    23,
+    26,
+    27,
+    29,
+    30,
+    33,
+    35
+   ]
+  },
+  "sealed4-018": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 3,
+   "episode_seed": 236973704,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Undo does not restore the deleted task unchanged: TF-8 priority comes back as MEDIUM instead of HIGH",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    22
+   ]
+  },
+  "sealed4-004": {
+   "injected": [
+    "B41",
+    "B44"
+   ],
+   "steps": 5,
+   "episode_seed": 415438313,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Exported priority differs from the stored value",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       3,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    23,
+    27,
+    31
+   ]
+  },
+  "sealed4-017": {
+   "injected": [
+    "B38",
+    "B42"
+   ],
+   "steps": 3,
+   "episode_seed": 457939698,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badge counts are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "After undoing a deletion, the restored TF-4 has the wrong priority (LOW instead of HIGH), so the deleted task is not restored unchanged",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    21
+   ]
+  },
+  "sealed4-030": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42"
+   ],
+   "steps": 6,
+   "episode_seed": 504407985,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit without a reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Undo does not restore the deleted task unchanged: TF-16's title reverts to an older value, losing an accepted edit",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "CSV export shows a priority that differs from the stored value",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4,
+       5,
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    22,
+    23,
+    25,
+    31
+   ]
+  },
+  "sealed4-002": {
+   "injected": [],
+   "steps": 2,
+   "episode_seed": 531180283,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit; counts stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11
+   ]
+  },
+  "sealed4-029": {
+   "injected": [
+    "B40",
+    "B42",
+    "B43"
+   ],
+   "steps": 21,
+   "episode_seed": 572388794,
+   "steps_with_claim": 21,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Tasks within a priority band are not ordered by id; recently created or updated tasks jump to the top of their band (reported as wrong priority ordering)",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       1,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21
+      ]
+     },
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    4,
+    8,
+    10,
+    13,
+    15,
+    16,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    31,
+    32,
+    33,
+    34
+   ]
+  },
+  "sealed4-037": {
+   "injected": [
+    "B39",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 7,
+   "episode_seed": 618310296,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Created task title is stored differently from the submitted value: straight double quotes become typographic quotes",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Exported priority differs from the stored value (HIGH stored, LOW exported)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4,
+       5,
+       7
+      ]
+     },
+     {
+      "claim": "Board shows many more tasks than the expected server result set ([8, 14]) with no server fault, as if the active filter were dropped",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    9,
+    11,
+    23,
+    26,
+    33,
+    35
+   ]
+  },
+  "sealed4-025": {
+   "injected": [
+    "B39",
+    "B40",
+    "B42"
+   ],
+   "steps": 15,
+   "episode_seed": 626763451,
+   "steps_with_claim": 15,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Tasks are mis-ordered: within a priority band they are not sorted by id (recently changed tasks jump to the top of the band)",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       1,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ]
+     },
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    9,
+    11,
+    17,
+    19,
+    21,
+    22,
+    23,
+    24,
+    27,
+    28,
+    31,
+    32,
+    34,
+    35
+   ]
+  },
+  "sealed4-027": {
+   "injected": [
+    "B39",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 6,
+   "episode_seed": 635444729,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Exported CSV priority differs from the stored value",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Board shows the unfiltered task list when only the matching task [7] is expected, with no server fault",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       5,
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    22,
+    26,
+    28,
+    29
+   ]
+  },
+  "sealed4-001": {
+   "injected": [],
+   "steps": 2,
+   "episode_seed": 646834705,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit; counts stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10
+   ]
+  },
+  "sealed4-026": {
+   "injected": [
+    "B42",
+    "B44"
+   ],
+   "steps": 2,
+   "episode_seed": 649860691,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10
+   ]
+  },
+  "sealed4-023": {
+   "injected": [
+    "B38",
+    "B43"
+   ],
+   "steps": 2,
+   "episode_seed": 747249690,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit (counts stay stale until reload)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10
+   ]
+  },
+  "sealed4-032": {
+   "injected": [
+    "B39",
+    "B40",
+    "B42",
+    "B44"
+   ],
+   "steps": 14,
+   "episode_seed": 755331793,
+   "steps_with_claim": 14,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Tasks within a priority band are not ordered by id (recently created or changed tasks jump ahead)",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       11,
+       12,
+       13,
+       14
+      ]
+     },
+     {
+      "claim": "Created task title has straight double quotes rewritten as typographic quotes",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       10
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    19,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    32,
+    34,
+    35
+   ]
+  },
+  "sealed4-035": {
+   "injected": [
+    "B43",
+    "B44"
+   ],
+   "steps": 4,
+   "episode_seed": 771402034,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task rewrites straight double quotes in the title as typographic (curly) quotes, so the stored title differs from the submitted one",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       1,
+       4
+      ]
+     },
+     {
+      "claim": "Column badges are not refreshed after an accepted edit without a reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    9,
+    11,
+    30
+   ]
+  },
+  "sealed4-000": {
+   "injected": [],
+   "steps": 2,
+   "episode_seed": 809238919,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badge counts are not refreshed after an accepted edit (stale until reload)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10
+   ]
+  },
+  "sealed4-039": {
+   "injected": [
+    "B38",
+    "B40",
+    "B42",
+    "B43"
+   ],
+   "steps": 13,
+   "episode_seed": 820243923,
+   "steps_with_claim": 13,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Task list order is wrong: within a priority band, tasks are not sorted by id (recently changed tasks jump ahead), reported as 'not ordered by priority'",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       1,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     {
+      "claim": "Column badges are not refreshed after an accepted edit without a reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    9,
+    11,
+    17,
+    19,
+    21,
+    22,
+    23,
+    25,
+    31,
+    32,
+    33,
+    35
+   ]
+  },
+  "sealed4-006": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 3,
+   "episode_seed": 854777941,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit without a reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Undo of a deleted task does not restore it unchanged: TF-15 priority comes back as MEDIUM instead of the accepted HIGH",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    21
+   ]
+  },
+  "sealed4-014": {
+   "injected": [
+    "B39",
+    "B40"
+   ],
+   "steps": 15,
+   "episode_seed": 875693195,
+   "steps_with_claim": 15,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Tasks within a priority band are not ordered by id; recently created or updated tasks jump to the top of the band (reported as 'not ordered by priority')",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       1,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ]
+     },
+     {
+      "claim": "Column badges are not refreshed after an accepted edit without a reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    9,
+    11,
+    17,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    29,
+    33,
+    34,
+    35
+   ]
+  },
+  "sealed4-015": {
+   "injected": [
+    "B39",
+    "B40",
+    "B43"
+   ],
+   "steps": 17,
+   "episode_seed": 923455161,
+   "steps_with_claim": 17,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Tasks within a priority band are not ordered by id; recently created or changed tasks jump to the top of their band (reported as 'not ordered by priority')",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       1,
+       2,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ]
+     },
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    4,
+    8,
+    10,
+    11,
+    13,
+    15,
+    16,
+    18,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    29,
+    32
+   ]
+  },
+  "sealed4-021": {
+   "injected": [
+    "B40",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 14,
+   "episode_seed": 1010459653,
+   "steps_with_claim": 14,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Created task titles have straight double quotes rewritten as typographic quotes (TF-13, TF-15)",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       1,
+       12
+      ]
+     },
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Tasks within a priority band are not ordered by id",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       4,
+       5,
+       7,
+       9,
+       11,
+       13,
+       14
+      ]
+     },
+     {
+      "claim": "CSV export shows a priority that differs from the stored value",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       6,
+       8,
+       10
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    9,
+    11,
+    19,
+    22,
+    23,
+    23,
+    28,
+    28,
+    30,
+    30,
+    31,
+    32,
+    35
+   ]
+  },
+  "sealed4-007": {
+   "injected": [
+    "B41",
+    "B44"
+   ],
+   "steps": 5,
+   "episode_seed": 1267505937,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badge counts are not refreshed after an accepted edit; they stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "CSV export shows a different (old) priority than the stored value",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       3,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    23,
+    24,
+    27
+   ]
+  },
+  "sealed4-013": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 3,
+   "episode_seed": 1268382608,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Undo of a deleted task restores TF-1 with the wrong priority (LOW instead of the accepted HIGH)",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    21
+   ]
+  },
+  "sealed4-009": {
+   "injected": [
+    "B38",
+    "B39"
+   ],
+   "steps": 2,
+   "episode_seed": 1328492551,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit; counts stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11
+   ]
+  },
+  "sealed4-003": {
+   "injected": [],
+   "steps": 2,
+   "episode_seed": 1407272729,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badge counts are not refreshed after an accepted edit; they only reflect it after a reload (BACKLOG/IN_PROGRESS counts off by one)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11
+   ]
+  },
+  "sealed4-005": {
+   "injected": [
+    "B37",
+    "B38",
+    "B44"
+   ],
+   "steps": 3,
+   "episode_seed": 1582779070,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badge counts are not refreshed after an accepted edit (stale until reload)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Undo of a deleted task does not restore it unchanged: TF-14 priority comes back as MEDIUM instead of the accepted HIGH",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    21
+   ]
+  },
+  "sealed4-020": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42",
+    "B43"
+   ],
+   "steps": 3,
+   "episode_seed": 1584696811,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit without a reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Undo of a deleted task does not restore it unchanged: TF-1 priority reverts to LOW instead of the accepted HIGH",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    21
+   ]
+  },
+  "sealed4-010": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42"
+   ],
+   "steps": 5,
+   "episode_seed": 1734272427,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Exported CSV priority differs from the stored value",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       3,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    23,
+    26,
+    34
+   ]
+  },
+  "sealed4-024": {
+   "injected": [
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 4,
+   "episode_seed": 1772718093,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Undo of a deleted task restores it with the wrong priority (TF-1: expected HIGH, got LOW), losing an accepted write",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Board shows nearly all tasks when the server data for the view is only task 6, with no server fault (active search/filter not applied)",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    21,
+    25
+   ]
+  },
+  "sealed4-036": {
+   "injected": [
+    "B37",
+    "B39",
+    "B40"
+   ],
+   "steps": 12,
+   "episode_seed": 1816982959,
+   "steps_with_claim": 12,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Task list breaks the expected priority-then-id ordering: tasks within a priority band are out of id order",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    19,
+    22,
+    23,
+    24,
+    25,
+    27,
+    28,
+    32,
+    33,
+    35
+   ]
+  },
+  "sealed4-031": {
+   "injected": [
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 5,
+   "episode_seed": 1860514421,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Undo of a deleted task does not restore it unchanged: TF-2 priority reverts from the accepted HIGH to LOW",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Board shows the unfiltered task list when server data for the active view is a filtered subset or empty, with no server fault",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    21,
+    29,
+    31
+   ]
+  },
+  "sealed4-016": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B42"
+   ],
+   "steps": 4,
+   "episode_seed": 1868007014,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Undo of a deleted task does not restore it unchanged: TF-4 priority reverts from the accepted HIGH to LOW",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Board differs from server data with no server fault (a list of task ids mismatched, with no triggering action, search or filter stated)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    22,
+    26
+   ]
+  },
+  "sealed4-034": {
+   "injected": [
+    "B40",
+    "B42"
+   ],
+   "steps": 17,
+   "episode_seed": 1875422816,
+   "steps_with_claim": 17,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Task list order is wrong: within a priority band, tasks are not sorted by id, and recently created or changed tasks jump to the top of their band (reported as not ordered by priority, then id)",
+      "label": "SUPPORTED",
+      "bug": "B40",
+      "src": [
+       1,
+       2,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ]
+     },
+     {
+      "claim": "Column badges are not refreshed after an accepted edit without a reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    4,
+    8,
+    10,
+    11,
+    13,
+    15,
+    16,
+    18,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    31,
+    34
+   ]
+  },
+  "sealed4-038": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 4,
+   "episode_seed": 1926961239,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Undo of a deleted task does not restore it unchanged (TF-2 priority reverts from HIGH to LOW)",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Board shows many tasks where server data for the view is only task 18, with no server fault (active filter not applied to displayed board)",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    21,
+    31
+   ]
+  },
+  "sealed4-012": {
+   "injected": [
+    "B41",
+    "B43"
+   ],
+   "steps": 5,
+   "episode_seed": 2078058628,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are not refreshed after an accepted edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "CSV export gives a priority that differs from the stored value (expected HIGH, got LOW)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       3,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    23,
+    27,
+    29
+   ]
+  }
+ },
+ "totals": {
+  "episodes": 40,
+  "steps_with_claim_share": 1.0,
+  "distinct_claims": 87,
+  "distinct_claims_per_episode": 2.17,
+  "supported": 46,
+  "claim_precision": 0.529,
+  "injected_bugs_correctly_named": 46,
+  "injected_bugs": 107,
+  "claim_recall": 0.43,
+  "extra_truth_claims": 0
+ }
+}

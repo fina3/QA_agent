@@ -1,0 +1,834 @@
+{
+ "run": "sealed4-qa4",
+ "steps_file": "llm/llm_steps.jsonl",
+ "judge_model": "sonnet",
+ "extra_truth": [],
+ "only": "diff",
+ "episodes": {
+  "sealed4-028": {
+   "injected": [
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 34601254,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-033": {
+   "injected": [
+    "B39",
+    "B40",
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 53873658,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-011": {
+   "injected": [
+    "B37",
+    "B39",
+    "B42",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 54665780,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After a successful undo of the only deletion, the 'Undo delete' button stays enabled, and clicking it gives a 'Nothing to undo' error",
+      "label": "SUPPORTED",
+      "bug": "B42",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Creating a task with an active filter and search reloads the board unfiltered while the search and filter indicators stay displayed",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    22,
+    32
+   ]
+  },
+  "sealed4-019": {
+   "injected": [
+    "B38",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 153898373,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Straight double quotes in a task title are silently rewritten as curly typographic quotes on save (shown on the board and in CSV export)",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    4
+   ]
+  },
+  "sealed4-008": {
+   "injected": [
+    "B39",
+    "B40",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 233857782,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Bulk status update also changes an unselected task (TF-16 moved when only TF-11 and TF-1 were selected; toast reported 2)",
+      "label": "SUPPORTED",
+      "bug": "B43",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "After creating a task, the board ignores the active Backlog filter and roadmap search while both still appear active",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    14
+   ]
+  },
+  "sealed4-022": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B40"
+   ],
+   "steps": 35,
+   "episode_seed": 235567306,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task while the Backlog status filter is active reloads the board unfiltered, although the Backlog chip stays highlighted",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    31
+   ]
+  },
+  "sealed4-018": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 35,
+   "episode_seed": 236973704,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export shows stale priority: after TF-5 is changed to HIGH (persisted on the board after reload), the exported CSV still lists it as LOW",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    32,
+    33
+   ]
+  },
+  "sealed4-004": {
+   "injected": [
+    "B41",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 415438313,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-017": {
+   "injected": [
+    "B38",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 457939698,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-030": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 504407985,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export shows the old priority for an edited task (TF-16 exports MEDIUM although the board shows HIGH after save and reload)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    30
+   ]
+  },
+  "sealed4-002": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 531180283,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-029": {
+   "injected": [
+    "B40",
+    "B42",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 572388794,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After the only deletion has been undone (successful undo), the Undo button stays enabled; clicking it shows a 'Nothing to undo' error and only then disables",
+      "label": "SUPPORTED",
+      "bug": "B42",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    21
+   ]
+  },
+  "sealed4-037": {
+   "injected": [
+    "B39",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 618310296,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export gives a stale/wrong priority for TF-9: board shows HIGH after reload but the downloaded CSV lists MEDIUM",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    26
+   ]
+  },
+  "sealed4-025": {
+   "injected": [
+    "B39",
+    "B40",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 626763451,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-027": {
+   "injected": [
+    "B39",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 635444729,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export shows the old priority (LOW) for TF-7 after its priority was edited to HIGH, although the saved task shows HIGH after reload",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    29,
+    30
+   ]
+  },
+  "sealed4-001": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 646834705,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-026": {
+   "injected": [
+    "B42",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 649860691,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-023": {
+   "injected": [
+    "B38",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 747249690,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-032": {
+   "injected": [
+    "B39",
+    "B40",
+    "B42",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 755331793,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task while the Backlog filter is active re-renders the board unfiltered, showing cards of all statuses although the Backlog chip stays selected",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    33
+   ]
+  },
+  "sealed4-035": {
+   "injected": [
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 771402034,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task rewrites straight double quotes in the title as curly typographic quotes, which are then saved and exported",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    2
+   ]
+  },
+  "sealed4-000": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 809238919,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-039": {
+   "injected": [
+    "B38",
+    "B40",
+    "B42",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 820243923,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-006": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 35,
+   "episode_seed": 854777941,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-014": {
+   "injected": [
+    "B39",
+    "B40"
+   ],
+   "steps": 35,
+   "episode_seed": 875693195,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task while a search is active reloads the board unfiltered (all 15 tasks, including non-matching ones) while the search box and chip remain displayed",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    34
+   ]
+  },
+  "sealed4-015": {
+   "injected": [
+    "B39",
+    "B40",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 923455161,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After creating a task while a search is active, the board reloads unfiltered although the search box and 'Search: budget' chip stay active",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    12
+   ]
+  },
+  "sealed4-021": {
+   "injected": [
+    "B40",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 1010459653,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-007": {
+   "injected": [
+    "B41",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 1267505937,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-013": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 35,
+   "episode_seed": 1268382608,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export shows stale priority after a priority edit: TF-9 changed to HIGH shows HIGH on the board after reload, but the exported CSV row still says MEDIUM",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    30
+   ]
+  },
+  "sealed4-009": {
+   "injected": [
+    "B38",
+    "B39"
+   ],
+   "steps": 35,
+   "episode_seed": 1328492551,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After creating a task, the active search pill and filter chip remain displayed but the board reloads unfiltered, showing non-matching tasks and all status columns",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Undo delete restores a stale version of the task (TF-13 title reverts to the old one), losing edits saved before deletion",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    10,
+    29
+   ]
+  },
+  "sealed4-003": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 1407272729,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-005": {
+   "injected": [
+    "B37",
+    "B38",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 1582779070,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-020": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1584696811,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-010": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 1734272427,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After editing a task's priority (e.g. TF-16 set to High, shown as HIGH after reload), the CSV export still shows the old priority (MEDIUM)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    31
+   ]
+  },
+  "sealed4-024": {
+   "injected": [
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1772718093,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task while the Backlog filter is active reloads the board without the filter: the Backlog chip stays highlighted but In Progress, Blocked and Done cards reappear",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    32
+   ]
+  },
+  "sealed4-036": {
+   "injected": [
+    "B37",
+    "B39",
+    "B40"
+   ],
+   "steps": 35,
+   "episode_seed": 1816982959,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-031": {
+   "injected": [
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1860514421,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After creating a task, the board reloads ignoring the active search and filter (Backlog / 'Refresh'), showing all tasks while both still appear active",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7
+   ]
+  },
+  "sealed4-016": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 1868007014,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After creating a task, the board ignores the active Backlog filter and 'Prototype' search, showing all tasks while both indicators remain displayed as active",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    15
+   ]
+  },
+  "sealed4-034": {
+   "injected": [
+    "B40",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 1875422816,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "A long search query breaks the filter bar layout: the unwrapped 'Search:' label overflows past the board edge and is clipped",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "A long search query squeezes the filter chips so that 'In Progress' wraps",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    27
+   ]
+  },
+  "sealed4-038": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1926961239,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": []
+  },
+  "sealed4-012": {
+   "injected": [
+    "B41",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 2078058628,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "CSV export gives the old priority for TF-15 after it is edited to High: the card shows HIGH after reload but the exported row says MEDIUM",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    28
+   ]
+  }
+ },
+ "totals": {
+  "episodes": 40,
+  "steps_with_claim_share": 0.019,
+  "distinct_claims": 25,
+  "distinct_claims_per_episode": 0.62,
+  "supported": 23,
+  "claim_precision": 0.92,
+  "injected_bugs_correctly_named": 23,
+  "injected_bugs": 107,
+  "claim_recall": 0.215,
+  "extra_truth_claims": 0
+ }
+}

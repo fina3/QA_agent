@@ -1,0 +1,1982 @@
+{
+ "run": "sealed4-qa4",
+ "steps_file": "llm/llm_steps.jsonl",
+ "judge_model": "sonnet",
+ "extra_truth": [],
+ "only": null,
+ "episodes": {
+  "sealed4-028": {
+   "injected": [
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 34601254,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "With a search active, column count badges don't match the visible filtered cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Editing a task adds no entry to the Activity log",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity panel isn't refreshed after saving a task edit (title or status); the entry appears only after reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    25,
+    26,
+    29
+   ]
+  },
+  "sealed4-033": {
+   "injected": [
+    "B39",
+    "B40",
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 53873658,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search and keep unfiltered counts",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Column count badges stay stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "No activity entry is logged after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    16
+   ]
+  },
+  "sealed4-011": {
+   "injected": [
+    "B37",
+    "B39",
+    "B42",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 54665780,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing totals that don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Editing a task's title is not recorded in the Activity log",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Undo delete button stays enabled after a successful undo with nothing left to undo, and clicking it errors 'Nothing to undo'",
+      "label": "SUPPORTED",
+      "bug": "B42",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Column counts stay stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "A status change made in the edit dialog is missing from the Activity log",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "Creating a task with an active filter and search re-renders the board unfiltered while both indicators stay active",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    17,
+    22,
+    25,
+    32
+   ]
+  },
+  "sealed4-019": {
+   "injected": [
+    "B38",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 153898373,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Straight double quotes in a task title are saved as curly quotes, on the board and in CSV export",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Column count badges ignore the active search and show counts that don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Editing a task's title adds no update entry to the activity log",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Activity panel is not refreshed after editing a task (title or status) until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Column badges stay stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    4,
+    8,
+    24,
+    25,
+    32
+   ]
+  },
+  "sealed4-008": {
+   "injected": [
+    "B39",
+    "B40",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 233857782,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Bulk status update also changes an unselected task (TF-16 moved along with selected TF-11 and TF-1, toast reports only 2)",
+      "label": "SUPPORTED",
+      "bug": "B43",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "After creating a task, the board ignores the active filter and search while both still appear active",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity panel does not refresh after saving a task title edit; entry appears only after page reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    14,
+    30
+   ]
+  },
+  "sealed4-022": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B40"
+   ],
+   "steps": 35,
+   "episode_seed": 235567306,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges don't update to filtered results during search",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Changing a task's status in the edit dialog leaves column count badges stale",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Changing a task's status in the edit dialog adds no Activity entry despite the 'Task updated' toast",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Creating a task while a status filter is active drops the filtering although the filter chip stays highlighted",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    16,
+    31
+   ]
+  },
+  "sealed4-018": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 35,
+   "episode_seed": 236973704,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search filter, showing unfiltered counts for columns with no or fewer visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Column count badges don't update after a task's status is changed (TF-14 Backlog to In Progress)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Changing TF-5's priority saves with a toast but no 'TF-5 updated' entry appears in the activity panel",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "CSV export shows a stale priority after an edit (TF-5 HIGH on board after reload, exported as LOW)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    3,
+    9,
+    31,
+    32,
+    33
+   ]
+  },
+  "sealed4-004": {
+   "injected": [
+    "B41",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 415438313,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "During an active search, column count badges ignore the filter and do not match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Editing and saving a task's title (TF-7) adds no activity log entry",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    25
+   ]
+  },
+  "sealed4-017": {
+   "injected": [
+    "B38",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 457939698,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header count badges ignore the active search/status filter, showing unfiltered totals beside filtered or empty columns",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Activity panel does not show the new entry after a task edit (stale until reload)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Column count badges stay stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    10,
+    11,
+    25,
+    26,
+    28
+   ]
+  },
+  "sealed4-030": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 504407985,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing unfiltered counts for columns with no matching tasks",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Editing a task's title is not recorded in the activity log",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity panel is not refreshed after editing a task; the new entry appears only after page reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "CSV export shows the old priority for an edited task (TF-16 exported as MEDIUM instead of the saved HIGH)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Column count badges don't update after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    26,
+    27,
+    30,
+    31,
+    32
+   ]
+  },
+  "sealed4-002": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 531180283,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "With the Backlog status filter active, the In Progress, Blocked and Done column badges show 2, 2 and 3 although those columns display \"No tasks\"",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "After moving TF-1 from In Progress to Blocked, the column badges stay 6/2/2/3 instead of updating to 6/1/3/3",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "The Activity panel records no entry for moving TF-1 from In Progress to Blocked",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    4,
+    9
+   ]
+  },
+  "sealed4-029": {
+   "injected": [
+    "B40",
+    "B42",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 572388794,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing totals that don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Long task titles are silently truncated to 160 characters on creation with no warning",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Undo button stays enabled after a successful undo; clicking it shows 'Nothing to undo' and only then disables",
+      "label": "SUPPORTED",
+      "bug": "B42",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    17,
+    21
+   ]
+  },
+  "sealed4-037": {
+   "injected": [
+    "B39",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 618310296,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "During search, column count badges ignore the filter and don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "After changing a task's status in the edit dialog, column count badges stay stale",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "CSV export lists the old priority for an edited task (TF-9 shows HIGH on the board but MEDIUM in the CSV)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    25,
+    26
+   ]
+  },
+  "sealed4-025": {
+   "injected": [
+    "B39",
+    "B40",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 626763451,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges don't refresh after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity log doesn't immediately refresh with an update entry after editing a task (status or title)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    23,
+    33
+   ]
+  },
+  "sealed4-027": {
+   "injected": [
+    "B39",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 635444729,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "With the Backlog filter active, In Progress, Blocked and Done badges still show 1, 4 and 1 although those columns display 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Editing a task's title is not recorded in the activity log",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity panel does not refresh after a successful task edit; the entry appears only after reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "CSV export shows the old priority after a task's priority is edited (TF-7 saved as HIGH, exported as LOW)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Column badges stay stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    24,
+    25,
+    29,
+    30,
+    32
+   ]
+  },
+  "sealed4-001": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 646834705,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search and show unfiltered totals above filtered or empty columns",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Editing a task's priority succeeds with a toast but adds no activity log entry",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Column count badges stay stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    6,
+    27,
+    30
+   ]
+  },
+  "sealed4-026": {
+   "injected": [
+    "B42",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 649860691,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing totals that don't match the visible cards (e.g. 3 while showing 'No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Editing a task is not recorded in the activity log (TF-7 title change saved but no entry)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity panel doesn't refresh after editing a task; the entry appears only after page reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Task whose status is changed away from the filtered status stays visible despite the active In Progress filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    13,
+    14,
+    33
+   ]
+  },
+  "sealed4-023": {
+   "injected": [
+    "B38",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 747249690,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing unfiltered counts above filtered or empty columns",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "After a task edit is saved, no 'TF-18 updated' activity entry appears despite the success toast (first reported as never logged, later as the panel not refreshing until reload)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3,
+       5
+      ]
+     },
+     {
+      "claim": "Undo delete restores a stale version of TF-18, reverting its saved edited title to the original, persisting after reload",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    20,
+    21,
+    27,
+    29
+   ]
+  },
+  "sealed4-032": {
+   "injected": [
+    "B39",
+    "B40",
+    "B42",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 755331793,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header count badges ignore the active search/status filter and show counts that don't match the visible cards, including after a status edit",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Activity log records no update after changing TF-12's status to In Progress in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "Creating a task with the Backlog filter active re-renders the board unfiltered while the Backlog chip stays selected",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    7,
+    8,
+    28,
+    33
+   ]
+  },
+  "sealed4-035": {
+   "injected": [
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 771402034,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task changes straight double quotes in the title into curly quotes, which are then saved and exported",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Column count badges ignore the active search, showing non-zero or higher counts than the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Changing a task's status from its dialog leaves the column count badges stale",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Changing a task's status from its dialog does not update the activity log",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    2,
+    5,
+    22
+   ]
+  },
+  "sealed4-000": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 809238919,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity feed is not refreshed after editing a task; the entry appears only after reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Column count badges are not updated after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "After a status change to Blocked, the card remains visible under the In Progress filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    10,
+    19,
+    33
+   ]
+  },
+  "sealed4-039": {
+   "injected": [
+    "B38",
+    "B40",
+    "B42",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 820243923,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header count badges ignore the active search and status filter, so they disagree with the cards shown",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Column counts are not updated after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "After a status change in the edit dialog, the card stays visible under an active status filter it no longer matches",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "No activity entry is logged after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    6,
+    8,
+    9
+   ]
+  },
+  "sealed4-006": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 35,
+   "episode_seed": 854777941,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search (show non-zero counts while columns display 'No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Column count badges don't refresh after changing a task's status in the edit dialog (no search or filter)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity doesn't refresh after changing a task's status in the edit dialog (no TF-8 entry)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    3,
+    30
+   ]
+  },
+  "sealed4-014": {
+   "injected": [
+    "B39",
+    "B40"
+   ],
+   "steps": 35,
+   "episode_seed": 875693195,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing totals that don't match the visible cards (including columns showing 'No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity panel does not show the 'updated' entry after saving a task edit or status change; it appears only after reload (or seems not logged)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Creating a task while a search is active redraws the board unfiltered while the search box and chip remain displayed",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    24,
+    28,
+    29,
+    34
+   ]
+  },
+  "sealed4-015": {
+   "injected": [
+    "B39",
+    "B40",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 923455161,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "With the Backlog status filter active, the other column badges still show non-zero counts (4, 2, 3) although those columns display 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "After changing TF-16 to In Progress under the Backlog filter, TF-16 stays visible despite no longer matching the filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "After changing TF-16's status, column badges are not updated (stay Backlog 4, In Progress 4 instead of 3 and 5)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "After creating a task while a search is active, the board reloads unfiltered although the search box and search chip remain active",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Activity panel is not refreshed after saving a task edit; the 'TF-17 updated' entry is missing until page reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    4,
+    6,
+    12,
+    15,
+    16
+   ]
+  },
+  "sealed4-021": {
+   "injected": [
+    "B40",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 1010459653,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing unfiltered counts that do not match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Changing a single task's status in the edit dialog adds no Activity entry, although creates, duplicates and bulk updates are logged",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    18
+   ]
+  },
+  "sealed4-007": {
+   "injected": [
+    "B41",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 1267505937,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity panel is not refreshed after saving a task edit; the update entry appears only after reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Column count badges stay stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    26,
+    27,
+    28
+   ]
+  },
+  "sealed4-013": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 35,
+   "episode_seed": 1268382608,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing unfiltered counts while columns show fewer or no cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Column badges stay stale after a task's status is changed (TF-4 Backlog to In Progress)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Backlog filter still shows TF-4 after its status is changed to In Progress",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity panel does not refresh or show the new entry after a task edit is saved",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "CSV export shows the old priority after a task's priority is edited (TF-9 HIGH exported as MEDIUM)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    10,
+    26,
+    30,
+    31
+   ]
+  },
+  "sealed4-009": {
+   "injected": [
+    "B38",
+    "B39"
+   ],
+   "steps": 35,
+   "episode_seed": 1328492551,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing counts that don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "After creating a task, the board shows non-matching tasks and all status columns while the active search and filter chip remain displayed",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "After changing a task's status in the edit dialog, column count badges stay stale",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Changing a task's status in the edit dialog logs no activity entry",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Undo delete restores a stale version of the task, losing edits saved before deletion",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    10,
+    16,
+    29
+   ]
+  },
+  "sealed4-003": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 1407272729,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing non-zero counts (Backlog 7, In Progress 2) while columns display 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Editing a task's title shows a 'Task updated' toast but the activity log records no entry for the update",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Editing a task's priority shows 'Task updated' but the activity log shows no new entry until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    25,
+    30
+   ]
+  },
+  "sealed4-005": {
+   "injected": [
+    "B37",
+    "B38",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 1582779070,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing counts that don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Column count badges stay stale after a task's status is changed in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity log records no update after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    4,
+    9
+   ]
+  },
+  "sealed4-020": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1584696811,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Column count badges stay stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity log records no entry for a status change made in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    20
+   ]
+  },
+  "sealed4-010": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 1734272427,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Column count badges stay stale after a status change (bulk update or edit dialog) until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Changing a task's status in the edit dialog logs no activity",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "CSV export shows the old priority for a task after its priority is edited",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    14,
+    27,
+    31
+   ]
+  },
+  "sealed4-024": {
+   "injected": [
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1772718093,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Activity panel does not refresh after a task edit or status change in the task dialog; the entry appears only after reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "After changing TF-10 from Backlog to In Progress in the edit dialog, the card still appears under the active Backlog filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Creating a task while the Backlog filter is active drops the filtering: the chip stays highlighted but tasks with other statuses reappear",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    9,
+    26,
+    27,
+    32
+   ]
+  },
+  "sealed4-036": {
+   "injected": [
+    "B37",
+    "B39",
+    "B40"
+   ],
+   "steps": 35,
+   "episode_seed": 1816982959,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "With the Backlog filter active, the In Progress, Blocked and Done badges show 1, 2 and 3 while those columns display 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "After editing TF-2 from Backlog to In Progress, the view stays stale and TF-2 remains visible despite the Backlog filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "The edit of TF-2 is not recorded in the activity log",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Column badges do not change after editing TF-2's status",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    9
+   ]
+  },
+  "sealed4-031": {
+   "injected": [
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1860514421,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "With a search active, column count badges ignore the search and don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "After creating a task, the board shows all tasks, ignoring the active search and filter that still appear applied",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "After a task edit is saved, the activity panel doesn't show the update entry until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "After changing a task's status in the edit dialog, column counts stay stale",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    3,
+    7,
+    17,
+    18,
+    25
+   ]
+  },
+  "sealed4-016": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 1868007014,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search (non-zero counts above 'No tasks', Done shows 4 with one card)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "After creating a task, the board reloads ignoring the active Backlog filter and 'Prototype' search while both indicators stay displayed",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "After changing a task's status in the edit dialog, column count badges are not updated",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "After changing TF-4 from In Progress to Blocked, it remains visible despite the active In Progress filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    12,
+    15,
+    31
+   ]
+  },
+  "sealed4-034": {
+   "injected": [
+    "B40",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 1875422816,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing full counts while fewer or no cards are visible",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Column badges do not update after changing TF-6 status from Backlog to In Progress via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity log gets no TF-6 update entry after editing its status, despite the 'Task updated' toast",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Long search query breaks the filter bar layout: 'Search:' label overflows and is clipped, filter chips squeezed and wrapping",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Activity log does not immediately add a TF-15 updated entry after editing its priority",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    11,
+    27,
+    31
+   ]
+  },
+  "sealed4-038": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1926961239,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "With a search active, column count badges show unfiltered totals instead of the number of filtered cards shown",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity panel is stale after editing a task; the new entry only appears after a page reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Column count badges stay stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    24,
+    29
+   ]
+  },
+  "sealed4-012": {
+   "injected": [
+    "B41",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 2078058628,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges ignore the active search, showing nonzero counts that don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Editing a task's title is not recorded in the activity log (no update entry for TF-13)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity panel doesn't refresh after a task edit; the update entry appears only after reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "CSV export outputs the old priority for an edited task (TF-15 saved as HIGH, exported as MEDIUM)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    3,
+    21,
+    22,
+    28,
+    29
+   ]
+  }
+ },
+ "totals": {
+  "episodes": 40,
+  "steps_with_claim_share": 0.106,
+  "distinct_claims": 145,
+  "distinct_claims_per_episode": 3.62,
+  "supported": 24,
+  "claim_precision": 0.166,
+  "injected_bugs_correctly_named": 24,
+  "injected_bugs": 107,
+  "claim_recall": 0.224,
+  "extra_truth_claims": 0
+ }
+}

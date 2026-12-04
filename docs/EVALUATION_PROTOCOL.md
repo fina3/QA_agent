@@ -63,3 +63,5 @@ numbers are therefore optimistic for DQN. The sealed split is the unbiased compa
   this partition; a frozen pre-sealed4 oracle can be run alongside for comparison. Unused as of
   creation: never use it for training, tuning or model selection; evaluate with `--split sealed4`
   only once policies are frozen.
+- 2026-12-04: `sealed4` was used once (configs/sealed4_plan.yaml, run `sealed4-qa4`, RESULTS §0e), so it is now
+  contaminated. The LLM CLI saw recent git commit titles; future LLM runs must start outside the repo.

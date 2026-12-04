@@ -1,0 +1,2179 @@
+{
+ "run": "sealed4-qa4",
+ "steps_file": "observer/observer_steps.jsonl",
+ "judge_model": "sonnet",
+ "extra_truth": [],
+ "only": null,
+ "episodes": {
+  "sealed4-028": {
+   "injected": [
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 34601254,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after changing TF-14's status",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Saving task edits leaves the activity feed stale until a filter click re-renders it",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and status filter instead of preserving them",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "CSV export shows an edited task priority (TF-4) as its old value",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    11,
+    13,
+    15,
+    22
+   ]
+  },
+  "sealed4-033": {
+   "injected": [
+    "B39",
+    "B40",
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 53873658,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges go stale after changing status via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Board isn't re-sorted after editing priority: the edited task stays out of priority order until a filter is applied",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "CSV export shows the old priority for a task whose priority was edited",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    12,
+    14,
+    29
+   ]
+  },
+  "sealed4-011": {
+   "injected": [
+    "B37",
+    "B39",
+    "B42",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 54665780,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges stay stale after a task's status is changed in the edit dialog (e.g. TF-15 moved to In Progress)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Activity feed omits the task updates (TF-15 move, TF-7 edit) until re-render",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search and status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "claim": "Creating a task while a search is active reloads the board unfiltered while the search input and chip still show the term",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       7
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    12,
+    14,
+    16,
+    33,
+    35
+   ]
+  },
+  "sealed4-019": {
+   "injected": [
+    "B38",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 153898373,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a status change",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search query and status filter, which should be kept",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3,
+       6
+      ]
+     },
+     {
+      "claim": "Undo delete restores a task with stale data (priority reverts to LOW, losing the HIGH edit made before deletion)",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "A long search query isn't truncated in the search chip and overflows, breaking the filter and bulk-update layout",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    14,
+    16,
+    22,
+    29,
+    33
+   ]
+  },
+  "sealed4-008": {
+   "injected": [
+    "B39",
+    "B40",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 233857782,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a status change",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity panel is not refreshed after task edits until a filter re-renders the page",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search and status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "After creating a task, the board shows every task although the search and filter still appear active",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       5
+      ]
+     },
+     {
+      "claim": "Creating a task converts straight double quotes in the title to curly quotes (card and CSV)",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       5,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    12,
+    14,
+    16,
+    26,
+    28,
+    35
+   ]
+  },
+  "sealed4-022": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B40"
+   ],
+   "steps": 35,
+   "episode_seed": 235567306,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a task status change/edit (counts don't match the cards shown)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Activity feed omits task updates after saving edits until a filter is applied",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and status filter instead of preserving them",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "After creating a task with a search and filter active, the board shows all tasks, ignoring the still-displayed filters",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    10,
+    12,
+    14,
+    29
+   ]
+  },
+  "sealed4-018": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 35,
+   "episode_seed": 236973704,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a status change (Backlog 6 vs 5 cards, In Progress 1 vs 2)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Activity panel is stale after task edits (TF-3 and TF-8 updates missing until the board re-renders)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link discards the active search and status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "Undo delete restores TF-8 with an old priority (MEDIUM instead of HIGH), losing edits made before deletion",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       5
+      ]
+     },
+     {
+      "claim": "Column count badges stay at unfiltered totals during search",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    12,
+    14,
+    22,
+    26
+   ]
+  },
+  "sealed4-004": {
+   "injected": [
+    "B41",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 415438313,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges go stale after changing status via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Board nav link clears the active search and Backlog filter instead of keeping them",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "CSV export shows an outdated priority for TF-3 (LOW) while the board shows the edited value (HIGH)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    14,
+    23
+   ]
+  },
+  "sealed4-017": {
+   "injected": [
+    "B38",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 457939698,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after changing status in the task dialog (e.g. Backlog shows 5 with 4 cards; In Progress shows 3 with 4)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity panel doesn't refresh after task edits; new 'updated' entries stay hidden until another action re-renders the page",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and status filter, though they should be preserved",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Undo delete restores a task with stale field values (TF-4 LOW instead of HIGH), losing edits made before deletion",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    11,
+    13,
+    21
+   ]
+  },
+  "sealed4-030": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 504407985,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after changing TF-3's status in the dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link discards the active search and status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Undo delete restores TF-16 with a stale pre-edit title, losing the edit made before deletion",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "CSV export shows TF-12's old priority (LOW) after it was edited to HIGH",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    14,
+    22,
+    23
+   ]
+  },
+  "sealed4-002": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 531180283,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a task (TF-6) is moved to In Progress (Backlog and In Progress counts don't match cards)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Activity update entries are missing after editing/moving a task until filtering is applied",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link discards the active search and status filter when it should keep them",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    10,
+    12,
+    14
+   ]
+  },
+  "sealed4-029": {
+   "injected": [
+    "B40",
+    "B42",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 572388794,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges stay stale after changing a task's status via the edit dialog, until a re-render such as filtering",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Activity panel doesn't refresh after editing a task",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Long search term isn't truncated in the search chip, overflowing under the Activity panel and disrupting bulk-action controls and filter buttons",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    11,
+    13,
+    28
+   ]
+  },
+  "sealed4-037": {
+   "injected": [
+    "B39",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 618310296,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Task creation rewrites straight double quotes in the title as curly quotes",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "In Progress column count badge is stale after moving TF-2 (shows 2 but lists three cards; badges total 9 vs project 10)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets/clears the active search and status filter, though it should keep them",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       5
+      ]
+     },
+     {
+      "claim": "CSV export reports TF-8's old priority (LOW) while the board shows the edited priority (HIGH)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "After creating a task with an active search, the search chip and box remain but the filter is ignored and all tasks display",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    6,
+    9,
+    14,
+    23,
+    31,
+    33
+   ]
+  },
+  "sealed4-025": {
+   "injected": [
+    "B39",
+    "B40",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 626763451,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a status change via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity panel doesn't refresh after task edits until a filter re-renders it",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search query and Backlog status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "After creating a task, the board ignores the active search and filter while the search box and chip remain",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    12,
+    14,
+    27
+   ]
+  },
+  "sealed4-027": {
+   "injected": [
+    "B39",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 635444729,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges stay stale after a status change in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity feed does not refresh after task edits until a filter is clicked",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Long search query chip overflows under the Activity panel, squashing filter buttons and hiding bulk-selection controls",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Board nav link clears the active search and status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "CSV export shows the old priority for an edited task (TF-5 LOW instead of HIGH)",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       5
+      ]
+     },
+     {
+      "claim": "Creating a task during an active search reloads the board unfiltered while the search box and chip remain",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       6,
+       7,
+       8
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    11,
+    12,
+    13,
+    22,
+    28,
+    29,
+    30
+   ]
+  },
+  "sealed4-001": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 646834705,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges don't refresh after a task edit/move (TF-15 moved to In Progress, badges stayed Backlog 6 / In Progress 3)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Activity log doesn't show update entries after a task edit until filtering is applied",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and status filter instead of only closing dialogs",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    11,
+    12,
+    13
+   ]
+  },
+  "sealed4-026": {
+   "injected": [
+    "B42",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 649860691,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After saving TF-12's status change, column counts are stale (Backlog shows 5 with 4 cards, In Progress shows 2 with 3 cards)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search, although Board navigation should preserve it",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the Backlog status filter, although Board navigation should preserve it",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    13,
+    15
+   ]
+  },
+  "sealed4-023": {
+   "injected": [
+    "B38",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 747249690,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges stay stale after a status change made via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search and status filter, which should persist",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    13,
+    15
+   ]
+  },
+  "sealed4-032": {
+   "injected": [
+    "B39",
+    "B40",
+    "B42",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 755331793,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a status change",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity panel doesn't refresh after task edits until a re-render",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and status filter instead of keeping them",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "After creating a task with a filter active, the board shows unfiltered results while the filter chip stays highlighted",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "Long search term makes the search chip overflow instead of truncating, running under the Activity panel",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5
+      ]
+     },
+     {
+      "claim": "Long search chip squeezes the filter pills, wrapping 'In Progress'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5
+      ]
+     },
+     {
+      "claim": "Creating a task rewrites straight double quotes in the title as curly quotes (shown on card and CSV)",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    12,
+    14,
+    26,
+    29,
+    30,
+    32
+   ]
+  },
+  "sealed4-035": {
+   "injected": [
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 771402034,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a status change (Backlog shows 4 but has 3; In Progress shows 2 but has 3)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search, although it should be preserved",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the Backlog status filter, although it should be preserved",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Straight double quotes in new task titles are silently converted to curly quotes on creation",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       5,
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    14,
+    16,
+    30,
+    32
+   ]
+  },
+  "sealed4-000": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 809238919,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       3
+      ]
+     },
+     {
+      "claim": "Task edits don't refresh the board immediately (board stays stale until filtering)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Activity panel does not log task updates (priority/status saves show 'Task updated' but no entry)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Activity entries for task updates appear only after a delay",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search instead of preserving it",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       6,
+       7
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the status filter (Backlog) instead of preserving it",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       6
+      ]
+     },
+     {
+      "claim": "Long search term chip isn't truncated or wrapped, overflowing the board and squeezing filter buttons",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    11,
+    13,
+    14,
+    15,
+    30
+   ]
+  },
+  "sealed4-039": {
+   "injected": [
+    "B38",
+    "B40",
+    "B42",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 820243923,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges go stale after a status change via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and status filter, which should be kept",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    11,
+    14
+   ]
+  },
+  "sealed4-006": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 35,
+   "episode_seed": 854777941,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a status change via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active Backlog status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       5,
+       7
+      ]
+     },
+     {
+      "claim": "Undo delete restores TF-15 with its old priority (MEDIUM instead of the saved HIGH)",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       6
+      ]
+     },
+     {
+      "claim": "A long search term makes the search chip overflow untruncated, squeezing filter buttons and pushing bulk-update controls out of view",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       8
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    9,
+    10,
+    13,
+    15,
+    21,
+    31,
+    33
+   ]
+  },
+  "sealed4-014": {
+   "injected": [
+    "B39",
+    "B40"
+   ],
+   "steps": 35,
+   "episode_seed": 875693195,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after saving a status change (Backlog shows 3 but has 2 cards; In Progress shows 4 but has 5)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and Backlog status filter instead of keeping them",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Long search terms aren't truncated in the search chip, so it overflows the toolbar, squeezes filter buttons and pushes bulk-update controls out of view",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    14,
+    27
+   ]
+  },
+  "sealed4-015": {
+   "injected": [
+    "B39",
+    "B40",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 923455161,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Activity lacks an update entry after saving a task's status change",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and Backlog status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "After creating a task with the Backlog filter active, the filter stays highlighted but is no longer applied",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    9,
+    13,
+    26
+   ]
+  },
+  "sealed4-021": {
+   "injected": [
+    "B40",
+    "B41",
+    "B43",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 1010459653,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Straight double quotes in a new task's title are changed to curly typographic quotes",
+      "label": "SUPPORTED",
+      "bug": "B44",
+      "src": [
+       1,
+       2,
+       7
+      ]
+     },
+     {
+      "claim": "Column counts are stale after changing a task's status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Activity panel does not refresh after saving task edits until the board re-renders",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search and status filter, which should be preserved",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5,
+       8
+      ]
+     },
+     {
+      "claim": "CSV export shows a task's old priority after the priority was edited and saved",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    6,
+    9,
+    12,
+    14,
+    23,
+    31,
+    35
+   ]
+  },
+  "sealed4-007": {
+   "injected": [
+    "B41",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 1267505937,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "In Progress column badge shows 3 although four cards are listed; count not updated after status change",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity panel stays stale after saving task edits; 'updated' entries appear only after clicking a status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Board nav link discards the active search and status filter, which should be preserved",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "CSV export shows the old priority (MEDIUM) for TF-7 after it was edited to HIGH",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    12,
+    14,
+    23
+   ]
+  },
+  "sealed4-013": {
+   "injected": [
+    "B38",
+    "B41"
+   ],
+   "steps": 35,
+   "episode_seed": 1268382608,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a status change made in the dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity panel does not refresh after task edits until a filter is clicked",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search and status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Undo delete restores TF-1 with stale priority LOW, losing the HIGH value set before deletion",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    11,
+    13,
+    15,
+    21
+   ]
+  },
+  "sealed4-009": {
+   "injected": [
+    "B38",
+    "B39"
+   ],
+   "steps": 35,
+   "episode_seed": 1328492551,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges stay stale after a status change in the edit dialog (Backlog shows 3 with 2 cards; In Progress shows 2 with 3 cards)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and Backlog status filter instead of preserving them",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    10,
+    14
+   ]
+  },
+  "sealed4-003": {
+   "injected": [],
+   "steps": 35,
+   "episode_seed": 1407272729,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "In Progress column count badge stays at 3 after TF-12 moved in, although the column shows four cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link discards the active search, although it should be kept",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link discards the active Backlog status filter, although it should be kept",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    14,
+    16
+   ]
+  },
+  "sealed4-005": {
+   "injected": [
+    "B37",
+    "B38",
+    "B44"
+   ],
+   "steps": 35,
+   "episode_seed": 1582779070,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after changing status via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity feed does not refresh immediately after edits, only after a filter click re-renders it",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link discards the active search and status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Undo delete restores a task with its old priority, losing the edit made before deletion",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       5
+      ]
+     },
+     {
+      "claim": "A long unbroken search term doesn't wrap or truncate in the search chip, causing horizontal page overflow and broken layout",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    11,
+    13,
+    15,
+    21,
+    26,
+    27
+   ]
+  },
+  "sealed4-020": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1584696811,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a status change (In Progress and Backlog counts don't match the cards)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "A long search query chip doesn't truncate or wrap, overflowing the board, squashing filter buttons and hiding selection/bulk controls",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search and status filter, which should be preserved",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Undo delete restores a stale version of TF-1 (priority Low instead of the saved High), persisting after reload and in CSV",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       5,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    12,
+    13,
+    15,
+    21,
+    22,
+    23
+   ]
+  },
+  "sealed4-010": {
+   "injected": [
+    "B38",
+    "B41",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 1734272427,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges go stale after changing status in the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and Backlog status filter instead of keeping them",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       4
+      ]
+     },
+     {
+      "claim": "CSV export shows an edited task's old priority (LOW) although it was set to HIGH and the board shows HIGH",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    14,
+    23,
+    31
+   ]
+  },
+  "sealed4-024": {
+   "injected": [
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1772718093,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges stay stale after a task's status is changed via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Activity feed is not refreshed after editing a task",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and status filter instead of only closing dialogs",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "Undo delete restores a task with stale priority, losing an edit saved before deletion",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       5
+      ]
+     },
+     {
+      "claim": "After creating a task, the board ignores the active search and status filter although both still appear applied",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    9,
+    11,
+    13,
+    21,
+    25
+   ]
+  },
+  "sealed4-036": {
+   "injected": [
+    "B37",
+    "B39",
+    "B40"
+   ],
+   "steps": 35,
+   "episode_seed": 1816982959,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column badges are stale after changing status via the edit dialog (Backlog shows 3 with 2 cards; In Progress shows 1 with 2 cards)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link discards the active search and Backlog status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "After creating a task with the Backlog filter active, the board shows tasks of other statuses while the filter chip stays selected",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    14,
+    25
+   ]
+  },
+  "sealed4-031": {
+   "injected": [
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1860514421,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges go stale after changing a task's status via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search and status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Undo delete restores the task with stale priority, losing an edit made before deletion",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "Creating a task while a search/filter is active reloads the board unfiltered although the search box and chip still show filtering",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    13,
+    15,
+    21,
+    29
+   ]
+  },
+  "sealed4-016": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 1868007014,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after changing TF-7's status",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Activity panel doesn't refresh after task edits until a filter click",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link resets the active search and status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Undo delete restores TF-4 with stale LOW priority instead of the pre-deletion HIGH",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       5
+      ]
+     },
+     {
+      "claim": "After creating a task, the board ignores the active filter and search while their chips remain shown",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    12,
+    14,
+    16,
+    22,
+    26
+   ]
+  },
+  "sealed4-034": {
+   "injected": [
+    "B40",
+    "B42"
+   ],
+   "steps": 35,
+   "episode_seed": 1875422816,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after changing a task's status via the edit dialog",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search query",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    13
+   ]
+  },
+  "sealed4-038": {
+   "injected": [
+    "B37",
+    "B38",
+    "B39",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 1926961239,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Saving a status change (TF-16 Backlog to In Progress) leaves column counts and activity log stale/inconsistent",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link discards the active search and status filter instead of only closing dialogs",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Undo delete restores a task with stale data, losing edits made before deletion (TF-2 priority reverts from HIGH to LOW)",
+      "label": "SUPPORTED",
+      "bug": "B38",
+      "src": [
+       5
+      ]
+     },
+     {
+      "claim": "After creating a task, the board ignores the active search/filter while the search pill and filter chip remain displayed",
+      "label": "SUPPORTED",
+      "bug": "B39",
+      "src": [
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    11,
+    13,
+    15,
+    21,
+    31
+   ]
+  },
+  "sealed4-012": {
+   "injected": [
+    "B41",
+    "B43"
+   ],
+   "steps": 35,
+   "episode_seed": 2078058628,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column count badges are stale after a status change via the edit dialog (Backlog shows 2 with one card; In Progress shows 3 with four cards)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1
+      ]
+     },
+     {
+      "claim": "Clicking the Board nav link clears the active search and status filter, although they should be preserved",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2
+      ]
+     },
+     {
+      "claim": "CSV export outputs the old priority for TF-1 (LOW) after it was edited to HIGH, while the board shows HIGH after reload",
+      "label": "SUPPORTED",
+      "bug": "B41",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    14,
+    23
+   ]
+  }
+ },
+ "totals": {
+  "episodes": 40,
+  "steps_with_claim_share": 0.14,
+  "distinct_claims": 160,
+  "distinct_claims_per_episode": 4.0,
+  "supported": 40,
+  "claim_precision": 0.25,
+  "injected_bugs_correctly_named": 40,
+  "injected_bugs": 107,
+  "claim_recall": 0.374,
+  "extra_truth_claims": 0
+ }
+}

@@ -1,0 +1,4203 @@
+{
+ "run": "sealed4-qa4",
+ "steps_file": "llm/llm_steps.jsonl",
+ "verifier_model": "sonnet",
+ "seed": 2027,
+ "claims": [
+  {
+   "scenario": "sealed4-000",
+   "episode_seed": 809238919,
+   "step": 11,
+   "claim": "With search \"Localize\" active, column count badges ignore the filter: Backlog shows 4, In Progress 1, Done 2 despite \"No tasks\", and Blocked shows 3 with one card.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0661683,
+    "input_tokens": 2,
+    "output_tokens": 280,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15475,
+    "num_turns": 1,
+    "latency_s": 3.65
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching 'Localize' the badges stay at Backlog 4, In Progress 1, Blocked 3 and Done 2, while only one Blocked card is shown and the other columns are empty, which matches the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-000",
+   "episode_seed": 809238919,
+   "step": 20,
+   "claim": "Activity feed is not refreshed after editing a task: the TF-5 priority save showed a \"Task updated\" toast, but its activity entry appeared only after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10238839999999999,
+    "input_tokens": 4,
+    "output_tokens": 633,
+    "cache_read_tokens": 46064,
+    "cache_write_tokens": 22861,
+    "num_turns": 3,
+    "latency_s": 6.13
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both post-reload screenshots show the \"TF-5 updated\" activity entry, but the pre-reload evidence shows only a success toast and does not include the activity feed, so it cannot show whether the entry was missing before the reload in either build."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-000",
+   "episode_seed": 809238919,
+   "step": 34,
+   "claim": "After changing TF-3 from In Progress to Blocked in the dialog, the board isn't refreshed properly: badges stay In Progress 1 and Blocked 5 (should be 0 and 6), and the Blocked card remains visible under the In Progress filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.09623620000000001,
+    "input_tokens": 4,
+    "output_tokens": 615,
+    "cache_read_tokens": 44462,
+    "cache_write_tokens": 21408,
+    "num_turns": 3,
+    "latency_s": 6.26
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the text evidence and screenshots show that after the status change, with the In Progress filter still active, the badges stay at In Progress 1 and Blocked 5 while the 'Naïve Bayes spam review' (TF-3) card is displayed in the Blocked column instead of being filtered out."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-001",
+   "episode_seed": 646834705,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: Backlog shows 7, In Progress 2 and Done 2 while those columns display \"No tasks\".",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.08514390000000001,
+    "input_tokens": 4,
+    "output_tokens": 710,
+    "cache_read_tokens": 44879,
+    "cache_write_tokens": 18387,
+    "num_turns": 3,
+    "latency_s": 6.51
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching 'CREDENTIALS', the badges still read Backlog 7, In Progress 2 and Done 2 while those columns show no cards, which matches the report (judged from the text evidence, since the screenshot paths I tried did not resolve)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-001",
+   "episode_seed": 646834705,
+   "step": 7,
+   "claim": "During an active search, column count badges show unfiltered totals (e.g. Backlog 7 above 'No tasks'), contradicting the visible results.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0630843,
+    "input_tokens": 2,
+    "output_tokens": 326,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 14589,
+    "num_turns": 1,
+    "latency_s": 3.86
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, with the search for 'credentials' active, the badges read Backlog 7, In Progress 2 and Done 2 while those columns show no cards (only Blocked's 1 matches), which is the reported mismatch."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-001",
+   "episode_seed": 646834705,
+   "step": 28,
+   "claim": "Editing a task's priority (TF-7 MEDIUM to HIGH) succeeds with a 'Task updated' toast but adds no entry to the activity log.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1038422,
+    "input_tokens": 4,
+    "output_tokens": 608,
+    "cache_read_tokens": 46542,
+    "cache_write_tokens": 23275,
+    "num_turns": 3,
+    "latency_s": 6.29
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both after-action screenshots TF-7 shows HIGH with a 'Task updated' toast, but the newest activity entry is still 'TF-7 restored' (09:06), with no entry for the priority edit."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-001",
+   "episode_seed": 646834705,
+   "step": 31,
+   "claim": "After changing a task's status in the edit dialog, column count badges stay stale: Backlog reads 6 with 5 cards, In Progress reads 2 with 3 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0740323,
+    "input_tokens": 2,
+    "output_tokens": 328,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17321,
+    "num_turns": 1,
+    "latency_s": 4.07
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the status change the screen shows Backlog badge 6 with only 5 cards and In Progress badge 2 with 3 cards, exactly as the report describes."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-002",
+   "episode_seed": 531180283,
+   "step": 5,
+   "claim": "With the Backlog status filter active, the In Progress, Blocked and Done column badges show 2, 2 and 3 although each column displays \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0696563,
+    "input_tokens": 2,
+    "output_tokens": 352,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 16167,
+    "num_turns": 1,
+    "latency_s": 4.26
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, with the BACKLOG filter active, the In Progress, Blocked and Done badges still read 2, 2 and 3 while those columns show no cards, which matches the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-002",
+   "episode_seed": 531180283,
+   "step": 10,
+   "claim": "After moving TF-1 from In Progress to Blocked, column badges stay 6/2/2/3 instead of 6/1/3/3, and the Activity panel records no entry for the change.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.09571160000000001,
+    "input_tokens": 4,
+    "output_tokens": 767,
+    "cache_read_tokens": 44096,
+    "cache_write_tokens": 20906,
+    "num_turns": 3,
+    "latency_s": 7.83
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, TF-1 moved to Blocked with a \"Task updated\" toast, but the badges stayed at 6/2/2/3 instead of 6/1/3/3 and the Activity panel in each screenshot lists only the earlier bulk-update and creation entries, with nothing for the TF-1 change."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-003",
+   "episode_seed": 1407272729,
+   "step": 9,
+   "claim": "Column count badges ignore the active search: Backlog shows 7 and In Progress 2 while both columns display \"No tasks\".",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0945127,
+    "input_tokens": 4,
+    "output_tokens": 459,
+    "cache_read_tokens": 46747,
+    "cache_write_tokens": 21310,
+    "num_turns": 3,
+    "latency_s": 6.24
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the screenshot and text show the search for 'customer' applied, with Backlog badged 7 and In Progress 2 while both columns display \"No tasks\", which is exactly the reported behaviour, though identical results in both mean it may not be a regression between them."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-003",
+   "episode_seed": 1407272729,
+   "step": 26,
+   "claim": "Editing TF-12's title succeeds with a 'Task updated' toast, but the activity log records no update; its latest entry remains 'TF-12 restored'.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1007199,
+    "input_tokens": 4,
+    "output_tokens": 531,
+    "cache_read_tokens": 45979,
+    "cache_write_tokens": 22701,
+    "num_turns": 3,
+    "latency_s": 6.3
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show TF-12's new title and the 'Task updated' toast, but the activity log has no update entry and its latest entry is still 'TF-12 restored' (09:07)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-003",
+   "episode_seed": 1407272729,
+   "step": 31,
+   "claim": "Activity log doesn't refresh after editing a task: the priority save (and earlier title edit) showed 'Task updated' but no new entry until reload.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1015467,
+    "input_tokens": 4,
+    "output_tokens": 575,
+    "cache_read_tokens": 48287,
+    "cache_write_tokens": 22740,
+    "num_turns": 3,
+    "latency_s": 7.07
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both final screenshots show the 'Task updated' toast and TF-12 at HIGH priority, but the newest-first activity log is still headed by 'TF-14 created 09:09', with no new TF-12 update entry for the priority save (the earlier title edit's 'TF-12 updated 09:08' is visible after the intervening reload, and these screenshots alone don't show whether it was missing before that)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-004",
+   "episode_seed": 415438313,
+   "step": 6,
+   "claim": "During an active search, column count badges ignore the filter: Backlog shows 6 and In Progress 1 above \"No tasks\", and Done shows 2 with one card.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10886860000000001,
+    "input_tokens": 8,
+    "output_tokens": 831,
+    "cache_read_tokens": 110786,
+    "cache_write_tokens": 22366,
+    "num_turns": 6,
+    "latency_s": 9.69
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' text and screenshots, with the '  budget  ' search active, the badges still read Backlog 6, In Progress 1 and Done 2 while Backlog and In Progress show \"No tasks\" and Done shows only one card."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-004",
+   "episode_seed": 415438313,
+   "step": 26,
+   "claim": "Editing and saving TF-7's title adds no activity log entry; the newest entry is still the 09:08 bulk update, although other task changes are logged.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1031385,
+    "input_tokens": 4,
+    "output_tokens": 551,
+    "cache_read_tokens": 46525,
+    "cache_write_tokens": 23242,
+    "num_turns": 3,
+    "latency_s": 6.0
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both after-action screenshots show TF-7 saved as 'Optimize hero image sizes (rev)' with a 'Task updated' toast, but the Activity panel has no entry for that edit and its newest entries are still the 09:08 bulk updates, while creates, duplicates, deletes, restores and bulk updates are listed."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-005",
+   "episode_seed": 1582779070,
+   "step": 5,
+   "claim": "Column count badges ignore the active search: Backlog shows 4 with one card visible, and In Progress, Blocked and Done show 3, 1 and 2 above \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0659783,
+    "input_tokens": 2,
+    "output_tokens": 305,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15365,
+    "num_turns": 1,
+    "latency_s": 3.72
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching 'üNÏCÖDÉ' the badges stay at Backlog 4, In Progress 3, Blocked 1 and Done 2 while only one Backlog card is visible and the other three columns show none, which matches the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-005",
+   "episode_seed": 1582779070,
+   "step": 10,
+   "claim": "After changing TF-2's status in the edit dialog, column badges stay stale (Backlog 4 vs 3 cards, In Progress 3 vs 4) and the activity log records no update.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1073699,
+    "input_tokens": 6,
+    "output_tokens": 804,
+    "cache_read_tokens": 79219,
+    "cache_write_tokens": 22849,
+    "num_turns": 5,
+    "latency_s": 8.02
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds' final screens and screenshots show Backlog badged 4 with 3 cards and In Progress badged 3 with 4 cards after TF-2 moved, and the activity panel has no TF-2 update entry despite the 'Task updated' toast."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-006",
+   "episode_seed": 854777941,
+   "step": 4,
+   "claim": "Column count badges ignore the active search: Backlog, In Progress and Blocked show 4, 2 and 4 while each displays \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0840284,
+    "input_tokens": 4,
+    "output_tokens": 640,
+    "cache_read_tokens": 44724,
+    "cache_write_tokens": 18287,
+    "num_turns": 3,
+    "latency_s": 6.52
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' text evidence, after searching 'cONSOLIDATE' the Backlog, In Progress and Blocked columns show no cards while their badges still read 4, 2 and 4, exactly as reported (the screenshots did not load from the relative path I tried, so this rests on the text)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-006",
+   "episode_seed": 854777941,
+   "step": 31,
+   "claim": "After changing TF-8's status in the edit dialog, with no search or filter, column badges and activity don't refresh: Backlog shows 7 for 6 cards, In Progress 0 for 1, no TF-8 entry.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10454160000000001,
+    "input_tokens": 4,
+    "output_tokens": 595,
+    "cache_read_tokens": 46636,
+    "cache_write_tokens": 23480,
+    "num_turns": 3,
+    "latency_s": 6.17
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, the final text state and screenshot show Backlog badged 7 with 6 cards and In Progress badged 0 with TF-8 in it, with no search or filter active, and the activity panel has no TF-8 entry despite the \"Task updated\" toast."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-007",
+   "episode_seed": 1267505937,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: Backlog, In Progress and Done show 3, 2 and 3 while saying \"No tasks\", and Blocked shows 3 with one card.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10409289999999999,
+    "input_tokens": 6,
+    "output_tokens": 781,
+    "cache_read_tokens": 77829,
+    "cache_write_tokens": 22122,
+    "num_turns": 5,
+    "latency_s": 7.82
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, the text and screenshots show the search for 'Résumé' active with badges still at Backlog 3, In Progress 2, Blocked 3 and Done 3, while Backlog, In Progress and Done say \"No tasks\" and Blocked shows only one card."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-007",
+   "episode_seed": 1267505937,
+   "step": 27,
+   "claim": "Activity panel is not refreshed after editing a task: the 'TF-14 updated' entry was missing after saving and appeared only after a page reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.11954800000000002,
+    "input_tokens": 6,
+    "output_tokens": 826,
+    "cache_read_tokens": 85040,
+    "cache_write_tokens": 25693,
+    "num_turns": 5,
+    "latency_s": 8.13
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both after-reload screenshots show 'TF-14 updated' at the top of the Activity panel, but the pre-reload evidence does not include the Activity panel, so neither build can be shown to have had or lacked the entry right after saving."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-007",
+   "episode_seed": 1267505937,
+   "step": 28,
+   "claim": "Activity panel doesn't refresh after saving a task edit: no 'TF-14 updated' entry appeared despite the success toast, only after reloading.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.11404450000000001,
+    "input_tokens": 6,
+    "output_tokens": 862,
+    "cache_read_tokens": 82205,
+    "cache_write_tokens": 24298,
+    "num_turns": 5,
+    "latency_s": 8.67
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both final screenshots show 'TF-14 updated' in the Activity panel, but they were taken after the reload at step 26, and neither build's evidence shows the panel between the edit save (step 25) and that reload, so it can't show whether the entry was missing until reload."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-007",
+   "episode_seed": 1267505937,
+   "step": 29,
+   "claim": "After changing a task's status in the edit dialog (TF-14, Backlog to In Progress), column count badges stay stale: Backlog shows 2 with 1 card, In Progress 4 with 5.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0746063,
+    "input_tokens": 2,
+    "output_tokens": 209,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17762,
+    "num_turns": 1,
+    "latency_s": 3.14
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after TF-14's status change moved the card from Backlog to In Progress, the badges still read Backlog 2 and In Progress 4 while the columns show 1 and 5 cards, which matches the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-008",
+   "episode_seed": 233857782,
+   "step": 8,
+   "claim": "Bulk status update also changes an unselected task: selecting TF-11 and TF-1 for Blocked moved TF-16 too, while the toast reported only 2 tasks updated.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0745223,
+    "input_tokens": 2,
+    "output_tokens": 563,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 16856,
+    "num_turns": 1,
+    "latency_s": 5.29
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In the last bulk action, X moved exactly two Backlog cards to Blocked (Backlog 4→2, Blocked 3→5), while Y moved three (Plain follow-up task, Interview support team and Optimize hero image sizes; Backlog 4→1, Blocked 3→6) although the action selects only two tasks, which matches the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-008",
+   "episode_seed": 233857782,
+   "step": 15,
+   "claim": "After creating a task, the board ignores the active Backlog filter and roadmap search, showing non-matching In Progress, Blocked and Done tasks while both still appear active.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0662603,
+    "input_tokens": 2,
+    "output_tokens": 302,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15443,
+    "num_turns": 1,
+    "latency_s": 3.95
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "After the create action, X still shows only the one Backlog card matching its 'Interview' search, while Y, with the Backlog filter and 'roadmap' search still set, shows non-matching In Progress (3), Blocked (6) and Done (3) cards."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-008",
+   "episode_seed": 233857782,
+   "step": 31,
+   "claim": "Activity panel does not refresh after saving a task title edit: the \"TF-18 updated\" entry was absent after saving and appeared only after a page reload.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.11661359999999998,
+    "input_tokens": 4,
+    "output_tokens": 941,
+    "cache_read_tokens": 48796,
+    "cache_write_tokens": 25579,
+    "num_turns": 3,
+    "latency_s": 8.67
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "The bug depends on the Activity panel between saving the title edit and reloading, but the pre-reload evidence omits that panel and the post-reload screenshots only show the entry present afterwards (\"TF-16 updated\" in X, \"TF-18 updated\" in Y), so neither build's refresh behaviour can be determined."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-009",
+   "episode_seed": 1328492551,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: In Progress shows 2 and Done 1 while both say \"No tasks\"; Backlog shows 4 and Blocked 3 with one card each.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0663163,
+    "input_tokens": 2,
+    "output_tokens": 296,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15472,
+    "num_turns": 1,
+    "latency_s": 3.55
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching 'rEFRESH' the column badges stay at Backlog 4, In Progress 2, Blocked 3, Done 1 while the columns show 1, 0, 1 and 0 cards, which matches the reported behaviour."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-009",
+   "episode_seed": 1328492551,
+   "step": 11,
+   "claim": "After creating a task, the active \"Refresh\" search and chip remain displayed, but the board shows all non-matching tasks, and every status column despite the Backlog filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0642003,
+    "input_tokens": 2,
+    "output_tokens": 184,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15223,
+    "num_turns": 1,
+    "latency_s": 2.85
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "After the last action, X still shows the \"  Refresh  \" search and BACKLOG filter but displays non-matching tasks in all status columns, while Y shows only the matching 'Refresh status page' card in Backlog even though its badge count rose to 5 after the creation."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-009",
+   "episode_seed": 1328492551,
+   "step": 17,
+   "claim": "After changing TF-6 from Backlog to In Progress in the edit dialog, column badges stay stale (In Progress shows 2 with three cards) and no activity entry is logged.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10357469999999999,
+    "input_tokens": 4,
+    "output_tokens": 570,
+    "cache_read_tokens": 46467,
+    "cache_write_tokens": 23305,
+    "num_turns": 3,
+    "latency_s": 6.09
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' text evidence and screenshots, TF-6 now sits in In Progress with three cards while the badge still reads 2 (Backlog still 6 with five cards), and the activity panel's newest entry is 'TF-15 duplicated' with nothing logged for the TF-6 change."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-009",
+   "episode_seed": 1328492551,
+   "step": 30,
+   "claim": "Undo delete restores a stale version of TF-13: its title reverts to 'Fix login, then deploy', losing the saved edit 'Ünïcödé review ✓' made before deletion.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0752503,
+    "input_tokens": 2,
+    "output_tokens": 363,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17538,
+    "num_turns": 1,
+    "latency_s": 3.87
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "After the same undo, X restores the card (priority MEDIUM, Ana Ruiz, due 2026-05-28, tags docs,urgent) with the title 'Fix login, then deploy', while Y restores the otherwise identical card as 'Ünïcödé review ✓', which indicates that X lost the saved edit and Y kept it."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-010",
+   "episode_seed": 1734272427,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: Backlog shows 3, In Progress 2 and Done 5 while each displays 'No tasks', and Blocked shows 2 with one card.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.09741179999999999,
+    "input_tokens": 4,
+    "output_tokens": 580,
+    "cache_read_tokens": 44918,
+    "cache_write_tokens": 21778,
+    "num_turns": 3,
+    "latency_s": 6.17
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the text evidence and screenshots show that after searching 'iNTERVIEW', the column badges stay at Backlog 3, In Progress 2, Blocked 2 and Done 5 while the columns show 0, 0, 1 and 0 cards, exactly as reported."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-010",
+   "episode_seed": 1734272427,
+   "step": 15,
+   "claim": "Column count badges stay stale after bulk status update: they showed Blocked 3, Done 4 right after applying Done, but Blocked 2, Done 5 after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0798223,
+    "input_tokens": 2,
+    "output_tokens": 985,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17126,
+    "num_turns": 1,
+    "latency_s": 8.71
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "NO",
+    "why": "In both builds, the screens before and after the last action show badges matching the visible cards (Blocked 2, Done 5) and nothing like the reported Blocked 3, Done 4, though neither includes the moment right after the bulk update at step 3, so a transient stale badge there cannot be ruled out."
+   },
+   "raw": null,
+   "sut": "NO",
+   "ref": "NO",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-010",
+   "episode_seed": 1734272427,
+   "step": 28,
+   "claim": "Changing TF-7's status in the edit dialog moves the card, but column badges stay stale (Backlog 2 vs 1 card, In Progress 2 vs 3) and no activity is logged.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10526519999999999,
+    "input_tokens": 4,
+    "output_tokens": 659,
+    "cache_read_tokens": 46672,
+    "cache_write_tokens": 23500,
+    "num_turns": 3,
+    "latency_s": 6.73
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' text evidence and screenshots, TF-7 ('Design pricing table') has moved to In Progress with a 'Task updated' toast, but the badges still read Backlog 2 (1 card) and In Progress 2 (3 cards), and the activity panel has no entry for the change (its newest is 'TF-16 restored')."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-010",
+   "episode_seed": 1734272427,
+   "step": 32,
+   "claim": "CSV export gives wrong priority after an edit: TF-16 was set to High and shows HIGH after reload, but the exported CSV row says MEDIUM.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0789363,
+    "input_tokens": 2,
+    "output_tokens": 272,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 18687,
+    "num_turns": 1,
+    "latency_s": 3.17
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Both builds show task 16 (the BACKLOG 'Write onboarding checklist') as HIGH after reload, but its exported CSV row says HIGH in X and MEDIUM in Y, which matches the reported bug (the MEDIUM row 15 is a separate DONE task with the same title)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 9,
+   "claim": "Column count badges ignore the active search: with \"REFRESH\", Backlog shows 4, Blocked 1 and Done 2 while each says \"No tasks\"; In Progress shows 6 with 2 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.09714900000000001,
+    "input_tokens": 4,
+    "output_tokens": 480,
+    "cache_read_tokens": 45130,
+    "cache_write_tokens": 21957,
+    "num_turns": 3,
+    "latency_s": 5.57
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, the text evidence and screenshots show that with search \"REFRESH\" the badges stay at Backlog 4, In Progress 6, Blocked 1 and Done 2, while only 2 In Progress cards are visible and the other three columns say \"No tasks\"."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 18,
+   "claim": "Editing a task's title (TF-15) is not recorded in the Activity log: 'Task updated' toast appears, but the newest entry remains 'TF-17 created', unlike create, duplicate and bulk-update actions.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10458119999999999,
+    "input_tokens": 4,
+    "output_tokens": 539,
+    "cache_read_tokens": 46912,
+    "cache_write_tokens": 23623,
+    "num_turns": 3,
+    "latency_s": 5.86
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show the 'Task updated' toast and TF-15's new title, while the Activity panel's newest entry is still 'TF-17 created' (09:04) with no entry for the edit, although earlier create, duplicate and bulk-update actions are listed."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 23,
+   "claim": "After undoing the only deletion, the 'Undo delete' button stayed enabled although nothing remained to undo; clicking it just produced a 'Nothing to undo' error.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0751203,
+    "input_tokens": 2,
+    "output_tokens": 282,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17708,
+    "num_turns": 1,
+    "latency_s": 3.52
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X, undo was still available after the only deletion had been undone and the next undo click produced an error toast (its exact wording isn't in the text evidence), whereas in Y undo was already unavailable after the first undo and the second attempt produced no error."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 26,
+   "claim": "After changing TF-15's status from Backlog to In Progress in the edit dialog, column counts stay stale (Backlog 5, In Progress 6) although the card moved; Activity also lacks the update.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.07602629999999999,
+    "input_tokens": 2,
+    "output_tokens": 343,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17782,
+    "num_turns": 1,
+    "latency_s": 4.33
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the 'Notes, \"quoted\" & more' card moved from Backlog to In Progress (4 and 7 cards shown) while the badges stayed at Backlog 5 and In Progress 6, which demonstrates the stale counts, although neither build's evidence shows the Activity feed, so that part of the report can't be checked."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 33,
+   "claim": "Creating a task while the Backlog filter and search 'iNTERVIEW' are active re-renders the board unfiltered: In Progress, Blocked and non-matching cards appear although both indicators stay active.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0674943,
+    "input_tokens": 2,
+    "output_tokens": 243,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15899,
+    "num_turns": 1,
+    "latency_s": 3.23
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "After the create, X still shows only the matching Backlog card 'Interview support team', while Y shows non-matching Backlog cards plus 7 In Progress and 1 Blocked card even though the search 'iNTERVIEW' and the Backlog filter remain active."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-012",
+   "episode_seed": 2078058628,
+   "step": 4,
+   "claim": "Column count badges ignore the active search: Backlog, Blocked and Done show 2, 3, 2 yet say “No tasks”; In Progress shows 3 with one card.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.08473249999999999,
+    "input_tokens": 4,
+    "output_tokens": 751,
+    "cache_read_tokens": 44625,
+    "cache_write_tokens": 18188,
+    "num_turns": 3,
+    "latency_s": 7.28
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching 'PRIVACY' the badges stay at 2, 3, 3, 2 while Backlog, Blocked and Done show no cards and In Progress shows one, which matches the report (judged from the text evidence, which is identical for both)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-012",
+   "episode_seed": 2078058628,
+   "step": 22,
+   "claim": "Editing a task's title is not recorded in the activity log: after saving TF-13, no update entry appears, unlike create, duplicate, bulk update, delete and restore.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.11065069999999999,
+    "input_tokens": 6,
+    "output_tokens": 772,
+    "cache_read_tokens": 82707,
+    "cache_write_tokens": 23662,
+    "num_turns": 4,
+    "latency_s": 8.49
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show the \"Task updated\" toast and TF-13's new title, but the activity panel's newest entry is still \"TF-13 restored\" (09:06), with no update entry for the edit."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-012",
+   "episode_seed": 2078058628,
+   "step": 23,
+   "claim": "Activity panel doesn't refresh after editing a task: “TF-13 updated” was missing after saving (newest was “TF-13 restored”) and appeared only after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1170687,
+    "input_tokens": 6,
+    "output_tokens": 845,
+    "cache_read_tokens": 83707,
+    "cache_write_tokens": 25059,
+    "num_turns": 5,
+    "latency_s": 7.92
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both post-reload screenshots show “TF-13 updated” at the top of the Activity panel, which fits both correct and buggy behaviour after a reload, and the pre-reload evidence for either build doesn't include the Activity panel."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-012",
+   "episode_seed": 2078058628,
+   "step": 29,
+   "claim": "CSV export gives wrong priority for TF-15: after saving High and reloading, the card shows HIGH but the exported row says MEDIUM.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0777483,
+    "input_tokens": 2,
+    "output_tokens": 190,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 18595,
+    "num_turns": 1,
+    "latency_s": 3.13
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X the exported row for id 15 says MEDIUM although its card still shows HIGH after the reload, while in Y both the card and the exported row say HIGH."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-012",
+   "episode_seed": 2078058628,
+   "step": 30,
+   "claim": "CSV export writes stale priority: TF-15 is saved as HIGH (card and edit dialog after reload), but the exported CSV lists it as MEDIUM.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.07356030000000001,
+    "input_tokens": 2,
+    "output_tokens": 258,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17378,
+    "num_turns": 1,
+    "latency_s": 3.63
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "The reported fault is in the exported CSV, but neither build's evidence includes a CSV export or any CSV contents (no export action was performed), and the two builds' screen states are identical, so the evidence cannot show whether TF-15's priority is exported stale."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-013",
+   "episode_seed": 1268382608,
+   "step": 8,
+   "claim": "Column count badges ignore the active search: they show 7/1/2/1 while only one Backlog card is visible and three columns say \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0643823,
+    "input_tokens": 2,
+    "output_tokens": 95,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15491,
+    "num_turns": 1,
+    "latency_s": 2.12
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching '  review  ' only one Backlog card ('Naïve Bayes spam review') is visible and the other three columns are empty, yet the column badges still read 7/1/2/1, exactly as reported."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-013",
+   "episode_seed": 1268382608,
+   "step": 11,
+   "claim": "After changing TF-4 from Backlog to In Progress, the view stays stale: badges remain Backlog 7/In Progress 1 (expected 6/2), Backlog filter still shows TF-4, and activity omits the update.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10441980000000001,
+    "input_tokens": 6,
+    "output_tokens": 1109,
+    "cache_read_tokens": 76298,
+    "cache_write_tokens": 21422,
+    "num_turns": 5,
+    "latency_s": 10.45
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after TF-4 moved to In Progress the badges still read Backlog 7/In Progress 1, TF-4 remains on screen with the Backlog filter active (now in the In Progress column), and the activity panel shows no TF-4 update despite the \"Task updated\" toast."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-013",
+   "episode_seed": 1268382608,
+   "step": 27,
+   "claim": "Activity panel does not refresh after saving a task edit: TF-9's title change shows “Task updated”, but the newest entry remains “TF-10 bulk-updated 09:07”.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1018705,
+    "input_tokens": 4,
+    "output_tokens": 502,
+    "cache_read_tokens": 46345,
+    "cache_write_tokens": 23052,
+    "num_turns": 3,
+    "latency_s": 5.51
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show TF-9 retitled with a “Task updated” toast, but the Activity panel has no “TF-9 updated” entry and still lists “TF-10 bulk-updated 09:07” at the top, even though an earlier task update appears there as “TF-4 updated”."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-013",
+   "episode_seed": 1268382608,
+   "step": 31,
+   "claim": "CSV export has stale priority: after changing TF-9 to HIGH and reloading, the board card shows HIGH but the exported CSV row still says MEDIUM.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0767703,
+    "input_tokens": 2,
+    "output_tokens": 231,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 18248,
+    "num_turns": 1,
+    "latency_s": 3.14
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Both boards show 'Write API pagination docs (rev)' (id 9) as HIGH after the reload, but X's exported CSV row 9 still says MEDIUM while Y's says HIGH."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-013",
+   "episode_seed": 1268382608,
+   "step": 32,
+   "claim": "CSV export gives stale data after an edit: TF-9's saved priority is HIGH (card and dialog, after reload), but the exported CSV row says MEDIUM.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1103824,
+    "input_tokens": 6,
+    "output_tokens": 742,
+    "cache_read_tokens": 81064,
+    "cache_write_tokens": 23711,
+    "num_turns": 5,
+    "latency_s": 7.34
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both builds show TF-9 as HIGH on the card and in the edit dialog, but no CSV export was performed and neither the text nor the screenshots show any exported row, so the evidence cannot show whether the CSV says MEDIUM."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-014",
+   "episode_seed": 875693195,
+   "step": 9,
+   "claim": "Column count badges ignore the active search: Backlog shows 5 with 2 cards, and In Progress 4, Blocked 4, Done 1 despite displaying \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0689763,
+    "input_tokens": 2,
+    "output_tokens": 376,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15937,
+    "num_turns": 1,
+    "latency_s": 4.61
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges stay at their pre-search values (5, 4, 4, 1) after searching 'pREPARE', although X shows only 1 Backlog card and Y shows 2, with no cards in the other three columns, so both show badges ignoring the active search."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-014",
+   "episode_seed": 875693195,
+   "step": 25,
+   "claim": "Editing TF-10's title saved successfully (toast \"Task updated\"), but the Activity panel logged no entry for the edit; the newest entry is still TF-6 bulk-updated.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1132493,
+    "input_tokens": 6,
+    "output_tokens": 940,
+    "cache_read_tokens": 81533,
+    "cache_write_tokens": 23921,
+    "num_turns": 5,
+    "latency_s": 9.19
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show a \"Task updated\" toast after a title edit while the Activity panel has no entry for it and still lists TF-6 bulk-updated as newest, although in Y the edited card is TF-8 rather than TF-10."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-014",
+   "episode_seed": 875693195,
+   "step": 29,
+   "claim": "Activity panel does not refresh after saving a task edit: TF-11's status change shows a success toast but no 'TF-11 updated' entry, as with TF-10's title edit, which appeared only after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.09558420000000001,
+    "input_tokens": 4,
+    "output_tokens": 686,
+    "cache_read_tokens": 44322,
+    "cache_write_tokens": 21071,
+    "num_turns": 3,
+    "latency_s": 6.9
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both after-action screenshots show the card moved to Blocked and a 'Task updated' toast, but the Activity panel has no 'TF-11 updated' entry; its newest entry is still the earlier title edit at 09:07 ('TF-10 updated' in X, 'TF-8 updated' in Y), although the screenshots alone don't show that the earlier entry appeared only after reload."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-014",
+   "episode_seed": 875693195,
+   "step": 30,
+   "claim": "Activity panel does not refresh after saving a task edit or status change: TF-10 and TF-11 'updated' entries were missing immediately after saving and appeared only after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1148834,
+    "input_tokens": 6,
+    "output_tokens": 995,
+    "cache_read_tokens": 81974,
+    "cache_write_tokens": 24181,
+    "num_turns": 5,
+    "latency_s": 9.18
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both screenshots show the Activity panel only after the final reload (X lists TF-10 and TF-11 'updated', Y lists TF-8 and TF-11 'updated'), and the pre-reload evidence omits the panel, so neither build's evidence shows whether it failed to refresh immediately after saving."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-014",
+   "episode_seed": 875693195,
+   "step": 35,
+   "claim": "Creating a task while a search is active redraws the board unfiltered: the FEATURE search box and chip remain, but all 15 tasks show, including non-matching ones.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06575629999999999,
+    "input_tokens": 2,
+    "output_tokens": 96,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15832,
+    "num_turns": 1,
+    "latency_s": 2.08
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "After the last create, Build X still shows 'FEATURE' in the search box but renders all 15 cards, including non-matching ones, while Build Y keeps the board filtered to the single matching card, 'Clean up feature flags'."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-015",
+   "episode_seed": 923455161,
+   "step": 5,
+   "claim": "With the Backlog status filter active, the In Progress, Blocked and Done column badges still show 4, 2 and 3 although each column displays \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0681223,
+    "input_tokens": 2,
+    "output_tokens": 281,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15961,
+    "num_turns": 1,
+    "latency_s": 3.71
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the Backlog filter is applied, the In Progress, Blocked and Done columns show no cards while their badges still read 4, 2 and 3, which matches the reported mismatch."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-015",
+   "episode_seed": 923455161,
+   "step": 7,
+   "claim": "Changing TF-16 to In Progress under the Backlog filter leaves the board stale: TF-16 stays visible despite the filter, and badges stay Backlog 4, In Progress 4 instead of 3 and 5.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0693223,
+    "input_tokens": 2,
+    "output_tokens": 713,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15181,
+    "num_turns": 1,
+    "latency_s": 6.5
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, the card whose status was changed from Backlog to In Progress is still visible in the In Progress column despite the Backlog filter, and the badges remain Backlog 4 and In Progress 4 instead of 3 and 5 (the builds moved differently titled cards, apparently because their list order differed, and the text doesn't show which one is TF-16)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-015",
+   "episode_seed": 923455161,
+   "step": 13,
+   "claim": "After creating a task while a search is active, the board shows all tasks unfiltered although the search box and 'Search: budget' chip remain active; only TF-9 should match.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06423229999999999,
+    "input_tokens": 2,
+    "output_tokens": 114,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15406,
+    "num_turns": 1,
+    "latency_s": 2.29
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "X still shows only the matching 'Write API pagination docs' card under its active 'pagination' search after the create, whereas Y shows 14 cards across all columns, including non-matching ones, while the search box still reads '  budget  ' (only 'Set up error budget alerts' should match)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-015",
+   "episode_seed": 923455161,
+   "step": 16,
+   "claim": "Editing TF-17's title saved successfully ('Task updated' toast) but no 'TF-17 updated' entry was added to the activity log, unlike the earlier TF-16 edit.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.11989939999999999,
+    "input_tokens": 6,
+    "output_tokens": 1592,
+    "cache_read_tokens": 81674,
+    "cache_write_tokens": 23950,
+    "num_turns": 5,
+    "latency_s": 13.72
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show a 'Task updated' toast after a title edit but no matching new activity entry: Y lacks 'TF-17 updated' exactly as reported (the log tops out at 'TF-17 created'), while X shows the same failure on the card it edited, TF-16 rather than TF-17, with no 'TF-16 updated' entry."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-015",
+   "episode_seed": 923455161,
+   "step": 17,
+   "claim": "Activity panel is not refreshed after saving a task edit: TF-17's 'Task updated' toast appeared, but its 'TF-17 updated' entry only showed after a page reload.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1134805,
+    "input_tokens": 4,
+    "output_tokens": 870,
+    "cache_read_tokens": 48125,
+    "cache_write_tokens": 24990,
+    "num_turns": 3,
+    "latency_s": 8.45
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "UNCLEAR",
+    "why": "X's activity panel shows the final edit as 'TF-16 updated' with no TF-17 edit, so nothing matches the report, while Y shows 'TF-17 updated' after the reload but its evidence doesn't include the activity panel or toast text from before the reload, so it can't show whether the entry was missing then."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "NO",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-016",
+   "episode_seed": 1868007014,
+   "step": 13,
+   "claim": "Column count badges ignore the active search: Backlog shows 4, In Progress 2 and Blocked 1 above 'No tasks', and Done shows 4 with one card.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06707629999999999,
+    "input_tokens": 2,
+    "output_tokens": 310,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15627,
+    "num_turns": 1,
+    "latency_s": 3.62
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching 'pROTOTYPE' the column badges stay at 4, 2, 1 and 4 while the Backlog, In Progress and Blocked columns show no cards and Done shows only one, which matches the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-016",
+   "episode_seed": 1868007014,
+   "step": 16,
+   "claim": "After creating a task, the board ignores the active Backlog filter and 'Prototype' search, showing all tasks while both indicators remain active.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0649083,
+    "input_tokens": 2,
+    "output_tokens": 244,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15250,
+    "num_turns": 1,
+    "latency_s": 3.54
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "After the create, Y shows all 12 cards across every column although the search box still holds 'Prototype' and the status filter is still BACKLOG, while X keeps the board filtered (no cards shown, as before the action) and only the Backlog badge goes up."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-016",
+   "episode_seed": 1868007014,
+   "step": 32,
+   "claim": "After changing TF-4 from In Progress to Blocked in the dialog, the board is stale: column badges still show In Progress 2, Blocked 1 (should be 1 and 2), and TF-4 remains visible despite the In Progress filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0666203,
+    "input_tokens": 2,
+    "output_tokens": 454,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15153,
+    "num_turns": 1,
+    "latency_s": 4.95
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the 'Résumé upload parser' card (taken to be TF-4) moves from In Progress to Blocked, yet stays visible under the IN_PROGRESS filter while the badges remain at In Progress 2 and Blocked 1 instead of 1 and 2."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-017",
+   "episode_seed": 457939698,
+   "step": 11,
+   "claim": "Column count badges ignore the active search: they show 5/3/3/3 while only one Backlog card is visible and the other columns say \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0669503,
+    "input_tokens": 2,
+    "output_tokens": 215,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15833,
+    "num_turns": 1,
+    "latency_s": 3.15
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching '  privacy  ' the column badges stay at 5/3/3/3 while only one Backlog card ('Update privacy policy page') is shown and the other three columns have no cards, which matches the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-017",
+   "episode_seed": 457939698,
+   "step": 12,
+   "claim": "Column header counts ignore the active search and status filter: Backlog shows 5 with one card, and other columns show 3 beside \"No tasks\".",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06338629999999999,
+    "input_tokens": 2,
+    "output_tokens": 327,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 14662,
+    "num_turns": 1,
+    "latency_s": 3.91
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, with search 'privacy' and the BACKLOG status filter active, the badges still read 5/3/3/3 while Backlog shows only one card and the other columns show none, which matches the reported mismatch."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-017",
+   "episode_seed": 457939698,
+   "step": 26,
+   "claim": "Editing TF-16's title saved successfully ('Task updated'), but the Activity panel added no entry for the edit, unlike create, duplicate, bulk update, delete and restore.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10734310000000001,
+    "input_tokens": 4,
+    "output_tokens": 696,
+    "cache_read_tokens": 47111,
+    "cache_write_tokens": 23916,
+    "num_turns": 3,
+    "latency_s": 7.17
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show the 'Task updated' toast and TF-16's new title, but the newest-first Activity panel still starts at 'TF-9 restored' (09:07) and has no entry for the TF-16 edit, although create, duplicate, bulk update, delete and restore are all listed."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-017",
+   "episode_seed": 457939698,
+   "step": 27,
+   "claim": "Activity panel is stale after editing a task: 'TF-16 updated' was missing right after saving (despite the 'Task updated' toast) and appeared only after reload.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0830343,
+    "input_tokens": 2,
+    "output_tokens": 413,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 19359,
+    "num_turns": 1,
+    "latency_s": 4.85
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Neither build's text evidence includes the Activity panel's contents, and the listed screenshots were taken after the reload, when the report says the entry had already appeared, so they cannot show whether 'TF-16 updated' was missing right after saving (I did not open them for that reason)."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-017",
+   "episode_seed": 457939698,
+   "step": 29,
+   "claim": "After changing TF-16's status to In Progress in the edit dialog, column count badges stay stale: Backlog reads 4 but shows only 3 cards (TF-17, TF-4, TF-9).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10662669999999999,
+    "input_tokens": 4,
+    "output_tokens": 558,
+    "cache_read_tokens": 47187,
+    "cache_write_tokens": 24080,
+    "num_turns": 3,
+    "latency_s": 6.01
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' final text evidence and screenshots, after TF-16 moved to In Progress the badges still read Backlog 4 and In Progress 5 while the columns hold 3 and 6 cards (the screenshots cut off the sixth In Progress card, which the text evidence lists)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-018",
+   "episode_seed": 236973704,
+   "step": 4,
+   "claim": "Column count badges ignore the active search: In Progress, Blocked and Done show 1, 2, 1 while displaying \"No tasks\", and Backlog shows 6 with one card.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0959943,
+    "input_tokens": 4,
+    "output_tokens": 532,
+    "cache_read_tokens": 44663,
+    "cache_write_tokens": 21550,
+    "num_turns": 3,
+    "latency_s": 5.51
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' text evidence and screenshots, after searching '  release  ' the column badges stay at 6, 1, 2, 1 while Backlog shows one card and In Progress, Blocked and Done show \"No tasks\", exactly as reported."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-018",
+   "episode_seed": 236973704,
+   "step": 10,
+   "claim": "After changing TF-14 from Backlog to In Progress, column badges don't update: Backlog stays 7 and In Progress stays 1, instead of 6 and 2.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.09472730000000001,
+    "input_tokens": 4,
+    "output_tokens": 599,
+    "cache_read_tokens": 44133,
+    "cache_write_tokens": 21079,
+    "num_turns": 3,
+    "latency_s": 6.19
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' text evidence and screenshots, TF-14 appears in the In Progress column after the status change, but the badges still read Backlog 7 and In Progress 1 instead of 6 and 2."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-018",
+   "episode_seed": 236973704,
+   "step": 32,
+   "claim": "Changing TF-5's priority from LOW to HIGH saves with a 'Task updated' toast, but the activity panel shows no 'TF-5 updated' entry.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0926248,
+    "input_tokens": 4,
+    "output_tokens": 396,
+    "cache_read_tokens": 44368,
+    "cache_write_tokens": 21055,
+    "num_turns": 3,
+    "latency_s": 4.75
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show the 'Task updated' toast and TF-5 at HIGH priority, but each activity panel's newest entry is 'TF-15 created' (09:08), with no 'TF-5 updated' entry."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-018",
+   "episode_seed": 236973704,
+   "step": 33,
+   "claim": "CSV export has stale priority: after TF-5 was changed to HIGH and the page reloaded, the board shows HIGH but the exported CSV lists TF-5 as LOW.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.07237429999999999,
+    "input_tokens": 2,
+    "output_tokens": 153,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17344,
+    "num_turns": 1,
+    "latency_s": 2.4
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Both boards show 'Plan Q3 roadmap review' (id 5) as HIGH after the reload, but X's exported CSV lists it as HIGH while Y's lists it as LOW, which matches the reported stale priority."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-018",
+   "episode_seed": 236973704,
+   "step": 34,
+   "claim": "CSV export shows stale priority: TF-5 was changed to HIGH and persists on the board after reload, yet the exported row still says LOW.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0777003,
+    "input_tokens": 2,
+    "output_tokens": 252,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 18428,
+    "num_turns": 1,
+    "latency_s": 3.53
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In both builds the board shows 'Plan Q3 roadmap review' (id 5) as HIGH after reload, but X's exported CSV row for id 5 says LOW, while Y's says HIGH, matching the board."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-019",
+   "episode_seed": 153898373,
+   "step": 5,
+   "claim": "Task title is silently altered on save: typed straight double quotes in 'Ship v2, \"final\" cut' are stored as curly quotes “final”, on the board and in CSV export.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0709663,
+    "input_tokens": 2,
+    "output_tokens": 103,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17117,
+    "num_turns": 1,
+    "latency_s": 2.37
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Build X shows the title as 'Ship v2, “final” cut' with curly quotes both on the board and in the CSV export, while Build Y keeps straight quotes on the board and in the CSV (correctly escaped as \"\"final\"\")."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-019",
+   "episode_seed": 153898373,
+   "step": 9,
+   "claim": "Column count badges ignore the active search: Backlog shows 6 with 2 cards, and In Progress, Blocked and Done show 2, 2 and 1 while displaying \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0670003,
+    "input_tokens": 2,
+    "output_tokens": 282,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15678,
+    "num_turns": 1,
+    "latency_s": 3.81
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching for \"FINAL\" the badges stay at 6, 2, 2 and 1 while the columns show 2, 0, 0 and 0 cards, which is exactly the behaviour reported."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-019",
+   "episode_seed": 153898373,
+   "step": 25,
+   "claim": "Editing TF-13's title saves and shows 'Task updated', but no update entry is added to the activity log, unlike create, duplicate, bulk update, delete and restore.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10039819999999999,
+    "input_tokens": 4,
+    "output_tokens": 459,
+    "cache_read_tokens": 46082,
+    "cache_write_tokens": 22798,
+    "num_turns": 3,
+    "latency_s": 5.61
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show TF-13 with its edited title and a 'Task updated' toast, but the newest-first activity log still tops out at 'TF-13 restored' (09:07) with no update entry for the edit."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-019",
+   "episode_seed": 153898373,
+   "step": 26,
+   "claim": "Activity panel is not refreshed after editing a task: after the save toast it still showed 'TF-13 restored' as newest, and 'TF-13 updated' appeared only after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1072611,
+    "input_tokens": 4,
+    "output_tokens": 662,
+    "cache_read_tokens": 47131,
+    "cache_write_tokens": 23980,
+    "num_turns": 3,
+    "latency_s": 6.85
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both after-reload screenshots show 'TF-13 updated' above 'TF-13 restored', which is expected even with the reported bug, and the pre-reload evidence shows a success toast but not the Activity panel, so neither build can be shown to have been stale or refreshed before the reload."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-019",
+   "episode_seed": 153898373,
+   "step": 33,
+   "claim": "Changing a task's status in the edit dialog leaves column badges and activity stale: TF-4 moved Blocked to Done, yet Blocked still shows 2, Done 3, and no TF-4 entry appears.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1028231,
+    "input_tokens": 6,
+    "output_tokens": 820,
+    "cache_read_tokens": 76991,
+    "cache_write_tokens": 21728,
+    "num_turns": 5,
+    "latency_s": 7.85
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds TF-4 moved from Blocked to Done with a 'Task updated' toast, but the badges stayed at Blocked 2 and Done 3, and the screenshot's activity panel shows no TF-4 update entry (the newest is TF-15 created)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-020",
+   "episode_seed": 1584696811,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: with \"FEATURE\", In Progress shows 2, Blocked 1 and Done 4 despite \"No tasks\"; Backlog shows 4 with one card.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0663103,
+    "input_tokens": 2,
+    "output_tokens": 277,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15518,
+    "num_turns": 1,
+    "latency_s": 3.56
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, searching \"FEATURE\" leaves 1 Backlog card and none in the other columns, yet the badges still read Backlog 4, In Progress 2, Blocked 1 and Done 4, matching the reported bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-020",
+   "episode_seed": 1584696811,
+   "step": 21,
+   "claim": "After changing TF-14 from Backlog to In Progress in the edit dialog, column badges stay stale (Backlog 6, In Progress 2 despite three cards), and the activity log records no entry for the status change.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10686960000000001,
+    "input_tokens": 4,
+    "output_tokens": 701,
+    "cache_read_tokens": 46836,
+    "cache_write_tokens": 23792,
+    "num_turns": 3,
+    "latency_s": 6.73
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after TF-14 moved to In Progress (toast \"Task updated\"), the badges still read Backlog 6 and In Progress 2 despite 5 and 3 cards listed, and the screenshot's activity log shows no status-change entry (the newest is \"TF-14 restored\")."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-021",
+   "episode_seed": 1010459653,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: Backlog shows 4, In Progress 3 and Blocked 1 while displaying 'No tasks'; Done shows 2 with one card.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0659323,
+    "input_tokens": 2,
+    "output_tokens": 274,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15431,
+    "num_turns": 1,
+    "latency_s": 3.43
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching for '  Prototype  ', the badges stay at Backlog 4, In Progress 3, Blocked 1 and Done 2 while the first three columns show no cards and Done shows only one, exactly as the report describes."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-021",
+   "episode_seed": 1010459653,
+   "step": 19,
+   "claim": "Changing a single task's status in the edit dialog (TF-9, In Progress to Blocked) adds no Activity entry, although creates, duplicates and bulk updates are logged.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.09994839999999999,
+    "input_tokens": 6,
+    "output_tokens": 730,
+    "cache_read_tokens": 76284,
+    "cache_write_tokens": 21252,
+    "num_turns": 5,
+    "latency_s": 7.34
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show the \"Task updated\" toast and TF-9 now in Blocked, but the Activity panel has no TF-9 entry (the newest is \"TF-15 duplicated\"), although the earlier bulk updates, creates and duplicate are listed."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-022",
+   "episode_seed": 235567306,
+   "step": 6,
+   "claim": "During search, column count badges don't update to the filtered results: In Progress 1, Blocked 5 and Done 3 show \"No tasks\"; Backlog shows 4 with one card.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1071376,
+    "input_tokens": 6,
+    "output_tokens": 959,
+    "cache_read_tokens": 78276,
+    "cache_write_tokens": 22427,
+    "num_turns": 5,
+    "latency_s": 9.12
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' text evidence and screenshots, an active search leaves the column badges at the unfiltered 4/1/5/3, while Backlog shows only one card and In Progress, Blocked and Done show \"No tasks\", which matches the report (the different search terms don't change this)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-022",
+   "episode_seed": 235567306,
+   "step": 17,
+   "claim": "Changing TF-18's status from Backlog to In Progress in the edit dialog leaves column badges stale (Backlog 6 for 5 cards, In Progress 1 for 2 cards) and adds no Activity entry despite the 'Task updated' toast.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.11657020000000001,
+    "input_tokens": 6,
+    "output_tokens": 1064,
+    "cache_read_tokens": 82382,
+    "cache_write_tokens": 24420,
+    "num_turns": 5,
+    "latency_s": 9.22
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show a 'Task updated' toast after a Backlog to In Progress move, with badges still at Backlog 6 (5 cards) and In Progress 1 (2 cards) and no new Activity entry (latest is still 'TF-18 created'), although X moved TF-4 rather than the TF-18 named in the report, which Y moved."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-022",
+   "episode_seed": 235567306,
+   "step": 32,
+   "claim": "Creating a task while the Backlog status filter is active drops the filtering: the Backlog chip stays highlighted, but cards from In Progress, Blocked and Done are displayed.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0683903,
+    "input_tokens": 2,
+    "output_tokens": 203,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 16223,
+    "num_turns": 1,
+    "latency_s": 2.97
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "After the final create with the BACKLOG filter still selected, X shows only its 4 Backlog cards, while Y also displays 2 In Progress, 5 Blocked and 5 Done cards, which matches the reported loss of filtering."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-023",
+   "episode_seed": 747249690,
+   "step": 10,
+   "claim": "Column count badges ignore the active search: Backlog shows 3 with two cards, and In Progress, Blocked and Done show 4, 3 and 4 above 'No tasks'.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.09783549999999999,
+    "input_tokens": 4,
+    "output_tokens": 490,
+    "cache_read_tokens": 45275,
+    "cache_write_tokens": 22100,
+    "num_turns": 3,
+    "latency_s": 5.55
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the text and screenshots show that after searching 'üNÏCÖDÉ' the badges stay at 3, 4, 3 and 4 while Backlog shows only two cards and In Progress, Blocked and Done show 'No tasks'."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-023",
+   "episode_seed": 747249690,
+   "step": 21,
+   "claim": "Editing a task's title (TF-18) saves with a 'Task updated' toast but adds no activity log entry, although creation, duplication and bulk updates are logged.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1043967,
+    "input_tokens": 4,
+    "output_tokens": 514,
+    "cache_read_tokens": 46887,
+    "cache_write_tokens": 23640,
+    "num_turns": 3,
+    "latency_s": 5.7
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both final screenshots show the 'Task updated' toast and TF-18's new title, but the activity panel's newest entry is still 'TF-18 created' with no edit entry, while creation, duplication and bulk updates are listed."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-023",
+   "episode_seed": 747249690,
+   "step": 22,
+   "claim": "Activity panel is not refreshed after editing a task: after saving TF-18 the toast showed but 'TF-18 updated' only appeared after a page reload.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1106434,
+    "input_tokens": 4,
+    "output_tokens": 629,
+    "cache_read_tokens": 48134,
+    "cache_write_tokens": 24883,
+    "num_turns": 3,
+    "latency_s": 6.69
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both post-reload screenshots show 'TF-18 updated' at the top of the Activity panel, which the bug would also produce, and the evidence from right after the edit (before the reload) shows a success toast but not the Activity panel's contents."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-023",
+   "episode_seed": 747249690,
+   "step": 28,
+   "claim": "Undo delete restores a stale version of TF-18: its saved edited title 'Notes, \"quoted\" & more' reverted to the original 160-character long title, persisting after reload.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0862843,
+    "input_tokens": 2,
+    "output_tokens": 794,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 19219,
+    "num_turns": 1,
+    "latency_s": 7.26
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "UNCLEAR",
+    "why": "X shows TF-18 keeping the edited title 'Notes, \"quoted\" & more' after undo and reload, while Y shows the 160-character long title both after undo and after reload, but its evidence has no snapshot from before the delete showing the edit had saved, so a stale undo can't be told apart from an edit that never persisted."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "NO",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-023",
+   "episode_seed": 747249690,
+   "step": 30,
+   "claim": "The activity panel doesn't refresh after saving a task edit: no 'TF-18 updated' entry appears despite the success toast (also seen after the earlier title edit, where it appeared only after reload).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.11304249999999999,
+    "input_tokens": 6,
+    "output_tokens": 784,
+    "cache_read_tokens": 82225,
+    "cache_write_tokens": 24242,
+    "num_turns": 5,
+    "latency_s": 7.72
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both final screenshots the priority change to HIGH is on the card and the 'Task updated' toast is showing, but the activity panel's newest entry is still 'TF-18 restored' (09:09), with no new 'TF-18 updated' above it (the 09:06 one predates the delete and restore)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-024",
+   "episode_seed": 1772718093,
+   "step": 9,
+   "claim": "Changing TF-10's status from Backlog to In Progress in the edit dialog showed 'Task updated', but the Activity panel logged no entry for TF-10; and the card still appears under the active Backlog filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0961482,
+    "input_tokens": 4,
+    "output_tokens": 838,
+    "cache_read_tokens": 43922,
+    "cache_write_tokens": 20842,
+    "num_turns": 3,
+    "latency_s": 7.77
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show the 'Task updated' toast, an Activity panel with no TF-10 entry (only TF-9 and TF-15 entries), and TF-10, now in In Progress, still displayed while the Backlog filter is active."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-024",
+   "episode_seed": 1772718093,
+   "step": 10,
+   "claim": "The activity panel doesn't refresh after a status change made in the task dialog: the TF-10 entry was missing afterwards and appeared only after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1018125,
+    "input_tokens": 4,
+    "output_tokens": 609,
+    "cache_read_tokens": 46025,
+    "cache_write_tokens": 22778,
+    "num_turns": 3,
+    "latency_s": 6.15
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both post-reload screenshots show 'TF-10 updated' in the activity panel, but the last action was that reload and the pre-reload evidence doesn't include the activity panel, so it can't show whether the entry was missing before reloading in either build."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-024",
+   "episode_seed": 1772718093,
+   "step": 27,
+   "claim": "The activity panel does not refresh after editing a task: TF-6 shows \"Task updated\", but no \"TF-6 updated\" entry appears (similar to the earlier TF-10 status change, visible only after reload).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1126627,
+    "input_tokens": 6,
+    "output_tokens": 735,
+    "cache_read_tokens": 82247,
+    "cache_write_tokens": 24269,
+    "num_turns": 5,
+    "latency_s": 7.37
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show the \"Task updated\" toast and TF-6's new title, but the activity panel's newest entry is still \"TF-6 restored\" (09:08), with no \"TF-6 updated\" entry."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-024",
+   "episode_seed": 1772718093,
+   "step": 28,
+   "claim": "Activity panel does not refresh after editing a task: 'TF-6 updated' was missing after the save toast and appeared only after reloading (TF-10 behaved likewise).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.12226419999999999,
+    "input_tokens": 6,
+    "output_tokens": 969,
+    "cache_read_tokens": 85502,
+    "cache_write_tokens": 26003,
+    "num_turns": 5,
+    "latency_s": 9.11
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both after-reload screenshots show 'TF-6 updated' and 'TF-10 updated' in the Activity panel, but the pre-reload text for each build omits the panel's contents, so the evidence cannot show whether either entry was missing after the save toast."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-024",
+   "episode_seed": 1772718093,
+   "step": 33,
+   "claim": "Creating a task while the Backlog filter is active drops the filtering: the Backlog chip stays highlighted, but In Progress, Blocked and Done cards reappear.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0666363,
+    "input_tokens": 2,
+    "output_tokens": 146,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15927,
+    "num_turns": 1,
+    "latency_s": 2.53
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "With the Backlog filter still selected after the final create, X shows 5 In Progress, 5 Blocked and 3 Done cards that were hidden just before, while Y shows only the two Backlog cards."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-025",
+   "episode_seed": 626763451,
+   "step": 24,
+   "claim": "After changing a task's status in the edit dialog, column count badges and activity log don't refresh: Backlog shows 4 with 3 cards, In Progress 4 with 5.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.07294629999999999,
+    "input_tokens": 2,
+    "output_tokens": 303,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17112,
+    "num_turns": 1,
+    "latency_s": 3.38
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the final status change the Backlog badge still reads 4 with 3 cards shown and the In Progress badge still reads 4 with 5 cards shown, which demonstrates the reported stale count badges (the evidence does not show the activity log either way)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-025",
+   "episode_seed": 626763451,
+   "step": 34,
+   "claim": "Editing TF-17's title showed 'Task updated', but the activity log did not immediately add a 'TF-17 updated' entry; the top entry remains 'TF-17 created'.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.11081780000000002,
+    "input_tokens": 6,
+    "output_tokens": 693,
+    "cache_read_tokens": 81678,
+    "cache_write_tokens": 23927,
+    "num_turns": 5,
+    "latency_s": 7.13
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both post-action screenshots show the 'Task updated' toast and the new TF-17 title, but the activity log's top entry is still 'TF-17 created' (09:10), with no 'TF-17 updated' entry."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-026",
+   "episode_seed": 649860691,
+   "step": 8,
+   "claim": "Column count badges ignore the active search: In Progress shows 3 and Blocked shows 2 while both display “No tasks”; Backlog shows 4 with one card.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0656103,
+    "input_tokens": 2,
+    "output_tokens": 279,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15338,
+    "num_turns": 1,
+    "latency_s": 3.48
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching 'PRIVACY' the badges stay at Backlog 4, In Progress 3 and Blocked 2 while the columns show 1, 0 and 0 cards, which matches the reported mismatch."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-026",
+   "episode_seed": 649860691,
+   "step": 14,
+   "claim": "Editing a task is not recorded in the activity log: TF-7's title change saved ('Task updated'), but no TF-7 entry appears, unlike creates and bulk updates.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.09831620000000002,
+    "input_tokens": 4,
+    "output_tokens": 479,
+    "cache_read_tokens": 45502,
+    "cache_write_tokens": 22242,
+    "num_turns": 3,
+    "latency_s": 5.09
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show TF-7's new title and a 'Task updated' toast, but the Activity panel lists only TF-6 and TF-2 bulk updates and the TF-12 creation, with no TF-7 entry."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-026",
+   "episode_seed": 649860691,
+   "step": 15,
+   "claim": "Activity panel doesn't refresh after editing a task: following TF-7's successful save ('Task updated' toast), the 'TF-7 updated' entry was missing until page reload.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10335209999999999,
+    "input_tokens": 4,
+    "output_tokens": 585,
+    "cache_read_tokens": 46381,
+    "cache_write_tokens": 23214,
+    "num_turns": 3,
+    "latency_s": 6.11
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "The last action was a reload, after which both screenshots show 'TF-7 updated' in the Activity panel, and the pre-reload text evidence omits the panel's contents, so neither build can be shown to have had or not had the entry missing before the reload."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-026",
+   "episode_seed": 649860691,
+   "step": 34,
+   "claim": "After changing TF-3 from In Progress to Blocked in the edit dialog, it remains visible despite the active In Progress filter, instead of leaving the filtered view.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0659203,
+    "input_tokens": 2,
+    "output_tokens": 394,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15128,
+    "num_turns": 1,
+    "latency_s": 4.39
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the last action the status filter still reads IN_PROGRESS, yet the edited card 'Map customer journey' is displayed under BLOCKED instead of leaving the filtered view."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 6,
+   "claim": "With the Backlog filter active, the In Progress, Blocked and Done badges still show 1, 4 and 1 although those columns display \"No tasks\".",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0644583,
+    "input_tokens": 2,
+    "output_tokens": 85,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15535,
+    "num_turns": 1,
+    "latency_s": 2.15
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the Backlog filter is applied, the In Progress, Blocked and Done columns show no cards while their badges still read 1, 4 and 1, which matches the reported symptom."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 25,
+   "claim": "Editing a task's title isn't recorded in the activity log: TF-6 saved with \"Task updated\", but no TF-6 edit entry appears, unlike create, duplicate, delete, restore and bulk updates.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1029697,
+    "input_tokens": 4,
+    "output_tokens": 561,
+    "cache_read_tokens": 46477,
+    "cache_write_tokens": 23176,
+    "num_turns": 3,
+    "latency_s": 5.93
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show the \"Task updated\" toast and TF-6's new title, but the activity log has no TF-6 edit entry (its newest entries are the 09:07 bulk updates), and the earlier title edits are also absent although creates, duplicate, delete, restore and bulk updates are listed, even after intervening reloads."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 26,
+   "claim": "The Activity panel doesn't refresh after a successful task edit: \"TF-6 updated\" was missing after the \"Task updated\" toast and appeared only after reload.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1179089,
+    "input_tokens": 6,
+    "output_tokens": 948,
+    "cache_read_tokens": 83569,
+    "cache_write_tokens": 25015,
+    "num_turns": 5,
+    "latency_s": 8.56
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both after-reload screenshots show \"TF-6 updated\" in the Activity panel, which fits both correct behaviour and the reported bug, and the pre-reload evidence shows a success toast but not the Activity panel's contents, so it can't show whether the entry was missing then."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 30,
+   "claim": "CSV export has the wrong priority after an edit: TF-7 was saved as HIGH and shows HIGH after reload, but the exported CSV still lists LOW.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0733263,
+    "input_tokens": 2,
+    "output_tokens": 225,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17402,
+    "num_turns": 1,
+    "latency_s": 3.33
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Both builds show task 7 ('Optimize hero image sizes') as HIGH after reload, but X's exported CSV also lists HIGH while Y's lists LOW, which matches the reported bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 31,
+   "claim": "CSV export gives wrong priority after an edit: TF-7 was saved as HIGH and shows HIGH after two reloads, but its exported row still says LOW.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.07725030000000001,
+    "input_tokens": 2,
+    "output_tokens": 169,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 18523,
+    "num_turns": 1,
+    "latency_s": 2.87
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Both screens show TF-7 ('Optimize hero image sizes') as HIGH after the final reloads, but its exported CSV row says HIGH in build X and LOW in build Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 33,
+   "claim": "After changing TF-6's status in the edit dialog, column badges stay stale: Backlog 4 for 3 cards, In Progress 1 for 2. (Git log mentions a stale-badges bug; this is visible on screen.)",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0733323,
+    "input_tokens": 2,
+    "output_tokens": 240,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17366,
+    "num_turns": 1,
+    "latency_s": 3.57
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' final screens the badges still read Backlog 4 and In Progress 1, while Backlog shows 3 cards and In Progress shows 2 after the status change, with no search or status filter active."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-028",
+   "episode_seed": 34601254,
+   "step": 8,
+   "claim": "With search \"onboarding\" active, column count badges don't match visible cards: Backlog 1, In Progress 2, Blocked 4, Done 3, but only TF-5 is shown.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.104608,
+    "input_tokens": 6,
+    "output_tokens": 878,
+    "cache_read_tokens": 77640,
+    "cache_write_tokens": 22013,
+    "num_turns": 5,
+    "latency_s": 8.65
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' text evidence and screenshots, with the \"onboarding\" search active the column badges still read Backlog 1, In Progress 2, Blocked 4, Done 3 while only TF-5 (\"Audit onboarding emails\") is visible, which matches the reported mismatch."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-028",
+   "episode_seed": 34601254,
+   "step": 26,
+   "claim": "Editing a task's title (TF-8) succeeds but adds no entry to the Activity log, unlike create, duplicate, delete, restore and bulk update.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10793860000000001,
+    "input_tokens": 6,
+    "output_tokens": 684,
+    "cache_read_tokens": 80346,
+    "cache_write_tokens": 23263,
+    "num_turns": 5,
+    "latency_s": 7.02
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show the TF-8 title changed to 'Review accessibility report (rev)' with a 'Task updated' toast, but the Activity panel has no TF-8 edit entry and its newest entries are still the 09:07 bulk updates, while it does list create, duplicate, delete, restore and bulk-update events."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-028",
+   "episode_seed": 34601254,
+   "step": 27,
+   "claim": "Activity panel isn't refreshed after editing a task: after saving TF-8's title, the \"TF-8 updated\" entry was missing and appeared only after reloading.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1129019,
+    "input_tokens": 6,
+    "output_tokens": 715,
+    "cache_read_tokens": 82559,
+    "cache_write_tokens": 24371,
+    "num_turns": 5,
+    "latency_s": 7.0
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both screenshots show \"TF-8 updated\" only after the final reload, and the pre-reload evidence omits the Activity panel, so it cannot show whether the entry was missing after saving in either build."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-028",
+   "episode_seed": 34601254,
+   "step": 30,
+   "claim": "Activity panel doesn't refresh after saving a task edit (title or status): the \"TF-8 updated\" entry only appears after a page reload, despite the success toast.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1142802,
+    "input_tokens": 6,
+    "output_tokens": 802,
+    "cache_read_tokens": 82682,
+    "cache_write_tokens": 24495,
+    "num_turns": 5,
+    "latency_s": 8.04
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both screenshots were taken after the final reload and show the same two \"TF-8 updated\" entries, while the pre-reload evidence (success toast, cards) omits the Activity panel, so neither build's refresh behaviour right after saving can be determined."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-029",
+   "episode_seed": 572388794,
+   "step": 10,
+   "claim": "Column count badges ignore the active search: Backlog shows 3 with two cards, and In Progress, Blocked and Done show 4, 1, 5 beside “No tasks”.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0672383,
+    "input_tokens": 2,
+    "output_tokens": 213,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15910,
+    "num_turns": 1,
+    "latency_s": 2.92
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching 'TEMPLATE' the badges stay at 3, 4, 1, 5 while Backlog shows only two cards and In Progress, Blocked and Done show none, matching the reported bug (judged from the text evidence; the screenshots were not opened)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-029",
+   "episode_seed": 572388794,
+   "step": 18,
+   "claim": "Long task titles are silently truncated to 160 characters on creation: the typed title exceeded 200 characters, but TF-17 saved only up to \"roadmap-al\", with no warning shown in my notes.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1092761,
+    "input_tokens": 4,
+    "output_tokens": 822,
+    "cache_read_tokens": 47121,
+    "cache_write_tokens": 24084,
+    "num_turns": 3,
+    "latency_s": 8.11
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "After the long-title creation, both builds show TF-17 saved with the same 160-character title cut off mid-word at \"roadmap-al\" (on the card and in the CSV), with only a success toast and no truncation warning visible, though the typed length of over 200 characters comes from the report and action name, as the evidence doesn't show the input itself."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-029",
+   "episode_seed": 572388794,
+   "step": 22,
+   "claim": "Undo delete stays enabled after the only deletion has been restored; clicking it then just shows a “Nothing to undo” error and only then disables.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0752563,
+    "input_tokens": 2,
+    "output_tokens": 310,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17672,
+    "num_turns": 1,
+    "latency_s": 3.86
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X, undo was still available after the first undo restored the deletion, and clicking it again produced an error toast and only then disabled it (the toast's wording isn't in the text evidence), whereas in Y undo was already disabled after the restore and the final screen showed no error."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-030",
+   "episode_seed": 504407985,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: with only TF-10 shown, Backlog, In Progress and Done still show 5, 5 and 2 despite \"No tasks\".",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0657123,
+    "input_tokens": 2,
+    "output_tokens": 152,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15681,
+    "num_turns": 1,
+    "latency_s": 2.68
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching '  customer  ' only 'Map customer journey' (BLOCKED) is shown and the other columns are empty, yet the badges still read Backlog 5, In Progress 5, Blocked 1 and Done 2, which matches the reported behaviour (In Progress shows 5 here, although the report's wording lists only the 5, 5 and 2 figures against three column names)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-030",
+   "episode_seed": 504407985,
+   "step": 27,
+   "claim": "Editing a task's title is not recorded in the activity log: after renaming TF-16 and seeing \"Task updated\", the newest entry is still TF-4 bulk-updated.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10105960000000001,
+    "input_tokens": 4,
+    "output_tokens": 580,
+    "cache_read_tokens": 45876,
+    "cache_write_tokens": 22666,
+    "num_turns": 3,
+    "latency_s": 5.89
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both after-action screenshots show TF-16 renamed with a \"Task updated\" toast, while the Activity panel's newest entry is still \"TF-4 bulk-updated\" (09:07) and no entry records the TF-16 edit."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-030",
+   "episode_seed": 504407985,
+   "step": 28,
+   "claim": "Activity panel is not refreshed after editing a task: \"Task updated\" toast appeared but the \"TF-16 updated\" entry only showed after a page reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.11907159999999999,
+    "input_tokens": 6,
+    "output_tokens": 864,
+    "cache_read_tokens": 84596,
+    "cache_write_tokens": 25490,
+    "num_turns": 5,
+    "latency_s": 8.32
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both post-reload screenshots show the \"TF-16 updated\" entry, but the pre-reload evidence for each build shows only the success toast and board state, not the Activity panel, so it cannot show whether the entry was missing before the reload."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-030",
+   "episode_seed": 504407985,
+   "step": 31,
+   "claim": "CSV export gives the wrong priority for edited task TF-16: MEDIUM in the downloaded file, although the board shows HIGH after saving and reloading.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0820323,
+    "input_tokens": 2,
+    "output_tokens": 188,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 19671,
+    "num_turns": 1,
+    "latency_s": 2.92
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Both boards show task 16 ('Notes, \"quoted\" & more') as HIGH after the save and reload, but X's downloaded CSV lists it as MEDIUM while Y's lists it as HIGH."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-030",
+   "episode_seed": 504407985,
+   "step": 32,
+   "claim": "CSV export gives the wrong priority for TF-16: the row says MEDIUM although the card and edit dialog show the saved priority HIGH after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.07612630000000001,
+    "input_tokens": 2,
+    "output_tokens": 219,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 18117,
+    "num_turns": 1,
+    "latency_s": 3.14
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "The bug concerns the contents of a CSV export, but neither build's actions include an export and neither build's evidence shows any CSV row, so the on-screen state cannot show whether TF-16 is exported as MEDIUM or HIGH."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-030",
+   "episode_seed": 504407985,
+   "step": 33,
+   "claim": "After changing a task's status in the edit dialog, column count badges don't update: In Progress shows 4 cards with badge 3, Backlog badge stays 7.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1158099,
+    "input_tokens": 6,
+    "output_tokens": 834,
+    "cache_read_tokens": 83059,
+    "cache_write_tokens": 24788,
+    "num_turns": 5,
+    "latency_s": 8.09
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, the final screen's text and screenshot show In Progress with 4 cards but a badge of 3, and Backlog with a badge still at 7 after 'Notes, \"quoted\" & more' moved out, leaving 6 cards."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-031",
+   "episode_seed": 1860514421,
+   "step": 4,
+   "claim": "With search \"Refresh\" active, column count badges ignore the search: Backlog shows 5 and In Progress 2 despite \"No tasks\"; Blocked shows 4 with one card.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0968566,
+    "input_tokens": 4,
+    "output_tokens": 582,
+    "cache_read_tokens": 44726,
+    "cache_write_tokens": 21639,
+    "num_turns": 3,
+    "latency_s": 5.95
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' text evidence and screenshots, with the \"Refresh\" search active the badges stay at Backlog 5, In Progress 2 and Blocked 4 while those columns show 0, 0 and 1 cards (Backlog and In Progress read \"No tasks\"), matching the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-031",
+   "episode_seed": 1860514421,
+   "step": 8,
+   "claim": "After creating a task, the board ignores the active Backlog filter and \"Refresh\" search, showing all 12 tasks (including In Progress and Blocked) while both still appear active.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0724743,
+    "input_tokens": 2,
+    "output_tokens": 301,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 16999,
+    "num_turns": 1,
+    "latency_s": 4.28
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "After the task was created, X shows all 12 cards, including In Progress and Blocked ones and titles that don't visibly match \"Refresh\", while the search box and BACKLOG filter are still set, whereas Y still shows no cards, consistent with the filtered view before the action."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-031",
+   "episode_seed": 1860514421,
+   "step": 18,
+   "claim": "Editing TF-6's title succeeded ('Task updated'), but the activity log shows no update entry, although create, duplicate, bulk update, delete and restore were all logged.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10161500000000001,
+    "input_tokens": 4,
+    "output_tokens": 476,
+    "cache_read_tokens": 46310,
+    "cache_write_tokens": 23054,
+    "num_turns": 3,
+    "latency_s": 5.57
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show TF-6 retitled with a 'Task updated' toast, while the activity panel's newest entry is 'TF-6 restored' (09:05), with no update entry above the earlier restore, delete, duplicate, create and bulk-update entries."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-031",
+   "episode_seed": 1860514421,
+   "step": 19,
+   "claim": "Activity panel doesn't refresh after saving a task edit: 'Task updated' toast appeared but the newest entry stayed 'TF-6 restored'; 'TF-6 updated' appeared only after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.11633399999999999,
+    "input_tokens": 6,
+    "output_tokens": 888,
+    "cache_read_tokens": 83220,
+    "cache_write_tokens": 24780,
+    "num_turns": 5,
+    "latency_s": 8.48
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both after-reload screenshots show 'TF-6 updated' above 'TF-6 restored', which is expected with or without the bug, and the pre-reload text for both shows a success toast but doesn't include the Activity panel, so the evidence can't show whether it was stale after the save."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-031",
+   "episode_seed": 1860514421,
+   "step": 26,
+   "claim": "After changing TF-6 from Backlog to In Progress in the edit dialog, column counts stay stale (Backlog 8, In Progress 2) instead of becoming 7 and 3.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1051511,
+    "input_tokens": 4,
+    "output_tokens": 858,
+    "cache_read_tokens": 45911,
+    "cache_write_tokens": 22993,
+    "num_turns": 3,
+    "latency_s": 7.89
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, TF-6 moved from Backlog to In Progress (Backlog cards went from 8 to 7 and the task now appears under In Progress, with a 'Task updated' toast), but the badges in both the text and the screenshots still read Backlog 8 and In Progress 2 instead of 7 and 3."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: Backlog shows 2, In Progress 3 and Done 2 while displaying \"No tasks\"; Blocked shows 2 with one card.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0656703,
+    "input_tokens": 2,
+    "output_tokens": 285,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15338,
+    "num_turns": 1,
+    "latency_s": 3.75
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, with the search 'ROADMAP' active, the badges stay at 2/3/2/2 while the columns show 0/0/1/0 cards, which matches the reported mismatch."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 8,
+   "claim": "Column count badges ignore the active search and status filter: headers show 2, 3, 2, 2 while every column displays \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0632023,
+    "input_tokens": 2,
+    "output_tokens": 369,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 14511,
+    "num_turns": 1,
+    "latency_s": 4.09
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the final screen, with search '  roadmap  ' and status filter BACKLOG active, shows badges of 2, 3, 2, 2 while all four columns show zero cards, which matches the reported behaviour."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 9,
+   "claim": "Column header counts ignore active search and status filter: they show 2, 3, 2, 2 while every column says \"No tasks\".",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0625863,
+    "input_tokens": 2,
+    "output_tokens": 333,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 14447,
+    "num_turns": 1,
+    "latency_s": 3.89
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, the final screen shows column badges of 2, 3, 2 and 2 while the search '  roadmap  ' and the IN_PROGRESS status filter are active and every column shows 0 cards, which matches the reported mismatch."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 29,
+   "claim": "After changing TF-12's status to In Progress in the edit dialog, column headers stay stale (Backlog 1 despite \"No tasks\") and the activity log records no update.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1073743,
+    "input_tokens": 4,
+    "output_tokens": 910,
+    "cache_read_tokens": 46543,
+    "cache_write_tokens": 23403,
+    "num_turns": 3,
+    "latency_s": 8.07
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show a \"Task updated\" toast after a Backlog-to-In Progress change, yet Backlog still reads 1 over \"No tasks\", In Progress reads 5 despite holding 6 cards, and the activity log has no update entry (the moved task is TF-12 in X but TF-14 in Y, with the same misbehaviour)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 34,
+   "claim": "Creating a task while the Backlog filter is active re-renders the board unfiltered: all statuses' cards appear although the Backlog chip stays selected.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0662123,
+    "input_tokens": 2,
+    "output_tokens": 222,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15631,
+    "num_turns": 1,
+    "latency_s": 3.22
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "After creating the task with the BACKLOG filter still selected, X shows the new Backlog card plus all IN_PROGRESS, BLOCKED and DONE cards, while Y shows only the new Backlog card, as the filter requires."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-033",
+   "episode_seed": 53873658,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: searching \"iNTERVIEW\" shows one Backlog card, but badges stay 3/3/5/2, e.g. Blocked shows 5 with \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0958864,
+    "input_tokens": 4,
+    "output_tokens": 440,
+    "cache_read_tokens": 44944,
+    "cache_write_tokens": 21746,
+    "num_turns": 3,
+    "latency_s": 5.24
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' text evidence and screenshots, searching \"iNTERVIEW\" leaves only one Backlog card while the badges stay at 3/3/5/2, including Blocked showing 5 above \"No tasks\"."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-033",
+   "episode_seed": 53873658,
+   "step": 17,
+   "claim": "After changing TF-16 from Backlog to In Progress in the edit dialog, column count badges stay stale (4/3 instead of 3/4) and no activity entry is logged.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.07289230000000001,
+    "input_tokens": 2,
+    "output_tokens": 290,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17131,
+    "num_turns": 1,
+    "latency_s": 3.5
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the last action TF-16's card ('Ünïcödé QA sweep') moved to In Progress, leaving 3 Backlog and 4 In Progress cards, but the badges still read 4 and 3; the evidence doesn't show the activity log, so that part of the report is unverified."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-034",
+   "episode_seed": 1875422816,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: Backlog shows 6 with only 2 cards visible, and In Progress (1) and Done (2) display \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0659383,
+    "input_tokens": 2,
+    "output_tokens": 269,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15445,
+    "num_turns": 1,
+    "latency_s": 3.51
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching 'REFRESH' the column badges stay at 6/1/0/2 while only 2 Backlog cards and no In Progress or Done cards are shown, which matches the reported behaviour (the text evidence was enough, so I did not open the screenshots)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-034",
+   "episode_seed": 1875422816,
+   "step": 12,
+   "claim": "After changing TF-6 from Backlog to In Progress via the edit dialog, column badges stay 6 and 1 (should be 5 and 2) and the activity log gets no TF-6 update entry, despite the \"Task updated\" toast.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.09593689999999999,
+    "input_tokens": 4,
+    "output_tokens": 678,
+    "cache_read_tokens": 44209,
+    "cache_write_tokens": 21182,
+    "num_turns": 3,
+    "latency_s": 6.76
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show TF-6 in the In Progress column with a \"Task updated\" toast, while the badges still read Backlog 6 and In Progress 1 and the activity log lists only TF-1, TF-2 and TF-12 entries, with no TF-6 update."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-034",
+   "episode_seed": 1875422816,
+   "step": 28,
+   "claim": "A long search query breaks the filter bar layout: the unwrapped 'Search:' label overflows past the board edge and is clipped, squeezing filter chips so 'In Progress' wraps.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1002457,
+    "input_tokens": 4,
+    "output_tokens": 492,
+    "cache_read_tokens": 46017,
+    "cache_write_tokens": 22679,
+    "num_turns": 3,
+    "latency_s": 5.77
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "X's screenshot shows the long 'Search:' label unwrapped and clipped at the board's right edge with the 'In Progress' chip wrapped onto two lines, while Y's shows an intact filter bar, though only with the short query 'RELEASE', so it demonstrates nothing matching the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-034",
+   "episode_seed": 1875422816,
+   "step": 32,
+   "claim": "Editing TF-15's priority showed 'Task updated', but the activity log did not immediately add a TF-15 updated entry; its newest entry remains 'TF-15 created'.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.1162058,
+    "input_tokens": 6,
+    "output_tokens": 1087,
+    "cache_read_tokens": 82278,
+    "cache_write_tokens": 24274,
+    "num_turns": 5,
+    "latency_s": 10.19
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show a 'Task updated' toast after a priority change to HIGH while the newest activity entry is still 'TF-15 created' with no new 'updated' entry; X edited TF-15 as reported, and Y shows the same failure on TF-7, the card its identical action changed (the screenshot filenames contain 'sut' and 'ref', which may reveal build roles, but I did not use that in the verdict)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-035",
+   "episode_seed": 771402034,
+   "step": 3,
+   "claim": "Creating a task silently alters its title: typed straight double quotes (\"final\") are saved and exported as curly quotes (“final”).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.07233629999999999,
+    "input_tokens": 2,
+    "output_tokens": 114,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17432,
+    "num_turns": 1,
+    "latency_s": 2.32
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X the new task (id 14) appears both on screen and in the exported CSV as 'Ship v2, “final” cut' with curly quotes, while Y keeps straight quotes on screen and in the CSV, where they are correctly escaped by doubling (\"\"final\"\")."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-035",
+   "episode_seed": 771402034,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: Backlog shows 4 and In Progress 2 above “No tasks”, and Done shows 5 with one card.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0667363,
+    "input_tokens": 2,
+    "output_tokens": 318,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15522,
+    "num_turns": 1,
+    "latency_s": 3.97
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, with the search 'cONSOLIDATE' active, the badges stay at Backlog 4, In Progress 2 and Done 5 while Backlog and In Progress show no cards and Done shows only one, which matches the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-035",
+   "episode_seed": 771402034,
+   "step": 23,
+   "claim": "Changing TF-8's status from its dialog leaves the board partly stale: column badges stay Backlog 6/In Progress 2 (should be 5/3) and activity logs no update.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.10301260000000001,
+    "input_tokens": 4,
+    "output_tokens": 852,
+    "cache_read_tokens": 45526,
+    "cache_write_tokens": 22483,
+    "num_turns": 3,
+    "latency_s": 7.94
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' text and screenshots, TF-8 has moved to In Progress and only 5 Backlog cards remain, yet the badges still read Backlog 6 / In Progress 2, and the activity log's newest entry is still \"TF-8 restored\" with no update entry despite the \"Task updated\" toast."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-036",
+   "episode_seed": 1816982959,
+   "step": 6,
+   "claim": "With the Backlog status filter active, In Progress, Blocked and Done column badges show 1, 2 and 3 although those columns display \"No tasks\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0673043,
+    "input_tokens": 2,
+    "output_tokens": 306,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15694,
+    "num_turns": 1,
+    "latency_s": 3.75
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the Backlog filter is applied, the In Progress, Blocked and Done columns show no cards while their badges still read 1, 2 and 3, which matches the report (the different Backlog card order between builds does not affect it)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-036",
+   "episode_seed": 1816982959,
+   "step": 10,
+   "claim": "After editing TF-2 from Backlog to In Progress, the view and activity log stay stale: TF-2 remains visible despite the Backlog filter, and no update is logged. Badges also didn't change (disclosure: session git log mentions a stale-badges bug).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.09565699999999999,
+    "input_tokens": 4,
+    "output_tokens": 730,
+    "cache_read_tokens": 43970,
+    "cache_write_tokens": 20988,
+    "num_turns": 3,
+    "latency_s": 6.75
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, TF-2 (now in In Progress) is still shown under the Backlog filter, the badges stay at Backlog 4 and In Progress 1, and the screenshots' activity logs have no entry for the edit despite the \"Task updated\" toast."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-037",
+   "episode_seed": 618310296,
+   "step": 9,
+   "claim": "During search, column count badges ignore the filter: Backlog shows 7, Blocked 1 and Done 1 while each says \"No tasks\", and In Progress shows 2 with one card.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0672143,
+    "input_tokens": 2,
+    "output_tokens": 351,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15559,
+    "num_turns": 1,
+    "latency_s": 4.21
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching 'ACCESSIBILITY' the badges stay at Backlog 7, In Progress 2, Blocked 1 and Done 1 while the columns show 0, 1, 0 and 0 cards, which matches the reported badge counts ignoring the search filter."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-037",
+   "episode_seed": 618310296,
+   "step": 26,
+   "claim": "After changing a task's status in the edit dialog, column count badges stay stale: Backlog shows 7 with 6 cards, In Progress shows 2 with 3 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0714003,
+    "input_tokens": 2,
+    "output_tokens": 274,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 16798,
+    "num_turns": 1,
+    "latency_s": 3.67
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the final status change the badges still read Backlog 7 and In Progress 2, while the columns show 6 and 3 cards respectively, which matches the report exactly."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-037",
+   "episode_seed": 618310296,
+   "step": 27,
+   "claim": "CSV export gives wrong priority for TF-9: the board shows HIGH after reload, but the CSV downloaded then lists it as MEDIUM.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0761323,
+    "input_tokens": 2,
+    "output_tokens": 328,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 17846,
+    "num_turns": 1,
+    "latency_s": 3.58
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "TF-9 ('Interview support team', IN_PROGRESS) shows HIGH on both boards after reload, but X's CSV lists id 9 as HIGH while Y's CSV lists it as MEDIUM (the MEDIUM BACKLOG card of the same title is the separate id 14)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-038",
+   "episode_seed": 1926961239,
+   "step": 9,
+   "claim": "With search “REVIEW” active, column count badges stay at unfiltered totals (Backlog 5, In Progress 2, Blocked 6) while only 3, 1 and 1 cards show.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0696923,
+    "input_tokens": 2,
+    "output_tokens": 326,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 16241,
+    "num_turns": 1,
+    "latency_s": 3.93
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, with search 'REVIEW' active, the badges still read Backlog 5, In Progress 2, Blocked 6 (the same as before the search) while only 3, 1 and 1 cards are shown, which matches the report exactly."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-038",
+   "episode_seed": 1926961239,
+   "step": 25,
+   "claim": "Activity panel is stale after editing a task: saving TF-15's title showed the \"Task updated\" toast but no activity entry until the page was reloaded.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.11342719999999999,
+    "input_tokens": 4,
+    "output_tokens": 631,
+    "cache_read_tokens": 48772,
+    "cache_write_tokens": 25558,
+    "num_turns": 3,
+    "latency_s": 6.42
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both post-reload screenshots show \"TF-15 updated\" in the Activity panel, but the bug concerns the panel before the reload, and the pre-reload evidence for both builds shows only the board and a success toast, with no activity panel contents."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-038",
+   "episode_seed": 1926961239,
+   "step": 30,
+   "claim": "After changing TF-15's status in the dialog, column badges stay stale: Backlog reads 5 with 4 cards shown, though In Progress should now read 2.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0716583,
+    "input_tokens": 2,
+    "output_tokens": 531,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 16220,
+    "num_turns": 1,
+    "latency_s": 5.12
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the status change the card moved from Backlog to In Progress, but the badges stayed at Backlog 5 (4 cards shown) and In Progress 1, when they should read 4 and 2 given that badges count all tasks regardless of the filter (Blocked reads 8 with no cards shown)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-039",
+   "episode_seed": 820243923,
+   "step": 6,
+   "claim": "Column count badges ignore the active search: Backlog, Blocked and Done show 2, 1, 1 while displaying \"No tasks\", and In Progress shows 5 with one card.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0668103,
+    "input_tokens": 2,
+    "output_tokens": 409,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 15313,
+    "num_turns": 1,
+    "latency_s": 4.81
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the search the badges still read Backlog 2, In Progress 5, Blocked 1, Done 1 while the columns show 0, 1, 0 and 0 cards, which matches the reported behaviour."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-039",
+   "episode_seed": 820243923,
+   "step": 7,
+   "claim": "Column header counts ignore the active search and status filter: every column shows \"No tasks\" while headers still read Backlog 2, In Progress 5, Blocked 1, Done 1.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06352429999999999,
+    "input_tokens": 2,
+    "output_tokens": 404,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 14504,
+    "num_turns": 1,
+    "latency_s": 4.71
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after searching and filtering by BACKLOG, no cards are shown in any column, yet the header badges still read Backlog 2, In Progress 5, Blocked 1, Done 1, matching the reported behaviour."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-039",
+   "episode_seed": 820243923,
+   "step": 9,
+   "claim": "Column header counts ignore active search and status filters: with \"Benchmark\" and In Progress applied, Backlog shows 2 above \"No tasks\" and In Progress shows 5 with one card.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0636883,
+    "input_tokens": 2,
+    "output_tokens": 354,
+    "cache_read_tokens": 14643,
+    "cache_write_tokens": 14670,
+    "num_turns": 1,
+    "latency_s": 4.29
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, with a search term and the In Progress filter active, the column badges still read Backlog 2, In Progress 5, Blocked 1 and Done 1 while only one In Progress card and no Backlog cards are shown, which is the reported behaviour (Y just uses the search term \"Prepare\" instead of \"Benchmark\")."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-039",
+   "episode_seed": 820243923,
+   "step": 10,
+   "claim": "After changing TF-6 from In Progress to Blocked via the edit dialog, the board is stale: column counts stay In Progress 5 and Blocked 1 (should be 4 and 2), the card remains visible under the active In Progress filter, and no activity entry is logged.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0967323,
+    "input_tokens": 4,
+    "output_tokens": 818,
+    "cache_read_tokens": 44003,
+    "cache_write_tokens": 21036,
+    "num_turns": 3,
+    "latency_s": 7.96
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the task moved to Blocked with a success toast, but badges stayed at In Progress 5 and Blocked 1, the card remained on screen under the active In Progress filter, and the screenshot's activity panel shows no entry for the edit (Y shows this on TF-12 rather than TF-6, but it is the same misbehaviour)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  }
+ ],
+ "replay_cost": {
+  "1407272729": {
+   "actions": 60,
+   "seconds": 5.5
+  },
+  "1734272427": {
+   "actions": 62,
+   "seconds": 5.1
+  },
+  "1860514421": {
+   "actions": 50,
+   "seconds": 4.7
+  },
+  "820243923": {
+   "actions": 18,
+   "seconds": 2.4
+  },
+  "771402034": {
+   "actions": 44,
+   "seconds": 3.9
+  },
+  "854777941": {
+   "actions": 60,
+   "seconds": 4.7
+  },
+  "1268382608": {
+   "actions": 62,
+   "seconds": 5.3
+  },
+  "635444729": {
+   "actions": 64,
+   "seconds": 5.9
+  },
+  "1875422816": {
+   "actions": 62,
+   "seconds": 5.6
+  },
+  "1772718093": {
+   "actions": 64,
+   "seconds": 5.6
+  },
+  "457939698": {
+   "actions": 56,
+   "seconds": 5.2
+  },
+  "504407985": {
+   "actions": 64,
+   "seconds": 5.6
+  },
+  "646834705": {
+   "actions": 60,
+   "seconds": 5.0
+  },
+  "923455161": {
+   "actions": 32,
+   "seconds": 3.5
+  },
+  "618310296": {
+   "actions": 52,
+   "seconds": 4.2
+  },
+  "233857782": {
+   "actions": 60,
+   "seconds": 5.3
+  },
+  "1816982959": {
+   "actions": 18,
+   "seconds": 2.2
+  },
+  "809238919": {
+   "actions": 66,
+   "seconds": 5.4
+  },
+  "755331793": {
+   "actions": 66,
+   "seconds": 5.7
+  },
+  "649860691": {
+   "actions": 66,
+   "seconds": 5.4
+  },
+  "54665780": {
+   "actions": 64,
+   "seconds": 6.1
+  },
+  "1328492551": {
+   "actions": 58,
+   "seconds": 5.3
+  },
+  "572388794": {
+   "actions": 42,
+   "seconds": 3.9
+  },
+  "2078058628": {
+   "actions": 58,
+   "seconds": 5.1
+  },
+  "1582779070": {
+   "actions": 18,
+   "seconds": 2.2
+  },
+  "531180283": {
+   "actions": 18,
+   "seconds": 2.2
+  },
+  "153898373": {
+   "actions": 64,
+   "seconds": 5.8
+  },
+  "236973704": {
+   "actions": 66,
+   "seconds": 5.4
+  },
+  "53873658": {
+   "actions": 32,
+   "seconds": 2.9
+  },
+  "1868007014": {
+   "actions": 62,
+   "seconds": 5.1
+  },
+  "747249690": {
+   "actions": 58,
+   "seconds": 5.5
+  },
+  "1584696811": {
+   "actions": 40,
+   "seconds": 3.6
+  },
+  "415438313": {
+   "actions": 50,
+   "seconds": 4.5
+  },
+  "1010459653": {
+   "actions": 36,
+   "seconds": 3.3
+  },
+  "1267505937": {
+   "actions": 56,
+   "seconds": 4.8
+  },
+  "34601254": {
+   "actions": 58,
+   "seconds": 5.1
+  },
+  "1926961239": {
+   "actions": 58,
+   "seconds": 5.3
+  },
+  "235567306": {
+   "actions": 62,
+   "seconds": 5.4
+  },
+  "875693195": {
+   "actions": 68,
+   "seconds": 6.0
+  },
+  "626763451": {
+   "actions": 66,
+   "seconds": 5.3
+  }
+ },
+ "totals": {
+  "claims": 149,
+  "solo_verified": 125,
+  "diff_verified": 26,
+  "unparsed": 0,
+  "replay_actions": 2120,
+  "replay_seconds": 189.0,
+  "verifier_llm_seconds": 834.1,
+  "verifier_cost_usd": 13.201
+ }
+}

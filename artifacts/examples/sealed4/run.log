@@ -1,0 +1,982 @@
+[1/40] heuristic sealed4-003 root_causes=[] unmapped=[]
+[1/40] random    sealed4-003 root_causes=[] unmapped=[]
+[1/40] hybrid_obs sealed4-003 root_causes=[] unmapped=[]
+[1/40] llm       sealed4-003 root_causes=[] unmapped=[]
+[2/40] llm       sealed4-010 root_causes=['B41', 'B42'] unmapped=[]
+[2/40] random    sealed4-010 root_causes=[] unmapped=[]
+[2/40] heuristic sealed4-010 root_causes=['B41', 'B42'] unmapped=[]
+[2/40] hybrid_obs sealed4-010 root_causes=['B41', 'B42'] unmapped=[]
+[3/40] llm       sealed4-031 root_causes=['B39'] unmapped=[]
+[3/40] hybrid_obs sealed4-031 root_causes=['B38', 'B39'] unmapped=[]
+[3/40] heuristic sealed4-031 root_causes=['B38'] unmapped=[]
+[3/40] random    sealed4-031 root_causes=['B39', 'B43'] unmapped=[]
+[4/40] random    sealed4-039 root_causes=['B40', 'B43'] unmapped=[]
+[4/40] heuristic sealed4-039 root_causes=['B40', 'B42'] unmapped=[]
+[4/40] llm       sealed4-039 root_causes=['B40', 'B42'] unmapped=[]
+[4/40] hybrid_obs sealed4-039 root_causes=['B40', 'B42'] unmapped=[]
+[5/40] heuristic sealed4-035 root_causes=['B44'] unmapped=[]
+[5/40] random    sealed4-035 root_causes=[] unmapped=[]
+[5/40] hybrid_obs sealed4-035 root_causes=['B44'] unmapped=[]
+[5/40] llm       sealed4-035 root_causes=['B44'] unmapped=[]
+[6/40] heuristic sealed4-006 root_causes=['B38'] unmapped=[]
+[6/40] hybrid_obs sealed4-006 root_causes=['B38'] unmapped=[]
+[6/40] llm       sealed4-006 root_causes=[] unmapped=[]
+[6/40] random    sealed4-006 root_causes=[] unmapped=[]
+[7/40] random    sealed4-013 root_causes=[] unmapped=[]
+[7/40] hybrid_obs sealed4-013 root_causes=['B38'] unmapped=[]
+[7/40] llm       sealed4-013 root_causes=['B41'] unmapped=[]
+[7/40] heuristic sealed4-013 root_causes=['B38'] unmapped=[]
+[8/40] llm       sealed4-027 root_causes=['B41'] unmapped=[]
+[8/40] random    sealed4-027 root_causes=['B39', 'B44'] unmapped=[]
+[8/40] hybrid_obs sealed4-027 root_causes=['B39', 'B41'] unmapped=[]
+[8/40] heuristic sealed4-027 root_causes=['B41', 'B44'] unmapped=[]
+[9/40] hybrid_obs sealed4-034 root_causes=['B40', 'B42'] unmapped=[]
+[9/40] llm       sealed4-034 root_causes=['B40', 'B42'] unmapped=[]
+[9/40] heuristic sealed4-034 root_causes=['B40', 'B42'] unmapped=[]
+[9/40] random    sealed4-034 root_causes=['B40'] unmapped=[]
+[10/40] random    sealed4-024 root_causes=['B39'] unmapped=[]
+[10/40] hybrid_obs sealed4-024 root_causes=['B38', 'B39'] unmapped=[]
+[10/40] llm       sealed4-024 root_causes=['B39'] unmapped=[]
+[10/40] heuristic sealed4-024 root_causes=['B38'] unmapped=[]
+[11/40] random    sealed4-017 root_causes=[] unmapped=[]
+[11/40] llm       sealed4-017 root_causes=['B42'] unmapped=[]
+[11/40] hybrid_obs sealed4-017 root_causes=['B38', 'B42'] unmapped=[]
+[11/40] heuristic sealed4-017 root_causes=['B38', 'B42'] unmapped=[]
+[12/40] random    sealed4-030 root_causes=[] unmapped=[]
+[12/40] hybrid_obs sealed4-030 root_causes=['B38', 'B41', 'B42'] unmapped=[]
+[12/40] llm       sealed4-030 root_causes=['B41', 'B42'] unmapped=[]
+[12/40] heuristic sealed4-030 root_causes=['B38', 'B41', 'B42'] unmapped=[]
+[13/40] llm       sealed4-001 root_causes=[] unmapped=[]
+[13/40] random    sealed4-001 root_causes=[] unmapped=[]
+[13/40] hybrid_obs sealed4-001 root_causes=[] unmapped=[]
+[13/40] heuristic sealed4-001 root_causes=[] unmapped=[]
+[14/40] random    sealed4-015 root_causes=['B40'] unmapped=[]
+[14/40] heuristic sealed4-015 root_causes=['B40'] unmapped=[]
+[14/40] hybrid_obs sealed4-015 root_causes=['B40'] unmapped=[]
+[14/40] llm       sealed4-015 root_causes=['B40'] unmapped=[]
+[15/40] random    sealed4-037 root_causes=['B39', 'B43'] unmapped=[]
+[15/40] heuristic sealed4-037 root_causes=['B41', 'B44'] unmapped=[]
+[15/40] hybrid_obs sealed4-037 root_causes=['B39', 'B41', 'B44'] unmapped=[]
+[15/40] llm       sealed4-037 root_causes=['B41'] unmapped=[]
+[16/40] llm       sealed4-008 root_causes=['B40', 'B43'] unmapped=[]
+[16/40] hybrid_obs sealed4-008 root_causes=['B40', 'B44'] unmapped=[]
+[16/40] heuristic sealed4-008 root_causes=['B40', 'B44'] unmapped=[]
+[16/40] random    sealed4-008 root_causes=['B40', 'B43'] unmapped=[]
+[17/40] llm       sealed4-036 root_causes=['B40'] unmapped=[]
+[17/40] hybrid_obs sealed4-036 root_causes=['B40'] unmapped=[]
+[17/40] heuristic sealed4-036 root_causes=['B40'] unmapped=[]
+[17/40] random    sealed4-036 root_causes=['B40'] unmapped=[]
+[18/40] hybrid_obs sealed4-000 root_causes=[] unmapped=[]
+[18/40] random    sealed4-000 root_causes=[] unmapped=[]
+[18/40] heuristic sealed4-000 root_causes=[] unmapped=[]
+[18/40] llm       sealed4-000 root_causes=[] unmapped=[]
+[19/40] random    sealed4-032 root_causes=['B40', 'B44'] unmapped=[]
+[19/40] heuristic sealed4-032 root_causes=['B40', 'B42'] unmapped=[]
+[19/40] llm       sealed4-032 root_causes=['B40', 'B42'] unmapped=[]
+[19/40] hybrid_obs sealed4-032 root_causes=['B40', 'B42', 'B44'] unmapped=[]
+[20/40] heuristic sealed4-026 root_causes=['B42'] unmapped=[]
+[20/40] llm       sealed4-026 root_causes=['B42'] unmapped=[]
+[20/40] hybrid_obs sealed4-026 root_causes=['B42'] unmapped=[]
+[20/40] random    sealed4-026 root_causes=['B44'] unmapped=[]
+[21/40] hybrid_obs sealed4-011 root_causes=['B39', 'B42', 'B44'] unmapped=[]
+[21/40] heuristic sealed4-011 root_causes=['B42'] unmapped=[]
+[21/40] llm       sealed4-011 root_causes=['B39', 'B42'] unmapped=[]
+[21/40] random    sealed4-011 root_causes=['B39'] unmapped=[]
+[22/40] llm       sealed4-009 root_causes=['B38', 'B39'] unmapped=[]
+[22/40] hybrid_obs sealed4-009 root_causes=[] unmapped=[]
+[22/40] heuristic sealed4-009 root_causes=[] unmapped=[]
+[22/40] random    sealed4-009 root_causes=[] unmapped=[]
+[23/40] llm       sealed4-029 root_causes=['B40', 'B42'] unmapped=[]
+[23/40] hybrid_obs sealed4-029 root_causes=['B40', 'B42'] unmapped=[]
+[23/40] random    sealed4-029 root_causes=['B40', 'B42'] unmapped=[]
+[23/40] heuristic sealed4-029 root_causes=['B40', 'B42'] unmapped=[]
+[24/40] llm       sealed4-012 root_causes=['B41'] unmapped=[]
+[24/40] hybrid_obs sealed4-012 root_causes=['B41'] unmapped=[]
+[24/40] random    sealed4-012 root_causes=[] unmapped=[]
+[24/40] heuristic sealed4-012 root_causes=['B41'] unmapped=[]
+[25/40] heuristic sealed4-005 root_causes=['B38'] unmapped=[]
+[25/40] llm       sealed4-005 root_causes=['B44'] unmapped=[]
+[25/40] hybrid_obs sealed4-005 root_causes=['B38'] unmapped=[]
+[25/40] random    sealed4-005 root_causes=['B44'] unmapped=[]
+[26/40] random    sealed4-002 root_causes=[] unmapped=[]
+[26/40] llm       sealed4-002 root_causes=[] unmapped=[]
+[26/40] hybrid_obs sealed4-002 root_causes=[] unmapped=[]
+[26/40] heuristic sealed4-002 root_causes=[] unmapped=[]
+[27/40] heuristic sealed4-019 root_causes=['B38', 'B44'] unmapped=[]
+[27/40] hybrid_obs sealed4-019 root_causes=['B38'] unmapped=[]
+[27/40] random    sealed4-019 root_causes=['B43'] unmapped=[]
+[27/40] llm       sealed4-019 root_causes=['B44'] unmapped=[]
+[28/40] heuristic sealed4-018 root_causes=['B38'] unmapped=[]
+[28/40] llm       sealed4-018 root_causes=['B41'] unmapped=[]
+[28/40] hybrid_obs sealed4-018 root_causes=['B38'] unmapped=[]
+[28/40] random    sealed4-018 root_causes=[] unmapped=[]
+[29/40] llm       sealed4-033 root_causes=['B40', 'B42'] unmapped=[]
+[29/40] hybrid_obs sealed4-033 root_causes=['B40', 'B41', 'B42'] unmapped=[]
+[29/40] random    sealed4-033 root_causes=['B40'] unmapped=[]
+[29/40] heuristic sealed4-033 root_causes=['B40', 'B41', 'B42'] unmapped=[]
+[30/40] llm       sealed4-016 root_causes=['B39', 'B42'] unmapped=[]
+[30/40] hybrid_obs sealed4-016 root_causes=['B38', 'B39', 'B42'] unmapped=[]
+[30/40] heuristic sealed4-016 root_causes=['B38', 'B42'] unmapped=[]
+[30/40] random    sealed4-016 root_causes=['B39'] unmapped=[]
+[31/40] hybrid_obs sealed4-023 root_causes=[] unmapped=[]
+[31/40] llm       sealed4-023 root_causes=['B38'] unmapped=[]
+[31/40] heuristic sealed4-023 root_causes=[] unmapped=[]
+[31/40] random    sealed4-023 root_causes=['B43'] unmapped=[]
+[32/40] llm       sealed4-020 root_causes=['B42'] unmapped=[]
+[32/40] random    sealed4-020 root_causes=[] unmapped=[]
+[32/40] hybrid_obs sealed4-020 root_causes=['B38', 'B42'] unmapped=[]
+[32/40] heuristic sealed4-020 root_causes=['B38', 'B42'] unmapped=[]
+[33/40] random    sealed4-004 root_causes=[] unmapped=[]
+[33/40] heuristic sealed4-004 root_causes=['B41'] unmapped=[]
+[33/40] hybrid_obs sealed4-004 root_causes=['B41'] unmapped=[]
+[33/40] llm       sealed4-004 root_causes=['B44'] unmapped=[]
+[34/40] heuristic sealed4-021 root_causes=['B40', 'B41', 'B44'] unmapped=[]
+[34/40] hybrid_obs sealed4-021 root_causes=['B40', 'B41', 'B44'] unmapped=[]
+[34/40] llm       sealed4-021 root_causes=['B40'] unmapped=[]
+[34/40] random    sealed4-021 root_causes=['B40'] unmapped=[]
+[35/40] heuristic sealed4-007 root_causes=['B41'] unmapped=[]
+[35/40] hybrid_obs sealed4-007 root_causes=['B41'] unmapped=[]
+[35/40] llm       sealed4-007 root_causes=[] unmapped=[]
+[35/40] random    sealed4-007 root_causes=['B44'] unmapped=[]
+[36/40] heuristic sealed4-028 root_causes=['B41', 'B42'] unmapped=[]
+[36/40] llm       sealed4-028 root_causes=['B42'] unmapped=[]
+[36/40] hybrid_obs sealed4-028 root_causes=['B41', 'B42'] unmapped=[]
+[36/40] random    sealed4-028 root_causes=['B41'] unmapped=[]
+[37/40] llm       sealed4-038 root_causes=[] unmapped=[]
+[37/40] random    sealed4-038 root_causes=['B39'] unmapped=[]
+[37/40] heuristic sealed4-038 root_causes=['B38'] unmapped=[]
+[37/40] hybrid_obs sealed4-038 root_causes=['B38', 'B39'] unmapped=[]
+[38/40] heuristic sealed4-022 root_causes=['B40'] unmapped=[]
+[38/40] llm       sealed4-022 root_causes=['B40'] unmapped=[]
+[38/40] random    sealed4-022 root_causes=['B40'] unmapped=[]
+[38/40] hybrid_obs sealed4-022 root_causes=['B40'] unmapped=[]
+[39/40] heuristic sealed4-014 root_causes=['B40'] unmapped=[]
+[39/40] hybrid_obs sealed4-014 root_causes=['B40'] unmapped=[]
+[39/40] random    sealed4-014 root_causes=['B40'] unmapped=[]
+[39/40] llm       sealed4-014 root_causes=['B40'] unmapped=[]
+[40/40] hybrid_obs sealed4-025 root_causes=['B40', 'B42'] unmapped=[]
+[40/40] random    sealed4-025 root_causes=['B40'] unmapped=[]
+[40/40] heuristic sealed4-025 root_causes=['B40', 'B42'] unmapped=[]
+[40/40] llm       sealed4-025 root_causes=['B40', 'B42'] unmapped=[]
+{"heuristic": 3.857, "hybrid_obs": 4.357, "llm": 3.214, "random": 2.286}
+run dir: ~/bugscout/artifacts/runs/sealed4-qa4
+sealed4-003 replayed; 3 claims
+sealed4-010 replayed; 4 claims
+sealed4-031 replayed; 5 claims
+sealed4-039 replayed; 4 claims
+sealed4-035 replayed; 3 claims
+sealed4-006 replayed; 2 claims
+sealed4-013 replayed; 5 claims
+sealed4-027 replayed; 6 claims
+sealed4-034 replayed; 4 claims
+sealed4-024 replayed; 5 claims
+sealed4-017 replayed; 5 claims
+sealed4-030 replayed; 6 claims
+sealed4-001 replayed; 4 claims
+sealed4-015 replayed; 5 claims
+sealed4-037 replayed; 3 claims
+sealed4-008 replayed; 3 claims
+sealed4-036 replayed; 2 claims
+sealed4-000 replayed; 3 claims
+sealed4-032 replayed; 5 claims
+sealed4-026 replayed; 4 claims
+sealed4-011 replayed; 5 claims
+sealed4-009 replayed; 4 claims
+sealed4-029 replayed; 3 claims
+sealed4-012 replayed; 5 claims
+sealed4-005 replayed; 2 claims
+sealed4-002 replayed; 2 claims
+sealed4-019 replayed; 5 claims
+sealed4-018 replayed; 5 claims
+sealed4-033 replayed; 2 claims
+sealed4-016 replayed; 3 claims
+sealed4-023 replayed; 5 claims
+sealed4-020 replayed; 2 claims
+sealed4-004 replayed; 2 claims
+sealed4-021 replayed; 2 claims
+sealed4-007 replayed; 4 claims
+sealed4-028 replayed; 4 claims
+sealed4-038 replayed; 3 claims
+sealed4-022 replayed; 3 claims
+sealed4-014 replayed; 5 claims
+sealed4-025 replayed; 2 claims
+sealed4-003 9 YES YES Column count badges ignore the active search: Backlog shows 7 and In P
+sealed4-003 26 YES YES Editing TF-12's title succeeds with a 'Task updated' toast, but the ac
+sealed4-003 31 YES YES Activity log doesn't refresh after editing a task: the priority save (
+sealed4-010 6 YES YES Column count badges ignore the active search: Backlog shows 3, In Prog
+sealed4-010 28 YES YES Changing TF-7's status in the edit dialog moves the card, but column b
+sealed4-010 15 NO NO Column count badges stay stale after bulk status update: they showed B
+sealed4-010 32 YES NO CSV export gives wrong priority after an edit: TF-16 was set to High a
+sealed4-031 8 YES NO After creating a task, the board ignores the active Backlog filter and
+sealed4-031 4 YES YES With search "Refresh" active, column count badges ignore the search: B
+sealed4-031 18 YES YES Editing TF-6's title succeeded ('Task updated'), but the activity log 
+sealed4-039 6 YES YES Column count badges ignore the active search: Backlog, Blocked and Don
+sealed4-031 26 YES YES After changing TF-6 from Backlog to In Progress in the edit dialog, co
+sealed4-031 19 UNCLEAR UNCLEAR Activity panel doesn't refresh after saving a task edit: 'Task updated
+sealed4-039 7 YES YES Column header counts ignore the active search and status filter: every
+sealed4-039 9 YES YES Column header counts ignore active search and status filters: with "Be
+sealed4-035 3 YES NO Creating a task silently alters its title: typed straight double quote
+sealed4-039 10 YES YES After changing TF-6 from In Progress to Blocked via the edit dialog, t
+sealed4-035 6 YES YES Column count badges ignore the active search: Backlog shows 4 and In P
+sealed4-035 23 YES YES Changing TF-8's status from its dialog leaves the board partly stale: 
+sealed4-006 31 YES YES After changing TF-8's status in the edit dialog, with no search or fil
+sealed4-006 4 YES YES Column count badges ignore the active search: Backlog, In Progress and
+sealed4-013 8 YES YES Column count badges ignore the active search: they show 7/1/2/1 while 
+sealed4-013 31 YES NO CSV export has stale priority: after changing TF-9 to HIGH and reloadi
+sealed4-013 27 YES YES Activity panel does not refresh after saving a task edit: TF-9's title
+sealed4-027 6 YES YES With the Backlog filter active, the In Progress, Blocked and Done badg
+sealed4-013 11 YES YES After changing TF-4 from Backlog to In Progress, the view stays stale:
+sealed4-013 32 UNCLEAR UNCLEAR CSV export gives stale data after an edit: TF-9's saved priority is HI
+sealed4-027 25 YES YES Editing a task's title isn't recorded in the activity log: TF-6 saved 
+sealed4-027 30 YES NO CSV export has the wrong priority after an edit: TF-7 was saved as HIG
+sealed4-027 31 YES NO CSV export gives wrong priority after an edit: TF-7 was saved as HIGH 
+sealed4-027 33 YES YES After changing TF-6's status in the edit dialog, column badges stay st
+sealed4-027 26 UNCLEAR UNCLEAR The Activity panel doesn't refresh after a successful task edit: "TF-6
+sealed4-034 6 YES YES Column count badges ignore the active search: Backlog shows 6 with onl
+sealed4-034 28 YES NO A long search query breaks the filter bar layout: the unwrapped 'Searc
+sealed4-034 12 YES YES After changing TF-6 from Backlog to In Progress via the edit dialog, c
+sealed4-034 32 YES YES Editing TF-15's priority showed 'Task updated', but the activity log d
+sealed4-024 10 UNCLEAR UNCLEAR The activity panel doesn't refresh after a status change made in the t
+sealed4-024 9 YES YES Changing TF-10's status from Backlog to In Progress in the edit dialog
+sealed4-024 33 YES NO Creating a task while the Backlog filter is active drops the filtering
+sealed4-024 27 YES YES The activity panel does not refresh after editing a task: TF-6 shows "
+sealed4-017 11 YES YES Column count badges ignore the active search: they show 5/3/3/3 while 
+sealed4-024 28 UNCLEAR UNCLEAR Activity panel does not refresh after editing a task: 'TF-6 updated' w
+sealed4-017 12 YES YES Column header counts ignore the active search and status filter: Backl
+sealed4-017 27 UNCLEAR UNCLEAR Activity panel is stale after editing a task: 'TF-16 updated' was miss
+sealed4-017 26 YES YES Editing TF-16's title saved successfully ('Task updated'), but the Act
+sealed4-017 29 YES YES After changing TF-16's status to In Progress in the edit dialog, colum
+sealed4-030 6 YES YES Column count badges ignore the active search: with only TF-10 shown, B
+sealed4-030 31 YES NO CSV export gives the wrong priority for edited task TF-16: MEDIUM in t
+sealed4-030 27 YES YES Editing a task's title is not recorded in the activity log: after rena
+sealed4-030 32 UNCLEAR UNCLEAR CSV export gives the wrong priority for TF-16: the row says MEDIUM alt
+sealed4-030 28 UNCLEAR UNCLEAR Activity panel is not refreshed after editing a task: "Task updated" t
+sealed4-030 33 YES YES After changing a task's status in the edit dialog, column count badges
+sealed4-001 7 YES YES During an active search, column count badges show unfiltered totals (e
+sealed4-001 6 YES YES Column count badges ignore the active search: Backlog shows 7, In Prog
+sealed4-001 31 YES YES After changing a task's status in the edit dialog, column count badges
+sealed4-015 5 YES YES With the Backlog status filter active, the In Progress, Blocked and Do
+sealed4-001 28 YES YES Editing a task's priority (TF-7 MEDIUM to HIGH) succeeds with a 'Task 
+sealed4-015 13 YES NO After creating a task while a search is active, the board shows all ta
+sealed4-015 7 YES YES Changing TF-16 to In Progress under the Backlog filter leaves the boar
+sealed4-037 9 YES YES During search, column count badges ignore the filter: Backlog shows 7,
+sealed4-015 17 UNCLEAR NO Activity panel is not refreshed after saving a task edit: TF-17's 'Tas
+sealed4-037 26 YES YES After changing a task's status in the edit dialog, column count badges
+sealed4-037 27 YES NO CSV export gives wrong priority for TF-9: the board shows HIGH after r
+sealed4-015 16 YES YES Editing TF-17's title saved successfully ('Task updated' toast) but no
+sealed4-008 15 YES NO After creating a task, the board ignores the active Backlog filter and
+sealed4-008 8 YES NO Bulk status update also changes an unselected task: selecting TF-11 an
+sealed4-036 6 YES YES With the Backlog status filter active, In Progress, Blocked and Done c
+sealed4-008 31 UNCLEAR UNCLEAR Activity panel does not refresh after saving a task title edit: the "T
+sealed4-000 11 YES YES With search "Localize" active, column count badges ignore the filter: 
+sealed4-036 10 YES YES After editing TF-2 from Backlog to In Progress, the view and activity 
+sealed4-032 6 YES YES Column count badges ignore the active search: Backlog shows 2, In Prog
+sealed4-000 20 UNCLEAR UNCLEAR Activity feed is not refreshed after editing a task: the TF-5 priority
+sealed4-000 34 YES YES After changing TF-3 from In Progress to Blocked in the dialog, the boa
+sealed4-032 9 YES YES Column header counts ignore active search and status filter: they show
+sealed4-032 8 YES YES Column count badges ignore the active search and status filter: header
+sealed4-032 34 YES NO Creating a task while the Backlog filter is active re-renders the boar
+sealed4-026 8 YES YES Column count badges ignore the active search: In Progress shows 3 and 
+sealed4-032 29 YES YES After changing TF-12's status to In Progress in the edit dialog, colum
+sealed4-026 14 YES YES Editing a task is not recorded in the activity log: TF-7's title chang
+sealed4-026 15 UNCLEAR UNCLEAR Activity panel doesn't refresh after editing a task: following TF-7's 
+sealed4-026 34 YES YES After changing TF-3 from In Progress to Blocked in the edit dialog, it
+sealed4-011 9 YES YES Column count badges ignore the active search: with "REFRESH", Backlog 
+sealed4-011 23 YES NO After undoing the only deletion, the 'Undo delete' button stayed enabl
+sealed4-011 18 YES YES Editing a task's title (TF-15) is not recorded in the Activity log: 'T
+sealed4-011 33 YES NO Creating a task while the Backlog filter and search 'iNTERVIEW' are ac
+sealed4-011 26 YES YES After changing TF-15's status from Backlog to In Progress in the edit 
+sealed4-009 6 YES YES Column count badges ignore the active search: In Progress shows 2 and 
+sealed4-009 11 YES NO After creating a task, the active "Refresh" search and chip remain dis
+sealed4-009 30 YES NO Undo delete restores a stale version of TF-13: its title reverts to 'F
+sealed4-029 10 YES YES Column count badges ignore the active search: Backlog shows 3 with two
+sealed4-009 17 YES YES After changing TF-6 from Backlog to In Progress in the edit dialog, co
+sealed4-029 22 YES NO Undo delete stays enabled after the only deletion has been restored; c
+sealed4-029 18 YES YES Long task titles are silently truncated to 160 characters on creation:
+sealed4-012 4 YES YES Column count badges ignore the active search: Backlog, Blocked and Don
+sealed4-012 29 YES NO CSV export gives wrong priority for TF-15: after saving High and reloa
+sealed4-012 22 YES YES Editing a task's title is not recorded in the activity log: after savi
+sealed4-012 30 UNCLEAR UNCLEAR CSV export writes stale priority: TF-15 is saved as HIGH (card and edi
+sealed4-012 23 UNCLEAR UNCLEAR Activity panel doesn't refresh after editing a task: “TF-13 updated” w
+sealed4-005 5 YES YES Column count badges ignore the active search: Backlog shows 4 with one
+sealed4-002 5 YES YES With the Backlog status filter active, the In Progress, Blocked and Do
+sealed4-019 5 YES NO Task title is silently altered on save: typed straight double quotes i
+sealed4-005 10 YES YES After changing TF-2's status in the edit dialog, column badges stay st
+sealed4-002 10 YES YES After moving TF-1 from In Progress to Blocked, column badges stay 6/2/
+sealed4-019 9 YES YES Column count badges ignore the active search: Backlog shows 6 with 2 c
+sealed4-019 25 YES YES Editing TF-13's title saves and shows 'Task updated', but no update en
+sealed4-019 26 UNCLEAR UNCLEAR Activity panel is not refreshed after editing a task: after the save t
+sealed4-019 33 YES YES Changing a task's status in the edit dialog leaves column badges and a
+sealed4-018 4 YES YES Column count badges ignore the active search: In Progress, Blocked and
+sealed4-018 33 YES NO CSV export has stale priority: after TF-5 was changed to HIGH and the 
+sealed4-018 10 YES YES After changing TF-14 from Backlog to In Progress, column badges don't 
+sealed4-018 32 YES YES Changing TF-5's priority from LOW to HIGH saves with a 'Task updated' 
+sealed4-018 34 YES NO CSV export shows stale priority: TF-5 was changed to HIGH and persists
+sealed4-033 6 YES YES Column count badges ignore the active search: searching "iNTERVIEW" sh
+sealed4-033 17 YES YES After changing TF-16 from Backlog to In Progress in the edit dialog, c
+sealed4-016 13 YES YES Column count badges ignore the active search: Backlog shows 4, In Prog
+sealed4-016 16 YES NO After creating a task, the board ignores the active Backlog filter and
+sealed4-016 32 YES YES After changing TF-4 from In Progress to Blocked in the dialog, the boa
+sealed4-023 10 YES YES Column count badges ignore the active search: Backlog shows 3 with two
+sealed4-023 21 YES YES Editing a task's title (TF-18) saves with a 'Task updated' toast but a
+sealed4-023 22 UNCLEAR UNCLEAR Activity panel is not refreshed after editing a task: after saving TF-
+sealed4-023 28 UNCLEAR NO Undo delete restores a stale version of TF-18: its saved edited title 
+sealed4-020 6 YES YES Column count badges ignore the active search: with "FEATURE", In Progr
+sealed4-023 30 YES YES The activity panel doesn't refresh after saving a task edit: no 'TF-18
+sealed4-020 21 YES YES After changing TF-14 from Backlog to In Progress in the edit dialog, c
+sealed4-004 26 YES YES Editing and saving TF-7's title adds no activity log entry; the newest
+sealed4-021 6 YES YES Column count badges ignore the active search: Backlog shows 4, In Prog
+sealed4-004 6 YES YES During an active search, column count badges ignore the filter: Backlo
+sealed4-021 19 YES YES Changing a single task's status in the edit dialog (TF-9, In Progress 
+sealed4-007 6 YES YES Column count badges ignore the active search: Backlog, In Progress and
+sealed4-007 27 UNCLEAR UNCLEAR Activity panel is not refreshed after editing a task: the 'TF-14 updat
+sealed4-007 29 YES YES After changing a task's status in the edit dialog (TF-14, Backlog to I
+sealed4-007 28 UNCLEAR UNCLEAR Activity panel doesn't refresh after saving a task edit: no 'TF-14 upd
+sealed4-028 8 YES YES With search "onboarding" active, column count badges don't match visib
+sealed4-028 26 YES YES Editing a task's title (TF-8) succeeds but adds no entry to the Activi
+sealed4-028 27 UNCLEAR UNCLEAR Activity panel isn't refreshed after editing a task: after saving TF-8
+sealed4-038 9 YES YES With search “REVIEW” active, column count badges stay at unfiltered to
+sealed4-028 30 UNCLEAR UNCLEAR Activity panel doesn't refresh after saving a task edit (title or stat
+sealed4-038 30 YES YES After changing TF-15's status in the dialog, column badges stay stale:
+sealed4-038 25 UNCLEAR UNCLEAR Activity panel is stale after editing a task: saving TF-15's title sho
+sealed4-022 32 YES NO Creating a task while the Backlog status filter is active drops the fi
+sealed4-022 6 YES YES During search, column count badges don't update to the filtered result
+sealed4-014 9 YES YES Column count badges ignore the active search: Backlog shows 5 with 2 c
+sealed4-022 17 YES YES Changing TF-18's status from Backlog to In Progress in the edit dialog
+sealed4-014 29 YES YES Activity panel does not refresh after saving a task edit: TF-11's stat
+sealed4-014 25 YES YES Editing TF-10's title saved successfully (toast "Task updated"), but t
+sealed4-014 35 YES NO Creating a task while a search is active redraws the board unfiltered:
+sealed4-014 30 UNCLEAR UNCLEAR Activity panel does not refresh after saving a task edit or status cha
+sealed4-025 24 YES YES After changing a task's status in the edit dialog, column count badges
+sealed4-025 34 YES YES Editing TF-17's title showed 'Task updated', but the activity log did 
+{"claims": 149, "solo_verified": 125, "diff_verified": 26, "unparsed": 0, "replay_actions": 2120, "replay_seconds": 189.0, "verifier_llm_seconds": 834.1, "verifier_cost_usd": 13.201}
+sealed4-003 replayed; 3 claims
+sealed4-010 replayed; 4 claims
+sealed4-031 replayed; 5 claims
+sealed4-039 replayed; 3 claims
+sealed4-035 replayed; 6 claims
+sealed4-006 replayed; 8 claims
+sealed4-013 replayed; 5 claims
+sealed4-027 replayed; 8 claims
+sealed4-034 replayed; 2 claims
+sealed4-024 replayed; 6 claims
+sealed4-017 replayed; 4 claims
+sealed4-030 replayed; 4 claims
+sealed4-001 replayed; 4 claims
+sealed4-015 replayed; 4 claims
+sealed4-037 replayed; 6 claims
+sealed4-008 replayed; 7 claims
+sealed4-036 replayed; 3 claims
+sealed4-000 replayed; 7 claims
+sealed4-032 replayed; 7 claims
+sealed4-026 replayed; 3 claims
+sealed4-011 replayed; 7 claims
+sealed4-009 replayed; 3 claims
+sealed4-029 replayed; 4 claims
+sealed4-012 replayed; 3 claims
+sealed4-005 replayed; 7 claims
+sealed4-002 replayed; 3 claims
+sealed4-019 replayed; 6 claims
+sealed4-018 replayed; 6 claims
+sealed4-033 replayed; 4 claims
+sealed4-016 replayed; 6 claims
+sealed4-023 replayed; 3 claims
+sealed4-020 replayed; 7 claims
+sealed4-004 replayed; 3 claims
+sealed4-021 replayed; 8 claims
+sealed4-007 replayed; 4 claims
+sealed4-028 replayed; 5 claims
+sealed4-038 replayed; 6 claims
+sealed4-022 replayed; 5 claims
+sealed4-014 replayed; 3 claims
+sealed4-025 replayed; 4 claims
+sealed4-003 14 YES YES Clicking the Board nav link discards the active search "bENCHMARK" and
+sealed4-003 16 YES YES Clicking the Board nav link discards the active search (and, at action
+sealed4-003 9 YES YES In Progress column count badge stays 3 after TF-12 moved in, though th
+sealed4-010 14 YES YES Clicking the Board nav link resets the active search ('PRICING') and B
+sealed4-010 23 YES NO CSV export shows TF-2 'Write API pagination docs' priority as LOW, but
+sealed4-010 9 YES YES Column count badges go stale after changing status in the edit dialog:
+sealed4-010 31 YES YES Clicking the Board nav link resets the active search ('Optimize') and 
+sealed4-031 8 YES YES Column count badges go stale after changing status via the edit dialog
+sealed4-031 13 YES YES Clicking the Board nav link reset both the active search ('iNTERVIEW')
+sealed4-031 15 YES YES Clicking the Board nav link clears the active search (and, at action 1
+sealed4-031 29 YES NO Creating a task while a search is active re-renders the board unfilter
+sealed4-031 21 YES NO Undo delete restores TF-2 with stale priority: it was HIGH before dele
+sealed4-039 9 YES YES Column count badges go stale after a status change via the edit dialog
+sealed4-039 14 YES YES Clicking the Board nav link resets the active search ('ONBOARDING') an
+sealed4-039 11 YES YES Column count badges go stale after an edit-dialog status change: movin
+sealed4-035 9 YES YES Column badges are stale after a status change: Backlog shows 4 but has
+sealed4-035 11 YES YES Column count badges are stale after TF-14's status change: Backlog sho
+sealed4-035 14 YES YES Clicking the Board nav link resets the active search ('ONBOARDING') an
+sealed4-035 16 YES YES Clicking the Board nav link clears the active search (and, at action 1
+sealed4-035 30 YES NO Task titles are silently altered on creation: typed straight double qu
+sealed4-035 32 YES NO Straight double quotes in new task titles are silently saved as curly 
+sealed4-006 8 YES YES Column count badges are stale after changing status via the edit dialo
+sealed4-006 10 YES YES Column count badges stay stale after a status change: moving TF-8 to I
+sealed4-006 9 YES YES Column count badges are stale after TF-8's status change: Backlog show
+sealed4-006 13 YES YES Clicking the Board nav link resets the active search ('oPTIMIZE') and 
+sealed4-006 15 YES YES Clicking the Board nav link clears the active search (and, at action 1
+sealed4-006 31 YES YES Clicking the Board nav link clears the active Backlog status filter, a
+sealed4-006 21 YES NO Undo delete restores TF-15 with wrong priority: it was HIGH before del
+sealed4-013 8 YES YES Column count badges are stale after a dialog status change: In Progres
+sealed4-006 33 YES YES A long search term makes the search chip overflow untruncated: filter 
+sealed4-013 13 YES YES Clicking the Board nav link reset the active search 'REVIEW' and Backl
+sealed4-013 11 UNCLEAR UNCLEAR Activity panel doesn't refresh after task edits: TF-9, TF-14 and TF-1 
+sealed4-013 15 YES YES Clicking the Board nav link clears the active search (and, at action 1
+sealed4-013 21 YES NO Undo delete restores TF-1 with stale priority LOW, although it was HIG
+sealed4-027 8 YES YES Column count badges go stale after a status change in the edit dialog:
+sealed4-027 11 UNCLEAR UNCLEAR Activity feed isn't refreshed after task edits: TF-6, TF-12 and TF-5 '
+sealed4-027 13 YES YES Clicking the Board nav link cleared the active search and Backlog stat
+sealed4-027 12 YES YES Layout overflow: a long search query's 'Search:' chip doesn't truncate
+sealed4-027 22 YES NO CSV export reports TF-5 priority as LOW although it was changed to HIG
+sealed4-027 28 YES NO Creating a task while search "Optimize" is active shows all unfiltered
+sealed4-027 29 YES NO After creating a task during an active search, the "Optimize" search b
+sealed4-034 8 YES YES Column count badges are stale after changing status via edit dialog: B
+sealed4-027 30 YES NO Creating a task while “Optimize” search was active left the search box
+sealed4-024 8 YES YES Column count badges go stale after a status change via the edit dialog
+sealed4-034 13 YES YES Clicking the Board nav link cleared both the active search 'üNÏCÖDÉ' a
+sealed4-024 13 YES YES Clicking the Board nav link resets the active search and status filter
+sealed4-024 9 YES YES Column count badges are stale after TF-15's status change: Backlog sho
+sealed4-024 11 YES YES Editing a task doesn't refresh column badges or activity: after TF-15 
+sealed4-024 25 YES NO After creating a task, the active Backlog filter and "Localize" search
+sealed4-024 21 YES NO Undo delete restores TF-1 with stale priority LOW instead of HIGH, whi
+sealed4-017 8 YES YES Column count badges are stale after changing status in the task dialog
+sealed4-017 11 UNCLEAR UNCLEAR Activity panel doesn't refresh after task edits: TF-16, TF-17 and TF-4
+sealed4-017 13 YES YES Clicking the Board nav link resets the active search ('üNÏCÖDÉ') and B
+sealed4-030 14 YES YES Clicking the Board nav link discards the active search ("QUOTED") and 
+sealed4-030 9 YES YES Column count badges are stale after changing TF-3's status in the dial
+sealed4-017 21 YES NO Undo delete restores TF-4 with stale LOW priority, though it was HIGH 
+sealed4-030 23 YES NO CSV export has wrong priority for TF-12 (Audit onboarding emails): exp
+sealed4-030 22 YES NO Undo delete restores TF-16 with stale pre-edit title 'Write onboarding
+sealed4-001 8 YES YES After moving TF-15, column badges still show Backlog 6 and In Progress
+sealed4-001 11 YES YES Task edits don't refresh column badges or activity: after TF-15 moved 
+sealed4-001 13 YES YES Clicking the Board nav link resets the active search ("REVIEW") and Ba
+sealed4-001 12 UNCLEAR UNCLEAR Edits don't refresh column badges or activity: after TF-15 moved to In
+sealed4-015 9 YES YES Column count badges don't update after a status change in the edit dia
+sealed4-015 13 YES YES Clicking the Board nav link resets the active search and Backlog statu
+sealed4-015 8 YES YES After saving TF-16's status change, column counts are stale: Backlog s
+sealed4-015 26 YES NO After creating a task with the Backlog filter active, the filter stays
+sealed4-037 6 YES NO Task creation alters the title: entered with straight quotes ("final")
+sealed4-037 14 YES YES Clicking the Board nav link resets the active search and Backlog statu
+sealed4-037 9 YES YES In Progress column count badge is stale after moving TF-2: shows 2 but
+sealed4-037 23 YES NO CSV export reports TF-8 'Migrate billing webhooks' priority as LOW, wh
+sealed4-037 31 YES YES Clicking the Board nav link clears the active search and status filter
+sealed4-037 33 YES NO After creating a task with search 'WEBHOOKS' active, the search chip a
+sealed4-008 9 YES YES Column count badges are stale after a status change: Backlog shows 4 b
+sealed4-008 14 YES YES Clicking the Board nav link resets the active search and status filter
+sealed4-008 16 YES YES Clicking the Board nav link clears the active search (also filter at a
+sealed4-008 12 UNCLEAR UNCLEAR Activity panel isn't refreshed after task edits: TF-16, TF-1 and TF-11
+sealed4-008 26 YES NO After creating a task, the board shows every task although Backlog fil
+sealed4-008 28 YES NO TF-18 was created with straight quotes (Review "beta" feedback), but t
+sealed4-008 35 YES NO TF-18's title was altered on creation: entered with straight quotes (R
+sealed4-036 14 NO NO Clicking the Board nav link discards the active search 'üNÏCÖDÉ' and B
+sealed4-036 25 YES NO After creating a task with the Backlog filter active, the board shows 
+sealed4-036 9 YES YES Column badges are stale after a status change via the edit dialog: Bac
+sealed4-000 8 YES YES Column count badges are stale after changing status in the edit dialog
+sealed4-000 10 YES YES Activity panel does not log task updates: TF-1 priority save (and earl
+sealed4-000 11 YES YES Task edits don't refresh the board immediately: after TF-12 moved to I
+sealed4-000 13 YES YES Clicking the Board nav link resets the active search ('iNTERVIEW') and
+sealed4-000 14 YES YES Layout: a long search term's chip isn't truncated or wrapped; it runs 
+sealed4-000 15 YES YES Clicking the Board nav link clears the active search (and, at action 1
+sealed4-032 9 YES YES Column count badges are stale after a status change: Backlog shows 2 w
+sealed4-032 14 YES YES Clicking the Board nav link resets the active search ('FOLLOW-UP') and
+sealed4-032 12 UNCLEAR UNCLEAR Activity panel doesn't refresh after task edits: before filtering it s
+sealed4-032 26 YES NO After creating a task while the Backlog filter is active, the Backlog 
+sealed4-032 30 YES NO TF-15 title was silently altered: entered with straight quotes (Ship v
+sealed4-032 29 YES YES A long search term makes the search chip not truncate: it overflows pa
+sealed4-032 32 YES NO TF-15 was entered as 'Ship v2, "final" cut' with straight quotes, but 
+sealed4-026 8 YES YES After saving TF-12's status change, column counts are stale: Backlog s
+sealed4-026 13 YES YES Clicking the Board nav link resets the active search ("PRIVACY") and B
+sealed4-026 15 YES YES Clicking the Board nav link clears the active search (and earlier at a
+sealed4-011 9 YES YES After moving TF-15 to In Progress, column counts stay Backlog 5 and In
+sealed4-011 11 YES YES Column count badges go stale after changing status in the edit dialog:
+sealed4-011 12 YES YES Before filtering, after TF-15 moved and TF-7 was edited, column header
+sealed4-011 14 YES YES Clicking the Board nav link cleared both the search term 'ACCESSIBILIT
+sealed4-011 16 YES YES Clicking the Board nav link clears the active search (and, at action 1
+sealed4-011 35 YES NO Creating a task while a search is active re-renders the board unfilter
+sealed4-011 33 YES YES Clicking the Board nav link clears the active Backlog status filter, a
+sealed4-000 30 YES YES Clicking the Board nav link clears the active search ("PRICING" box an
+sealed4-009 10 YES YES Column count badges don't update after an edit-dialog status change: B
+sealed4-009 14 YES YES Clicking the Board nav link resets the active search ("bENCHMARK") and
+sealed4-009 9 YES YES Stale column counts after status change in edit dialog: Backlog badge 
+sealed4-029 8 YES YES Column count badges go stale after changing status via the edit dialog
+sealed4-029 13 YES YES Clicking the Board nav link resets the active search ("CHECKOUT") and 
+sealed4-029 11 YES YES Editing a task doesn't refresh column badges or Activity: after TF-15 
+sealed4-012 9 YES YES Column count badges go stale after a status change via the edit dialog
+sealed4-012 14 YES YES Clicking the Board nav link cleared the active search "QUOTED" and Bac
+sealed4-029 28 YES YES Long search term isn't truncated in the search chip: it overflows unde
+sealed4-012 23 YES NO CSV export gives wrong priority for TF-1 'Update privacy policy page':
+sealed4-005 8 YES YES Column count badges are stale after changing status via the edit dialo
+sealed4-005 13 YES YES Clicking the Board nav link discards the active search 'üNÏCÖDÉ' and B
+sealed4-005 15 YES YES Clicking the Board nav link discards the active search (and, at action
+sealed4-005 11 UNCLEAR UNCLEAR Edits don't refresh the Activity feed immediately: TF-2, TF-8 and TF-1
+sealed4-005 26 YES NO After bulk-updating under the long-title search, the whole page scroll
+sealed4-005 21 YES NO Undo delete restores TF-14 with the wrong priority: it was HIGH before
+sealed4-005 27 YES NO Layout overflow: a long unbroken search term doesn't wrap or truncate 
+sealed4-002 12 YES YES Editing tasks doesn't refresh badges or activity: after TF-6 moved to 
+sealed4-002 14 YES YES Clicking the Board nav link discards the active search ("PAGINATION") 
+sealed4-002 10 YES YES Column count badges are stale after TF-6 moved to In Progress: Backlog
+sealed4-019 9 YES YES Column count badges are stale after a status change: Backlog shows 4 b
+sealed4-019 14 YES YES Clicking the Board nav link resets the active search query and status 
+sealed4-019 16 YES YES Clicking the Board nav link clears the active search (and, at action 1
+sealed4-019 22 YES NO Undo delete restores TF-7 with stale data: priority is LOW, although i
+sealed4-019 33 YES YES Clicking the Board nav link clears the active search (box and chip), a
+sealed4-018 9 YES YES Column count badges are stale after a status change: Backlog shows 6 b
+sealed4-019 29 YES NO A long search query isn't truncated in the search chip: it overflows p
+sealed4-018 11 YES YES Column count badges are stale after TF-3's status change: Backlog show
+sealed4-018 14 YES YES Clicking the Board nav link discards the active search ("REVIEW") and 
+sealed4-018 12 UNCLEAR UNCLEAR Activity panel went stale after task edits: TF-3 and TF-8 updates were
+sealed4-018 26 YES YES Column count badges stay at unfiltered totals during search (Backlog 7
+sealed4-018 22 YES NO Undo delete restores TF-8 with stale MEDIUM priority; it was HIGH befo
+sealed4-033 9 YES YES Column count badges go stale after changing status via the edit dialog
+sealed4-033 12 YES YES Board isn't re-sorted after editing priority: TF-10, changed to HIGH, 
+sealed4-033 29 YES NO CSV export shows TF-10 'Audit onboarding emails' priority as LOW, but 
+sealed4-033 14 YES YES Clicking the Board nav link resets the active search ('ONBOARDING') an
+sealed4-016 9 YES YES Stale column counts after changing TF-7's status: Backlog badge shows 
+sealed4-016 14 YES YES Clicking the Board nav link resets the active search ('üNÏCÖDÉ') and B
+sealed4-016 12 UNCLEAR UNCLEAR Activity panel doesn't refresh after task edits: after three saved upd
+sealed4-016 16 YES YES Clicking the Board nav link clears the active search (and, at action 1
+sealed4-016 22 YES NO Undo delete restores TF-4 with stale LOW priority; it was HIGH before 
+sealed4-016 26 YES NO After creating a task, the board ignores the still-active Backlog filt
+sealed4-023 13 YES YES Clicking the Board nav link resets the active search and status filter
+sealed4-023 8 YES YES Column count badges go stale after a status change via the edit dialog
+sealed4-023 15 YES YES Clicking the Board nav link clears the active search (and, at action 1
+sealed4-020 8 YES YES Column count badges are stale after a status change: In Progress shows
+sealed4-020 12 YES YES Layout: a long search query's chip doesn't truncate or wrap; it overfl
+sealed4-020 13 YES YES Clicking the Board nav link resets the active search and Backlog statu
+sealed4-020 15 YES YES Clicking the Board nav link clears the active search (here 'dashboards
+sealed4-020 22 YES NO Undo delete restores TF-1 with wrong priority: it was HIGH before dele
+sealed4-020 21 YES NO Undo delete restores a stale version of TF-1: priority is Low, althoug
+sealed4-020 23 YES NO Undo delete restored TF-1 with LOW priority although it was HIGH when 
+sealed4-004 14 YES YES Clicking the Board nav link cleared the active search "ROADMAP" and Ba
+sealed4-004 9 YES YES Column count badges go stale after changing status via the edit dialog
+sealed4-004 23 YES NO CSV export reports TF-3 priority as LOW, but the board after reload sh
+sealed4-021 1 YES NO TF-13 title altered on save or display: typed with straight double quo
+sealed4-021 9 YES YES Column counts are stale after changing TF-7's status in the edit dialo
+sealed4-021 6 YES NO Title was silently altered on create: entered with straight quotes (Re
+sealed4-021 14 YES YES Clicking the Board nav link resets both the active search ("üNÏCÖDÉ") 
+sealed4-021 12 UNCLEAR UNCLEAR Saving task edits doesn't refresh the Activity panel: TF-13, TF-7 and 
+sealed4-021 23 YES NO CSV export shows TF-5 "Migrate billing webhooks" with priority LOW, bu
+sealed4-021 31 YES NO Task creation alters titles: straight double quotes typed in 'Ship v2,
+sealed4-007 9 YES YES In Progress column badge shows 3 although it lists four cards (TF-7, T
+sealed4-021 35 YES YES Clicking the Board nav link clears the active search (ONBOARDING text 
+sealed4-007 14 YES YES Clicking the Board nav link discards the active search "REFRESH" and B
+sealed4-007 23 YES NO CSV export shows TF-7 "Interview support team" priority as MEDIUM, alt
+sealed4-007 12 UNCLEAR UNCLEAR Saving task edits leaves the activity panel stale: TF-14 and TF-7 'upd
+sealed4-028 8 YES YES Column count badges are stale after changing TF-14's status: Backlog s
+sealed4-028 13 YES YES Clicking the Board nav link resets the active search ('ROADMAP') and B
+sealed4-028 22 YES NO CSV export shows TF-4 'Rotate staging credentials' priority as LOW, al
+sealed4-028 15 YES YES Clicking the Board nav link clears the active search (and at action 13
+sealed4-028 11 UNCLEAR UNCLEAR Saving task edits leaves parts of the board stale: the activity feed o
+sealed4-038 8 YES YES Saving TF-16's status change (Backlog to In Progress) leaves column co
+sealed4-038 13 YES YES Clicking the Board nav link discards the active search 'RELEASE' and B
+sealed4-038 11 YES YES Status change of TF-16 to In Progress wasn't reflected consistently: b
+sealed4-038 15 YES YES Clicking the Board nav link discards the active search (and, at action
+sealed4-038 31 YES NO After creating a task, active Backlog filter and 'LAUNCH' search are i
+sealed4-038 21 YES NO Undo delete restores TF-2 with stale data: priority is LOW, though it 
+sealed4-022 9 YES YES Column count badges are stale after a status change: Backlog shows 4 w
+sealed4-022 10 YES YES Column count badges are stale after TF-4's status change: Backlog show
+sealed4-022 12 YES YES Saving task edits leaves the board stale: after TF-4 moved to In Progr
+sealed4-022 14 YES YES Clicking the Board nav link resets the active search ('pREPARE') and B
+sealed4-022 29 YES NO After creating a task with Backlog filter and 'checkout' search active
+sealed4-014 9 YES YES Column count badges are stale after saving a status change: Backlog sh
+sealed4-014 14 YES YES Clicking the Board nav link resets the active search ("pREPARE") and B
+sealed4-025 9 YES YES Column count badges are stale after a status change via the edit dialo
+sealed4-014 27 YES NO Long search terms aren't truncated in the search chip: it overflows th
+sealed4-025 14 YES YES Clicking the Board nav link resets the active search query and Backlog
+sealed4-025 27 YES NO After creating a task, the board ignores the active Backlog filter and
+sealed4-025 12 UNCLEAR UNCLEAR Activity panel doesn't refresh after task edits: TF-15, TF-5 and TF-3 
+{"claims": 196, "solo_verified": 182, "diff_verified": 53, "unparsed": 0, "replay_actions": 2014, "replay_seconds": 182.2, "verifier_llm_seconds": 859.4, "verifier_cost_usd": 14.9754}
+sealed4-028 ['B41', 'B42'] 5 -> [('U', ''), ('S', 'B41')]
+sealed4-033 ['B39', 'B40', 'B41', 'B42'] 17 -> [('U', ''), ('S', 'B40'), ('S', 'B41')]
+sealed4-011 ['B37', 'B39', 'B42', 'B44'] 4 -> [('U', ''), ('S', 'B44'), ('S', 'B39')]
+sealed4-019 ['B38', 'B41', 'B43', 'B44'] 3 -> [('U', ''), ('S', 'B38')]
+sealed4-008 ['B39', 'B40', 'B43', 'B44'] 14 -> [('U', ''), ('S', 'B40'), ('S', 'B44')]
+sealed4-022 ['B37', 'B38', 'B39', 'B40'] 12 -> [('S', 'B40'), ('U', '')]
+sealed4-018 ['B38', 'B41'] 3 -> [('U', ''), ('S', 'B38')]
+sealed4-004 ['B41', 'B44'] 5 -> [('U', ''), ('S', 'B41')]
+sealed4-017 ['B38', 'B42'] 3 -> [('U', ''), ('S', 'B38')]
+sealed4-030 ['B38', 'B41', 'B42'] 6 -> [('U', ''), ('S', 'B38'), ('S', 'B41')]
+sealed4-002 [] 2 -> [('U', '')]
+sealed4-029 ['B40', 'B42', 'B43'] 21 -> [('S', 'B40'), ('U', '')]
+sealed4-037 ['B39', 'B41', 'B43', 'B44'] 7 -> [('S', 'B44'), ('U', ''), ('S', 'B41'), ('S', 'B39')]
+sealed4-025 ['B39', 'B40', 'B42'] 15 -> [('S', 'B40'), ('U', '')]
+sealed4-027 ['B39', 'B41', 'B43', 'B44'] 6 -> [('U', ''), ('S', 'B41'), ('S', 'B39')]
+sealed4-001 [] 2 -> [('U', '')]
+sealed4-026 ['B42', 'B44'] 2 -> [('U', '')]
+sealed4-023 ['B38', 'B43'] 2 -> [('U', '')]
+sealed4-032 ['B39', 'B40', 'B42', 'B44'] 14 -> [('U', ''), ('S', 'B40'), ('S', 'B44')]
+sealed4-035 ['B43', 'B44'] 4 -> [('S', 'B44'), ('U', '')]
+sealed4-000 [] 2 -> [('U', '')]
+sealed4-039 ['B38', 'B40', 'B42', 'B43'] 13 -> [('S', 'B40'), ('U', '')]
+sealed4-006 ['B38', 'B41'] 3 -> [('U', ''), ('S', 'B38')]
+sealed4-014 ['B39', 'B40'] 15 -> [('S', 'B40'), ('U', '')]
+sealed4-015 ['B39', 'B40', 'B43'] 17 -> [('S', 'B40'), ('U', '')]
+sealed4-021 ['B40', 'B41', 'B43', 'B44'] 14 -> [('S', 'B44'), ('U', ''), ('S', 'B40'), ('S', 'B41')]
+sealed4-007 ['B41', 'B44'] 5 -> [('U', ''), ('S', 'B41')]
+sealed4-013 ['B38', 'B41'] 3 -> [('U', ''), ('S', 'B38')]
+sealed4-009 ['B38', 'B39'] 2 -> [('U', '')]
+sealed4-003 [] 2 -> [('U', '')]
+sealed4-005 ['B37', 'B38', 'B44'] 3 -> [('U', ''), ('S', 'B38')]
+sealed4-020 ['B38', 'B41', 'B42', 'B43'] 3 -> [('U', ''), ('S', 'B38')]
+sealed4-010 ['B38', 'B41', 'B42'] 5 -> [('U', ''), ('S', 'B41')]
+sealed4-024 ['B38', 'B39', 'B43'] 4 -> [('U', ''), ('S', 'B38'), ('S', 'B39')]
+sealed4-036 ['B37', 'B39', 'B40'] 12 -> [('U', ''), ('S', 'B40')]
+sealed4-031 ['B38', 'B39', 'B43'] 5 -> [('U', ''), ('S', 'B38'), ('S', 'B39')]
+sealed4-016 ['B37', 'B38', 'B39', 'B42'] 4 -> [('U', ''), ('S', 'B38'), ('U', '')]
+sealed4-034 ['B40', 'B42'] 17 -> [('S', 'B40'), ('U', '')]
+sealed4-038 ['B37', 'B38', 'B39', 'B43'] 4 -> [('U', ''), ('S', 'B38'), ('S', 'B39')]
+sealed4-012 ['B41', 'B43'] 5 -> [('U', ''), ('S', 'B41')]
+{
+ "episodes": 40,
+ "steps_with_claim_share": 1.0,
+ "distinct_claims": 87,
+ "distinct_claims_per_episode": 2.17,
+ "supported": 46,
+ "claim_precision": 0.529,
+ "injected_bugs_correctly_named": 46,
+ "injected_bugs": 107,
+ "claim_recall": 0.43,
+ "extra_truth_claims": 0
+}
+sealed4-028 ['B41', 'B42'] 4 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-033 ['B39', 'B40', 'B41', 'B42'] 2 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-011 ['B37', 'B39', 'B42', 'B44'] 5 -> [('U', ''), ('U', ''), ('S', 'B42'), ('U', ''), ('U', ''), ('S', 'B39')]
+sealed4-019 ['B38', 'B41', 'B43', 'B44'] 5 -> [('S', 'B44'), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed4-008 ['B39', 'B40', 'B43', 'B44'] 3 -> [('S', 'B43'), ('S', 'B39'), ('U', '')]
+sealed4-022 ['B37', 'B38', 'B39', 'B40'] 3 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B39')]
+sealed4-018 ['B38', 'B41'] 5 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B41')]
+sealed4-004 ['B41', 'B44'] 2 -> [('U', ''), ('U', '')]
+sealed4-017 ['B38', 'B42'] 5 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-030 ['B38', 'B41', 'B42'] 6 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B41'), ('U', '')]
+sealed4-002 [] 2 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-029 ['B40', 'B42', 'B43'] 3 -> [('U', ''), ('U', ''), ('S', 'B42')]
+sealed4-037 ['B39', 'B41', 'B43', 'B44'] 3 -> [('U', ''), ('U', ''), ('S', 'B41')]
+sealed4-025 ['B39', 'B40', 'B42'] 2 -> [('U', ''), ('U', '')]
+sealed4-027 ['B39', 'B41', 'B43', 'B44'] 6 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B41'), ('U', '')]
+sealed4-001 [] 4 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-026 ['B42', 'B44'] 4 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed4-023 ['B38', 'B43'] 5 -> [('U', ''), ('U', ''), ('S', 'B38')]
+sealed4-032 ['B39', 'B40', 'B42', 'B44'] 5 -> [('U', ''), ('U', ''), ('S', 'B39')]
+sealed4-035 ['B43', 'B44'] 3 -> [('S', 'B44'), ('U', ''), ('U', ''), ('U', '')]
+sealed4-000 [] 3 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed4-039 ['B38', 'B40', 'B42', 'B43'] 4 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed4-006 ['B38', 'B41'] 2 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-014 ['B39', 'B40'] 5 -> [('U', ''), ('U', ''), ('S', 'B39')]
+sealed4-015 ['B39', 'B40', 'B43'] 5 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B39'), ('U', '')]
+sealed4-021 ['B40', 'B41', 'B43', 'B44'] 2 -> [('U', ''), ('U', '')]
+sealed4-007 ['B41', 'B44'] 4 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-013 ['B38', 'B41'] 5 -> [('U', ''), ('U', ''), ('U', ''), ('U', ''), ('S', 'B41')]
+sealed4-009 ['B38', 'B39'] 4 -> [('U', ''), ('S', 'B39'), ('U', ''), ('U', ''), ('S', 'B38')]
+sealed4-003 [] 3 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-005 ['B37', 'B38', 'B44'] 2 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-020 ['B38', 'B41', 'B42', 'B43'] 2 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-010 ['B38', 'B41', 'B42'] 4 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B41')]
+sealed4-024 ['B38', 'B39', 'B43'] 5 -> [('U', ''), ('U', ''), ('S', 'B39')]
+sealed4-036 ['B37', 'B39', 'B40'] 2 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed4-031 ['B38', 'B39', 'B43'] 5 -> [('U', ''), ('S', 'B39'), ('U', ''), ('U', '')]
+sealed4-016 ['B37', 'B38', 'B39', 'B42'] 3 -> [('U', ''), ('S', 'B39'), ('U', ''), ('U', '')]
+sealed4-034 ['B40', 'B42'] 4 -> [('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed4-038 ['B37', 'B38', 'B39', 'B43'] 3 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-012 ['B41', 'B43'] 5 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B41')]
+{
+ "episodes": 40,
+ "steps_with_claim_share": 0.106,
+ "distinct_claims": 145,
+ "distinct_claims_per_episode": 3.62,
+ "supported": 24,
+ "claim_precision": 0.166,
+ "injected_bugs_correctly_named": 24,
+ "injected_bugs": 107,
+ "claim_recall": 0.224,
+ "extra_truth_claims": 0
+}
+sealed4-028 ['B41', 'B42'] 0 -> []
+sealed4-033 ['B39', 'B40', 'B41', 'B42'] 0 -> []
+sealed4-011 ['B37', 'B39', 'B42', 'B44'] 2 -> [('S', 'B42'), ('S', 'B39')]
+sealed4-019 ['B38', 'B41', 'B43', 'B44'] 1 -> [('S', 'B44')]
+sealed4-008 ['B39', 'B40', 'B43', 'B44'] 2 -> [('S', 'B43'), ('S', 'B39')]
+sealed4-022 ['B37', 'B38', 'B39', 'B40'] 1 -> [('S', 'B39')]
+sealed4-018 ['B38', 'B41'] 2 -> [('S', 'B41')]
+sealed4-004 ['B41', 'B44'] 0 -> []
+sealed4-017 ['B38', 'B42'] 0 -> []
+sealed4-030 ['B38', 'B41', 'B42'] 1 -> [('S', 'B41')]
+sealed4-002 [] 0 -> []
+sealed4-029 ['B40', 'B42', 'B43'] 1 -> [('S', 'B42')]
+sealed4-037 ['B39', 'B41', 'B43', 'B44'] 1 -> [('S', 'B41')]
+sealed4-025 ['B39', 'B40', 'B42'] 0 -> []
+sealed4-027 ['B39', 'B41', 'B43', 'B44'] 2 -> [('S', 'B41')]
+sealed4-001 [] 0 -> []
+sealed4-026 ['B42', 'B44'] 0 -> []
+sealed4-023 ['B38', 'B43'] 0 -> []
+sealed4-032 ['B39', 'B40', 'B42', 'B44'] 1 -> [('S', 'B39')]
+sealed4-035 ['B43', 'B44'] 1 -> [('S', 'B44')]
+sealed4-000 [] 0 -> []
+sealed4-039 ['B38', 'B40', 'B42', 'B43'] 0 -> []
+sealed4-006 ['B38', 'B41'] 0 -> []
+sealed4-014 ['B39', 'B40'] 1 -> [('S', 'B39')]
+sealed4-015 ['B39', 'B40', 'B43'] 1 -> [('S', 'B39')]
+sealed4-021 ['B40', 'B41', 'B43', 'B44'] 0 -> []
+sealed4-007 ['B41', 'B44'] 0 -> []
+sealed4-013 ['B38', 'B41'] 1 -> [('S', 'B41')]
+sealed4-009 ['B38', 'B39'] 2 -> [('S', 'B39'), ('S', 'B38')]
+sealed4-003 [] 0 -> []
+sealed4-005 ['B37', 'B38', 'B44'] 0 -> []
+sealed4-020 ['B38', 'B41', 'B42', 'B43'] 0 -> []
+sealed4-010 ['B38', 'B41', 'B42'] 1 -> [('S', 'B41')]
+sealed4-024 ['B38', 'B39', 'B43'] 1 -> [('S', 'B39')]
+sealed4-036 ['B37', 'B39', 'B40'] 0 -> []
+sealed4-031 ['B38', 'B39', 'B43'] 1 -> [('S', 'B39')]
+sealed4-016 ['B37', 'B38', 'B39', 'B42'] 1 -> [('S', 'B39')]
+sealed4-034 ['B40', 'B42'] 1 -> [('U', ''), ('U', '')]
+sealed4-038 ['B37', 'B38', 'B39', 'B43'] 0 -> []
+sealed4-012 ['B41', 'B43'] 1 -> [('S', 'B41')]
+{
+ "episodes": 40,
+ "steps_with_claim_share": 0.019,
+ "distinct_claims": 25,
+ "distinct_claims_per_episode": 0.62,
+ "supported": 23,
+ "claim_precision": 0.92,
+ "injected_bugs_correctly_named": 23,
+ "injected_bugs": 107,
+ "claim_recall": 0.215,
+ "extra_truth_claims": 0
+}
+sealed4-028 ['B41', 'B42'] 5 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B41')]
+sealed4-033 ['B39', 'B40', 'B41', 'B42'] 4 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B41')]
+sealed4-011 ['B37', 'B39', 'B42', 'B44'] 7 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B39')]
+sealed4-019 ['B38', 'B41', 'B43', 'B44'] 6 -> [('U', ''), ('U', ''), ('S', 'B38'), ('U', '')]
+sealed4-008 ['B39', 'B40', 'B43', 'B44'] 7 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B39'), ('S', 'B44')]
+sealed4-022 ['B37', 'B38', 'B39', 'B40'] 5 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B39')]
+sealed4-018 ['B38', 'B41'] 6 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B38'), ('U', '')]
+sealed4-004 ['B41', 'B44'] 3 -> [('U', ''), ('U', ''), ('S', 'B41')]
+sealed4-017 ['B38', 'B42'] 4 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B38')]
+sealed4-030 ['B38', 'B41', 'B42'] 4 -> [('U', ''), ('U', ''), ('S', 'B38'), ('S', 'B41')]
+sealed4-002 [] 3 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-029 ['B40', 'B42', 'B43'] 4 -> [('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed4-037 ['B39', 'B41', 'B43', 'B44'] 6 -> [('S', 'B44'), ('U', ''), ('U', ''), ('S', 'B41'), ('S', 'B39')]
+sealed4-025 ['B39', 'B40', 'B42'] 4 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B39')]
+sealed4-027 ['B39', 'B41', 'B43', 'B44'] 8 -> [('U', ''), ('U', ''), ('U', ''), ('U', ''), ('S', 'B41'), ('S', 'B39')]
+sealed4-001 [] 4 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-026 ['B42', 'B44'] 3 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-023 ['B38', 'B43'] 3 -> [('U', ''), ('U', '')]
+sealed4-032 ['B39', 'B40', 'B42', 'B44'] 7 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B39'), ('U', ''), ('U', ''), ('S', 'B44')]
+sealed4-035 ['B43', 'B44'] 6 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B44')]
+sealed4-000 [] 7 -> [('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', ''), ('U', '')]
+sealed4-039 ['B38', 'B40', 'B42', 'B43'] 3 -> [('U', ''), ('U', '')]
+sealed4-006 ['B38', 'B41'] 8 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B38'), ('U', '')]
+sealed4-014 ['B39', 'B40'] 3 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-015 ['B39', 'B40', 'B43'] 4 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B39')]
+sealed4-021 ['B40', 'B41', 'B43', 'B44'] 8 -> [('S', 'B44'), ('U', ''), ('U', ''), ('U', ''), ('S', 'B41')]
+sealed4-007 ['B41', 'B44'] 4 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B41')]
+sealed4-013 ['B38', 'B41'] 5 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B38')]
+sealed4-009 ['B38', 'B39'] 3 -> [('U', ''), ('U', '')]
+sealed4-003 [] 3 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-005 ['B37', 'B38', 'B44'] 7 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B38'), ('U', '')]
+sealed4-020 ['B38', 'B41', 'B42', 'B43'] 7 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B38')]
+sealed4-010 ['B38', 'B41', 'B42'] 4 -> [('U', ''), ('U', ''), ('S', 'B41')]
+sealed4-024 ['B38', 'B39', 'B43'] 6 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B38'), ('S', 'B39')]
+sealed4-036 ['B37', 'B39', 'B40'] 3 -> [('U', ''), ('U', ''), ('S', 'B39')]
+sealed4-031 ['B38', 'B39', 'B43'] 5 -> [('U', ''), ('U', ''), ('S', 'B38'), ('S', 'B39')]
+sealed4-016 ['B37', 'B38', 'B39', 'B42'] 6 -> [('U', ''), ('U', ''), ('U', ''), ('S', 'B38'), ('S', 'B39')]
+sealed4-034 ['B40', 'B42'] 2 -> [('U', ''), ('U', ''), ('U', '')]
+sealed4-038 ['B37', 'B38', 'B39', 'B43'] 6 -> [('U', ''), ('U', ''), ('S', 'B38'), ('S', 'B39')]
+sealed4-012 ['B41', 'B43'] 3 -> [('U', ''), ('U', ''), ('S', 'B41')]
+{
+ "episodes": 40,
+ "steps_with_claim_share": 0.14,
+ "distinct_claims": 160,
+ "distinct_claims_per_episode": 4.0,
+ "supported": 40,
+ "claim_precision": 0.25,
+ "injected_bugs_correctly_named": 40,
+ "injected_bugs": 107,
+ "claim_recall": 0.374,
+ "extra_truth_claims": 0
+}
+sealed4-028 ['B41', 'B42'] 1 -> [('S', 'B41')]
+sealed4-033 ['B39', 'B40', 'B41', 'B42'] 1 -> [('S', 'B41')]
+sealed4-011 ['B37', 'B39', 'B42', 'B44'] 1 -> [('S', 'B39')]
+sealed4-019 ['B38', 'B41', 'B43', 'B44'] 2 -> [('S', 'B38'), ('U', '')]
+sealed4-008 ['B39', 'B40', 'B43', 'B44'] 3 -> [('S', 'B39'), ('S', 'B44')]
+sealed4-022 ['B37', 'B38', 'B39', 'B40'] 1 -> [('S', 'B39')]
+sealed4-018 ['B38', 'B41'] 1 -> [('S', 'B38')]
+sealed4-004 ['B41', 'B44'] 1 -> [('S', 'B41')]
+sealed4-017 ['B38', 'B42'] 1 -> [('S', 'B38')]
+sealed4-030 ['B38', 'B41', 'B42'] 2 -> [('S', 'B38'), ('S', 'B41')]
+sealed4-002 [] 0 -> []
+sealed4-029 ['B40', 'B42', 'B43'] 0 -> []
+sealed4-037 ['B39', 'B41', 'B43', 'B44'] 3 -> [('S', 'B44'), ('S', 'B41'), ('S', 'B39')]
+sealed4-025 ['B39', 'B40', 'B42'] 1 -> [('S', 'B39')]
+sealed4-027 ['B39', 'B41', 'B43', 'B44'] 4 -> [('S', 'B41'), ('S', 'B39')]
+sealed4-001 [] 0 -> []
+sealed4-026 ['B42', 'B44'] 0 -> []
+sealed4-023 ['B38', 'B43'] 0 -> []
+sealed4-032 ['B39', 'B40', 'B42', 'B44'] 3 -> [('S', 'B39'), ('S', 'B44')]
+sealed4-035 ['B43', 'B44'] 2 -> [('S', 'B44')]
+sealed4-000 [] 0 -> []
+sealed4-039 ['B38', 'B40', 'B42', 'B43'] 0 -> []
+sealed4-006 ['B38', 'B41'] 1 -> [('S', 'B38')]
+sealed4-014 ['B39', 'B40'] 1 -> [('U', '')]
+sealed4-015 ['B39', 'B40', 'B43'] 1 -> [('S', 'B39')]
+sealed4-021 ['B40', 'B41', 'B43', 'B44'] 4 -> [('S', 'B44'), ('S', 'B41')]
+sealed4-007 ['B41', 'B44'] 1 -> [('S', 'B41')]
+sealed4-013 ['B38', 'B41'] 1 -> [('S', 'B38')]
+sealed4-009 ['B38', 'B39'] 0 -> []
+sealed4-003 [] 0 -> []
+sealed4-005 ['B37', 'B38', 'B44'] 3 -> [('S', 'B38'), ('U', '')]
+sealed4-020 ['B38', 'B41', 'B42', 'B43'] 3 -> [('S', 'B38')]
+sealed4-010 ['B38', 'B41', 'B42'] 1 -> [('S', 'B41')]
+sealed4-024 ['B38', 'B39', 'B43'] 2 -> [('S', 'B38'), ('S', 'B39')]
+sealed4-036 ['B37', 'B39', 'B40'] 1 -> [('S', 'B39')]
+sealed4-031 ['B38', 'B39', 'B43'] 2 -> [('S', 'B38'), ('S', 'B39')]
+sealed4-016 ['B37', 'B38', 'B39', 'B42'] 2 -> [('S', 'B38'), ('S', 'B39')]
+sealed4-034 ['B40', 'B42'] 0 -> []
+sealed4-038 ['B37', 'B38', 'B39', 'B43'] 2 -> [('S', 'B38'), ('S', 'B39')]
+sealed4-012 ['B41', 'B43'] 1 -> [('S', 'B41')]
+{
+ "episodes": 40,
+ "steps_with_claim_share": 0.038,
+ "distinct_claims": 43,
+ "distinct_claims_per_episode": 1.07,
+ "supported": 40,
+ "claim_precision": 0.93,
+ "injected_bugs_correctly_named": 40,
+ "injected_bugs": 107,
+ "claim_recall": 0.374,
+ "extra_truth_claims": 0
+}
+# Four conditions - `sealed4-qa4` (40 scenarios)
+
+| metric | A (hybrid_obs) | B (llm) | C (hybrid_obs) | D (hybrid_obs) |
+|---|---|---|---|---|
+| triggered_per_100 | 4.357 | 3.214 | 4.357 | 4.357 |
+| correct_reports_per_100 | 3.286 | 1.643 | 2.857 | 2.857 |
+| precision | 0.529 | 0.92 | 0.25 | 0.93 |
+| recall | 0.43 | 0.215 | 0.374 | 0.374 |
+| distinct_claims | 87 | 25 | 160 | 43 |
+| mean_actions_to_first_correct_report | 15.3 | 21.8 | 22.48 | 22.48 |
+| llm_calls | 0 | 1549 | 1400 | 1596 |
+| llm_cost_usd | 0.0 | 142.845 | 131.909 | 146.884 |
+| usd_per_correct_report | 0.0 | 6.211 | 3.298 | 3.672 |
+| seconds | 310.5 | 10397.4 | 7436.0 | 8477.6 |
+| correct_reports_per_hour | 533.33 | 7.96 | 19.37 | 16.99 |
+| replay_actions | 0 | 2120 | 0 | 2014 |
+| episodes_with_native_bug_triggered | 40 | 35 | 40 | 40 |
+
+## Hypotheses
+```json
+{
+ "H2_recall_AuC_minus_A": {
+  "point": 0.065,
+  "ci95": [
+   0.027,
+   0.109
+  ],
+  "bug_instances_only_C": 7,
+  "bug_instances_only_A": 13
+ },
+ "H3_precision_D_minus_C": {
+  "point": 0.68,
+  "ci95": [
+   0.606,
+   0.755
+  ]
+ },
+ "H3_recall_D_minus_C": {
+  "point": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "H4_correct_reports_per_scenario_D_minus_B": {
+  "point": 0.425,
+  "ci95": [
+   0.175,
+   0.675
+  ]
+ },
+ "H1_triggered_per_100_hybrid_obs_vs_llm": {
+  "n_pairs": 40,
+  "diff_defects_per_100": 1.143,
+  "ci95": [
+   0.5,
+   1.786
+  ],
+  "wins": 16,
+  "losses": 2,
+  "ties": 22,
+  "verdict": "A better",
+  "label": "pre-registered"
+ }
+}
+```
+
+## Unplanted candidates
+```json
+{
+ "B": {
+  "claims_reproducing_on_both_builds": 99,
+  "examples": [
+   "Activity log doesn't refresh after editing a task: the priority save (and earlier title edit) showed 'Task updated' but no new entry until reload.",
+   "Activity panel does not refresh after saving a task edit: TF-11's status change shows a success toast but no 'TF-11 updated' entry, as with TF-10's title edit, ",
+   "Activity panel does not refresh after saving a task edit: TF-9's title change shows “Task updated”, but the newest entry remains “TF-10 bulk-updated 09:07”.",
+   "After changing TF-12's status to In Progress in the edit dialog, column headers stay stale (Backlog 1 despite \"No tasks\") and the activity log records no update",
+   "After changing TF-14 from Backlog to In Progress in the edit dialog, column badges stay stale (Backlog 6, In Progress 2 despite three cards), and the activity l",
+   "After changing TF-14 from Backlog to In Progress, column badges don't update: Backlog stays 7 and In Progress stays 1, instead of 6 and 2.",
+   "After changing TF-15's status from Backlog to In Progress in the edit dialog, column counts stay stale (Backlog 5, In Progress 6) although the card moved; Activ",
+   "After changing TF-15's status in the dialog, column badges stay stale: Backlog reads 5 with 4 cards shown, though In Progress should now read 2.",
+   "After changing TF-16 from Backlog to In Progress in the edit dialog, column count badges stay stale (4/3 instead of 3/4) and no activity entry is logged.",
+   "After changing TF-16's status to In Progress in the edit dialog, column count badges stay stale: Backlog reads 4 but shows only 3 cards (TF-17, TF-4, TF-9).",
+   "After changing TF-2's status in the edit dialog, column badges stay stale (Backlog 4 vs 3 cards, In Progress 3 vs 4) and the activity log records no update.",
+   "After changing TF-3 from In Progress to Blocked in the dialog, the board isn't refreshed properly: badges stay In Progress 1 and Blocked 5 (should be 0 and 6), ",
+   "After changing TF-3 from In Progress to Blocked in the edit dialog, it remains visible despite the active In Progress filter, instead of leaving the filtered vi",
+   "After changing TF-4 from Backlog to In Progress, the view stays stale: badges remain Backlog 7/In Progress 1 (expected 6/2), Backlog filter still shows TF-4, an",
+   "After changing TF-4 from In Progress to Blocked in the dialog, the board is stale: column badges still show In Progress 2, Blocked 1 (should be 1 and 2), and TF",
+   "After changing TF-6 from Backlog to In Progress in the edit dialog, column badges stay stale (In Progress shows 2 with three cards) and no activity entry is log",
+   "After changing TF-6 from Backlog to In Progress in the edit dialog, column counts stay stale (Backlog 8, In Progress 2) instead of becoming 7 and 3.",
+   "After changing TF-6 from Backlog to In Progress via the edit dialog, column badges stay 6 and 1 (should be 5 and 2) and the activity log gets no TF-6 update ent",
+   "After changing TF-6 from In Progress to Blocked via the edit dialog, the board is stale: column counts stay In Progress 5 and Blocked 1 (should be 4 and 2), the",
+   "After changing TF-6's status in the edit dialog, column badges stay stale: Backlog 4 for 3 cards, In Progress 1 for 2. (Git log mentions a stale-badges bug; thi",
+   "After changing TF-8's status in the edit dialog, with no search or filter, column badges and activity don't refresh: Backlog shows 7 for 6 cards, In Progress 0 ",
+   "After changing a task's status in the edit dialog (TF-14, Backlog to In Progress), column count badges stay stale: Backlog shows 2 with 1 card, In Progress 4 wi",
+   "After changing a task's status in the edit dialog, column count badges and activity log don't refresh: Backlog shows 4 with 3 cards, In Progress 4 with 5.",
+   "After changing a task's status in the edit dialog, column count badges don't update: In Progress shows 4 cards with badge 3, Backlog badge stays 7.",
+   "After changing a task's status in the edit dialog, column count badges stay stale: Backlog reads 6 with 5 cards, In Progress reads 2 with 3 cards."
+  ]
+ },
+ "D": {
+  "claims_reproducing_on_both_builds": 129,
+  "examples": [
+   "A long search term makes the search chip not truncate: it overflows past the board edge under the Activity panel and squeezes filter pills, wrapping 'In Progres",
+   "A long search term makes the search chip overflow untruncated: filter buttons are squeezed ('In Progress' wraps) and the bulk-update controls are pushed out of ",
+   "Activity panel does not log task updates: TF-1 priority save (and earlier TF-12 status change) showed 'Task updated' but no activity entry appeared.",
+   "After moving TF-15 to In Progress, column counts stay Backlog 5 and In Progress 4, but the columns actually show 4 and 5 cards.",
+   "After moving TF-15, column badges still show Backlog 6 and In Progress 3, though In Progress visibly holds four cards (TF-10, TF-5, TF-11, TF-15).",
+   "After saving TF-12's status change, column counts are stale: Backlog shows 5 with 4 cards, In Progress shows 2 with 3 cards.",
+   "After saving TF-16's status change, column counts are stale: Backlog shows 5 with 4 cards, In Progress shows 4 with 5 cards. Activity also lacks an update entry",
+   "Before filtering, after TF-15 moved and TF-7 was edited, column headers stayed stale (Backlog 5 with 4 cards, In Progress 4 with 5) and activity omitted both up",
+   "Board isn't re-sorted after editing priority: TF-10, changed to HIGH, stayed below MEDIUM and LOW cards until applying a filter moved it to top.",
+   "Clicking the Board nav link cleared both the active search 'üNÏCÖDÉ' and the Backlog status filter, although Board navigation should preserve search and filter.",
+   "Clicking the Board nav link cleared both the search term 'ACCESSIBILITY' and the Backlog filter, although it should keep search and filter.",
+   "Clicking the Board nav link cleared the active search \"QUOTED\" and Backlog status filter, although Board navigation should preserve search and filter.",
+   "Clicking the Board nav link cleared the active search \"ROADMAP\" and Backlog filter, although the Board action should keep search and filter.",
+   "Clicking the Board nav link cleared the active search and Backlog status filter, although it should keep search and filter while only closing dialogs.",
+   "Clicking the Board nav link clears the active Backlog status filter, although this action should close the dialog while keeping search and filter.",
+   "Clicking the Board nav link clears the active Backlog status filter, although this action should only close the dialog and keep search/filter.",
+   "Clicking the Board nav link clears the active search (\"PRICING\" box and chip gone), although it should only close the dialog and keep search/filter.",
+   "Clicking the Board nav link clears the active search (ONBOARDING text and chip gone), although this action should close the dialog while keeping search/filter.",
+   "Clicking the Board nav link clears the active search (also filter at action 14), although Board navigation should keep search/filter.",
+   "Clicking the Board nav link clears the active search (and at action 13 also the Backlog filter), although it should keep search/filter and only close dialogs.",
+   "Clicking the Board nav link clears the active search (and earlier at action 13, the Backlog filter), although Board navigation should preserve search and filter",
+   "Clicking the Board nav link clears the active search (and, at action 13, the Backlog filter too), although Board navigation should keep search/filter.",
+   "Clicking the Board nav link clears the active search (and, at action 13, the Backlog filter), although Board navigation should keep search and filter.",
+   "Clicking the Board nav link clears the active search (and, at action 13, the Backlog filter), although this action is described as keeping search/filter.",
+   "Clicking the Board nav link clears the active search (and, at action 13, the status filter too), although Board navigation should keep search and filter."
+  ]
+ }
+}
+```
+ALL_DONE

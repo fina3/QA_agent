@@ -1,0 +1,103 @@
+{
+  "run_id": "sealed4-qa4",
+  "kind": "qa-four-conditions",
+  "started_at": "2026-12-03T22:03:59.309946+00:00",
+  "split": "sealed4",
+  "split_manifest_sha256": "e50f98bfda94b40eb9da68ec36e2866dc81c03456bc56f8744740a8a0bc5868c",
+  "executor": "browser",
+  "provider": "local",
+  "policies": [
+    "llm",
+    "hybrid_obs",
+    "heuristic",
+    "random"
+  ],
+  "episodes_per_policy": 40,
+  "scenario_ids": [
+    "sealed4-003",
+    "sealed4-010",
+    "sealed4-031",
+    "sealed4-039",
+    "sealed4-035",
+    "sealed4-006",
+    "sealed4-013",
+    "sealed4-027",
+    "sealed4-034",
+    "sealed4-024",
+    "sealed4-017",
+    "sealed4-030",
+    "sealed4-001",
+    "sealed4-015",
+    "sealed4-037",
+    "sealed4-008",
+    "sealed4-036",
+    "sealed4-000",
+    "sealed4-032",
+    "sealed4-026",
+    "sealed4-011",
+    "sealed4-009",
+    "sealed4-029",
+    "sealed4-012",
+    "sealed4-005",
+    "sealed4-002",
+    "sealed4-019",
+    "sealed4-018",
+    "sealed4-033",
+    "sealed4-016",
+    "sealed4-023",
+    "sealed4-020",
+    "sealed4-004",
+    "sealed4-021",
+    "sealed4-007",
+    "sealed4-028",
+    "sealed4-038",
+    "sealed4-022",
+    "sealed4-014",
+    "sealed4-025"
+  ],
+  "llm_model": "sonnet",
+  "llm_prompt_version": "v3",
+  "observer": "bugscout/observer.py (LLM), bugscout/oracle_frozen (rules)",
+  "order_seed": 2026,
+  "baseline_seed": 7,
+  "max_actions": 35,
+  "wall_clock_cap_s": 3600,
+  "bootstrap_resamples": 2000,
+  "comparison_pairs": [
+    [
+      "hybrid_obs",
+      "llm"
+    ],
+    [
+      "hybrid_obs",
+      "heuristic"
+    ],
+    [
+      "hybrid_obs",
+      "random"
+    ],
+    [
+      "llm",
+      "heuristic"
+    ],
+    [
+      "llm",
+      "random"
+    ]
+  ],
+  "bug_catalog_sha256": "1a3fb4d37d4fae0f4c6cff2c1d2978490d72b91143f6bae256ac581e5491bdef",
+  "python": "3.11.9",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "torch": "2.5.1",
+  "cuda_available": false,
+  "torch_threads": 4,
+  "stable_baselines3": "2.4.0",
+  "gymnasium": "1.0.0",
+  "numpy": "1.26.4",
+  "requirements_lock_sha256": "6bf749bfac215311f3d84a896223f25003d8ef6a6d746a47483ff85bc1ac6082",
+  "npm_lock_sha256": "34ac505932eae6dea48cb946665257dabfe1f57fc00d32409b5684866f8f2319",
+  "git_sha": "5d5372d8213f64782f7c6a403aa8e51947ac758a",
+  "browser_version": "131.0.6778.33",
+  "finished_at": "2026-12-04T07:30:53.117045+00:00"
+}
