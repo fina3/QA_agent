@@ -74,3 +74,10 @@ numbers are therefore optimistic for DQN. The sealed split is the unbiased compa
   this partition; the frozen pre-sealed4 oracle can still be run alongside for comparison. Unused as of
   creation: never use it for training, tuning or model selection; evaluate with `--split sealed5`
   only once policies are frozen.
+- 2026-12-04 (found while building the team study): in `scripts/replay_verify.py` the replay
+  screenshots were named `<scenario>_sut_afterNN.png` / `<scenario>_ref_afterNN.png`, and the
+  verifier prompt gave those paths. The X/Y labels were blinded but the file names told the verifier
+  which build was under test. This affects the diff-verified numbers of sealed3 (§0d) and sealed4
+  (§0e, conditions B and D); the size of the effect is unknown. Fixed in 658b914 (neutral random
+  names, mapping kept only in `verify*/shot_names.json`). The same commit makes every LLM call run
+  outside any git tree (no commit titles in context) and kills hung calls with their process group.

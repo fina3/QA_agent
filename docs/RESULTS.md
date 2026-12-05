@@ -25,6 +25,10 @@ gets 35 actions starting at reset*.
 
 ## 0e. Four-condition QA study on a fresh blind split, sealed4 (2026-12-04, PRE-REGISTERED)
 
+> **Caveat added 2026-12-04:** the replay verifier's screenshot file names ended in `_sut`/`_ref`, which
+> revealed the build under test despite the X/Y labels (docs/EVALUATION_PROTOCOL.md). Diff-verified
+> numbers in this section may be biased in an unknown direction; fixed in 658b914.
+
 **Setup.**
 - **Plan:** `configs/sealed4_plan.yaml`, committed in 2977040; the code was frozen at 40a944a, before the templates were merged.
 - **Templates:** B37–B44 and the `sealed4` split (40 scenarios, 4 of them clean, seed 8191) were written by an independent
@@ -90,6 +94,10 @@ B's raw, unverified claims had 16.6% precision and 22.4% recall, so replay cost 
 4. **One lost observation.** One observer call hung and was killed by hand (see the run log). That observation was lost.
 
 ## 0d. Replay-verified LLM tester on a fresh blind split, sealed3 (2026-11-30, PRE-REGISTERED)
+
+> **Caveat added 2026-12-04:** the replay verifier's screenshot file names ended in `_sut`/`_ref`, which
+> revealed the build under test despite the X/Y labels (docs/EVALUATION_PROTOCOL.md). Diff-verified
+> numbers in this section may be biased in an unknown direction; fixed in 658b914.
 
 **Setup.** The plan is `configs/sealed3_plan.yaml`. It was committed in 1e07796, with the tester and verifier frozen at
 ae9742d, before the new templates entered the repo.
