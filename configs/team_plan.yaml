@@ -1,0 +1,44 @@
+# Pre-registered BEFORE the sealed5 templates (B45-B52) are merged or seen by the system author.
+# B45-B52 + split sealed5 are written by an independent agent in its own git worktree; its hand-back
+# report was restricted to branch name, commit hash and test counts.
+# sealed5 is used exactly once, with everything below frozen.
+#
+# Question: given the same total number of browser actions, does a QA team whose lead (an LLM planner)
+# maps the app and assigns specialised checklists find more real bugs than (a) one general agent or
+# (b) the same number of parallel agents with the same general instruction? (docs/ROADMAP.md, item 2)
+code_commit: FILLED_AT_FREEZE   # team code, verifier, judge, metrics: all frozen here
+split: sealed5                   # first 24 scenarios of configs/splits/sealed_v5.yaml (file order), never used before
+executor: browser (local Chromium; Namespace not used)
+run: scripts/run_team.sh sealed5 24 sealed5-team 60   (one detached run, caffeinate)
+agents:
+  worker: bugscout/team/worker.py - Claude sonnet via `claude -p` (subscription), general computer-use actions
+          (click/type/select/press/scroll/reload/wait on a numbered list of visible elements) + screenshot +
+          visible page text; one LLM call per action plus one final look; v3-style abstention wording
+  planner: bugscout/team/planner.py - same observation/actions; maps the app (8 actions, no bug reports),
+           then one call writes 4 missions with 4-8 concrete checks each
+  isolation: every worker and the planner get their own fresh app instance of the scenario (same data, same bugs)
+conditions:   # 60 browser actions per scenario in every condition
+  solo:    {agents: 1, mission: general, actions: 60}
+  swarm:   {agents: 4, mission: "the same general mission", actions: "4 x 15", parallel: true}
+  planned: {agents: "1 planner + 4", mission: "planner-written specialised checklists", actions: "8 + 4 x 13", parallel: true}
+  order: shuffled per scenario (seed 2028), conditions run one after another
+verifier: scripts/team_verify.py (sonnet, seed 2029) - replay each claim's action prefix on the build under test and on
+          the no-mutation reference build, evidence labelled X/Y in seeded random order, neutral screenshot names;
+          diff-verified = YES on the build under test and NO on the reference
+judge: scripts/claim_judge.py (sonnet) against the sealed5 catalog summaries; run on raw and on diff-verified claims
+metrics (scripts/team_metrics.py):
+  - verified bugs per scenario (distinct injected bugs named by a diff-verified SUPPORTED claim, union over the team)  [primary]
+  - recall, precision (supported / distinct judged claims), unverified recall
+  - duplicate reports (verified bugs reported by >= 2 workers of a team)
+  - coverage (distinct controls touched by the team), control overlap (share of those touched by >= 2 workers)
+  - wall-clock per scenario, time to first verified bug, LLM calls, tokens, API-equivalent USD (workers + planner +
+    verifier; the subscription is not billed per call), USD per verified bug, verified bugs per hour, replay actions
+hypotheses (paired bootstrap over scenarios, 2000 resamples, seed 2026; "supported" = 95% CI excludes 0 in the stated direction):
+  H1_primary: planned > swarm on verified bugs per scenario
+  H2: planned > solo on verified bugs per scenario
+  H3: swarm vs solo on verified bugs per scenario (two-sided; no direction predicted)
+  H4: planned < swarm on control overlap (less duplicate work)
+reporting: every number is reported whatever its direction; judge noise (about +-1 claim between reruns) is stated;
+           bugs present in both builds cannot be diff-verified (counted from raw claims only, listed for review)
+not_changed_after_seeing_results: prompts, planner, worker, budgets, verifier, judge, filters, scenarios, metrics code
+debugging_before_freeze: smoke runs on already-used splits only (sealed4 and earlier)

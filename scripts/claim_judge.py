@@ -72,6 +72,7 @@ def main() -> None:
     by_ep: dict[int, list[str]] = defaultdict(list)
     steps: dict[int, int] = defaultdict(int)
     src_steps: dict[int, list[int]] = defaultdict(list)
+    line_steps: dict[int, list[int]] = defaultdict(list)  # the claim log's step id of each judged line
     for line in (run / a.steps).read_text().splitlines():
         r = json.loads(line)
         steps[r["episode_seed"]] += 1
@@ -79,6 +80,7 @@ def main() -> None:
         if c and (allowed is None or (r["episode_seed"], r["step"]) in allowed):
             by_ep[r["episode_seed"]].append(c)
             src_steps[r["episode_seed"]].append(r.get("claim_after", r["step"] - 1))
+            line_steps[r["episode_seed"]].append(r["step"])
     out = {"run": run.name, "steps_file": a.steps, "judge_model": a.model, "extra_truth": a.extra_truth, "only": a.only, "episodes": {}}
     for seed in sorted(steps):
         e = eps[seed]
@@ -90,7 +92,8 @@ def main() -> None:
                 a.model) if claims else {"claims": []}
         out["episodes"][e["scenario_public_id"]] = {"injected": e["bugs"], "steps": steps[seed], "episode_seed": seed,
                                                      "steps_with_claim": len(claims), "judgement": j,
-                                                     "claim_after": src_steps.get(seed, [])}
+                                                     "claim_after": src_steps.get(seed, []),
+                                                     "claim_steps": line_steps.get(seed, [])}
         print(e["scenario_public_id"], e["bugs"], len(claims), "->",
               [(c.get("label", "?")[0], c.get("bug", "")) for c in j.get("claims", [])], flush=True)
     atoms = [c for v in out["episodes"].values() for c in v["judgement"].get("claims", [])]
