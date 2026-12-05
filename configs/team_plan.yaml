@@ -6,7 +6,7 @@
 # Question: given the same total number of browser actions, does a QA team whose lead (an LLM planner)
 # maps the app and assigns specialised checklists find more real bugs than (a) one general agent or
 # (b) the same number of parallel agents with the same general instruction? (docs/ROADMAP.md, item 2)
-code_commit: FILLED_AT_FREEZE   # team code, verifier, judge, metrics: all frozen here
+code_commit: 14d93bf   # team code, verifier, judge, metrics: all frozen here
 split: sealed5                   # first 24 scenarios of configs/splits/sealed_v5.yaml (file order), never used before
 executor: browser (local Chromium; Namespace not used)
 run: scripts/run_team.sh sealed5 24 sealed5-team 60   (one detached run, caffeinate)
@@ -42,3 +42,12 @@ reporting: every number is reported whatever its direction; judge noise (about +
            bugs present in both builds cannot be diff-verified (counted from raw claims only, listed for review)
 not_changed_after_seeing_results: prompts, planner, worker, budgets, verifier, judge, filters, scenarios, metrics code
 debugging_before_freeze: smoke runs on already-used splits only (sealed4 and earlier)
+smoke_results_seen_before_freeze: artifacts/examples/team_smoke3 (sealed4-003 clean + sealed4-010, used split;
+  solo 1, swarm 1, planned 0 verified bugs on 2 scenarios - too small to mean anything; changes made after it:
+  reply key renamed to "next", verifier shows the screen before the last action)
+known_limitations:
+  - a claim about something seen several actions before it was written can come back UNCLEAR (evidence covers
+    only the screens just before and after the claim)
+  - bugs present in both builds (e.g. the native stale-badges bug U0) are never diff-verified
+  - the team members are independent instances, not one shared app (no interference, no hand-offs)
+disclosure: the blind author's hand-back contained only branch name, commit hash and test counts.
