@@ -20,9 +20,12 @@ def field_fingerprint(field: str, provenance: str, current_edit: bool, edited_fi
     return f"{PROVENANCE_PREFIX.get(provenance, 'persistence')}.{field}"
 
 
-def search_fingerprint(q: str, stripped_query_correct: bool) -> str:
+def search_fingerprint(q: str, stripped_query_correct: bool, inner_match_correct: bool | None = None) -> str:
     if q != q.strip() and stripped_query_correct:
         return "search.whitespace-trim"
+    if inner_match_correct is False:
+        # even the exact text of a title, taken from inside it, does not find that title
+        return "search.substring-match"
     core = q.strip()
     if core.lower() != core.upper():
         return "search.case-insensitive"

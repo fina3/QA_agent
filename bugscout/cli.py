@@ -23,9 +23,14 @@ STRATA_SEALED3 = {"single_step": ["B32", "B34"],
 # sealed4: same stratification rule as sealed2/sealed3 (interaction depth of the documented witness)
 STRATA_SEALED4 = {"single_step": ["B40", "B44"],
                   "multi_step": ["B37", "B38", "B39", "B41", "B42", "B43"]}
-STRATA_BY_SPLIT = {"sealed": STRATA, "sealed2": STRATA_SEALED2, "sealed3": STRATA_SEALED3, "sealed4": STRATA_SEALED4}
-BROWSER_ONLY_BY_SPLIT = {"sealed": ["B14", "B16"], "sealed2": ["B28"], "sealed3": ["B36"], "sealed4": []}
-SPLIT_CHOICES = ["train", "validation", "sealed", "sealed2", "sealed3", "sealed4"]
+# sealed5: same stratification rule as sealed2-sealed4 (interaction depth of the documented witness)
+STRATA_SEALED5 = {"single_step": ["B46", "B47", "B49", "B52"],
+                  "multi_step": ["B45", "B48", "B50", "B51"]}
+STRATA_BY_SPLIT = {"sealed": STRATA, "sealed2": STRATA_SEALED2, "sealed3": STRATA_SEALED3, "sealed4": STRATA_SEALED4,
+                   "sealed5": STRATA_SEALED5}
+BROWSER_ONLY_BY_SPLIT = {"sealed": ["B14", "B16"], "sealed2": ["B28"], "sealed3": ["B36"], "sealed4": [],
+                         "sealed5": []}
+SPLIT_CHOICES = ["train", "validation", "sealed", "sealed2", "sealed3", "sealed4", "sealed5"]
 
 
 def strata_for(split: str) -> dict[str, list[str]] | None:
@@ -66,6 +71,10 @@ SUITES: dict[str, dict[str, Any]] = {
                 "file": "sealed_v4.yaml",
                 "note": "SEALED v4 final evaluation (B37-B44), authored independently of policy design after "
                         "sealed3 was used. Never used for training or model selection."},
+    "sealed5": {"pool": ["B45", "B46", "B47", "B48", "B49", "B50", "B51", "B52"], "k": (1, 3), "clean": 4,
+                "file": "sealed_v5.yaml",
+                "note": "SEALED v5 final evaluation (B45-B52), authored independently of policy design after "
+                        "sealed4 was used. Never used for training or model selection."},
 }
 
 
@@ -321,7 +330,8 @@ def main(argv: list[str] | None = None) -> None:
     dm = sub.add_parser("demo", help="one live real-browser episode streamed to the dashboard")
     dm.add_argument("--policy", default="dqn", choices=["random", "heuristic", "coverage", "explore", "hybrid", "dqn"])
     dm.add_argument("--model", default="artifacts/models/best.zip")
-    dm.add_argument("--split", default="validation", choices=["validation", "sealed", "sealed2", "sealed3", "sealed4"])
+    dm.add_argument("--split", default="validation", choices=["validation", "sealed", "sealed2", "sealed3", "sealed4",
+                                                                   "sealed5"])
     dm.add_argument("--scenario-index", type=int, default=0)
     dm.add_argument("--step-delay", type=float, default=0.6)
     dm.add_argument("--live-dir", default="artifacts/live")

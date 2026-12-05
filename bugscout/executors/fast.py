@@ -30,7 +30,8 @@ class InProcessApp:
         self.ui_config = {"wrapTitles": True, "toastFromResponse": True, "escCloses": True,
                           "boardResetsFilter": True, "escKeepsSearch": True, "freshEditPriority": True,
                           "escDismissesToast": True, "createKeepsView": True, "undoDisables": True,
-                          "bulkClearsSelection": True}
+                          "bulkClearsSelection": True, "bulkUsesCurrentStatus": True, "undoRefetches": True,
+                          "dupSingleRequest": True, "createKeepsLastTag": True}
 
     def reset(self, scenario_id: str, seed: int, backend_knobs: frozenset[str], frontend_knobs: frozenset[str]) -> None:
         if self.service is not None:
@@ -49,6 +50,10 @@ class InProcessApp:
             "createKeepsView": "create_refetch_unscoped" not in frontend_knobs,
             "undoDisables": "undo_button_stays_enabled" not in frontend_knobs,
             "bulkClearsSelection": "bulk_selection_sticky" not in frontend_knobs,
+            "bulkUsesCurrentStatus": "bulk_status_captured_on_select" not in frontend_knobs,
+            "undoRefetches": "undo_skips_refetch" not in frontend_knobs,
+            "dupSingleRequest": "duplicate_retries_created" not in frontend_knobs,
+            "createKeepsLastTag": "create_tags_drop_last" not in frontend_knobs,
         }
 
     # ---- HTTP-shaped API used by the client model (mirrors app/backend/routes.py) ----
@@ -94,11 +99,15 @@ class ClientState:
     draft: dict[str, Any] = field(default_factory=dict)      # edit dialog: fields the user changed
     last_priority: str | None = None                         # last priority saved from the edit dialog
     last_bulk: list[int] = field(default_factory=list)       # ids sent with the last bulk update
+    bulk_status: str = "DONE"                                # value of the bulk status dropdown
 
 
-def _parse_tags(tags: list[str]) -> list[str]:
+def _parse_tags(tags: list[str], keep_last: bool = True) -> list[str]:
     # the UI round-trips tags through a comma separated text input
-    return [t.strip() for t in ", ".join(tags).split(",") if t.strip()]
+    parts = ", ".join(tags).split(",")
+    if not keep_last:
+        parts = parts[:-1]
+    return [t.strip() for t in parts if t.strip()]
 
 
 class FastActionExecutor:
@@ -148,7 +157,8 @@ class FastActionExecutor:
 
     def _submit_create(self, p: dict[str, Any]) -> None:
         payload = {"title": p["title"], "description": p.get("description", ""), "assignee": p.get("assignee", "").strip(),
-                   "due_date": p.get("due_date") or None, "tags": _parse_tags(p.get("tags", [])),
+                   "due_date": p.get("due_date") or None,
+                   "tags": _parse_tags(p.get("tags", []), self.app.ui_config["createKeepsLastTag"]),
                    "priority": "MEDIUM", "status": "BACKLOG"}
         self.c.modal, self.c.modal_task_id, self.c.modal_error = "create", None, False
         code, _ = self.app.call(self.app.svc().create, DEFAULT_PROJECT, payload)
@@ -216,7 +226,9 @@ class FastActionExecutor:
         elif a == A.SET_TASK_PRIORITY_HIGH:
             self._submit_edit(params["task_id"], {"priority": "HIGH"})
         elif a == A.DUPLICATE_TASK:
-            self.app.call(svc.duplicate, params["task_id"])
+            code, _ = self.app.call(svc.duplicate, params["task_id"])
+            if code == 200 and not self.app.ui_config["dupSingleRequest"]:
+                self.app.call(svc.duplicate, params["task_id"])  # the client retries a 201 as if it had failed
             c.modal, c.modal_task_id, c.modal_error = None, None, False
             c.toast_kind = "success"
             self._fetch()
@@ -230,7 +242,8 @@ class FastActionExecutor:
             code, _ = self.app.call(svc.undo)
             c.can_undo = code == 200 and not self.app.ui_config["undoDisables"]
             c.toast_kind = "success" if code == 200 else "error"
-            self._fetch()
+            if code != 200 or self.app.ui_config["undoRefetches"]:
+                self._fetch()
         elif a in (A.SEARCH_CASE_VARIANT, A.SEARCH_WITH_WHITESPACE):
             c.search = params["q"]
             self._fetch()
@@ -242,7 +255,10 @@ class FastActionExecutor:
             if not self.app.ui_config["bulkClearsSelection"]:
                 visible = {t["id"] for t in c.tasks}
                 ids += [i for i in c.last_bulk if i in visible and i not in ids]
-            self.app.call(svc.bulk_status, ids, params["status"])
+            # the dropdown value when the bulk bar opened (first tick) vs. the value picked before Apply
+            status = params["status"] if self.app.ui_config["bulkUsesCurrentStatus"] else c.bulk_status
+            c.bulk_status = params["status"]
+            self.app.call(svc.bulk_status, ids, status)
             c.last_bulk = ids
             c.toast_kind = "success"
             self._fetch()

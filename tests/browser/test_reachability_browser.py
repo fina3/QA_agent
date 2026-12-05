@@ -12,7 +12,8 @@ CAT = yaml.safe_load(open("configs/bug_catalog.yaml"))["bugs"]
 
 
 @pytest.mark.parametrize("bug", ["B14", "B16", "B07", "B15", "B28", "B25", "B21", "B36", "B35", "B31", "B30",
-                                 "B33", "B37", "B38", "B39", "B40", "B41", "B42", "B43", "B44"])
+                                 "B33", "B37", "B38", "B39", "B40", "B41", "B42", "B43", "B44",
+                                 "B45", "B46", "B47", "B48", "B49", "B50", "B51", "B52"])
 def test_browser_red_green(server, bug):
     bx = BrowserActionExecutor(server)
     runner = EpisodeRunner(HttpController(server), bx, HttpProbe(server))

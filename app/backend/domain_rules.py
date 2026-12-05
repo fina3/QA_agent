@@ -119,6 +119,11 @@ class TaskService:
         return out
 
     # ------------------------------------------------------------------ queries
+    def _title_match(self, title: str, needle: str) -> bool:
+        if self._k("search_title_prefix"):
+            return title.startswith(needle)  # LIKE 'q%' (index-friendly)
+        return needle in title
+
     def _sort_key(self, t: Task) -> tuple[int, int]:
         rank = dict(PRIORITY_RANK)
         if self._k("sort_high_after_low"):
@@ -131,10 +136,10 @@ class TaskService:
             needle = q.lstrip() if self._k("search_lstrip_only") else q.strip()
             if needle:
                 if self._k("search_case_sensitive"):
-                    tasks = [t for t in tasks if needle in t.title]
+                    tasks = [t for t in tasks if self._title_match(t.title, needle)]
                 else:
                     n = needle.lower()
-                    tasks = [t for t in tasks if n in t.title.lower()]
+                    tasks = [t for t in tasks if self._title_match(t.title.lower(), n)]
         if status and status != "ALL":
             tasks = [t for t in tasks if t.status == status]
         elif status == "ALL" and self._k("all_filter_drops_blocked"):
@@ -215,6 +220,9 @@ class TaskService:
         before = t.public()
         if "title" in payload:
             t.title = self._validate_title_edit(payload["title"])
+            if self._k("rename_revalidates_due_date"):
+                # a renamed task re-runs the form field checks (fields absent from a partial update read as empty)
+                t.due_date = self._validate_date(payload.get("due_date"))
         if "description" in payload:
             t.description = str(payload["description"] or "")
         if "priority" in payload:
@@ -268,6 +276,10 @@ class TaskService:
 
     def delete(self, task_id: int) -> list[int]:
         target = self.get(task_id)
+        if self._k("delete_done_routes_to_archive") and target.status == "DONE":
+            # completed tasks go through the archive path; the archive flag lives in a table this build never writes
+            self.repo.log(target.id, "delete", target.public(), None, self.clock.now())
+            return [target.id]
         project_tasks = self.repo.all_tasks(target.project_id)
         victims = [target]
         if self._k("delete_off_by_one"):
@@ -360,12 +372,17 @@ class TaskService:
             return self._row_cache[t.id][2]  # avoids a second lookup per row
         return t.priority
 
+    def _export_date(self, due: str | None) -> str:
+        if due and self._k("export_locale_dates"):
+            return dt.date.fromisoformat(due).strftime("%m/%d/%Y")  # spreadsheet locale (en-US)
+        return due or ""
+
     def export_csv(self, project_id: str) -> str:
         tasks = self.repo.all_tasks(None if self._k("export_ignores_project") else project_id)
         header = ["id", "title", "status", "priority", "assignee", "due_date", "tags"]
         rows = [
             [str(t.id), self._export_title(t.title), t.status, self._export_priority(t), t.assignee,
-             t.due_date or "", ";".join(t.tags)]
+             self._export_date(t.due_date), ";".join(t.tags)]
             for t in tasks
         ]
         if self._k("csv_unquoted"):

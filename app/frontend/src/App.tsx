@@ -15,7 +15,8 @@ window.__tf = window.__tf || { pending: 0, rev: 0 }
 const UI = {
   wrapTitles: true, toastFromResponse: true, escCloses: true, boardResetsFilter: true, escKeepsSearch: true,
   freshEditPriority: true, escDismissesToast: true, createKeepsView: true, undoDisables: true,
-  bulkClearsSelection: true,
+  bulkClearsSelection: true, bulkUsesCurrentStatus: true, undoRefetches: true, dupSingleRequest: true,
+  createKeepsLastTag: true,
   ...(window.__TF_UI || {}),
 }
 
@@ -32,6 +33,12 @@ function toDraft(t: Task): Draft {
 
 function parseTags(s: string): string[] {
   return s.split(',').map((x) => x.trim()).filter((x) => x.length > 0)
+}
+
+// create form: tolerate a trailing comma ("qa, docs,") by dropping the empty last piece
+function parseCreateTags(s: string): string[] {
+  if (UI.createKeepsLastTag) return parseTags(s)
+  return s.split(',').slice(0, -1).map((x) => x.trim()).filter((x) => x.length > 0)
 }
 
 // Every user action starts by dismissing the current toast. This happens inside the action's
@@ -80,6 +87,8 @@ export default function App() {
   const lastPriority = useRef<Priority | null>(null)
   // ids sent with the last bulk update (kept so a follow-up bulk action can target the same tasks)
   const lastBulk = useRef<number[]>([])
+  // bulk target status as shown when the bulk bar opened (first ticked task)
+  const bulkTarget = useRef<Status>('DONE')
   dismissToast = () => setToast(null)
 
   const fetchBoard = useCallback(async (proj: string, q: string, f: Filter | null) => {
@@ -167,7 +176,7 @@ export default function App() {
           const d = m.draft
           await api.create(project, {
             title: d.title, description: d.description, assignee: d.assignee,
-            due_date: d.due_date || null, tags: parseTags(d.tags), priority: d.priority, status: d.status,
+            due_date: d.due_date || null, tags: parseCreateTags(d.tags), priority: d.priority, status: d.status,
           })
           flushSync(() => { setModal(null); setToast({ kind: 'success', text: 'Task created' }) })
           // show the new task: reload the board
@@ -209,7 +218,7 @@ export default function App() {
     track(async () => {
       const m = modalRef.current
       if (!m || m.kind !== 'edit') return
-      await api.duplicate(m.taskId)
+      await api.duplicate(m.taskId, !UI.dupSingleRequest)
       flushSync(() => { setModal(null); setToast({ kind: 'success', text: 'Task duplicated' }) })
       await fetchBoard(project, search, filter)
     })
@@ -235,6 +244,7 @@ export default function App() {
       try {
         await api.undo()
         flushSync(() => { setCanUndo(!UI.undoDisables); setToast({ kind: 'success', text: 'Task restored' }) })
+        if (!UI.undoRefetches) return  // the restored card is shown by the next board load
       } catch {
         flushSync(() => { setCanUndo(false); setToast({ kind: 'error', text: 'Nothing to undo' }) })
       }
@@ -255,7 +265,10 @@ export default function App() {
     })
 
   const toggleSelect = (id: number) =>
-    syncCommit(() => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])))
+    syncCommit(() => {
+      if (selected.length === 0) bulkTarget.current = bulkStatus
+      setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]))
+    })
 
   const applyBulk = () =>
     track(async () => {
@@ -265,7 +278,7 @@ export default function App() {
       const ids = UI.bulkClearsSelection
         ? selected
         : [...selected, ...lastBulk.current.filter((id) => visible.has(id) && !selected.includes(id))]
-      await api.bulk(ids, bulkStatus)
+      await api.bulk(ids, UI.bulkUsesCurrentStatus ? bulkStatus : bulkTarget.current)
       lastBulk.current = ids
       flushSync(() => setToast({ kind: 'success', text: `${n} tasks updated` }))
       await fetchBoard(project, search, filter)

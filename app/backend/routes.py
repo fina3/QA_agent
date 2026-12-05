@@ -114,6 +114,10 @@ def build_public_app(state: AppState) -> FastAPI:
             "createKeepsView": "create_refetch_unscoped" not in state.frontend_knobs,
             "undoDisables": "undo_button_stays_enabled" not in state.frontend_knobs,
             "bulkClearsSelection": "bulk_selection_sticky" not in state.frontend_knobs,
+            "bulkUsesCurrentStatus": "bulk_status_captured_on_select" not in state.frontend_knobs,
+            "undoRefetches": "undo_skips_refetch" not in state.frontend_knobs,
+            "dupSingleRequest": "duplicate_retries_created" not in state.frontend_knobs,
+            "createKeepsLastTag": "create_tags_drop_last" not in state.frontend_knobs,
         }
         return Response(f"window.__TF_UI={json.dumps(cfg)};", media_type="application/javascript",
                         headers={"Cache-Control": "no-store"})

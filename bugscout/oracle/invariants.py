@@ -41,7 +41,8 @@ EDIT_FIELD = {"EDIT_TASK_TITLE": "title", "SET_TASK_STATUS_NEXT": "status", "SET
 
 def diagnose(action: str, params: dict[str, Any], exp: dict[str, Any], ref: ReferenceModel,
              obs: PublicUIState, outcome: StepOutcome, probe: TrustedProbe,
-             pre_snapshot: dict[str, Any] | None = None) -> tuple[list[Violation], bool]:
+             pre_snapshot: dict[str, Any] | None = None,
+             prev_cards: list[dict[str, Any]] | None = None) -> tuple[list[Violation], bool]:
     """Returns (violations, mismatch_seen). ``ref`` is the reference *after* applying the action."""
     out: list[Violation] = []
     mismatch = False
@@ -116,7 +117,7 @@ def diagnose(action: str, params: dict[str, Any], exp: dict[str, Any], ref: Refe
             and obs.can_undo == ref.client.can_undo:
         return out, mismatch
     mismatch = True
-    out += _localise(action, params, ref, obs, exp_cards, obs_cards, exp_counts, probe, pre_snapshot)
+    out += _localise(action, params, ref, obs, exp_cards, obs_cards, exp_counts, probe, pre_snapshot, prev_cards)
     return out, mismatch
 
 
@@ -167,7 +168,8 @@ def _view_state_violations(action: str, obs: PublicUIState, ref: ReferenceModel)
 def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: PublicUIState,
               exp_cards: list[dict[str, Any]], obs_cards: list[dict[str, Any]],
               exp_counts: tuple[int, ...], probe: TrustedProbe,
-              pre_snapshot: dict[str, Any] | None) -> list[Violation]:
+              pre_snapshot: dict[str, Any] | None,
+              prev_cards: list[dict[str, Any]] | None = None) -> list[Violation]:
     out: list[Violation] = []
     base_rows, base_counts = probe.list_tasks("", "")
 
@@ -221,7 +223,23 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
             out.append(Violation("undo.over-restore.exists", "Undo also restored earlier deletions",
                                  f"only TF-{ref.server.last_undo_id} restored", f"TF-{wrong} restored too", wrong))
             extra = [i for i in extra if i not in wrong]
+        if action == "DUPLICATE_TASK":
+            # one Duplicate creates exactly one new task; ids newer than every task the contract knows
+            # appeared during this action
+            known = max(ref.server.tasks) if ref.server.tasks else 0
+            copies = [i for i in extra if i > known]
+            if copies:
+                out.append(Violation("duplicate.copy-count", "Duplicate created more than one copy",
+                                     "one new task", f"TF-{copies} created as well", copies))
+                extra = [i for i in extra if i not in copies]
         # existence discrepancies are named after the workflow that last decided existence
+        kept = [i for i in extra if prov.get((i, "exists")) == "delete" and not missing
+                and action == "DELETE_TASK_WITH_CONFIRM" and i == params.get("task_id")]
+        if kept:
+            # the confirmed task is still there and nothing else was removed in its place
+            out.append(Violation("delete.not-removed", "Confirmed delete left the task in place",
+                                 f"TF-{kept} removed", f"TF-{kept} still present", kept))
+            extra = [i for i in extra if i not in kept]
         wrong_target = [i for i in extra if prov.get((i, "exists")) == "delete"]
         if wrong_target:
             out.append(Violation("delete.wrong-target", "Delete removed a different task than confirmed",
@@ -255,6 +273,14 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
                 out.append(Violation("bulk.unselected-target", "Bulk update changed tasks that were not selected",
                                      f"only TF-{sorted(chosen)} updated", f"TF-{hit} updated too", hit))
                 diffs = [(i, f) for i, f in diffs if i not in hit]
+        if action == "BULK_UPDATE_TWO_TASKS":
+            # every selected task changed status, but none of them to the status that was chosen
+            picked = [int(x) for x in params.get("ids", [])]
+            off = sorted(i for i, f in diffs if f == "status" and i in picked)
+            if off and not any(act[i]["status"] == params.get("status") for i in picked if i in act):
+                out.append(Violation("bulk.status-value", "Bulk update applied a different status than the one chosen",
+                                     f"status={params.get('status')}", f"status={act[off[0]]['status']}", off))
+                diffs = [(i, f) for i, f in diffs if not (f == "status" and i in off)]
         for i, f in diffs:
             # A side effect means *this* edit changed a field that was consistent just before it.
             current_edit = (edited is not None and params.get("task_id") == i and i in pre
@@ -290,7 +316,8 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
         rows_q, _ = probe.list_tasks(q, "")
         if [r["id"] for r in rows_q] != [r["id"] for r in ref.server.query(q, "")]:
             stripped_ok = [r["id"] for r in probe.list_tasks(q.strip(), "")[0]] == [r["id"] for r in ref.server.query(q, "")]
-            out.append(Violation(search_fingerprint(q, stripped_ok), f"Search for {q!r} returned the wrong tasks",
+            inner_ok = None if stripped_ok else _inner_match_ok(q, ref, probe)
+            out.append(Violation(search_fingerprint(q, stripped_ok, inner_ok), f"Search for {q!r} returned the wrong tasks",
                                  str([r["id"] for r in ref.server.query(q, "")]), str([r["id"] for r in rows_q])))
             return out
     flt = obs.filter
@@ -310,6 +337,14 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
         if [r["id"] for r in rows_qf] != [r["id"] for r in ref.server.query(q, flt)]:
             out.append(Violation("search.filter-composition", "Search + filter combination is wrong", "", ""))
             return out
+    # refresh: with the server right, a board that should have been reloaded (every action except the
+    # optimistic single-task edits) still shows exactly the cards it showed before this action
+    if prev_cards is not None and action not in EDIT_FIELD and _by_id(prev_cards) == _by_id(obs_cards) \
+            and _by_id(exp_cards) != _by_id(obs_cards):
+        stale = sorted(set(_by_id(exp_cards)) ^ set(_by_id(obs_cards)))
+        out.append(Violation("client.view-not-refreshed", "Board was not reloaded after the action",
+                             "board reloaded from the server", f"previous board still shown (TF-{stale})", stale))
+        return out
     # scope: with the server right, every card shown must satisfy the search/filter the board shows
     # (cards the contract itself keeps on screen, e.g. an edited card that moved column, are exempt)
     exp_ids = {c["id"] for c in exp_cards}
@@ -324,6 +359,18 @@ def _localise(action: str, params: dict[str, Any], ref: ReferenceModel, obs: Pub
         out.append(Violation("client.view-consistency", "Board differs from server data with no server fault",
                              str([c["id"] for c in exp_cards]), str([c["id"] for c in obs_cards])))
     return out
+
+
+def _inner_match_ok(q: str, ref: ReferenceModel, probe: TrustedProbe) -> bool | None:
+    """Probe with the query exactly as it is written inside an expected title where it does *not* start
+    the title. None if no such title exists; otherwise whether that title is returned."""
+    needle = q.strip().lower()
+    for t in ref.server.query(q, ""):
+        k = t["title"].lower().find(needle)
+        if k > 0:
+            exact = t["title"][k:k + len(needle)]
+            return t["id"] in {r["id"] for r in probe.list_tasks(exact, "")[0]}
+    return None
 
 
 def _dedupe(vs: list[Violation]) -> list[Violation]:
