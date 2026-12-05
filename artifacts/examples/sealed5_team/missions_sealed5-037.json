@@ -1,0 +1,53 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Task creation through the New task dialog, including validation, field fidelity and persistence (starts on Website Relaunch).",
+  "checklist": [
+   "Open + New task and click Create with an empty title: creation should be blocked with a clear message and no card or count change.",
+   "Enter a whitespace-only title and Create: it should be rejected the same way.",
+   "In the same dialog, enter a valid title with special characters (e.g. Fix \"a, b\" <b>x</b>), a past or odd due date, non-default priority and status, and tags like 'ui, , ui ,qa', then Create: exactly one card should appear in the chosen column with the right priority and assignee, text shown literally, and column and sidebar counts up by 1.",
+   "Open the new card: every field should match what was entered, the due date should not shift by a day, and tags should be trimmed with no empty entries; then close with Cancel.",
+   "Check the Activity panel: it should record the creation once, with the correct task ID and title, and the ID should be unique.",
+   "Reload the page: the new task should still exist with the same values and counts.",
+   "Open + New task again: the form should be blank with default values, with nothing left over from the previous entry."
+  ]
+ },
+ {
+  "name": "Edit & duplicate",
+  "focus": "Editing and duplicating existing tasks in the task dialog, checking that changes are saved, cancelled and propagated correctly.",
+  "checklist": [
+   "Open TF-1 (Update privacy policy page), change the title and click Cancel, then reopen: the original title and all other fields should be unchanged.",
+   "In TF-1, change the status and priority and Save: the card should move to the new column with the new badge, column counts should update, and Activity should describe the change accurately.",
+   "Reopen the task after saving: unedited fields (description, assignee, due date, tags) should be exactly as before, with no lost or shifted values.",
+   "Clear the title and Save: it should be rejected, and the old title should be kept.",
+   "Open a task and click Duplicate: one copy with a new unique ID and the same field values should appear, and counts should go up by 1.",
+   "Edit the copy's title and Save: the original should remain unchanged.",
+   "Reload: edits and the duplicate should persist."
+  ]
+ },
+ {
+  "name": "Delete, undo & bulk",
+  "focus": "Destructive and multi-task operations: delete, undo delete, bulk status changes and selection state across filters and projects.",
+  "checklist": [
+   "Open a Website Relaunch task, note its status and fields, and Delete it: only that card should disappear, counts should drop by 1, and Undo delete should become enabled.",
+   "Click Undo delete: the same task should return with the same ID, column and data, counts should be restored, and Undo should not create duplicates.",
+   "Select two task checkboxes, choose a different status in Bulk status and Apply: exactly those two should move, counts should update, the selection should reset to 0, and Activity should log the correct tasks and status.",
+   "Select a task, then click a status filter that hides it: the selected count should reset or clearly match visible tasks, so that Apply cannot silently change hidden ones.",
+   "Select a task, switch to Mobile App: the selection should be cleared (0 selected, Apply disabled).",
+   "Reload after the bulk change: new statuses should persist and the deleted-then-restored task should still exist."
+  ]
+ },
+ {
+  "name": "Search, filter & export",
+  "focus": "Read-side consistency of search, status filters, project switching and CSV export, including after a data change.",
+  "checklist": [
+   "Type a word from a task title in a different letter case (e.g. 'PRIVACY') and click Search: only matching tasks from the current project should show, and column counts should be consistent with the visible cards.",
+   "With the search active, click a status filter that excludes or includes the match: results should satisfy both search and filter, and the search text should remain accurate.",
+   "Search a nonsense string: all columns should show No tasks without errors; then clear the box and Search: all tasks should return.",
+   "With a search or filter active, switch to Mobile App: the board should show only that project's tasks (3: 2 Blocked, 1 Done) when no filter applies, and any retained filter or search should be visibly indicated and correctly applied.",
+   "Search for a Website Relaunch task while on Mobile App: no other-project tasks should leak into the board.",
+   "Click Export CSV with a filter active: it should complete without error, and any visible message or row count should match the expected tasks.",
+   "Check the sidebar project counts against the column totals for both projects: they should agree, including while filtered."
+  ]
+ }
+]

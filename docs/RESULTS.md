@@ -23,6 +23,58 @@ All numbers below come from files under `artifacts/runs/` (paths given). Predict
 every episode: *using the public UI state of a freshly seeded TaskFlow at episode start, a policy
 gets 35 actions starting at reset*.
 
+## 0f. QA team study: planner + specialised checklists vs 1 agent vs 4 generic agents, sealed5 (2026-12-05, PRE-REGISTERED)
+
+Plan frozen in `configs/team_plan.yaml` (code 14d93bf) before the blind split sealed5 (B45–B52) was merged.
+Run `artifacts/runs/sealed5-team` (`scripts/run_team.sh sealed5 24 sealed5-team 60`), 24 scenarios (3 clean),
+60 browser actions per scenario in every condition, Claude sonnet via `claude -p`, verifier with neutral
+screenshot names. Evidence: `artifacts/examples/sealed5_team/`. Prediction window: *using the public UI of a
+freshly seeded TaskFlow at reset, each condition gets 60 actions in total starting at reset*.
+
+| metric | solo (1×60) | swarm (4×15, same instruction) | planned (8 map + 4×13, checklists) |
+|---|---|---|---|
+| verified bugs (24 scenarios, 47 injected) | 20 | **26** | 22 |
+| verified bugs per scenario | 0.83 | **1.08** | 0.92 |
+| recall | 0.43 | **0.55** | 0.47 |
+| precision (supported / distinct judged claims) | 0.80 | 0.84 | 0.76 |
+| same bug reported by ≥ 2 workers | – | 17 | 0 |
+| distinct controls touched (mean) | 25.5 | 18.9 | **26.0** |
+| share of controls touched by ≥ 2 workers | – | 0.68 | **0.23** |
+| wall clock per scenario (mean) | 300 s | **95 s** | 123 s |
+| median time to first verified bug | 68 s | **32 s** | 73 s |
+| verified bugs per hour of wall clock | 10.0 | **41.3** | 26.9 |
+| API-equivalent USD: workers + verifier | 110.6 + 16.9 | 106.4 + 31.6 | 110.5 + 20.2 |
+| USD per verified bug | 6.38 | **5.31** | 5.94 |
+| worker errors / failed actions | 0 / 0 | 0 / 0 | 0 / 0 |
+
+Hypotheses (paired bootstrap over scenarios, 2000 resamples, seed 2026):
+
+| | point | 95% CI | outcome |
+|---|---|---|---|
+| H1 (primary) planned > swarm, verified bugs/scenario | −0.17 | [−0.50, +0.17] | **not supported** (point estimate favours swarm) |
+| H2 planned > solo | +0.08 | [−0.21, +0.42] | not supported |
+| H3 swarm vs solo (two-sided) | +0.25 | [+0.04, +0.50] | **swarm beats solo** |
+| H4 planned < swarm on control overlap | −0.45 | [−0.50, −0.39] | **supported** |
+| (secondary) coverage planned − swarm | +7.1 controls | [+6.2, +8.0] | planned covers more |
+
+Reading:
+- The planner does what it is asked to do: workers split the app (overlap 0.23 vs 0.68), cover more controls and
+  never report the same bug twice. **That did not turn into more bugs.** The four generic agents found the most,
+  probably because the same easy bugs are found by several of them (17 duplicate reports) while extra runs give
+  extra chances at the bugs that are hard to trigger; the checklists also spend 8 of the 60 actions on mapping.
+- Each condition missed bugs the others found (per-scenario table in `TEAM_RESULTS.md`): planned alone found B45+B52
+  in sealed5-012 and B46 in sealed5-030; swarm alone found B51 in sealed5-032. None found anything in sealed5-009,
+  -035 or -037.
+- Splitting the budget over 4 parallel agents is the clear practical win: about 3× faster wall clock and 4× the
+  verified bugs per hour, at the same token cost.
+- The verifier dropped no real bug: raw and diff-verified judgements name the same 20/26/22 bugs. Most claims were
+  YES/YES on both builds (148/302/163 of 225/449/276), i.e. behaviour of the app, not of an injected bug; that
+  filter is what keeps precision near 0.8.
+
+Limitations: 24 scenarios, one seed per condition; judge noise is about ±1 claim between reruns; bugs present in both
+builds (e.g. the stale-badges bug U0) cannot be diff-verified; workers have separate app instances (no hand-offs).
+Timings exclude the ~3.5 h the Mac spent asleep (monotonic clock). sealed5 is now used; a new claim needs sealed6.
+
 ## 0e. Four-condition QA study on a fresh blind split, sealed4 (2026-12-04, PRE-REGISTERED)
 
 > **Caveat added 2026-12-04:** the replay verifier's screenshot file names ended in `_sut`/`_ref`, which

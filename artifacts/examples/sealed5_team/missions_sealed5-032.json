@@ -1,0 +1,53 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "New task creation, input validation, field persistence and edge-case input on the default Website Relaunch project.",
+  "checklist": [
+   "Open + New task and click Create with an empty title (if budget allows, also try spaces only): creation should be blocked with a clear message, with no blank card and no count change.",
+   "Create a task with a title padded by spaces, a description, assignee, due date, priority High, status Blocked and tags like 'a, b,,a ': it should appear once in Blocked, with the Blocked and sidebar counts each up by 1 and an activity entry.",
+   "Reopen the new task: every field should match what was entered, with the title trimmed, no empty or duplicate tags, and the due date not shifted by a day.",
+   "Reload the page and check that the task persists in the same column with the same priority, due date and tags.",
+   "Open + New task again: the form should be blank with defaults Medium and Backlog, with nothing left over from the previous entry.",
+   "Enter a past or implausible due date, or a very long title containing <b>x</b> and quotes, and create: input should be rejected or shown literally, without broken layout, and any overdue indication should be correct."
+  ]
+ },
+ {
+  "name": "Edit, duplicate, delete",
+  "focus": "The task detail dialog and the lifecycle of existing Website Relaunch tasks: edit, cancel, duplicate, delete and undo.",
+  "checklist": [
+   "Open an existing task, change the title, then click Cancel and reopen it: the original title should remain on the card and in the dialog.",
+   "Change only the status and priority of a task and Save: the card should move columns, both column counts should update, all other fields (description, assignee, due date, tags) should be unchanged, and the activity entry should be accurate.",
+   "Open a task and click Duplicate: exactly one copy should appear with a new unique ID and the same fields and status, and counts should go up by 1 without altering the original.",
+   "Delete a task: it should disappear, counts should drop, activity should name the correct task, and Undo delete should become enabled.",
+   "Click Undo delete: the same task should return with the same ID, column and field values, with no duplicates, and Undo should then be disabled or apply only to an earlier deletion.",
+   "Delete two different tasks in a row and use Undo (twice if enabled): the correct tasks should be restored, most recent first, with correct counts.",
+   "Reload after the changes: edits, deletions and restores should persist."
+  ]
+ },
+ {
+  "name": "Search & filters",
+  "focus": "Read-side consistency of search, status filter chips, column counts, project switching and their combinations.",
+  "checklist": [
+   "Search for a word from a visible Website Relaunch card title using different letter case: all matching tasks should show, and column header counts should match the number of visible cards.",
+   "With the search active, click a status chip such as Done or Backlog: only cards matching both should show, and no column should show a non-zero count while saying 'No tasks'.",
+   "Click All: it should restore every status while keeping the search shown in the search chip, with the input and results consistent.",
+   "With the search active, switch to Mobile App: results and counts should belong only to Mobile App, and the search chip and input should agree with what is filtered.",
+   "Clear the search (via the chip, or by submitting an empty query): all of the project's tasks should return and the counts should match the sidebar count.",
+   "Search for a term found only in a tag, description or task ID, or with leading and trailing spaces: matching should be sensible and a no-match query should show a clean empty state.",
+   "Set a status filter, then reload or switch project: the highlighted chip should always match the cards actually shown."
+  ]
+ },
+ {
+  "name": "Bulk, export, projects",
+  "focus": "Bulk selection and status changes, selection behaviour across filters and projects, CSV export, and persistence of bulk changes.",
+  "checklist": [
+   "Select two Website Relaunch tasks, choose Done in Bulk status and click Apply: exactly those two should move, counts and activity should update, and the selection should reset to 0 with Apply disabled.",
+   "Reload the page: the bulk-changed statuses should persist.",
+   "Select a task, then apply a status filter or search that hides it: the selected count should reflect this clearly, and Apply must not silently change hidden tasks.",
+   "Select a task, switch to Mobile App: the selection should be cleared, and Apply must not modify tasks in the other project.",
+   "Select and then deselect a task: the 'N selected' count should be accurate and Apply should be disabled at 0.",
+   "Click Export CSV with a filter active: it should succeed with feedback or a download, and any visible output or row count should match the intended tasks and current project.",
+   "After moving tasks between projects views (switch away and back), the sidebar count and column counts should agree with the visible cards."
+  ]
+ }
+]

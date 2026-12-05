@@ -1,0 +1,51 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "New task creation, input validation, and whether saved data is accurate and persists.",
+  "checklist": [
+   "Open + New task and save with an empty title, or one of only spaces: it should be rejected with a clear message, and no task, count change or activity entry should appear.",
+   "Create a task with a title, assignee, a specific due date, priority HIGH, status Blocked and tags ' api, ,api,ux ': it should appear once in Blocked with that exact assignee, date (no off-by-one) and priority, with tags trimmed and no empty or duplicate ones.",
+   "Check the column count, sidebar project count and activity panel after creating: all should increase or log exactly once and match the visible cards, and the new ID should be unique.",
+   "Reload the page: the new task should remain in the same project and column with all fields unchanged.",
+   "Reopen the new task: every field, including description and tags, should match what was entered.",
+   "Open + New task again: the form should be blank with defaults (priority MEDIUM, status Backlog) and nothing left over. Enter a title and Cancel: no task should be created."
+  ]
+ },
+ {
+  "name": "Edit & persist",
+  "focus": "Editing and duplicating existing Website Relaunch tasks without losing or corrupting data.",
+  "checklist": [
+   "Open TF-3 (Benchmark search latency), change only the title and Save: priority, assignee, due date, tags, description and status should all be unchanged on the card and when reopened.",
+   "In another task, change a field and press Cancel (or Escape), then reopen it: the original value should show.",
+   "Change a task's status and priority in the edit dialog and Save: the card should move to the correct column, both column counts should update, and activity should describe the change correctly.",
+   "Clear a task's title and Save: it should be rejected and the old title kept.",
+   "Duplicate a task: exactly one copy should appear with a new unique ID and the same fields, and counts should increase by one.",
+   "Edit the duplicate's title or tags and Save, then reload: the edit should persist on the copy only and the original should be unchanged."
+  ]
+ },
+ {
+  "name": "Delete, undo, bulk",
+  "focus": "Destructive and multi-task operations and the consistency of the board after sequences of them.",
+  "checklist": [
+   "Open a task and Delete it: only that task should disappear, counts should drop by one, activity should log it, and Undo delete should become enabled.",
+   "Click Undo delete: the same task should return with the same ID, column and fields, with no duplicate, and counts restored.",
+   "Delete two different tasks in a row, then undo (twice if still enabled): each undo should restore the correct task, most recent first, with none lost or duplicated.",
+   "Select two tasks from different columns and bulk Apply a status such as Blocked: exactly those two should move, counts and the 'selected' number should be correct, and the selection should clear afterwards.",
+   "Select a task, switch to Mobile App, and inspect the selection bar: hidden tasks from the other project should not stay selected or be changed by Apply.",
+   "Reload after the bulk change and deletes: the new statuses and deletions should persist."
+  ]
+ },
+ {
+  "name": "Search, filter, export",
+  "focus": "Consistency of search, status filters, project switching, counts and CSV export.",
+  "checklist": [
+   "Switch to Mobile App and search 'billing': only matching tasks should show, and column and sidebar counts should be consistent with the results (the mapping run saw Backlog 1 and Done 2 with only one card visible, so verify this).",
+   "Search a term in different letter case with surrounding spaces, e.g. '  BILLING ': it should find the same task. A nonsense term should show an empty board with matching counts.",
+   "Clear the search box and submit: all project tasks should return and the search chip should disappear.",
+   "Click a status filter such as Done, then All: only that status should show while filtered, and every task should return on All.",
+   "With a search or status filter active, switch to Website Relaunch: results should be correctly scoped to that project, and any chip or filter shown should match what is actually applied.",
+   "Select a visible task, then change the filter or search so it is hidden: the selected count should reflect this, and hidden tasks should not be silently affected by bulk actions.",
+   "Click Export CSV with a search or filter active: it should succeed with feedback, and any visible output or message (row count, project) should match the intended set of tasks."
+  ]
+ }
+]

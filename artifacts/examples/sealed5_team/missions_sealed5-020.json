@@ -1,0 +1,54 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Task creation through the New task dialog: validation, field fidelity, defaults, counts and persistence on the default Website Relaunch project.",
+  "checklist": [
+   "Open + New task and submit with an empty title: it should be blocked with a clear message and no card or count change.",
+   "Try a whitespace-only title: it should be rejected like an empty one.",
+   "In the same dialog, enter a title with surrounding spaces and special characters (e.g. `  Fix \"quotes\", <b>&  `), a description, an assignee, a past or unusual due date, priority HIGH, status Blocked and tags `a, b,,a ,`, then save: exactly one card should appear in Blocked with the text shown literally, the title trimmed, the correct priority, assignee and date, and no empty or duplicate tags.",
+   "Check the Blocked column count, the sidebar project count and the activity panel: each should reflect exactly one new task, with a unique new ID and a correct activity entry.",
+   "Reopen the new card: every field should match what was entered, with no date shifted by a day and no lost description or tags.",
+   "Close that dialog and reload the page: the new task and all its fields and counts should persist.",
+   "Open + New task again: the form should be empty with defaults MEDIUM and Backlog, with nothing left over from the previous task."
+  ]
+ },
+ {
+  "name": "Edit & duplicate",
+  "focus": "Editing and duplicating existing tasks from the task dialog, including Cancel, persistence and data preservation (do not test delete).",
+  "checklist": [
+   "Open TF-3 (Set up error budget alerts), change the title and click Cancel: the card and the reopened dialog should show the original title and no activity should be logged.",
+   "Change only the priority of TF-3 and Save: the card should show the new priority, and on reopening, the title, description, assignee, due date, status and tags should be unchanged.",
+   "Change the status of TF-3 in the dialog and Save: the card should move to that column, both column counts should update, and activity should describe the correct change.",
+   "Clear the title of a task and Save: it should be rejected and the old title kept.",
+   "Duplicate a task: one copy with a new unique ID and the same field values should appear, with column and project counts increased by 1.",
+   "Edit the copy's title or tags and Save: the original task must remain unchanged.",
+   "Reload the page: the edits and the duplicate should persist exactly as saved."
+  ]
+ },
+ {
+  "name": "Delete, undo, bulk",
+  "focus": "Destructive and multi-task operations: delete, Undo delete, bulk status changes and how selection interacts with filters.",
+  "checklist": [
+   "Open a card, note its fields and column, and Delete it: only that task should disappear, counts should decrease by 1 and activity should log it.",
+   "Click Undo delete: the same task should return with the same ID, column and fields, counts should be restored, and the Undo button should then be disabled.",
+   "Select two cards from different columns: the selected count should read 2 and Apply should be enabled.",
+   "Choose In Progress in Bulk status and click Apply: exactly those two tasks should move, counts and activity should be correct, and the selection should reset to 0.",
+   "Select a card, then click a status filter that hides it: the selection should be cleared or clearly indicated, and Apply must not silently change hidden tasks.",
+   "Reload the page: the bulk status changes and the restored task should persist.",
+   "If actions remain, delete two tasks one after another and use Undo: the most recently deleted one should come back first, without duplicates or overwriting other tasks."
+  ]
+ },
+ {
+  "name": "Search, filter, projects",
+  "focus": "Consistency of search, status filters, project switching, counts and CSV export.",
+  "checklist": [
+   "Search for a word in a task title using different letter case and press Enter: only matching tasks in the current project should show, with a query chip, and each column count should equal the number of visible cards.",
+   "With the search active, click the Done status filter and then All: the visible cards should match both the search and the filter, the active filter should be highlighted, and counts should agree with the cards.",
+   "With the search active, switch to Mobile App: the results should either apply the shown query to Mobile App only or clearly reset it, with the search box, chip and cards agreeing and no Website Relaunch tasks shown.",
+   "Clear the search box and submit: all tasks of the current project should return, the chip should disappear and the sidebar count should equal the total of the column counts.",
+   "Search for a nonexistent string or special characters such as `%` or `(`: it should show no matches and zero counts without errors.",
+   "Click Export CSV while a search or filter is active: check any feedback or visible output for errors; the export should match the current project and view as labelled.",
+   "Reload while on Mobile App with a filter active: the view should be consistent, with the highlighted project and filter matching the displayed tasks."
+  ]
+ }
+]

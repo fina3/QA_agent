@@ -1,0 +1,2050 @@
+{
+ "run": "sealed5-team",
+ "steps_file": "team_claims_planned.jsonl",
+ "judge_model": "sonnet",
+ "extra_truth": [],
+ "only": null,
+ "episodes": {
+  "sealed5-032": {
+   "injected": [
+    "B45",
+    "B46",
+    "B51"
+   ],
+   "steps": 56,
+   "episode_seed": 43228935,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After saving a task's status change, column header counts stay stale and don't match the visible cards until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "After saving a task edit, the activity panel still shows 'No activity yet' until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Column header counts ignore active filters (search and status chip) and don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    8,
+    10,
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "claim_steps": [
+    2008,
+    2009,
+    2011,
+    3002,
+    3003,
+    3004,
+    3005,
+    3007
+   ]
+  },
+  "sealed5-008": {
+   "injected": [
+    "B46",
+    "B48",
+    "B50"
+   ],
+   "steps": 56,
+   "episode_seed": 143820576,
+   "steps_with_claim": 10,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After saving TF-4 status In Progress→Blocked, column count headers stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "After saving TF-4 status change, activity log shows 'No activity yet' until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Clicking Duplicate once creates two copies of the task",
+      "label": "SUPPORTED",
+      "bug": "B50",
+      "src": [
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "After searching 'status', column header counts (Done 2, Backlog 1) don't match visible cards, which show 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "claim": "Bulk Apply ignores the chosen status (Blocked) and moves selected tasks to Done",
+      "label": "SUPPORTED",
+      "bug": "B46",
+      "src": [
+       9,
+       10
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    9,
+    11,
+    12,
+    13,
+    2,
+    3,
+    4,
+    4,
+    8
+   ],
+   "claim_steps": [
+    2009,
+    2010,
+    2012,
+    2013,
+    2014,
+    3003,
+    3004,
+    3005,
+    4005,
+    4009
+   ]
+  },
+  "sealed5-001": {
+   "injected": [],
+   "steps": 56,
+   "episode_seed": 174093581,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts stay stale after saving a task's status change (TF-4 Backlog to In Progress) until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Activity panel does not log or show the change after saving a task's status until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "When searching 'test' on Mobile App, column counts don't match the cards shown (Blocked shows 2 with 1 card, Done shows 1 with 'No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    2
+   ],
+   "claim_steps": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    4003
+   ]
+  },
+  "sealed5-014": {
+   "injected": [
+    "B49",
+    "B50"
+   ],
+   "steps": 56,
+   "episode_seed": 367518231,
+   "steps_with_claim": 10,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Board column counts stay stale after saving a task status change, until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       6
+      ]
+     },
+     {
+      "claim": "Activity panel does not refresh after saving a task edit; new entries appear only after reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "claim": "During search or filtering, column header counts show 1 while the columns display 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       7,
+       8,
+       9,
+       10
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    2,
+    3,
+    4,
+    5
+   ],
+   "claim_steps": [
+    2008,
+    2009,
+    2010,
+    2012,
+    2013,
+    2014,
+    3003,
+    3004,
+    3005,
+    3006
+   ]
+  },
+  "sealed5-009": {
+   "injected": [
+    "B45"
+   ],
+   "steps": 56,
+   "episode_seed": 390451357,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After saving TF-5 from Backlog to In Progress, column counts stay stale and don't match the cards shown",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "After saving TF-5's changes, Activity still says 'No activity yet'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "In Mobile App, after searching 'release', column counts don't match visible cards (Blocked shows 2 with 1 card, Done shows 1 with 'No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    8,
+    9,
+    2
+   ],
+   "claim_steps": [
+    2008,
+    2009,
+    2010,
+    4003
+   ]
+  },
+  "sealed5-020": {
+   "injected": [
+    "B48",
+    "B49"
+   ],
+   "steps": 56,
+   "episode_seed": 430961685,
+   "steps_with_claim": 11,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column counts stay stale after changing a task's status in the dialog and saving, until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Activity panel does not show the new entry after saving a status change, until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "After a successful undo of a delete, the board is not refreshed, so the restored task stays missing until reload",
+      "label": "SUPPORTED",
+      "bug": "B48",
+      "src": [
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "claim": "Column counts ignore the active search/filter and do not match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       9,
+       10,
+       11
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    5,
+    6,
+    13,
+    1,
+    2,
+    3
+   ],
+   "claim_steps": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    3006,
+    3007,
+    3014,
+    4002,
+    4003,
+    4004
+   ]
+  },
+  "sealed5-022": {
+   "injected": [
+    "B45",
+    "B50"
+   ],
+   "steps": 56,
+   "episode_seed": 453669638,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Activity panel doesn't refresh after saving task edits (priority or status) until the page is reloaded",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Column header counts stay stale after changing a task's status and saving, until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "One click on Duplicate creates two copies of the task",
+      "label": "SUPPORTED",
+      "bug": "B50",
+      "src": [
+       5
+      ]
+     },
+     {
+      "claim": "Column header counts don't match the visible cards after a search (count 1 while column shows 'No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6
+      ]
+     },
+     {
+      "claim": "Export CSV ignores the active status filter",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       7
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    10,
+    11,
+    12,
+    13,
+    2,
+    11
+   ],
+   "claim_steps": [
+    2008,
+    2011,
+    2012,
+    2013,
+    2014,
+    3003,
+    4012
+   ]
+  },
+  "sealed5-004": {
+   "injected": [
+    "B47",
+    "B51"
+   ],
+   "steps": 56,
+   "episode_seed": 599548072,
+   "steps_with_claim": 15,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts don't update after changing a task's status and saving (corrected only on reload)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Activity shows 'No activity yet' after a task's status change",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3
+      ]
+     },
+     {
+      "claim": "Column counts ignore active search/filter and don't match visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       15
+      ]
+     },
+     {
+      "claim": "Search misses words in the middle of titles (e.g. 'privacy', 'dark' return nothing)",
+      "label": "SUPPORTED",
+      "bug": "B47",
+      "src": [
+       7,
+       8,
+       9,
+       10,
+       12
+      ]
+     },
+     {
+      "claim": "Export CSV ignores the active search and includes non-matching tasks",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       14
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    8,
+    9,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13
+   ],
+   "claim_steps": [
+    2008,
+    2009,
+    2010,
+    4002,
+    4003,
+    4004,
+    4005,
+    4006,
+    4007,
+    4008,
+    4009,
+    4010,
+    4011,
+    4012,
+    4014
+   ]
+  },
+  "sealed5-039": {
+   "injected": [
+    "B47",
+    "B49"
+   ],
+   "steps": 56,
+   "episode_seed": 606608567,
+   "steps_with_claim": 17,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After changing TF-10's status from Backlog to Done and saving, the card moves but column counts stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "After saving TF-10's status change, the activity log shows 'No activity yet' until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Searching 'checkout' or 'CHECKOUT' fails to find TF-3 'Fix flaky checkout test' (mid-title match) and shows 'No tasks'",
+      "label": "SUPPORTED",
+      "bug": "B47",
+      "src": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ]
+     },
+     {
+      "claim": "Column header counts ignore the active search or status filter and stay unfiltered while cards are hidden",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ]
+     },
+     {
+      "claim": "Export CSV ignores the active Blocked status filter and exports non-Blocked tasks",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       17
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    6,
+    7,
+    8,
+    9,
+    13,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "claim_steps": [
+    2007,
+    2008,
+    2009,
+    2010,
+    2014,
+    4002,
+    4003,
+    4004,
+    4005,
+    4006,
+    4008,
+    4009,
+    4010,
+    4011,
+    4012,
+    4013,
+    4014
+   ]
+  },
+  "sealed5-000": {
+   "injected": [],
+   "steps": 56,
+   "episode_seed": 751895641,
+   "steps_with_claim": 15,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Activity panel doesn't update after saving a task edit; it still shows 'No activity yet', and the 'TF-6 updated' entry appears only after reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Column header counts ignore the active search (and filter) and keep showing full totals even when matching cards are hidden or columns say 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5,
+    10,
+    11,
+    12,
+    13,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "claim_steps": [
+    2006,
+    2011,
+    2012,
+    2013,
+    2014,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014
+   ]
+  },
+  "sealed5-006": {
+   "injected": [
+    "B45",
+    "B49",
+    "B52"
+   ],
+   "steps": 56,
+   "episode_seed": 769369715,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After saving a task's status change in the edit dialog, the card moves but column header counts stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "After saving a task's status change, Activity still shows 'No activity yet' with no update entry until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Column header counts ignore the search filter and don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    8,
+    9,
+    2,
+    3
+   ],
+   "claim_steps": [
+    2008,
+    2009,
+    2010,
+    3003,
+    3004
+   ]
+  },
+  "sealed5-015": {
+   "injected": [
+    "B46",
+    "B48",
+    "B51"
+   ],
+   "steps": 56,
+   "episode_seed": 835470578,
+   "steps_with_claim": 14,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Saving a TF-3 edit creates no activity entry; the Activity panel still shows 'No activity yet'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       3,
+       5
+      ]
+     },
+     {
+      "claim": "After changing a task's status via edit and saving, column count badges stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "After a successful Undo delete the board is not refreshed, so the restored task stays missing until reload",
+      "label": "SUPPORTED",
+      "bug": "B48",
+      "src": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     {
+      "claim": "During search, column header counts don't match the visible filtered cards (show 1 while columns say 'No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       12
+      ]
+     },
+     {
+      "claim": "Search ignores tags: searching 'backend' returns no tasks although tasks are tagged backend",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       13,
+       14
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    8,
+    10,
+    11,
+    12,
+    13,
+    4,
+    5,
+    6,
+    11,
+    12,
+    13,
+    2,
+    10,
+    12
+   ],
+   "claim_steps": [
+    2009,
+    2011,
+    2012,
+    2013,
+    2014,
+    3005,
+    3006,
+    3007,
+    3012,
+    3013,
+    3014,
+    4003,
+    4011,
+    4013
+   ]
+  },
+  "sealed5-025": {
+   "injected": [
+    "B48",
+    "B51",
+    "B52"
+   ],
+   "steps": 56,
+   "episode_seed": 870891185,
+   "steps_with_claim": 18,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task with tags ' api, ,api,ux ' drops the last tag 'ux'",
+      "label": "SUPPORTED",
+      "bug": "B52",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "After moving TF-3 from Backlog to In Progress via the edit dialog, the Backlog header count stays stale (1) until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "claim": "Undo delete reports 'Task restored' but the board doesn't show the task until page reload",
+      "label": "SUPPORTED",
+      "bug": "B48",
+      "src": [
+       9,
+       10,
+       11
+      ]
+     },
+     {
+      "claim": "Column header counts ignore the search query",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ]
+     },
+     {
+      "claim": "Column header counts ignore the status filter, so hidden columns show non-zero counts with 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       16,
+       18
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    10,
+    11,
+    12,
+    13,
+    10,
+    11,
+    12,
+    13,
+    4,
+    5,
+    6,
+    2,
+    3,
+    4,
+    6,
+    8,
+    11,
+    12
+   ],
+   "claim_steps": [
+    1011,
+    1012,
+    1013,
+    1014,
+    2011,
+    2012,
+    2013,
+    2014,
+    3005,
+    3006,
+    3007,
+    4003,
+    4004,
+    4005,
+    4007,
+    4009,
+    4012,
+    4013
+   ]
+  },
+  "sealed5-012": {
+   "injected": [
+    "B45",
+    "B46",
+    "B52"
+   ],
+   "steps": 56,
+   "episode_seed": 940233190,
+   "steps_with_claim": 10,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task with tags ' ui, ,ui, backend ' drops the last valid tag 'backend', saving only 'ui'",
+      "label": "SUPPORTED",
+      "bug": "B52",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Saving an edit to TF-1's title and status erases its due date (2026-02-02)",
+      "label": "SUPPORTED",
+      "bug": "B45",
+      "src": [
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "claim": "Column counts stay stale after saving a status change in the edit dialog, until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "claim": "Activity shows no entry after saving the task edit, until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "claim": "After searching 'release' in Mobile App, the Backlog count badge shows 2 while the column shows 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       8,
+       9,
+       10
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    10,
+    11,
+    12,
+    13,
+    4,
+    5,
+    6,
+    2,
+    3,
+    5
+   ],
+   "claim_steps": [
+    1011,
+    1012,
+    1013,
+    1014,
+    2005,
+    2006,
+    2007,
+    3003,
+    3004,
+    3006
+   ]
+  },
+  "sealed5-005": {
+   "injected": [
+    "B45",
+    "B50"
+   ],
+   "steps": 56,
+   "episode_seed": 1091808188,
+   "steps_with_claim": 16,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts don't update after saving a task's status change (Backlog to In Progress) until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Activity panel stays empty after saving a task's status change until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Clicking Duplicate once creates two copies of the task",
+      "label": "SUPPORTED",
+      "bug": "B50",
+      "src": [
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Column header counts ignore the active search and don't match visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     },
+     {
+      "claim": "Column header counts ignore the status filter and don't match visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    12,
+    13
+   ],
+   "claim_steps": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    4002,
+    4003,
+    4004,
+    4005,
+    4006,
+    4007,
+    4008,
+    4009,
+    4012,
+    4013,
+    4014
+   ]
+  },
+  "sealed5-018": {
+   "injected": [
+    "B48",
+    "B50"
+   ],
+   "steps": 56,
+   "episode_seed": 1172544520,
+   "steps_with_claim": 11,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After saving a status change (TF-9 Backlog to In Progress), column header counts stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       7
+      ]
+     },
+     {
+      "claim": "After saving a status change, the activity log is not updated (still 'No activity yet') until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       7
+      ]
+     },
+     {
+      "claim": "A single Duplicate click creates two copies (TF-16 and TF-17)",
+      "label": "SUPPORTED",
+      "bug": "B50",
+      "src": [
+       4,
+       7
+      ]
+     },
+     {
+      "claim": "After Undo delete, a restored toast shows but the task does not reappear and the total stays stale until reload",
+      "label": "SUPPORTED",
+      "bug": "B48",
+      "src": [
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "claim": "Column counts ignore the search filter, not matching the visible cards (e.g. searching 'API')",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    4,
+    5,
+    6,
+    7,
+    11,
+    12,
+    13,
+    2,
+    3,
+    4,
+    5
+   ],
+   "claim_steps": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2012,
+    2013,
+    2014,
+    3003,
+    3004,
+    3005,
+    3006
+   ]
+  },
+  "sealed5-030": {
+   "injected": [
+    "B45",
+    "B46",
+    "B47"
+   ],
+   "steps": 56,
+   "episode_seed": 1263448878,
+   "steps_with_claim": 16,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After changing a task's status in the edit dialog and saving, the card moves but column header counts stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "After saving a status change, Activity still shows 'No activity yet' until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Editing only a task's title in the edit dialog and saving erases its due date",
+      "label": "SUPPORTED",
+      "bug": "B45",
+      "src": [
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Column header counts ignore the search filter and don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     {
+      "claim": "Search matches only the beginning of task titles, so mid-title words find nothing",
+      "label": "SUPPORTED",
+      "bug": "B47",
+      "src": [
+       7,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     {
+      "claim": "Export CSV ignores the active search ('%') and exports tasks not shown on the filtered board",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       14
+      ]
+     },
+     {
+      "claim": "Bulk Apply moves selected tasks to a different status (Done) than the one chosen in the dropdown (Blocked)",
+      "label": "SUPPORTED",
+      "bug": "B46",
+      "src": [
+       15,
+       16
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    6,
+    7,
+    12,
+    13,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    4,
+    5
+   ],
+   "claim_steps": [
+    2007,
+    2008,
+    2013,
+    2014,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3013,
+    4005,
+    4006
+   ]
+  },
+  "sealed5-027": {
+   "injected": [
+    "B47",
+    "B49",
+    "B52"
+   ],
+   "steps": 56,
+   "episode_seed": 1398780798,
+   "steps_with_claim": 13,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task with comma-separated tags drops the last tag ('bug' is missing after saving ' ui, ,ui,bug ')",
+      "label": "SUPPORTED",
+      "bug": "B52",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Column header counts go stale after saving a task's status change from In Progress to Blocked",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6
+      ]
+     },
+     {
+      "claim": "Task activity shows 'No activity yet' after a status change and only updates later",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6
+      ]
+     },
+     {
+      "claim": "Column header counts ignore active search or status filters and don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     {
+      "claim": "Searching 'pag' returns no tasks, although TF-3, TF-6 and TF-8 contain 'pag' in their titles (substring matches not found)",
+      "label": "SUPPORTED",
+      "bug": "B47",
+      "src": [
+       10
+      ]
+     },
+     {
+      "claim": "CSV export ignores the active search and includes non-matching tasks",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       13
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    13,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    11
+   ],
+   "claim_steps": [
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    2014,
+    4002,
+    4003,
+    4004,
+    4005,
+    4006,
+    4008,
+    4012
+   ]
+  },
+  "sealed5-007": {
+   "injected": [
+    "B48"
+   ],
+   "steps": 56,
+   "episode_seed": 1416139629,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts stay stale after saving a task's status change (until reload)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Activity panel still shows 'No activity yet' after saving a task update (until reload)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Column count badges ignore the active search filter and don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "claim_steps": [
+    2011,
+    2012,
+    2013,
+    4002,
+    4003,
+    4004,
+    4005,
+    4006
+   ]
+  },
+  "sealed5-038": {
+   "injected": [
+    "B48",
+    "B50",
+    "B51"
+   ],
+   "steps": 56,
+   "episode_seed": 1434985164,
+   "steps_with_claim": 13,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After changing a task's status in the edit dialog, the card moves but column counts stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "After saving a status change in the edit dialog, Activity does not show the change until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Clicking Duplicate once creates two copies of the task",
+      "label": "SUPPORTED",
+      "bug": "B50",
+      "src": [
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Undo delete shows 'Task restored' but the board doesn't refresh, so the task and counts stay missing until reload",
+      "label": "SUPPORTED",
+      "bug": "B48",
+      "src": [
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     },
+     {
+      "claim": "Column header counts ignore the active search/filter and don't match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       11,
+       12,
+       13
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    4,
+    5,
+    6,
+    10,
+    12,
+    1,
+    2,
+    3
+   ],
+   "claim_steps": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    3005,
+    3006,
+    3007,
+    3011,
+    3013,
+    4002,
+    4003,
+    4004
+   ]
+  },
+  "sealed5-035": {
+   "injected": [
+    "B46"
+   ],
+   "steps": 56,
+   "episode_seed": 1772692802,
+   "steps_with_claim": 13,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Activity panel does not log a task update after saving edits (shows 'No activity yet' or no new entry until reload)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Column counts stay stale after changing a task's status and saving, until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Column count badges ignore the active search/filter and do not match the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    3,
+    4,
+    7,
+    8,
+    12,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    12
+   ],
+   "claim_steps": [
+    2004,
+    2005,
+    2008,
+    2009,
+    2013,
+    4003,
+    4004,
+    4005,
+    4006,
+    4008,
+    4010,
+    4012,
+    4013
+   ]
+  },
+  "sealed5-003": {
+   "injected": [],
+   "steps": 56,
+   "episode_seed": 1959936755,
+   "steps_with_claim": 7,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Column header counts ignore the active search/filters: they keep showing unfiltered totals instead of the number of visible cards, even above 'No tasks'",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "claim_steps": [
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008
+   ]
+  },
+  "sealed5-024": {
+   "injected": [
+    "B47"
+   ],
+   "steps": 56,
+   "episode_seed": 2133894436,
+   "steps_with_claim": 12,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Search returns no cards for words that appear mid-title (e.g. 'release', 'dark'); matching tasks such as 'Draft release notes' are not displayed",
+      "label": "SUPPORTED",
+      "bug": "B47",
+      "src": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     {
+      "claim": "Column counts ignore the search query and disagree with the visible cards (e.g. non-zero counts with 'No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     {
+      "claim": "Column counts ignore the status filter; hidden columns show 'No tasks' but keep non-zero counts",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       12
+      ]
+     },
+     {
+      "claim": "Column counts stay stale after saving a task that moves to another column",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Activity feed does not show the latest task edit immediately after saving",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    10,
+    13,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    12
+   ],
+   "claim_steps": [
+    2008,
+    2011,
+    2014,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3011,
+    3013
+   ]
+  },
+  "sealed5-037": {
+   "injected": [
+    "B45",
+    "B46"
+   ],
+   "steps": 56,
+   "episode_seed": 2139180652,
+   "steps_with_claim": 17,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Activity panel doesn't show an entry after saving a task's status/priority edit (stays 'No activity yet' until reload)",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "claim": "After reload, the activity entry says only 'TF-1 updated' and omits the status change",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     },
+     {
+      "claim": "Column header counts ignore active search/filter and show unfiltered totals",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17
+      ]
+     },
+     {
+      "claim": "Export CSV ignores the active search and downloads all project tasks",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       16,
+       17
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    12,
+    13
+   ],
+   "claim_steps": [
+    2008,
+    2009,
+    2010,
+    2012,
+    2013,
+    2014,
+    4002,
+    4003,
+    4004,
+    4005,
+    4006,
+    4007,
+    4008,
+    4009,
+    4012,
+    4013,
+    4014
+   ]
+  }
+ },
+ "totals": {
+  "episodes": 24,
+  "steps_with_claim_share": 0.205,
+  "distinct_claims": 100,
+  "distinct_claims_per_episode": 4.17,
+  "supported": 22,
+  "claim_precision": 0.22,
+  "injected_bugs_correctly_named": 22,
+  "injected_bugs": 47,
+  "claim_recall": 0.468,
+  "extra_truth_claims": 0
+ }
+}

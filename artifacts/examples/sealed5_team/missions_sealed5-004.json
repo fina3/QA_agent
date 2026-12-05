@@ -1,0 +1,53 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "New task creation, input validation, data fidelity and persistence of created tasks.",
+  "checklist": [
+   "Open + New task and save with an empty title, then with a spaces-only title: both should be rejected with a clear message and no card or count change.",
+   "Create a task filling every field (title with quotes, comma and <b> characters; multi-line description; assignee; due date; priority HIGH; status Blocked; tags 'a, b, a, ,c'): the card should appear once in Blocked of the current project, text shown literally, and the column and project counts should each rise by 1.",
+   "Reopen the new task: every field should match what was entered, with the due date not shifted by a day and tags trimmed with no empty or duplicate entries.",
+   "Reload the page: the task should persist with the same values, ID and project.",
+   "Open + New task again: the form should be reset to defaults (empty fields, MEDIUM, Backlog). Type a title and Cancel: nothing should be created.",
+   "Create a task with a past or implausible due date and a very long title, double-clicking Save if possible: only one task with a unique ID should be created, the date should be handled sensibly and the layout should stay intact.",
+   "Check the Activity panel: it should log each creation once with the correct task name."
+  ]
+ },
+ {
+  "name": "Edit, duplicate, delete",
+  "focus": "The task detail dialog and the Duplicate, Delete and Undo delete sequences on Website Relaunch.",
+  "checklist": [
+   "Open a task, change the title and priority, then Cancel: the card and the reopened dialog should show the original values.",
+   "Open a task, change only its status and Save: the card should move columns, counts should update, and reopening should show all other fields (description, assignee, due date, tags) unchanged.",
+   "Try saving a task with the title cleared: it should be rejected and the old title kept.",
+   "Duplicate a task: exactly one copy with a new unique ID and the same fields should appear, the original should be unchanged, and counts should rise by 1.",
+   "Delete a task, then click Undo delete: it should return with the same ID, status and fields, counts should be restored and the Undo button should become disabled.",
+   "Delete two tasks in a row and use Undo: the most recent should be restored first, with no duplicates or lost tasks.",
+   "Reload after an undo or delete: the state shown before reload should persist and Activity entries should match the actions taken."
+  ]
+ },
+ {
+  "name": "Bulk status",
+  "focus": "Multi-selection and bulk status changes, including their interaction with filters, project switching and persistence.",
+  "checklist": [
+   "Select two task checkboxes: the counter should read '2 selected' and Apply should become enabled. Unchecking one should read '1 selected'.",
+   "Choose Blocked in Bulk status and Apply to two tasks: exactly those tasks should move, counts should update, the selection should clear and Apply should be disabled.",
+   "Select a task, then apply a status filter that hides it, then Apply a bulk change: hidden tasks should not be changed silently, or the selected count should make clear they are included.",
+   "Select a task, switch to Mobile App: the selection should be cleared, and applying must not alter tasks in the other project.",
+   "Reload after a bulk change: new statuses should persist.",
+   "Open a bulk-changed task: the dialog status should match its column, other fields should be intact, and Activity should record the change correctly."
+  ]
+ },
+ {
+  "name": "Search, filters, export",
+  "focus": "Search, status filters, project switching, counts and CSV export consistency.",
+  "checklist": [
+   "Search a word from an existing title in different letter case and with surrounding spaces: matching tasks should appear, and column counts should agree with the visible cards (note that counts staying unchanged during a search is suspicious).",
+   "Search a term found only in a description or tag, then a nonsense term: results should be sensible, with a clear empty state and no unrelated cards.",
+   "With a search active, click a status filter: both should apply together, and clicking All should keep the search results.",
+   "With a search or filter active, switch project: only that project's tasks should show, and the search box, chip and highlighted filter should match what is actually applied.",
+   "Click Export CSV with a filter or search active: the export should contain the expected tasks and columns, with no error; report any visible message or count that is wrong.",
+   "With a status filter active, create a task with a different status: it should be saved and counted, hidden under the filter and visible under All.",
+   "Reload with a filter and search applied: the controls and the displayed tasks should be consistent with each other."
+  ]
+ }
+]

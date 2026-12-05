@@ -1,0 +1,52 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Task creation, input validation, field fidelity and persistence of new tasks.",
+  "checklist": [
+   "Click '+ New task' and Create with an empty title (then try spaces only): creation should be blocked with a clear message and no task or count change.",
+   "Create a task with a title, description, assignee, past or today's due date, priority HIGH, status Blocked and tags ' ui, ,ui,api ': it should appear once in Blocked with correct priority, assignee and date (no day shift), and cleanly trimmed tags without empty entries.",
+   "Check counts and activity after creating: the Blocked column and project badge should each increase by 1, and the activity panel should log the creation with the right task name and ID.",
+   "Reload the page and reopen the new task: every field should be exactly as entered, including description, date, priority, status and tags.",
+   "Open New task again after creating: the form should be reset to defaults (empty fields, MEDIUM, Backlog) with no leftover values.",
+   "If actions remain, create a task with a long title containing quotes, commas and <b>tags</b>: it should display as literal text without breaking the layout."
+  ]
+ },
+ {
+  "name": "Edit, duplicate, delete",
+  "focus": "Operations on existing tasks in Website Relaunch: editing, cancelling, duplicating, deleting and undo.",
+  "checklist": [
+   "Open a task (e.g. 'Draft release notes'), change title and priority, and Save: the card should update, other fields (description, date, assignee, tags) should be unchanged, and activity should log it.",
+   "Open another task, change its title and Cancel (or press Escape), then reopen: the original values should remain.",
+   "Change a task's status in the edit dialog and Save: the card should move to the new column and both column counts should update.",
+   "Duplicate a task: exactly one copy with a new unique ID and the same fields should appear, the original should be untouched, and counts should increase by 1.",
+   "Delete a task: only that task should disappear, counts and project badge should drop by 1, and 'Undo delete' should become enabled.",
+   "Click 'Undo delete': the same task should return with the same ID, column and all fields, with no duplicates, and the button state should update.",
+   "Reload after the undo: edits, duplicate and restored task should all persist."
+  ]
+ },
+ {
+  "name": "Search & filters",
+  "focus": "Search and status filters, alone and combined, across both projects, checking that cards and counts stay consistent.",
+  "checklist": [
+   "Click each of the Done and Blocked status filters with no search: only that status's cards should show, column counts should match the visible or actual tasks, and 'All' should restore everything.",
+   "Search a word from a known title using different capitalisation and surrounding spaces: matching tasks should be found, and column counts should match the cards shown.",
+   "With a search active, click a status filter (seen during mapping on Mobile App with 'search': counts 1/0/1/1 but every column said 'No tasks'): cards matching both search and filter should show and counts should agree.",
+   "With search and filter active, switch project: results should belong only to the selected project, and the search box, chip and filter highlight should match what is actually applied.",
+   "Search a nonsense string: all columns should show 'No tasks' with zero counts.",
+   "Clear the search box and submit: the full board should return, the search chip should disappear, and project badge counts should be correct."
+  ]
+ },
+ {
+  "name": "Bulk, export & state",
+  "focus": "Bulk status changes, selection state across view changes, CSV export and persistence of sequences of operations.",
+  "checklist": [
+   "Select two tasks in different columns, choose Done in Bulk status and Apply: exactly those two should move, counts should update, selection should reset to 0 and activity should log the changes.",
+   "Reload the page: the bulk-changed statuses should persist.",
+   "Select a task, then switch project or apply a filter or search that hides it: the selection should clear or stay clearly indicated, with an accurate selected count.",
+   "After that view change, Apply a bulk status: no hidden or other-project task should be changed unexpectedly; verify by returning to the original view.",
+   "Select and then deselect a task: the selected count should return to 0 and Apply should be disabled.",
+   "Click Export CSV with a filter or project active: it should complete without error and any visible output or message should match the expected tasks and current data.",
+   "Delete a task via its dialog, then switch project and click 'Undo delete': it should be restored to its original project and status, not the currently viewed one."
+  ]
+ }
+]

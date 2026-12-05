@@ -1,0 +1,52 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Test task creation, input validation and whether new data is saved accurately and shown consistently.",
+  "checklist": [
+   "Open + New task and submit with an empty title (if time, whitespace only): creation should be blocked with a clear message and no card or count change.",
+   "Create a task with a title, description, assignee, due date, priority HIGH, status Blocked and tags ' ui, ,ui, api ': the card should appear once in Blocked with the correct date (no off-by-one) and clean tags, and column and sidebar counts should rise by 1.",
+   "Reopen the new task: every field should match exactly what was entered, with priority and status unchanged.",
+   "Reload the page: the task and all its values should persist, with no duplicates.",
+   "Check the Activity panel: it should record the creation once, with the correct task name.",
+   "Open + New task again: the form should be blank with defaults (MEDIUM, Backlog). Enter a very long or special-character title such as '<b>\"x\", y</b>' and create it: it should show as literal text without breaking the layout."
+  ]
+ },
+ {
+  "name": "Edit, comment, duplicate",
+  "focus": "Test the task detail dialog on existing Website Relaunch tasks: editing, cancel, comments and duplication.",
+  "checklist": [
+   "Open a task, change the title and click Cancel, then reopen it: the original title should remain and no activity should be logged.",
+   "Change only the status and Save: the card should move to the new column, counts should update, and all other fields (due date, assignee, tags, priority, description) should be unchanged.",
+   "Reopen the saved task and reload the page: the edit should persist and the due date should not have shifted.",
+   "Add a comment in the task dialog: it should appear once with the correct text, and still be there after closing and reopening. An empty comment should be rejected.",
+   "Click Duplicate on a task: exactly one copy should appear with the same fields, a new unique ID, and correct counts and activity entry.",
+   "Edit the duplicate's title or tags and Save: the original task should remain unchanged.",
+   "Clear the title of a task and Save: it should be rejected and the old title kept."
+  ]
+ },
+ {
+  "name": "Search, filter, projects",
+  "focus": "Test that search, status filters and project switching give consistent cards and counts.",
+  "checklist": [
+   "Search a word from a visible task title using different letter case: only matching cards should show, and column counts should equal the number of visible cards.",
+   "With the search active, click a status filter such as In Progress: only cards matching both should show, with consistent counts and the correct highlighted filter.",
+   "Click All: the status filter should clear while the search stays applied and its chip stays accurate.",
+   "Switch to Mobile App while a search or filter is active: only that project's tasks should show, with search box, chip and filter state matching the results and no tasks leaking from the other project.",
+   "Clear the search by submitting an empty box: the chip should disappear and all the project's tasks return, with sidebar counts matching the board.",
+   "Search for a partial tag, assignee or special characters such as '%': results should be sensible, with no unrelated matches or errors.",
+   "Click Export CSV while filtered: it should give visible success or a download without altering the board; report any error, wrong message or stated row count that disagrees with the view."
+  ]
+ },
+ {
+  "name": "Bulk, delete, undo",
+  "focus": "Test destructive and multi-task operations: selection, bulk status changes, delete, undo and their persistence.",
+  "checklist": [
+   "Select two cards using their checkboxes, choose Blocked in Bulk status and click Apply: exactly those two should move, counts and activity should update, and the selection should reset to 0.",
+   "Select a card, then change the status filter or project so it is hidden: the selected count should clear or stay accurate, and Apply must not silently change hidden tasks.",
+   "Open a task and click Delete: only that task should disappear, counts should decrease and Undo delete should become enabled.",
+   "Click Undo delete: the task should return in its original column with all fields and comments intact, no duplicate, and the button should then disable.",
+   "Delete two tasks in a row and use Undo: the most recently deleted should be restored first, and any further undo should restore the other correctly or be clearly unavailable.",
+   "Reload after bulk changes, deletion and undo: the board, counts and statuses should match what was shown before reload, with deleted tasks not reappearing."
+  ]
+ }
+]

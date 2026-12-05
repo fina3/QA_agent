@@ -1,0 +1,53 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "New task creation, input validation and whether created data is saved and shown accurately, including after reload.",
+  "checklist": [
+   "Open '+ New task' and submit with an empty title (try spaces only if budget allows): creation should be blocked with a clear error, and no card or count change should appear.",
+   "Create a task with a title, description, assignee, a past or edge-case due date, priority High, status Blocked and tags like ' ui, ,ui,bug ': it should appear once in the Blocked column with the correct priority and assignee, and the column and sidebar counts should each rise by 1.",
+   "Reopen the new task: every field, including description, due date (no off-by-one day) and tags (trimmed, no empty entries or duplicates), should match what was entered.",
+   "Reload the page: the new task, its values, the counts and the activity entry should all persist, and the ID should be unique.",
+   "Open New task again after creating: the form should be reset to defaults (empty text, Medium, Backlog).",
+   "Type a title, press Cancel, and confirm that no task, activity entry or count change results.",
+   "Create a task with a very long title or special characters such as <b>\"x\", & and commas: it should display literally without breaking the layout."
+  ]
+ },
+ {
+  "name": "Edit & duplicate",
+  "focus": "Task detail editing, cancel versus save, and duplication on existing Website Relaunch tasks such as TF-5.",
+  "checklist": [
+   "Open a task such as TF-5, change the title, then click Cancel and reopen: the original title should be unchanged and no activity should be logged.",
+   "Change only priority and status, then Save: the card should move to the new column with the new priority, counts should update, and all other fields (description, assignee, due date, tags) should be untouched.",
+   "Reopen the edited task and then open a different task: each dialog should show its own current values, with nothing carried over from the other.",
+   "Clear the due date or set the assignee to unassigned and Save: the cleared value should stay cleared on the card and on reopening.",
+   "Try saving with an empty title: it should be rejected and the old title kept.",
+   "Click Duplicate on a task: exactly one copy should appear with a new unique ID, the same field values and correct counts, and the original should be unchanged.",
+   "Reload: the edits and the duplicate should persist."
+  ]
+ },
+ {
+  "name": "Delete, undo & bulk",
+  "focus": "Deletion, undo, multi-select bulk status changes and the consistency of counts and the activity panel through sequences of these operations.",
+  "checklist": [
+   "Delete a task from its detail dialog: only that task should disappear, column and sidebar counts should drop by 1, activity should log it and 'Undo delete' should become enabled.",
+   "Click Undo delete: the same task should return with the same ID, status and fields, counts should be restored and Undo should disable if nothing else remains to undo.",
+   "Select two cards in different columns, choose a status in Bulk status and click Apply: exactly those two should move, the selection should reset to '0 selected' and Apply should disable.",
+   "Select a card, then apply a status filter that hides it (or switch project): the selected count should not include hidden tasks, and Apply must not silently change them.",
+   "Delete two tasks one after the other, then Undo once or twice: the most recent should be restored first, with no duplicates or lost tasks.",
+   "Reload after a delete or bulk change: the resulting state should persist and deleted tasks should not reappear."
+  ]
+ },
+ {
+  "name": "Search, filter, export",
+  "focus": "Search, status filter pills, project switching and CSV export, and whether the views and counts stay consistent with each other.",
+  "checklist": [
+   "Search with a mixed-case partial word from a known title, with extra surrounding spaces if possible: all and only matching tasks should show, and column counts should match the visible cards.",
+   "Search for a nonsense string, then clear the search: an empty state should show first, then the full board should be restored with the query chip gone.",
+   "Click a status filter pill: only that column's tasks should show, counts should agree with visible cards (note any column showing a count but 'No tasks'), and 'All' should restore everything.",
+   "With a search or filter active, switch between Mobile App and Website Relaunch: only the selected project's tasks should show and the active filter or search indicator should accurately reflect what is applied.",
+   "Compare each project's sidebar count with the sum of its column counts: they should be equal.",
+   "Click Export CSV with a filter or search active: it should produce the expected tasks without errors or UI state changes (report any visible message or wrong row count).",
+   "Open a task from search results, change its status and Save: the results and counts should update immediately while the search stays applied."
+  ]
+ }
+]

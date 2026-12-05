@@ -1,0 +1,51 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Task creation through the New task dialog: validation, field fidelity, counts, activity and persistence.",
+  "checklist": [
+   "Open + New task and save with an empty title (if possible, a spaces-only title): saving should be blocked with a clear message, and no card, count change or activity entry should appear.",
+   "Create a task with a title, description, assignee, non-default priority and non-default status such as Blocked: exactly one card should appear in that column with matching values, and the column and project counts should each rise by 1.",
+   "In the same task, enter tags with messy input such as ' ui, ,bug,ui ' and a due date: tags should be trimmed with no empty or duplicate entries, and the date should show exactly as entered, with no off-by-one day.",
+   "Reopen the new card: every field should match what was entered.",
+   "Check the activity panel: it should have one accurate entry for the creation, naming the right task.",
+   "Reload the page: the new task and all its values should persist, with no duplicates.",
+   "If actions remain, type into a new task and Cancel, then reopen the dialog: nothing should be created and the form should be blank."
+  ]
+ },
+ {
+  "name": "Edit, duplicate, delete",
+  "focus": "Task detail operations on Website Relaunch: editing, cancelling, duplicating, deleting and undoing without wrong or lost data.",
+  "checklist": [
+   "Open TF-4 'Café menu copy refresh', change the title, Cancel and reopen: the original values should remain.",
+   "Change status and priority, then Save: the card should move to the correct column with updated priority, counts should adjust, untouched fields (description, due date, tags, assignee, accented characters) should be unchanged, and activity should log the change accurately.",
+   "Click Duplicate on a task: exactly one copy with a new unique ID and the same field values should appear, the original should be unchanged, and counts should rise by 1.",
+   "Delete a task (preferably the original of the duplicate): only that task should disappear, counts should drop by 1, and Undo delete should become enabled.",
+   "Click Undo delete: the same task should return with the same ID, status and all fields, with no duplicate, and activity should reflect it.",
+   "Reload: the edits, duplicate and restored task should persist exactly as shown before the reload."
+  ]
+ },
+ {
+  "name": "Search & filters",
+  "focus": "Consistency of search, status filters, column counts and project switching, without changing task data.",
+  "checklist": [
+   "On Mobile App, search 'status' and then click the Done filter: every column count should equal the number of visible cards (a count above 0 with 'No tasks' is a bug), and matching Done tasks should be shown.",
+   "Click All and then remove the Search chip: all three Mobile App tasks should return, the search box should clear, and counts should match the cards.",
+   "Switch to Website Relaunch and search part of 'café' in different letter case (e.g. 'CAFÉ'): 'Café menu copy refresh' should be found regardless of case.",
+   "Search a term with no matches: all columns should show empty states with counts of 0.",
+   "With a search or status filter active, switch projects: only the selected project's tasks should appear, and the chip, filter highlight and search box should agree with the results.",
+   "Apply a status filter and reload: the view should be consistent, with the highlighted filter and chip matching the cards and counts shown."
+  ]
+ },
+ {
+  "name": "Bulk, undo & export",
+  "focus": "Bulk status changes and selection behaviour combined with filters, projects, undo, persistence and CSV export.",
+  "checklist": [
+   "On Website Relaunch, select two cards: the selected count should read 2 and Apply should become enabled; deselecting should update the count correctly.",
+   "With two cards selected, choose a new status and click Apply: exactly those two should move, column counts should update, the selection should reset to 0, and activity should record the correct tasks and status.",
+   "Select a card, then click a status filter that hides it (or switch to Mobile App): the hidden selection should be cleared or clearly indicated, and Apply must not silently change tasks you cannot see.",
+   "Reload after the bulk change: the new statuses should persist.",
+   "Click Export CSV with a filter active: it should complete with accurate feedback, and any visible row count or content should match the expected tasks and current statuses.",
+   "If actions remain, delete one task, switch to the other project and click Undo delete: the task should return to its original project and status, and both project counts should be correct."
+  ]
+ }
+]

@@ -1,0 +1,53 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Task creation through the New task dialog, including validation, field fidelity, and persistence after reload.",
+  "checklist": [
+   "Open + New task and click Create with an empty title (or only spaces). Correct: creation is blocked with a clear message and no card or count changes.",
+   "Create a task with a title, description, assignee, due date, priority High, status Blocked and tags 'a, b,, a ' (type these fields efficiently). Correct: exactly one card appears in Blocked in the current project, with matching priority, assignee and date, and the column and sidebar counts each rise by 1.",
+   "Open the new card. Correct: every field matches the input, the due date is not shifted by a day, and tags are trimmed with no empty or unintended duplicate entries.",
+   "Close the card and reload the page. Correct: the task persists with the same values and column, appears only once, and the activity panel logs its creation accurately.",
+   "Open + New task again. Correct: the form is empty with defaults of Medium and Backlog, with nothing left over from the previous task.",
+   "Enter a title containing quotes, a comma and <b>x</b>, then press Create twice quickly if the dialog allows it. Correct: the text shows literally and only one task is created."
+  ]
+ },
+ {
+  "name": "Edit & persistence",
+  "focus": "Editing existing tasks, Cancel versus Save, Duplicate, and whether changes stick across views and reloads.",
+  "checklist": [
+   "Open a Website Relaunch card, change the title, then click Cancel and reopen it. Correct: the original values are shown and no activity entry is added.",
+   "Change only the status and priority, then Save. Correct: the card moves to the new column with the new badge, both column counts update, and description, assignee, due date and tags are unchanged.",
+   "Reopen the edited card, clear the assignee or due date, and Save. Correct: the field stays cleared on the card and on reopening, and the other fields are intact.",
+   "Clear the title and Save. Correct: it is rejected with a message and the old title is kept.",
+   "Reload the page. Correct: all saved edits persist and the activity panel entries match what was done, naming the right task.",
+   "Open a card and click Duplicate. Correct: exactly one copy appears with a new unique ID and the same fields, the counts rise by 1, and the original is unchanged.",
+   "Open a different card right after closing the edited one. Correct: it shows its own data, with nothing carried over from the previous card."
+  ]
+ },
+ {
+  "name": "Search & filters",
+  "focus": "Consistency of search, status filters, project switching, counts, and Export CSV, without editing tasks.",
+  "checklist": [
+   "Search a word in Mobile App such as 'release' and compare column headers with visible cards. Correct: each count matches the cards shown (or is clearly labelled as a total), and only matching tasks appear.",
+   "Search the same word in different capitalisation with leading and trailing spaces. Correct: the results are the same.",
+   "With the search active, click the Blocked filter, then All. Correct: Blocked shows only matching blocked tasks, All restores every match, and the search chip and input stay consistent.",
+   "With a search or filter active, switch to Website Relaunch. Correct: the results belong only to that project, and the chip, input and highlighted filter reflect what is actually applied.",
+   "Clear the search and submit. Correct: all tasks of the project return, the chip disappears, and the counts match the cards and the sidebar badge.",
+   "Search a term with no match, or special characters like '(' or '%'. Correct: a clean empty result with zero counts and no crash.",
+   "With a filter active, click Export CSV and check any on-screen output or activity message. Correct: the export succeeds and its stated scope or row count matches the app's behaviour."
+  ]
+ },
+ {
+  "name": "Bulk, delete & undo",
+  "focus": "Sequences of bulk status changes, selection state, deletion and Undo delete.",
+  "checklist": [
+   "Select two cards in different columns, choose In Progress in Bulk status and click Apply. Correct: exactly those two move, counts update, the selection resets to 0, and the activity panel lists the right tasks.",
+   "Select a card, then change the status filter or search so that it is hidden. Correct: the selection is cleared, or the count clearly includes it; Apply must never silently change hidden tasks.",
+   "Select a card, switch project, select another and Apply. Correct: only the visibly selected task changes and the selected count is accurate.",
+   "Open a card and Delete it. Correct: any confirmation names the right task, the card disappears, counts and the sidebar badge drop by 1, and Undo delete becomes enabled.",
+   "Click Undo delete. Correct: the same task returns with the same ID, column and fields, with no duplicate, and the button state updates.",
+   "Delete two tasks one after the other and click Undo. Correct: the most recently deleted task is restored first, and a further Undo restores the other one or is clearly disabled.",
+   "Reload after the bulk change, delete and undo. Correct: the board matches its state before the reload, and deleted tasks do not reappear and restored tasks do not vanish."
+  ]
+ }
+]

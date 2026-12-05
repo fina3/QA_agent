@@ -1,0 +1,53 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Creating tasks through the New task dialog, including input validation, field fidelity and persistence.",
+  "checklist": [
+   "Open '+ New task' and save with an empty title (then, if possible, a spaces-only title): a validation error should appear and no task, count change or activity entry should result.",
+   "Create a task with a unique title, description, non-default assignee, due date, priority, a non-default status and tags like ' ui, ,ui , qa ': it should appear once, in the chosen status column of the current project, with the correct priority and assignee.",
+   "Check the project count, column count and activity log after creating: each should increase or record exactly once, naming the right task and ID.",
+   "Reopen the new task: every field should match what was entered, the due date should not shift by a day, and tags should be trimmed with no empty entries (note any duplicates).",
+   "Reload the page: the new task, its fields, the counts and the activity entry should persist.",
+   "Open '+ New task' again, type a title and press Cancel, then reopen: nothing should be created and the form should be blank with sensible defaults."
+  ]
+ },
+ {
+  "name": "Edit, duplicate, delete",
+  "focus": "The task detail dialog lifecycle on Website Relaunch tasks: edit, cancel, duplicate, delete and undo.",
+  "checklist": [
+   "Open a task (e.g. 'Consolidate analytics events'), change the title and click Cancel, then reopen: the original values should remain.",
+   "Change only the priority or title and Save: the card should update, all untouched fields (description, assignee, due date, status, tags) should be unchanged on reopening, and activity should log the edit once.",
+   "Change the status in the edit dialog and Save: the card should move to that column, and both column counts should update.",
+   "Duplicate a task: exactly one copy with a new unique ID and the same field values should appear, with counts and activity updated; the original should be unchanged.",
+   "Delete a task: it should disappear, counts should drop, activity should record it, and 'Undo delete' should become enabled.",
+   "Click 'Undo delete': the same task should return with the same ID, status and fields, counts should be restored, and the button should not allow a second restore.",
+   "Reload after the edit and undo: the changes should persist with no lost or resurrected tasks."
+  ]
+ },
+ {
+  "name": "Search & filters",
+  "focus": "Consistency of search, status filters, column counts and project switching, without modifying data.",
+  "checklist": [
+   "Search 'footer' in Mobile App: only matching cards should show, and every column count should equal its visible cards (watch for columns showing 1 but 'No tasks').",
+   "Search the same word in different case and with leading or trailing spaces: the results should be the same.",
+   "Search a nonsense string: all columns should show 'No tasks' with count 0 and no errors.",
+   "Clear the search box and submit: all tasks should return and the search chip should disappear.",
+   "Click a status filter such as Blocked, then combine it with a search: only cards satisfying both should show, with matching counts; clicking All should restore every status.",
+   "With a search or filter active, switch to the other project: results should be only from that project, and the chip, search box, filter highlight and counts should agree with what is shown.",
+   "Reload with a search or filter active: the chip, input and displayed cards should remain consistent with each other."
+  ]
+ },
+ {
+  "name": "Bulk, selection, export",
+  "focus": "Bulk selection and status changes, especially combined with filters, project switching, undo, persistence and CSV export.",
+  "checklist": [
+   "Select two cards, choose a status in 'Bulk status' and Apply: exactly those two should move, counts should update, selection should clear, and activity should record the changes with the correct status.",
+   "Reload the page: the bulk-changed statuses should persist.",
+   "Select a card, then apply a search or status filter that hides it: the selection should be cleared or clearly shown, and Apply must not silently change hidden tasks.",
+   "Select a card, switch project, then select another card there: the selected count should include only visible intended cards, and Apply should not alter tasks in the previous project.",
+   "Select and then unselect a card: the selected count and bulk controls should update or disappear correctly.",
+   "Click 'Export CSV' with a filter or search active: it should give success feedback without errors, any visible export content or row count should match the intended tasks, and the board and selection should not be corrupted.",
+   "After a bulk change, open one changed task: its status field should match its column and its other fields should be unchanged."
+  ]
+ }
+]

@@ -81,3 +81,5 @@ numbers are therefore optimistic for DQN. The sealed split is the unbiased compa
   (§0e, conditions B and D); the size of the effect is unknown. Fixed in 658b914 (neutral random
   names, mapping kept only in `verify*/shot_names.json`). The same commit makes every LLM call run
   outside any git tree (no commit titles in context) and kills hung calls with their process group.
+- 2026-12-05: `sealed5` was used once (configs/team_plan.yaml, run `sealed5-team`, RESULTS §0f), so it is now
+  contaminated. A new claim needs a fresh blind `sealed6`.

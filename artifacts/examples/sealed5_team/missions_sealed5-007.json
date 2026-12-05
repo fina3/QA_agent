@@ -1,0 +1,54 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Task creation through the New task dialog, including validation, defaults, field fidelity and persistence.",
+  "checklist": [
+   "Open + New task and save with an empty title, or a spaces-only title: it should be rejected with a clear message, create no task and leave counts unchanged.",
+   "Create a task with a title containing accents, quotes, a comma and <b>, plus a description, assignee, due date, High priority, In Progress status and tags ' ui, ,ui,api ': the card should appear once in In Progress with exact literal text, correct assignee and priority, and trimmed tags with no empty ones (note any duplicates).",
+   "Check the card's due date against the date entered: it should be the same day, with no off-by-one shift or wrong overdue marking.",
+   "Check the In Progress column count, the sidebar project task count and the activity panel: each should reflect exactly one new task.",
+   "Reopen the new task: every field, including description, date, priority, status and tags, should match what was entered.",
+   "Reload the page: the task and its values should persist, with no duplicate.",
+   "Open + New task again: the form should be blank with Medium priority and Backlog status. Type a title and Cancel: nothing should be created."
+  ]
+ },
+ {
+  "name": "Edit & duplicate",
+  "focus": "Editing and duplicating existing tasks in Website Relaunch, looking for lost or wrongly saved data.",
+  "checklist": [
+   "Open an existing card that has a description, due date and tags, change only the title and Save: all other fields should stay unchanged on the card and on reopening.",
+   "Edit a field and click Cancel, then reopen: the original value should be shown and no activity entry added.",
+   "Change a task's status and priority and Save: the card should move to the correct column with the new priority, both column counts should update and activity should describe the change accurately.",
+   "Clear the due date or assignee and Save, then reopen: the field should stay empty and not revert to the old value.",
+   "Try saving an existing task with an empty title: it should be rejected and the old title kept.",
+   "Use Duplicate on a task: exactly one copy with a new unique ID and the same fields should appear, and counts should increase by one.",
+   "Reload the page and check the edited task and the copy: changes should persist, and editing one should not have altered the other."
+  ]
+ },
+ {
+  "name": "Delete, undo & bulk",
+  "focus": "Destructive and multi-task operations: delete, undo, bulk status changes and selection state across views.",
+  "checklist": [
+   "Open a card, Delete it, then click Undo delete: it should return with the same ID, column and fields, counts should be restored and Undo should disable if nothing is left to undo (check any confirmation prompt on delete).",
+   "Select two cards from different columns, choose a bulk status and Apply: only those two should move, counts and activity should be correct, and the selection should reset to 0 with Apply disabled.",
+   "Select a card, then apply a status filter that hides it: the selected count should drop or clearly still reflect it, and Apply must not silently change hidden tasks.",
+   "Select a card, switch to the Mobile App project: the selection should be cleared and no Website Relaunch task should be affected by bulk controls there.",
+   "Delete a task, switch project, then click Undo delete: the task should return to its original project only.",
+   "Reload after a bulk change or delete: the result should persist and deleted tasks should not reappear."
+  ]
+ },
+ {
+  "name": "Search, filter & export",
+  "focus": "Search, status filters, project switching, CSV export and how consistently these views combine.",
+  "checklist": [
+   "Search a word in a known title using different letter case, then with leading/trailing spaces: the same matching tasks should appear each time.",
+   "Search for a term found only in a description or tag, and for an accented word such as 'café' in the Mobile App project: results should be sensible and consistent, and only from the current project.",
+   "Search a nonsense string: all columns should show an empty state and counts should agree with the visible cards (note counts that contradict 'No tasks').",
+   "With a search active, click a status filter and then All: the filter and search should combine correctly and All should keep or clearly clear the search term shown in the box and chip.",
+   "Clear the search box and submit: all tasks should return and the Search chip should disappear.",
+   "Switch projects while a search and filter are active: the box, chip, highlighted filter and displayed cards should all agree.",
+   "Click Export CSV with a filter or search active: it should succeed with the expected rows and correctly escaped commas, quotes and accents (check any visible confirmation or content).",
+   "Reload with a search and filter active: the visible controls and the displayed results should still match each other."
+  ]
+ }
+]

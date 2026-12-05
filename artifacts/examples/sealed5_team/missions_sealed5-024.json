@@ -1,0 +1,53 @@
+[
+ {
+  "name": "Create & Validate",
+  "focus": "New task creation, input validation and persistence of created data.",
+  "checklist": [
+   "Open '+ New task' and click Create with an empty title: creation should be blocked with a clear message and no card or count change. A whitespace-only title should also be rejected.",
+   "Create a task with a title, description, assignee, due date, priority HIGH, status Blocked and tags 'ui, ui, ,qa': it should appear once in Blocked, the column and sidebar counts should rise by 1, and activity should log it.",
+   "Reopen the new task: every field should match what was entered, with the due date not shifted by a day and tags trimmed with no empty or duplicate entries.",
+   "Reload the page: the new task and all its values should persist.",
+   "Open New task again after creating: all fields should be reset to defaults (empty text, MEDIUM, Backlog).",
+   "Enter data in New task, press Cancel or Escape, then check the board: no task should be created and no counts should change."
+  ]
+ },
+ {
+  "name": "Edit & Duplicate",
+  "focus": "Task detail editing, cancel semantics, duplication and data integrity in Website Relaunch.",
+  "checklist": [
+   "Open the 'Résumé upload parser' (TF-11) card, change the title and Cancel: the card and reopened dialog should show the original title.",
+   "Open a task, change status and priority, and Save: the card should move to the new column with the new priority, both column counts should update, and activity should describe the change correctly.",
+   "Reopen the saved task: all untouched fields (description, assignee, due date, tags, accented characters) should be unchanged.",
+   "Duplicate a task: exactly one copy with a new unique ID and the same field values should appear, with counts updated.",
+   "Edit the duplicate's tags or title and Save: the original task should remain unchanged.",
+   "Clear a task's title and Save: it should be rejected and the old title kept.",
+   "Reload: edits and the duplicate should persist."
+  ]
+ },
+ {
+  "name": "Search & Filters",
+  "focus": "Consistency of search, status filters, column counts and project switching.",
+  "checklist": [
+   "Switch to Mobile App and search 'release': matching tasks should be displayed as cards, and column counts should equal the number of cards shown (watch for counts above 0 with 'No tasks').",
+   "Search with a different letter case and with surrounding spaces for a word from a visible task title: the same matching task should be found.",
+   "With a search active, click a status filter such as Done and then All: only matching cards of that status should show, then all matches should return.",
+   "Clear the search box and submit: the search chip should disappear and all project tasks should return.",
+   "With a search or status filter active, switch projects: only the selected project's tasks should show, and the search box, chip and filter highlight should agree with the results.",
+   "Search for a nonsense string: all columns should be empty with counts of 0 and no errors.",
+   "Reload after filtering: the visible filter and search indicators should match the cards shown."
+  ]
+ },
+ {
+  "name": "Bulk, Delete & Export",
+  "focus": "Multi-select bulk status changes, delete with undo, and CSV export across sequences of operations.",
+  "checklist": [
+   "Select two cards from different columns, choose a bulk status and Apply: exactly those tasks should move, counts and activity should update, and the selection should reset to 0 with Apply disabled.",
+   "Select a card, then change the status filter or switch project: hidden tasks should not remain silently selected, and the selected count should match visible checked cards.",
+   "Open a task and Delete it: it should disappear, counts should drop by 1, activity should log it and Undo delete should become enabled.",
+   "Click Undo delete: the same task should return with the same ID, status and fields, with no duplicate, and Undo should then be disabled if nothing else is deleted.",
+   "Delete two tasks in a row and Undo: the most recently deleted one should be restored first, and a further Undo should restore the other or be clearly disabled.",
+   "Reload after bulk change, delete or undo: the resulting state should persist and deleted tasks should not reappear.",
+   "Click Export CSV after changes: it should succeed without error, and any visible output or message should reflect the current project and its current tasks."
+  ]
+ }
+]

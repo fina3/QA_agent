@@ -1,0 +1,54 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Test New task creation, input validation, data integrity and persistence of new tasks (default Website Relaunch project).",
+  "checklist": [
+   "Open + New task and click Create with an empty title. Correct: creation is blocked with a clear validation message, and no card or count change appears.",
+   "Create a task with a whitespace-only title. Correct: it is rejected like an empty title.",
+   "Create a valid task with title, multi-line description, assignee, a specific due date, non-default priority and status, and tags like ' ui, ,bug, ui '. Correct: exactly one card appears in the chosen column, the column and project counts rise by 1, and activity logs it with the right ID and title.",
+   "Reopen the new task. Correct: every field matches the input, the due date is not shifted by a day, and tags are trimmed with no empty or duplicate entries.",
+   "Reload the page. Correct: the new task persists with identical data and there is no duplicate.",
+   "If actions remain, create a task with a very long title containing <b>&\"quotes\" and a past due date. Correct: the text shows literally, the layout holds, and the date is shown or flagged correctly.",
+   "Open + New task again after creating or cancelling. Correct: the form is reset to blank defaults, with no leftover values."
+  ]
+ },
+ {
+  "name": "Edit, duplicate, cancel",
+  "focus": "Test the task detail dialog for saving, discarding, duplicating and cross-view consistency (Website Relaunch tasks such as TF-5 'Prototype dark mode').",
+  "checklist": [
+   "Open TF-5, change the title, then Cancel. Correct: the card is unchanged, no activity entry is added, and reopening shows the original value.",
+   "Open a task, change status and priority, and Save. Correct: the card moves to the new column with the new priority, both column counts update, and activity describes the change accurately.",
+   "Reopen that task. Correct: the fields that were not edited (description, assignee, due date, tags) are unchanged, and the due date matches the card.",
+   "Clear a task's title and Save. Correct: it is rejected with a message and the old title is kept.",
+   "Clear the assignee or due date and Save, then reopen. Correct: the cleared value stays cleared.",
+   "Click Duplicate on a task. Correct: exactly one copy appears with a new unique ID and the same fields, counts rise by 1, and the original is unchanged.",
+   "Edit the copy's tags or title and Save, then reload. Correct: only the copy changed, and the edits persist."
+  ]
+ },
+ {
+  "name": "Delete, undo, persistence",
+  "focus": "Test deletion, Undo delete and sequences of destructive operations, including project switching and reload.",
+  "checklist": [
+   "Open a task, note all its fields, and click Delete. Correct: only that task disappears (after any confirmation), counts drop by 1, activity logs it, and Undo delete becomes enabled.",
+   "Click Undo delete. Correct: the task returns with the same ID, status and fields, counts are restored, and Undo becomes disabled if nothing else is left to undo.",
+   "Reopen the restored task. Correct: description, assignee, due date, priority and tags are all intact.",
+   "Delete two different tasks, then click Undo twice. Correct: the most recent is restored first, then the other (or Undo clearly supports only one), with no duplicates or wrong task.",
+   "Delete a task, switch to Mobile App, then Undo. Correct: the task returns to its original Website Relaunch project, not to Mobile App.",
+   "Delete a task and reload. Correct: it stays deleted, counts and activity are consistent, and Undo does not restore the wrong item.",
+   "If actions remain, delete a task and then create a new one. Correct: the new task gets a unique ID, and Undo still restores the deleted task without collision."
+  ]
+ },
+ {
+  "name": "Search, filter, bulk, export",
+  "focus": "Test consistency of search, status filters, project switching, bulk status changes and CSV export, starting in Mobile App.",
+  "checklist": [
+   "Click Mobile App, search 'release' (submit). Correct: column counts match the visible cards (suspected: Blocked shows 2 and Done shows 1 while fewer cards are visible).",
+   "Click the Blocked filter, then All. Correct: only the matching status shows while filtered, the search stays applied with its chip, and All restores every status.",
+   "Select TF-15, then change the search or filter so it is hidden, or switch project. Correct: the selection is cleared or clearly reported, and Apply never changes invisible tasks unexpectedly.",
+   "Clear the search, select two tasks, choose a different bulk status and Apply. Correct: exactly those two move, counts and activity update, and the selection resets to 0.",
+   "Reload after the bulk change. Correct: the new statuses persist.",
+   "Search with different case and surrounding spaces, e.g. '  RELEASE ', or for a no-match term. Correct: matching ignores case and outer spaces, no-match shows empty columns with zero counts, and clearing restores all tasks.",
+   "With a search or filter active, click Export CSV. Correct: no error, and any visible export result or message matches the current project's data and expected row count (report if it cannot be verified)."
+  ]
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Test creating tasks through the New task dialog, including validation, saved field accuracy and persistence.",
+  "checklist": [
+   "Open + New task and submit with an empty title (then whitespace only if budget allows): creation should be blocked with a clear message, with no blank card and no count change.",
+   "Create a task with a distinctive title, assignee, due date, High priority, status Blocked and tags like ' ui, ,ui, api ': exactly one card should appear in Blocked with the correct priority, assignee and date, and column and project counts should rise by 1.",
+   "Reopen the new task: every field should match what was entered, the date should not shift by a day, and tags should be trimmed with no empty entries.",
+   "Check the activity panel: it should show one accurate creation entry naming the right task.",
+   "Reload the page: the task and all its values should persist, with no duplicates.",
+   "Open + New task, type a title, Cancel, then reopen: nothing should have been created and the form should be blank with default values."
+  ]
+ },
+ {
+  "name": "Edit, duplicate, delete",
+  "focus": "Test the task detail dialog on Website Relaunch: editing, Duplicate, Delete, Undo delete and their persistence.",
+  "checklist": [
+   "Open TF-9 (Audit onboarding emails), change title and status, then Save: the card should show the new title in the new column, counts should update and activity should log the change accurately.",
+   "Reopen TF-9: the edited values should be saved, and untouched description, assignee, due date, priority and tags should be unchanged.",
+   "Duplicate the task: exactly one copy should appear with a new unique ID and the same field values, without altering the original, and counts should rise by 1.",
+   "Delete a task: only that task should disappear, counts should drop by 1 and Undo delete should become enabled.",
+   "Click Undo delete: the same task should return with the same ID, status and fields, counts should be restored and Undo should not create a second copy.",
+   "Reload after the edit or undo: the board should keep the same state, with nothing reverted or reappearing."
+  ]
+ },
+ {
+  "name": "Search & filters",
+  "focus": "Test search and status filter chips, their combinations, count consistency, project switching and CSV export.",
+  "checklist": [
+   "On Mobile App, search 'API' and compare each column count with the visible cards: counts should match what is shown, or be clearly labelled as totals (a count of 2 or 1 beside fewer or no cards is suspect).",
+   "Search the same word in lowercase with leading or trailing spaces: the results should be the same as for 'API'.",
+   "Click the Done chip while searching, then All: Done should show only matching Done tasks, and All should restore every status while keeping the search.",
+   "With search or filter active, switch to Website Relaunch: results, counts, search box and chips should agree with each other, with no tasks from Mobile App shown.",
+   "Search for a nonsense string, then clear the box and submit: first every column should be empty with zero counts, then all tasks should return and the search chip should disappear.",
+   "Search by a term from a description, tag or assignee name: matching should be sensible and consistent, and characters such as '(' or '%' should not break the page.",
+   "With a filter active, click Export CSV: it should respond without errors, and any on-screen message or row count should agree with the expected tasks."
+  ]
+ },
+ {
+  "name": "Bulk status & selection",
+  "focus": "Test selecting tasks and applying bulk status changes, especially across filter, search and project changes, plus persistence.",
+  "checklist": [
+   "On Website Relaunch, select two tasks in different columns, choose Blocked and click Apply: exactly those two should move, counts should update, the selection should clear and activity should record both correctly.",
+   "Reload the page: the bulk-changed statuses should persist.",
+   "Select a task, then apply a status filter or search that hides it: the selected count should drop or make the hidden selection obvious, and Apply should not silently change hidden tasks.",
+   "Select a task, switch to Mobile App: the selection should be cleared, and Apply must not modify tasks in the other project.",
+   "Select and then unselect a task: the selected count and bulk controls should reflect zero, and Apply should change nothing.",
+   "Bulk move a task while a status filter is active: the task should leave the filtered view, counts should stay correct and no stale selection should remain."
+  ]
+ }
+]

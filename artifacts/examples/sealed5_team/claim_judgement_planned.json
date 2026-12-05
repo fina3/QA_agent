@@ -1,0 +1,797 @@
+{
+ "run": "sealed5-team",
+ "steps_file": "team_claims_planned.jsonl",
+ "judge_model": "sonnet",
+ "extra_truth": [],
+ "only": "diff",
+ "episodes": {
+  "sealed5-032": {
+   "injected": [
+    "B45",
+    "B46",
+    "B51"
+   ],
+   "steps": 56,
+   "episode_seed": 43228935,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": [],
+   "claim_steps": []
+  },
+  "sealed5-008": {
+   "injected": [
+    "B46",
+    "B48",
+    "B50"
+   ],
+   "steps": 56,
+   "episode_seed": 143820576,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Clicking Duplicate once creates two copies of the task instead of one",
+      "label": "SUPPORTED",
+      "bug": "B50",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Bulk Apply ignores the chosen status (Blocked) and moves the selected tasks to Done instead",
+      "label": "SUPPORTED",
+      "bug": "B46",
+      "src": [
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    11,
+    12,
+    13,
+    4,
+    8
+   ],
+   "claim_steps": [
+    2012,
+    2013,
+    2014,
+    4005,
+    4009
+   ]
+  },
+  "sealed5-001": {
+   "injected": [],
+   "steps": 56,
+   "episode_seed": 174093581,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": [],
+   "claim_steps": []
+  },
+  "sealed5-014": {
+   "injected": [
+    "B49",
+    "B50"
+   ],
+   "steps": 56,
+   "episode_seed": 367518231,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": [],
+   "claim_steps": []
+  },
+  "sealed5-009": {
+   "injected": [
+    "B45"
+   ],
+   "steps": 56,
+   "episode_seed": 390451357,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": [],
+   "claim_steps": []
+  },
+  "sealed5-020": {
+   "injected": [
+    "B48",
+    "B49"
+   ],
+   "steps": 56,
+   "episode_seed": 430961685,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After undoing a delete, the board does not refresh: 'Task restored' appears but the restored task stays missing until page reload",
+      "label": "SUPPORTED",
+      "bug": "B48",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    5
+   ],
+   "claim_steps": [
+    3006
+   ]
+  },
+  "sealed5-022": {
+   "injected": [
+    "B45",
+    "B50"
+   ],
+   "steps": 56,
+   "episode_seed": 453669638,
+   "steps_with_claim": 1,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "One click on Duplicate creates two copies of the task (column and project counts increase by two, activity logs two duplications)",
+      "label": "SUPPORTED",
+      "bug": "B50",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    13
+   ],
+   "claim_steps": [
+    2014
+   ]
+  },
+  "sealed5-004": {
+   "injected": [
+    "B47",
+    "B51"
+   ],
+   "steps": 56,
+   "episode_seed": 599548072,
+   "steps_with_claim": 3,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Search fails to match words in the middle of a title (e.g. 'privacy' misses TF-1 'Update privacy policy page', 'dark' misses TF-2 'Prototype dark mode'), including uppercase or padded queries",
+      "label": "SUPPORTED",
+      "bug": "B47",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "claim": "Column counts stay at 2/3/2/3 during search instead of matching the number of visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    4,
+    6,
+    7
+   ],
+   "claim_steps": [
+    4005,
+    4007,
+    4008
+   ]
+  },
+  "sealed5-039": {
+   "injected": [
+    "B47",
+    "B49"
+   ],
+   "steps": 56,
+   "episode_seed": 606608567,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Searching 'checkout'/'CHECKOUT' returns no cards, although TF-3 'Fix flaky checkout test' should match",
+      "label": "SUPPORTED",
+      "bug": "B47",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Column header counts stay at 2/3/2/3 during search while columns show 'No tasks', not matching the visible cards",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    1,
+    2,
+    3,
+    7,
+    8
+   ],
+   "claim_steps": [
+    4002,
+    4003,
+    4004,
+    4008,
+    4009
+   ]
+  },
+  "sealed5-000": {
+   "injected": [],
+   "steps": 56,
+   "episode_seed": 751895641,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": [],
+   "claim_steps": []
+  },
+  "sealed5-006": {
+   "injected": [
+    "B45",
+    "B49",
+    "B52"
+   ],
+   "steps": 56,
+   "episode_seed": 769369715,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": [],
+   "claim_steps": []
+  },
+  "sealed5-015": {
+   "injected": [
+    "B46",
+    "B48",
+    "B51"
+   ],
+   "steps": 56,
+   "episode_seed": 835470578,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "After a successful Undo delete, the board is not refreshed, so the restored task (TF-6) stays missing and counts stay stale until reload, despite the 'Task restored' toast",
+      "label": "SUPPORTED",
+      "bug": "B48",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    4,
+    5
+   ],
+   "claim_steps": [
+    3005,
+    3006
+   ]
+  },
+  "sealed5-025": {
+   "injected": [
+    "B48",
+    "B51",
+    "B52"
+   ],
+   "steps": 56,
+   "episode_seed": 870891185,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task with comma-separated tags (' api, ,api,ux ') drops the last tag 'ux', saving only 'api'",
+      "label": "SUPPORTED",
+      "bug": "B52",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "After a successful Undo delete ('Task restored'), the board is not reloaded, so the restored task and counts stay missing until a page refresh",
+      "label": "SUPPORTED",
+      "bug": "B48",
+      "src": [
+       5,
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    10,
+    11,
+    12,
+    13,
+    4,
+    5
+   ],
+   "claim_steps": [
+    1011,
+    1012,
+    1013,
+    1014,
+    3005,
+    3006
+   ]
+  },
+  "sealed5-012": {
+   "injected": [
+    "B45",
+    "B46",
+    "B52"
+   ],
+   "steps": 56,
+   "episode_seed": 940233190,
+   "steps_with_claim": 6,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task with tags ' ui, ,ui, backend ' silently drops the last valid tag 'backend'",
+      "label": "SUPPORTED",
+      "bug": "B52",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "Editing a task's title (and status) and saving erases its due date",
+      "label": "SUPPORTED",
+      "bug": "B45",
+      "src": [
+       5,
+       6
+      ]
+     },
+     {
+      "claim": "Column counts stay stale after saving a task edit, until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5,
+       6
+      ]
+     },
+     {
+      "claim": "Activity does not show or update after saving a task edit, until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       5,
+       6
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    10,
+    11,
+    12,
+    13,
+    5,
+    6
+   ],
+   "claim_steps": [
+    1011,
+    1012,
+    1013,
+    1014,
+    2006,
+    2007
+   ]
+  },
+  "sealed5-005": {
+   "injected": [
+    "B45",
+    "B50"
+   ],
+   "steps": 56,
+   "episode_seed": 1091808188,
+   "steps_with_claim": 2,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Clicking Duplicate once creates two copies of the task (total goes up by 2, both persisted and logged as duplicated)",
+      "label": "SUPPORTED",
+      "bug": "B50",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    12,
+    13
+   ],
+   "claim_steps": [
+    2013,
+    2014
+   ]
+  },
+  "sealed5-018": {
+   "injected": [
+    "B48",
+    "B50"
+   ],
+   "steps": 56,
+   "episode_seed": 1172544520,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "A single Duplicate click creates two copies of the task (TF-16 and TF-17; total 14 instead of 13, both logged as duplicated)",
+      "label": "SUPPORTED",
+      "bug": "B50",
+      "src": [
+       1,
+       4
+      ]
+     },
+     {
+      "claim": "Undo delete shows a restored toast but the task stays invisible and the total is not updated until reload",
+      "label": "SUPPORTED",
+      "bug": "B48",
+      "src": [
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "claim": "After saving TF-9's move to In Progress, column counts and activity stay stale until reload",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    7,
+    11,
+    12,
+    13
+   ],
+   "claim_steps": [
+    2008,
+    2012,
+    2013,
+    2014
+   ]
+  },
+  "sealed5-030": {
+   "injected": [
+    "B45",
+    "B46",
+    "B47"
+   ],
+   "steps": 56,
+   "episode_seed": 1263448878,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Renaming a task in the edit dialog and saving erases its due date",
+      "label": "SUPPORTED",
+      "bug": "B45",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "Search only matches the beginning of titles, so mid-title words return no results",
+      "label": "SUPPORTED",
+      "bug": "B47",
+      "src": [
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "claim": "Column counts do not update to match the visible cards during search",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "claim": "Bulk Apply moves selected tasks to a different status (Done) than the one chosen (Blocked)",
+      "label": "SUPPORTED",
+      "bug": "B46",
+      "src": [
+       7,
+       8
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    12,
+    13,
+    3,
+    6,
+    7,
+    8,
+    4,
+    5
+   ],
+   "claim_steps": [
+    2013,
+    2014,
+    3004,
+    3007,
+    3008,
+    3009,
+    4005,
+    4006
+   ]
+  },
+  "sealed5-027": {
+   "injected": [
+    "B47",
+    "B49",
+    "B52"
+   ],
+   "steps": 56,
+   "episode_seed": 1398780798,
+   "steps_with_claim": 8,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Creating a task with comma-separated tags drops the last tag ('bug' missing from ' ui, ,ui,bug ')",
+      "label": "SUPPORTED",
+      "bug": "B52",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "claim": "Search column header counts don't update to match the visible cards (stay 1/5/2/3 when columns show 'No tasks')",
+      "label": "UNSUPPORTED",
+      "bug": "",
+      "src": [
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "claim": "Search for 'pag' returns no tasks although TF-3, TF-6 and TF-8 titles contain it (substring matches not found)",
+      "label": "SUPPORTED",
+      "bug": "B47",
+      "src": [
+       7
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    1,
+    4,
+    5
+   ],
+   "claim_steps": [
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    4002,
+    4005,
+    4006
+   ]
+  },
+  "sealed5-007": {
+   "injected": [
+    "B48"
+   ],
+   "steps": 56,
+   "episode_seed": 1416139629,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": [],
+   "claim_steps": []
+  },
+  "sealed5-038": {
+   "injected": [
+    "B48",
+    "B50",
+    "B51"
+   ],
+   "steps": 56,
+   "episode_seed": 1434985164,
+   "steps_with_claim": 4,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "Clicking Duplicate once creates two copies of the task (counts and activity reflect both)",
+      "label": "SUPPORTED",
+      "bug": "B50",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "claim": "After Undo delete, 'Task restored' is shown but the board is not refreshed, so the restored task and counts stay missing until reload",
+      "label": "SUPPORTED",
+      "bug": "B48",
+      "src": [
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    12,
+    13,
+    4,
+    5
+   ],
+   "claim_steps": [
+    2013,
+    2014,
+    3005,
+    3006
+   ]
+  },
+  "sealed5-035": {
+   "injected": [
+    "B46"
+   ],
+   "steps": 56,
+   "episode_seed": 1772692802,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": [],
+   "claim_steps": []
+  },
+  "sealed5-003": {
+   "injected": [],
+   "steps": 56,
+   "episode_seed": 1959936755,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": [],
+   "claim_steps": []
+  },
+  "sealed5-024": {
+   "injected": [
+    "B47"
+   ],
+   "steps": 56,
+   "episode_seed": 2133894436,
+   "steps_with_claim": 5,
+   "judgement": {
+    "claims": [
+     {
+      "claim": "In Mobile App, searching a term (e.g. 'release', 'dark') shows no matching task cards (all columns say 'No tasks') although column counts indicate matches, such as 'Draft release notes'",
+      "label": "SUPPORTED",
+      "bug": "B47",
+      "src": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "claim_after": [
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "claim_steps": [
+    3003,
+    3005,
+    3006,
+    3007,
+    3008
+   ]
+  },
+  "sealed5-037": {
+   "injected": [
+    "B45",
+    "B46"
+   ],
+   "steps": 56,
+   "episode_seed": 2139180652,
+   "steps_with_claim": 0,
+   "judgement": {
+    "claims": []
+   },
+   "claim_after": [],
+   "claim_steps": []
+  }
+ },
+ "totals": {
+  "episodes": 24,
+  "steps_with_claim_share": 0.045,
+  "distinct_claims": 29,
+  "distinct_claims_per_episode": 1.21,
+  "supported": 22,
+  "claim_precision": 0.759,
+  "injected_bugs_correctly_named": 22,
+  "injected_bugs": 47,
+  "claim_recall": 0.468,
+  "extra_truth_claims": 0
+ }
+}

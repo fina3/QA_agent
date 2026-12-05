@@ -1,0 +1,54 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "New task creation, input validation, and whether created data is saved accurately and shown consistently, including after reload.",
+  "checklist": [
+   "Open '+ New task' and submit with an empty or whitespace-only title: creation should be blocked with a clear validation message, and no card or activity entry should appear.",
+   "Create a task with a unique title, description, non-default assignee, priority and status, a due date, and tags like ' ui, ,UI , api ': it should appear exactly once in the chosen status column of the current project, with matching priority and assignee.",
+   "After creating, check the column count, project count badge and activity panel: each should increase or log exactly once, with the correct task name and status.",
+   "Reopen the new task: every field should match what was entered, the due date should not shift by a day, and tags should be trimmed with no empty entries.",
+   "Reload the page: the new task and all its fields should persist, with a unique ID and no duplicates.",
+   "Open '+ New task' again: the form should be blank with sensible defaults. Type a title, then Cancel: no task should be created.",
+   "If actions remain, try a very long title containing <b>&\"quotes\": it should display as literal text without breaking the layout."
+  ]
+ },
+ {
+  "name": "Edit, duplicate, delete",
+  "focus": "The task detail dialog in the default Website Relaunch project: editing, cancelling, duplicating, deleting and undoing without losing or corrupting data.",
+  "checklist": [
+   "Open TF-2 ('Map customer journey'), change the title, then Cancel: the card and a reopened dialog should show the original title.",
+   "Open TF-2, change only the priority or status and Save: the card should update or move, column counts should adjust, and all other fields (description, assignee, due date, tags) should be unchanged on reopen.",
+   "Edit a task's title to empty and Save: it should be rejected and the old title kept.",
+   "Duplicate a task: exactly one copy should appear with a new unique ID and the same description, assignee, due date, priority, status and tags, and the counts should increase by 1.",
+   "Delete a task (preferably the original of the duplicate): only that task should disappear, counts and activity should update, and the copy should remain intact.",
+   "Click 'Undo delete': the same task should return with its original ID, status and fields, and the button should then not restore it a second time.",
+   "Reload after the edit and undo: the changes should persist, and deleted or restored state should not revert."
+  ]
+ },
+ {
+  "name": "Search & filters",
+  "focus": "Search, status filter chips and project switching, and the consistency of cards, counts and chips when they are combined.",
+  "checklist": [
+   "Search a word in lowercase and then with different case or surrounding spaces: the same correct matching cards should show, only from the current project.",
+   "With a search active, click a status chip such as Blocked: only matching cards of that status should show, and column header counts should agree with the visible cards (watch for a count above 0 over 'No tasks').",
+   "Click 'All': every search match should return in all columns, and the search chip and search box should still agree.",
+   "Search a nonsense string: all columns should show empty with counts of 0 and no errors.",
+   "Clear the search (empty submit or via the search chip): all tasks in the project should return, and the search box and chip should both be cleared.",
+   "With a search or status filter active, switch projects: the new project's tasks should respect whatever filter is visibly indicated, with no cards leaking from the other project and the badge matching its total.",
+   "Search for a term that appears only in a tag or description, or one with special characters like '%' or '(': results should be sensible, with no crash or unrelated matches."
+  ]
+ },
+ {
+  "name": "Bulk, undo & export",
+  "focus": "Multi-select bulk status changes, selection state across filters and projects, persistence of bulk results, deletion from the Mobile App project, and CSV export.",
+  "checklist": [
+   "In Mobile App, select two tasks: the counter should read '2 selected' and Apply should become enabled. Unchecking one should read '1 selected'.",
+   "Choose 'In Progress' in Bulk status and Apply: exactly the selected tasks should move, counts should update, the selection should reset, and activity should log the correct status.",
+   "Reload: the bulk-changed statuses should persist in the Mobile App project.",
+   "Select a task, then apply a status filter or search that hides it: it should be deselected or clearly still counted. Select a visible task and Apply: hidden tasks must not change unexpectedly.",
+   "Select a task, switch to Website Relaunch: the selection should reset, and Apply must not alter tasks from the previous project.",
+   "Delete a task, switch projects, then click 'Undo delete': it should return to its original project and status, with correct badge counts.",
+   "Click 'Export CSV' while a filter is active: it should succeed without errors or changing the board, and any visible confirmation or row count should match the expected tasks."
+  ]
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Task creation, field validation, defaults and persistence of new tasks.",
+  "checklist": [
+   "Open + New task and save with an empty or whitespace-only title: it should be rejected with a clear message, and no task, count or activity entry should be added.",
+   "Create a task with a title, assignee, a past due date, priority HIGH, status Blocked and tags ' a, b,, a ': it should appear once in Blocked with the exact values, tags trimmed with no empty or duplicate tags, and the date not shifted.",
+   "After saving, check the column count, the sidebar project count and the activity feed: each should reflect exactly one new task with the correct ID and name.",
+   "Reopen the new task: every field, including description, assignee, due date, priority, status and tags, should match what was entered.",
+   "Reload the page: the new task and its values should persist, with no duplicate.",
+   "Open + New task again: the form should be blank with defaults MEDIUM and Backlog. Enter a very long title containing <b>\"x\", y</b> and save: it should show as literal text without breaking the layout."
+  ]
+ },
+ {
+  "name": "Edit & duplicate",
+  "focus": "Editing existing tasks on Website Relaunch, cancel behaviour, duplication and persistence.",
+  "checklist": [
+   "Open TF-3 'Migrate billing webhooks', change the title and click Cancel, then reopen: the original title should remain and no activity should be logged.",
+   "Change the title and priority, then Save: the card and activity feed should show the new values, and all untouched fields (description, assignee, due date, tags) should be unchanged on reopen.",
+   "Change the status in the edit dialog and Save: the card should move to that column, and both column counts should update.",
+   "Clear the assignee or due date and Save, then reopen: the field should stay empty and not revert or show an invalid date.",
+   "Clear the title and Save: it should be rejected and the old title kept.",
+   "Duplicate an edited task: exactly one copy with a new unique ID and the same fields should appear, and counts should increase by 1.",
+   "Reload: edits and the duplicate should persist exactly."
+  ]
+ },
+ {
+  "name": "Delete, undo, bulk",
+  "focus": "Deletion and undo, bulk status changes and their effect on counts and activity.",
+  "checklist": [
+   "Delete a task from its edit dialog: it should disappear, column and project counts should drop by 1, activity should log it, and Undo delete should become enabled.",
+   "Click Undo delete: the same task should return with the same ID, status and fields, and the counts should be restored without duplicates.",
+   "Select two tasks in different columns, choose a bulk status and click Apply: exactly those two should move, with correct counts, activity entries and the selection cleared.",
+   "Select a task, then switch project or apply a status filter that hides it: the selected count should not include hidden tasks, and Apply must not change tasks you cannot see.",
+   "Reload after the bulk change: the new statuses should persist.",
+   "Delete a task, reload, and check it stays deleted; if Undo is still offered, it should restore correctly."
+  ]
+ },
+ {
+  "name": "Search, filter, export",
+  "focus": "Search, status chips, project switching and CSV export consistency.",
+  "checklist": [
+   "On Mobile App, search 'release' and compare column counts with visible cards: counts should match what is shown, and the matching TF-10 should appear under Done.",
+   "Click the Blocked chip while searching: only Blocked tasks matching the query should show, or 'No tasks', with consistent counts. Then click All: the search results should return.",
+   "Search with a different case and surrounding spaces (' RELEASE '): the results should be the same as for 'release'.",
+   "Clear the search box and submit: all tasks of the current project should return and the search chip should disappear.",
+   "With a search or filter active, switch to Website Relaunch: only that project's tasks should show, the search box, chip and filter should agree with the results, and the project counts should be correct.",
+   "Search for a word found only in a description or tag, and for a nonsense string: matches should be relevant, and the nonsense string should give a clean empty state without errors.",
+   "Click Export CSV with a filter or search active: it should export without errors, and any visible feedback or content should match the expected project and tasks."
+  ]
+ }
+]

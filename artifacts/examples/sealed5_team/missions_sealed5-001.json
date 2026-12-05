@@ -1,0 +1,54 @@
+[
+ {
+  "name": "Create & Validate",
+  "focus": "Task creation through the New task dialog: validation, saved-field accuracy, counts and persistence (stay on Website Relaunch).",
+  "checklist": [
+   "Open + New task and save with an empty title (then a spaces-only title if the dialog stays open): correct is a visible validation error and no task, count change or activity entry.",
+   "Fill title (with leading and trailing spaces plus characters such as & < > \" ,), a multi-line or long description, assignee, and tags like 'ui, ui, , Backend ', then save: correct is one card with the title trimmed and special characters shown literally.",
+   "In the same task, set a due date (try a past date or today), priority HIGH and status In Progress before saving: correct is the card in In Progress with HIGH, the chosen assignee and exact date (no off-by-one), and any overdue marking only if truly past.",
+   "Check column counts, project badge, total and activity panel after saving: correct is each increased by exactly one and the activity text naming the right task.",
+   "Reload the page: correct is the new task still present once, with the same column, priority, assignee and date.",
+   "Reopen the new task: correct is every field matching what was entered, with tags cleanly split and no empty or unintended duplicate tags.",
+   "Open + New task again: correct is a blank form with defaults (MEDIUM, Backlog) and no leftover values; press Escape and verify nothing is created."
+  ]
+ },
+ {
+  "name": "Edit, Cancel & Duplicate",
+  "focus": "Editing existing tasks in the detail dialog, including discarding changes, saving, persistence and duplication (do not test delete or bulk actions).",
+  "checklist": [
+   "Open a task with a due date and tags (note all values), change the title, click Cancel and reopen it: correct is the original values everywhere, with no activity entry.",
+   "Change only the priority or assignee and click Save: correct is only that field changing, while description, due date, status and tags stay exactly as before when reopened.",
+   "Change status in the dialog and save: correct is the card moving to the new column, both column counts updating, and an accurate activity entry.",
+   "Clear the title of an existing task and save: correct is a validation error and the old title retained.",
+   "Clear the due date or assignee, save, and reload: correct is the field staying empty and all other earlier edits persisting.",
+   "Open a task and click Duplicate: correct is exactly one new task with a new unique ID, copied description, assignee, date, priority, status and tags, and counts up by one.",
+   "Edit the duplicate's title and save: correct is the original task remaining unchanged."
+  ]
+ },
+ {
+  "name": "Delete, Undo & Bulk",
+  "focus": "Destructive and multi-task operations: delete, undo, bulk status change and selection state across view changes.",
+  "checklist": [
+   "Open a task, note its column and fields, and click Delete: correct is only that task removed (any confirmation respected), counts decremented, activity logged and Undo delete enabled.",
+   "Click Undo delete: correct is the same task restored with the same ID, column and card details, counts restored, and Undo disabled or applying only to other genuine deletions.",
+   "Select two tasks from different columns, choose a new status and click Apply: correct is exactly those two moving, the selected count resetting to 0, and counts and activity matching.",
+   "Reload after the bulk change: correct is the new statuses persisting.",
+   "Select a task, then click a status filter chip that hides it (or switch project): correct is the selection cleared or clearly still counted, and Apply never silently changing hidden tasks.",
+   "Delete one task and then a second, and click Undo delete once (twice if still enabled): correct is the most recent restored first, then the earlier one, with no duplicates or lost tasks."
+  ]
+ },
+ {
+  "name": "Search, Filter, Projects & Export",
+  "focus": "Read-side consistency: search, status filter chips, project switching, column counts, and CSV export (no creating or deleting).",
+  "checklist": [
+   "Search 'test' on Mobile App: correct is each column count equal to the number of cards shown (the mapping screen showed Blocked 2 with 1 card and Done 1 with none), and every matching task displayed.",
+   "Search the same word with different capitalisation and surrounding spaces: correct is identical results.",
+   "With a search active, click a status chip such as Blocked, then All: correct is search and filter combining, and All restoring all statuses while the search chip and input stay consistent.",
+   "With a search active, switch to Website Relaunch: correct is either the search cleared in both input and results, or applied properly to the new project, with no tasks from the other project.",
+   "Clear the search box and submit: correct is the full board returning, with counts and project badge matching the visible cards.",
+   "Search for a nonsense string: correct is all columns showing 0 and 'No tasks', with no errors.",
+   "Click Export CSV while a filter or search is active: correct is a successful export whose reported or visible contents and row count match the stated scope (report any error, wrong count or no response).",
+   "Apply a status filter and reload: correct is no mismatch between highlighted chip, selected project, search text and displayed cards."
+  ]
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Task creation through the New task dialog, including validation, field integrity and persistence.",
+  "checklist": [
+   "Open + New task and save with an empty or whitespace-only title: it should be rejected with a clear message, and no card, count change or activity entry should appear.",
+   "Create a task with a title, description, assignee, due date, non-default priority, non-default status and tags like ' ui, ,bug,ui ': it should appear once in the chosen column of the current project, with tags trimmed and no empty tags, and the column count, sidebar count and activity should update.",
+   "Reopen the new task: every field should match what was entered, especially the due date (no off-by-one day), assignee, priority, status and description.",
+   "Reload the page: the new task should persist with identical values, and counts should be unchanged.",
+   "Open + New task again: the form should be blank with sensible defaults and no leftover values. Type a title and Cancel: nothing should be created.",
+   "If actions remain, create a task with a very long title containing quotes, a comma and <b>x</b>: it should show as literal text without breaking the layout."
+  ]
+ },
+ {
+  "name": "Edit, duplicate, delete",
+  "focus": "The task detail dialog lifecycle on existing Website Relaunch tasks: edit, cancel, duplicate, delete and undo.",
+  "checklist": [
+   "Open TF-2, change the title and Cancel, then reopen: the original values should be intact and no activity should be logged.",
+   "Change TF-2's priority and status only, then Save: the card should move to the right column with the new priority, all other fields (description, assignee, due date, tags) should be unchanged, counts should update and activity should record the change.",
+   "Open the edited task and clear the title or enter only spaces, then Save: it should be rejected and the old title kept.",
+   "Duplicate a task: exactly one copy should appear with a new unique ID and the same field values, the original should be unchanged, and counts should increase by 1.",
+   "Delete the original task (not the copy): only that task should disappear, counts should decrease, activity should log it and Undo delete should become enabled.",
+   "Click Undo delete: the same task should return with the same ID, status and fields, with no duplicates, and Undo should then be disabled or apply only to an earlier deletion.",
+   "Reload: the edits, the copy and the restored task should all persist."
+  ]
+ },
+ {
+  "name": "Search, filters, projects",
+  "focus": "Consistency of search results, status filters, column and sidebar counts, project switching and CSV export, without editing tasks.",
+  "checklist": [
+   "Search 'page' in Mobile App: each column count should equal the number of visible cards (earlier mapping showed Backlog 1 and Blocked 2 with fewer cards), and results should stay within the selected project.",
+   "Search the same term in different letter case with leading and trailing spaces: the results should be the same as for the clean lowercase term.",
+   "While searching, click a status filter such as Blocked, then All: only matching tasks of that status should show, then all matches again, with the query chip and search box staying consistent.",
+   "Switch to Website Relaunch while a search and status filter are active: the project, cards, counts, chip and search box should all agree, with no cards from Mobile App.",
+   "Submit an empty search: the chip should disappear and all tasks of the current project should return, with counts matching the cards and the sidebar total.",
+   "Search a nonsense term: all columns should show No tasks with 0 counts and no errors.",
+   "With a filter or search active, click Export CSV: report any error, or any on-screen feedback showing the wrong number or set of tasks compared with what is expected."
+  ]
+ },
+ {
+  "name": "Bulk, selection, undo",
+  "focus": "Multi-selection and bulk status changes, including how selection interacts with filters, project switches, deletion and reload.",
+  "checklist": [
+   "Select two tasks in different columns: the selected count should read 2 and Apply should be enabled. Unchecking one should make it 1.",
+   "With a task selected, switch to a status filter that hides it (or switch project): the selection should clear, or the count should clearly still match it. Apply must never silently change hidden or other-project tasks.",
+   "Select two tasks, choose In Progress or Blocked in Bulk status and Apply: exactly those tasks should move, column counts should update, the selection should reset to 0, Apply should be disabled and activity should name the right tasks and status.",
+   "Reload after the bulk change: the new statuses should persist and no other tasks should have changed.",
+   "Open a bulk-changed task: its status field should show the new status and other fields should be intact.",
+   "Delete that task from its dialog, then Undo delete: it should come back with the bulk-applied status, and the selected count should not include deleted or phantom tasks."
+  ]
+ }
+]

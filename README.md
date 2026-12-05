@@ -14,7 +14,7 @@ blind by a separate agent, with the analysis plan committed before the bugs ente
 | checklist + exploration ("hybrid") | `sealed2` | does exploring unvisited screens after the checklist help? | yes, +0.36 defects/100 actions, CI [+0.07, +0.71] |
 | Claude as the tester | `sealed3` | can its bug claims be trusted if each one is replayed on a bug-free build? | replay filtering raised precision 24% -> 74% at no recall cost; Claude found fewer bugs/100 actions than hybrid |
 | hybrid drives, Claude watches | `sealed4` | does splitting driving, observing and verifying beat Claude end to end? | yes: 93% precision and more correct reports than Claude driving itself; rules alone had the best recall at $0 |
-| QA team (planner + 4 agents) | `sealed5` | at equal action budget, does a planner with specialised checklists beat 1 agent or 4 generic agents? | running (`configs/team_plan.yaml`) |
+| QA team (planner + 4 agents) | `sealed5` | at equal action budget, does a planner with specialised checklists beat 1 agent or 4 generic agents? | no: 4 generic parallel agents found the most verified bugs (26 vs planned 22 vs solo 20 of 47); the planner cut duplicate work (overlap 0.23 vs 0.68) and parallel agents were ~3× faster (RESULTS §0f) |
 
 Caveat: in the sealed3/sealed4 replay verifier, screenshot file names revealed which build was under
 test; see `docs/EVALUATION_PROTOCOL.md` (fixed in 658b914). Claude also found a real, unplanted bug
