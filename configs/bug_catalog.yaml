@@ -1,7 +1,7 @@
 # INTERNAL — trusted controller / evaluator only. Never loaded by bugscout.rl or policies.
 # Each template maps to one behaviour knob in the app and to the oracle contract
 # fingerprint(s) it is expected to violate (used only for post-hoc root-cause mapping).
-version: bugcatalog-v4
+version: bugcatalog-v5
 bugs:
   B01: {family: validation, severity: medium, layer: backend, knob: create_title_untrimmed_check,
         fingerprints: [validation.title-blank.create], detectable_in: [fast, browser],
@@ -167,3 +167,36 @@ bugs:
         fingerprints: [create.field-fidelity.title], detectable_in: [fast, browser],
         summary: "Creating a task rewrites straight double quotes in the title as typographic quotes",
         remediation: "Store the submitted (trimmed) title verbatim; typography belongs in rendering, if anywhere"}
+  # --- fifth held-out set (sealed5), authored independently of policy design ---
+  B45: {family: data-loss, severity: high, layer: backend, knob: rename_revalidates_due_date,
+        fingerprints: [edit.side-effect.due_date], detectable_in: [fast, browser],
+        summary: "Renaming a task in the edit dialog clears its due date (the rename path re-reads due_date from the partial update, where it is absent)",
+        remediation: "Only touch fields present in the PATCH payload"}
+  B46: {family: wrong-value, severity: high, layer: frontend, knob: bulk_status_captured_on_select,
+        fingerprints: [bulk.status-value], detectable_in: [fast, browser],
+        summary: "Bulk Apply sends the status the dropdown showed when the first task was ticked, not the status picked before Apply",
+        remediation: "Read the current dropdown value when Apply is clicked"}
+  B47: {family: search, severity: medium, layer: backend, knob: search_title_prefix,
+        fingerprints: [search.substring-match], detectable_in: [fast, browser],
+        summary: "Search only finds tasks whose title starts with the query (prefix match instead of substring)",
+        remediation: "Match the trimmed, casefolded query anywhere in the title"}
+  B48: {family: stale-view, severity: medium, layer: frontend, knob: undo_skips_refetch,
+        fingerprints: [client.view-not-refreshed], detectable_in: [fast, browser],
+        summary: "After a successful undo the board is not reloaded, so the restored task stays invisible until the next refresh",
+        remediation: "Refetch the board after every undo, success or failure"}
+  B49: {family: export, severity: medium, layer: backend, knob: export_locale_dates,
+        fingerprints: [export.field-fidelity.due_date], detectable_in: [fast, browser],
+        summary: "CSV export writes due dates as MM/DD/YYYY instead of the stored ISO date",
+        remediation: "Export the ISO date verbatim; leave locale formatting to the spreadsheet"}
+  B50: {family: duplication, severity: medium, layer: frontend, knob: duplicate_retries_created,
+        fingerprints: [duplicate.copy-count], detectable_in: [fast, browser],
+        summary: "Duplicate creates two copies: the client retries the request because it treats 201 Created as a failure",
+        remediation: "Treat any 2xx as success (res.ok); never retry non-idempotent POSTs blindly"}
+  B51: {family: deletion, severity: high, layer: backend, knob: delete_done_routes_to_archive,
+        fingerprints: [delete.not-removed], detectable_in: [fast, browser],
+        summary: "Deleting a task in the Done column reports success but the task stays on the board (and is not undoable)",
+        remediation: "Soft-delete every confirmed task regardless of status"}
+  B52: {family: data-fidelity, severity: medium, layer: frontend, knob: create_tags_drop_last,
+        fingerprints: [create.field-fidelity.tags], detectable_in: [fast, browser],
+        summary: "Creating a task drops the last comma-separated tag (trailing-comma handling always discards the last piece)",
+        remediation: "Split, trim and drop only empty pieces (share parseTags with the edit form)"}

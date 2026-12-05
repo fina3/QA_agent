@@ -67,8 +67,10 @@ class Oracle:
     def check(self, action: str, params: dict[str, Any], obs: PublicUIState, outcome: StepOutcome,
               probe: TrustedProbe, pre_snapshot: dict[str, Any] | None = None) -> list[Violation]:
         assert self.ref is not None
+        prev_cards = [dict(t) for t in self.ref.client.tasks]  # the board as it stood before this action
         exp = self.ref.apply(action, params)
-        violations, mismatch = diagnose(action, params, exp, self.ref, obs, outcome, probe, pre_snapshot)
+        violations, mismatch = diagnose(action, params, exp, self.ref, obs, outcome, probe, pre_snapshot,
+                                        prev_cards=prev_cards)
         if mismatch or violations:
             self._resync(obs, probe)
         if action in SINGLE_EDITS and exp.get("accepted"):

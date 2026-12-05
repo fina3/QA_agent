@@ -6,6 +6,8 @@ export interface ApiError {
   message: string
 }
 
+let lastStatus = 0
+
 async function call<T>(method: string, url: string, body?: unknown): Promise<T> {
   const res = await fetch(url, {
     method,
@@ -13,6 +15,7 @@ async function call<T>(method: string, url: string, body?: unknown): Promise<T> 
     body: body === undefined ? undefined : JSON.stringify(body),
     cache: 'no-store',
   })
+  lastStatus = res.status
   if (!res.ok) {
     let detail = { field: '', message: res.statusText }
     try {
@@ -37,7 +40,12 @@ export const api = {
   create: (project: string, payload: Record<string, unknown>) =>
     call<Task>('POST', `/api/tasks?project=${encodeURIComponent(project)}`, payload),
   update: (id: number, payload: Record<string, unknown>) => call<Task>('PATCH', `/api/tasks/${id}`, payload),
-  duplicate: (id: number) => call<Task>('POST', `/api/tasks/${id}/duplicate`),
+  duplicate: async (id: number, retryUnlessOk200 = false) => {
+    const t = await call<Task>('POST', `/api/tasks/${id}/duplicate`)
+    // flaky-network retry: anything other than a plain 200 is treated as "not applied"
+    if (retryUnlessOk200 && lastStatus !== 200) return await call<Task>('POST', `/api/tasks/${id}/duplicate`)
+    return t
+  },
   remove: (id: number) => call<{ ok: boolean }>('DELETE', `/api/tasks/${id}`),
   undo: () => call<Task>('POST', '/api/tasks/undo'),
   bulk: (ids: number[], status: string) => call<{ updated: number[] }>('POST', '/api/tasks/bulk-status', { ids, status }),

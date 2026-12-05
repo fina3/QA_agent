@@ -19,10 +19,11 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SPLIT_DIR = ROOT / "configs" / "splits"
-SPLITS = ("train", "validation", "sealed", "sealed2", "sealed3", "sealed4")
+SPLITS = ("train", "validation", "sealed", "sealed2", "sealed3", "sealed4", "sealed5")
 SPLIT_FILES = {"train": "train.yaml", "validation": "validation.yaml", "sealed": "sealed_eval.yaml",
-               "sealed2": "sealed_v2.yaml", "sealed3": "sealed_v3.yaml", "sealed4": "sealed_v4.yaml"}
-SEALED_SPLITS = frozenset({"sealed", "sealed2", "sealed3", "sealed4"})  # held out: only the evaluator may unseal these
+               "sealed2": "sealed_v2.yaml", "sealed3": "sealed_v3.yaml", "sealed4": "sealed_v4.yaml",
+               "sealed5": "sealed_v5.yaml"}
+SEALED_SPLITS = frozenset({"sealed", "sealed2", "sealed3", "sealed4", "sealed5"})  # held out: only the evaluator may unseal these
 
 
 class SealedSplitError(Exception):

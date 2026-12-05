@@ -63,6 +63,8 @@ declare global {
       boardResetsFilter?: boolean; escKeepsSearch?: boolean
       freshEditPriority?: boolean; escDismissesToast?: boolean
       createKeepsView?: boolean; undoDisables?: boolean; bulkClearsSelection?: boolean
+      bulkUsesCurrentStatus?: boolean; undoRefetches?: boolean; dupSingleRequest?: boolean
+      createKeepsLastTag?: boolean
     }
     __tf: { pending: number; rev: number }
   }

@@ -173,3 +173,36 @@ def test_sealed4_split_fails_closed_and_is_disjoint():
 
     s = SUITES["sealed4"]
     assert generate_manifest("sealed4", s["pool"], 40, s4["generator_seed"], s["k"], clean=s["clean"]) == eps
+
+
+def test_sealed5_split_fails_closed_and_is_disjoint():
+    import yaml
+
+    with pytest.raises(SealedSplitError):
+        load_split("sealed5")
+    s5 = load_split("sealed5", allow_sealed=True)
+    pool = set(s5["bug_pool"])
+    assert pool == {f"B{i}" for i in range(45, 53)}
+    others = set(load_split("train")["bug_pool"]) | set(load_split("validation")["bug_pool"]) \
+        | set(load_split("sealed", allow_sealed=True)["bug_pool"]) \
+        | set(load_split("sealed2", allow_sealed=True)["bug_pool"]) \
+        | set(load_split("sealed3", allow_sealed=True)["bug_pool"]) \
+        | set(load_split("sealed4", allow_sealed=True)["bug_pool"])
+    assert not (pool & others)
+    eps = s5["episodes"]
+    assert len(eps) == 40 and s5["generator_seed"] == 6143
+    assert all(set(e["bugs"]) <= pool for e in eps)
+    assert sum(1 for e in eps if not e["bugs"]) == 4
+    assert all(1 <= len(e["bugs"]) <= 3 for e in eps if e["bugs"])
+    assert set().union(*(set(e["bugs"]) for e in eps)) == pool  # every template is exercised
+    cat = yaml.safe_load(open(ROOT / "configs/bug_catalog.yaml"))["bugs"]
+    fast = [b for b in pool if "fast" in cat[b]["detectable_in"]]
+    assert len(fast) >= 6
+    assert set(s5["browser_only"]) == pool - set(fast)
+    assert set().union(*map(set, s5["strata"].values())) == pool
+    # the manifest is frozen: regenerating from the recorded seed reproduces it exactly
+    from bugscout.cli import SUITES
+    from bugscout.scenarios import generate_manifest
+
+    s = SUITES["sealed5"]
+    assert generate_manifest("sealed5", s["pool"], 40, s5["generator_seed"], s["k"], clean=s["clean"]) == eps
