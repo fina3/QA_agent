@@ -1,0 +1,232 @@
+{
+ "run": "team-smoke3",
+ "scenarios": 2,
+ "conditions": {
+  "solo": {
+   "scenarios": 2,
+   "verified_bugs": 1,
+   "verified_bugs_per_scenario": 0.5,
+   "recall": 0.333,
+   "precision": 1.0,
+   "distinct_claims": 1,
+   "raw_recall_unverified": 0.333,
+   "duplicate_reports": 0,
+   "coverage_controls_mean": 24.0,
+   "overlap_controls_mean": null,
+   "wall_clock_s_mean": 304.6,
+   "first_verified_s_median": 209.6,
+   "llm_calls": 122,
+   "tokens": 7528044,
+   "worker_cost_usd": 9.12,
+   "verifier_cost_usd": 1.203,
+   "replay_actions": 184,
+   "usd_per_verified_bug": 10.325,
+   "verified_bugs_per_hour": 5.91,
+   "worker_errors": 0,
+   "action_failure_share": 0.008
+  },
+  "swarm": {
+   "scenarios": 2,
+   "verified_bugs": 1,
+   "verified_bugs_per_scenario": 0.5,
+   "recall": 0.333,
+   "precision": 1.0,
+   "distinct_claims": 2,
+   "raw_recall_unverified": 0.333,
+   "duplicate_reports": 1,
+   "coverage_controls_mean": 20.0,
+   "overlap_controls_mean": 0.625,
+   "wall_clock_s_mean": 85.2,
+   "first_verified_s_median": 62.7,
+   "llm_calls": 128,
+   "tokens": 7511189,
+   "worker_cost_usd": 8.83,
+   "verifier_cost_usd": 2.296,
+   "replay_actions": 214,
+   "usd_per_verified_bug": 11.13,
+   "verified_bugs_per_hour": 21.13,
+   "worker_errors": 0,
+   "action_failure_share": 0.0
+  },
+  "planned": {
+   "scenarios": 2,
+   "verified_bugs": 0,
+   "verified_bugs_per_scenario": 0.0,
+   "recall": 0.0,
+   "precision": null,
+   "distinct_claims": 0,
+   "raw_recall_unverified": 0.0,
+   "duplicate_reports": 0,
+   "coverage_controls_mean": 24.0,
+   "overlap_controls_mean": 0.275,
+   "wall_clock_s_mean": 122.4,
+   "first_verified_s_median": null,
+   "llm_calls": 130,
+   "tokens": 7716605,
+   "worker_cost_usd": 9.17,
+   "verifier_cost_usd": 1.677,
+   "replay_actions": 84,
+   "usd_per_verified_bug": null,
+   "verified_bugs_per_hour": 0.0,
+   "worker_errors": 0,
+   "action_failure_share": 0.0
+  }
+ },
+ "hypotheses": {
+  "H1_verified_bugs_per_scenario_planned_minus_swarm": {
+   "point": -0.5,
+   "ci95": [
+    -1.0,
+    0.0
+   ]
+  },
+  "H2_verified_bugs_per_scenario_planned_minus_solo": {
+   "point": -0.5,
+   "ci95": [
+    -1.0,
+    0.0
+   ]
+  },
+  "H3_verified_bugs_per_scenario_swarm_minus_solo": {
+   "point": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H4_control_overlap_planned_minus_swarm": {
+   "point": -0.351,
+   "ci95": [
+    -0.401,
+    -0.301
+   ]
+  },
+  "coverage_planned_minus_swarm": {
+   "point": 4.0,
+   "ci95": [
+    1.0,
+    7.0
+   ]
+  }
+ },
+ "per_scenario": {
+  "solo": {
+   "sealed4-003": {
+    "verified_bugs": 0,
+    "injected": 0,
+    "claims": 0,
+    "supported": 0,
+    "raw_bugs": 0,
+    "duplicate_reports": 0,
+    "coverage_controls": 25,
+    "overlap_controls": null,
+    "wall_s": 301.1,
+    "first_verified_s": null,
+    "cost_usd": 4.583,
+    "llm_calls": 61,
+    "tokens": 3778191,
+    "worker_errors": 0,
+    "action_failures": 1,
+    "named": []
+   },
+   "sealed4-010": {
+    "verified_bugs": 1,
+    "injected": 3,
+    "claims": 1,
+    "supported": 1,
+    "raw_bugs": 1,
+    "duplicate_reports": 0,
+    "coverage_controls": 23,
+    "overlap_controls": null,
+    "wall_s": 308.1,
+    "first_verified_s": 209.6,
+    "cost_usd": 4.539,
+    "llm_calls": 61,
+    "tokens": 3749853,
+    "worker_errors": 0,
+    "action_failures": 0,
+    "named": [
+     "B42"
+    ]
+   }
+  },
+  "swarm": {
+   "sealed4-003": {
+    "verified_bugs": 0,
+    "injected": 0,
+    "claims": 0,
+    "supported": 0,
+    "raw_bugs": 0,
+    "duplicate_reports": 0,
+    "coverage_controls": 21,
+    "overlap_controls": 0.619,
+    "wall_s": 84.5,
+    "first_verified_s": null,
+    "cost_usd": 4.4,
+    "llm_calls": 64,
+    "tokens": 3747487,
+    "worker_errors": 0,
+    "action_failures": 0,
+    "named": []
+   },
+   "sealed4-010": {
+    "verified_bugs": 1,
+    "injected": 3,
+    "claims": 2,
+    "supported": 2,
+    "raw_bugs": 1,
+    "duplicate_reports": 1,
+    "coverage_controls": 19,
+    "overlap_controls": 0.632,
+    "wall_s": 85.9,
+    "first_verified_s": 62.7,
+    "cost_usd": 4.434,
+    "llm_calls": 64,
+    "tokens": 3763702,
+    "worker_errors": 0,
+    "action_failures": 0,
+    "named": [
+     "B38"
+    ]
+   }
+  },
+  "planned": {
+   "sealed4-003": {
+    "verified_bugs": 0,
+    "injected": 0,
+    "claims": 0,
+    "supported": 0,
+    "raw_bugs": 0,
+    "duplicate_reports": 0,
+    "coverage_controls": 22,
+    "overlap_controls": 0.318,
+    "wall_s": 121.2,
+    "first_verified_s": null,
+    "cost_usd": 4.55,
+    "llm_calls": 65,
+    "tokens": 3845427,
+    "worker_errors": 0,
+    "action_failures": 0,
+    "named": []
+   },
+   "sealed4-010": {
+    "verified_bugs": 0,
+    "injected": 3,
+    "claims": 0,
+    "supported": 0,
+    "raw_bugs": 0,
+    "duplicate_reports": 0,
+    "coverage_controls": 26,
+    "overlap_controls": 0.231,
+    "wall_s": 123.6,
+    "first_verified_s": null,
+    "cost_usd": 4.624,
+    "llm_calls": 65,
+    "tokens": 3871178,
+    "worker_errors": 0,
+    "action_failures": 0,
+    "named": []
+   }
+  }
+ }
+}

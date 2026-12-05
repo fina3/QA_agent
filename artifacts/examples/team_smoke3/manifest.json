@@ -1,0 +1,35 @@
+{
+ "run_id": "team-smoke3",
+ "kind": "qa-team",
+ "started_at": "2026-12-05T00:33:41.876641+00:00",
+ "split": "sealed4",
+ "split_manifest_sha256": "e50f98bfda94b40eb9da68ec36e2866dc81c03456bc56f8744740a8a0bc5868c",
+ "budget": 60,
+ "team": 4,
+ "map_budget": 8,
+ "conditions": [
+  "solo",
+  "swarm",
+  "planned"
+ ],
+ "model": "sonnet",
+ "order_seed": 2028,
+ "scenario_ids": [
+  "sealed4-003",
+  "sealed4-010"
+ ],
+ "bug_catalog_sha256": "1a3fb4d37d4fae0f4c6cff2c1d2978490d72b91143f6bae256ac581e5491bdef",
+ "python": "3.11.9",
+ "platform": "macOS-26.5.2-arm64-arm-64bit",
+ "machine": "arm64",
+ "torch": "2.5.1",
+ "cuda_available": false,
+ "torch_threads": 4,
+ "stable_baselines3": "2.4.0",
+ "gymnasium": "1.0.0",
+ "numpy": "1.26.4",
+ "requirements_lock_sha256": "6bf749bfac215311f3d84a896223f25003d8ef6a6d746a47483ff85bc1ac6082",
+ "npm_lock_sha256": "34ac505932eae6dea48cb946665257dabfe1f57fc00d32409b5684866f8f2319",
+ "git_sha": "7efd898bfd6bc09b9b473ddcd74aa0d08e87c640",
+ "finished_at": "2026-12-05T00:50:47.458105+00:00"
+}

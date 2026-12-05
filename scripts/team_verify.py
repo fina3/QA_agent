@@ -90,6 +90,8 @@ def evidence(label: str, ev: dict[Any, Any], k: int) -> str:
     parts = [f"BUILD {label}"]
     if e.get("action_error"):
         parts.append(f" the last action failed on this build: {e['action_error']}")
+    if k - 1 in ev:
+        parts.append(f" visible page text BEFORE the last action:\n{ev[k - 1]['text']}")
     parts.append(f" interactive elements after the last action:\n{e['elements']}")
     parts.append(f" visible page text after the last action:\n{e['text']}")
     if e.get("csv"):
@@ -134,7 +136,7 @@ def main() -> None:
 
         def do_replay(item: tuple[Any, ...]) -> list[dict[str, Any]]:
             sc, sid, wname, acts, cl = item
-            keep = {k for _, k, _ in cl}
+            keep = {j for _, k, _ in cl for j in (k - 1, k) if j >= 0}
             kmax = max(keep)
             tags = {b: f"s{secrets.token_hex(6)}" for b in ("sut", "ref")}
             names[f"{sid}/{wname}"] = tags

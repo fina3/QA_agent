@@ -1,0 +1,53 @@
+[
+ {
+  "name": "Create & validate",
+  "focus": "Test New task creation, input validation, data fidelity and persistence on the default Website Relaunch board.",
+  "checklist": [
+   "Open + New task, leave the title empty (or only spaces) and click Create: a clear validation error should appear, no task should be created and column and sidebar counts should not change.",
+   "Create a task with a distinctive title, multi-line description, a non-default assignee, priority and status Blocked, a due date, and tags ' ui, ,UI, qa ': it should appear once, in Blocked, in the current project, with correct assignee and priority on the card.",
+   "After creating, check that the Blocked column count and sidebar count each rise by exactly 1 and that the activity feed logs the creation with the correct title.",
+   "Reopen the new task: every field, including the exact due date (no off-by-one day), should match what was entered, and tags should be trimmed with no empty entries or unintended duplicates.",
+   "Reload the page: the task and all its values should persist, with no duplicate.",
+   "Open + New task again: the form should be blank with defaults, with nothing left over from the previous task. Then try a past or unusual due date or a very long title: it should be rejected clearly or displayed without breaking the layout."
+  ]
+ },
+ {
+  "name": "Edit, duplicate, delete",
+  "focus": "Test the task detail dialog and the sequences edit, cancel, duplicate, delete and undo on Website Relaunch tasks.",
+  "checklist": [
+   "Open TF-4 (Update privacy policy page), change the title and click Cancel, then reopen: the original values should remain.",
+   "Change only the priority or status of TF-4 and Save: the card should move or update, and on reopening, all other fields (description, due date, assignee, tags) should be unchanged. Activity should log the change accurately.",
+   "Clear the title of a task and Save: it should be blocked with a validation message and the old title should be kept.",
+   "Duplicate a task: exactly one copy should appear with a new unique ID, the same field values and the same project and status, and counts should rise by 1.",
+   "Delete a task (preferably the original of the duplicate): only that task should disappear, any confirmation should name the right task, and counts should drop by 1.",
+   "Click Undo delete: the same task should return with the same ID, status and fields, with no duplicate, and the Undo button should then be disabled or apply only to an earlier deletion.",
+   "Reload after the edit, delete and undo: the board should show the same final state."
+  ]
+ },
+ {
+  "name": "Search & filters",
+  "focus": "Test search, status filter chips, counts and project switching for consistency between views.",
+  "checklist": [
+   "Search 'release': only matching cards should show, and each column count should equal the visible cards. A Blocked count of 3 with only TF-13 shown was seen in Mobile App, so confirm it and report it.",
+   "Search the same word with different capitalisation and surrounding spaces (e.g. '  RELEASE '): the results should be the same as for 'release'.",
+   "While in Website Relaunch, search a term matching a task in another project, and check whether the scope is clear and consistent: results, counts and the selected project should agree.",
+   "Search a nonsense string: all columns should show No tasks with zero counts and no error. Then clear the search and submit: the full board should return and the Search chip should disappear.",
+   "Click the Blocked chip, then Done: only that status should show, with correct counts and an active-chip highlight. All should restore every card.",
+   "With a status chip active, run a search and then switch project: the filter and search state shown in the chips and input should match the cards actually displayed.",
+   "Open a task from the search results, change its title so it no longer matches, and Save: the results and counts should update correctly."
+  ]
+ },
+ {
+  "name": "Bulk, export, undo",
+  "focus": "Test bulk selection and status changes, hidden-selection edge cases, CSV export, activity feed and persistence.",
+  "checklist": [
+   "Select two cards in Website Relaunch, choose a status in Bulk status and click Apply: exactly those two should move, counts should update, the selection should reset to 0 and activity should log both correctly.",
+   "Reload the page: the bulk-changed statuses should persist.",
+   "Select a card, then apply a status chip or search that hides it, select a visible card and Apply: the selected count should be honest, and hidden tasks should not be changed silently.",
+   "Select a card, switch to Mobile App: the selection should be cleared (0 selected, Apply disabled) and no task from the other project should be affectable.",
+   "Delete a task, then bulk change another task, then click Undo delete: only the deleted task should be restored and the bulk change should remain.",
+   "Click Export CSV with a filter or search active: it should give feedback or a file without errors, with rows matching the expected project or view and the current statuses. Report any visible error or mismatch.",
+   "Check the sidebar project count after moving tasks to Done and switching projects: it should follow a consistent rule (e.g. open tasks) and match the board."
+  ]
+ }
+]
