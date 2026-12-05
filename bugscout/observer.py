@@ -76,6 +76,7 @@ class LLMObserver:
         self.caution = CAUTION["v3"]
         self.work_dir.mkdir(parents=True, exist_ok=True)
         self.log_path = self.work_dir / "observer_steps.jsonl"
+        self.llm_cwd = llm_cli.linked_workdir("observer", {"shots": self.work_dir / "shots"})  # outside git
         self.episode_seed: int | None = None
         orig = executor.execute
 
@@ -117,7 +118,7 @@ class LLMObserver:
         prompt = PROMPT.format(step=self.step, budget=self.budget, action=a.name, desc=DESCRIPTIONS[a], params=ptxt,
                                before=rel(self.step - 1), after=rel(self.step), csv=csv,
                                history="\n".join(self.history) or "(nothing yet)", caution=self.caution)
-        raw, meta = llm_cli.call(prompt, model=self.model, cwd=self.work_dir, timeout_s=self.timeout_s)
+        raw, meta = llm_cli.call(prompt, model=self.model, cwd=self.llm_cwd, timeout_s=self.timeout_s)
         reply = llm_cli.last_json(raw, ("suspected_bug",))
         obs_txt = (reply or {}).get("observation", "") if reply else "(no reply)"
         self.history.append(f"{self.step}. {a.name}{ptxt} | saw: {obs_txt}")

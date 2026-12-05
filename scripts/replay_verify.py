@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import secrets
 import sys
 import time
 from collections import defaultdict
@@ -120,7 +121,7 @@ def evidence_block(label: str, ev: dict[int, dict[str, Any]], k: int) -> str:
     parts.append(f" screen after the last action (what the tester saw):\n{render_state(ev[k]['state'])}")
     if ev[k].get("csv"):
         parts.append(" CSV downloaded by the last action:\n" + "\n".join("    " + x for x in ev[k]["csv"].splitlines()[:80]))
-    parts.append(f" screenshot: {ev[k]['screenshot']}")
+    parts.append(f" screenshot: shots/{Path(ev[k]['screenshot']).name}")
     return "\n".join(parts)
 
 
@@ -147,6 +148,8 @@ def main() -> None:
         steps[r["episode_seed"]].append(r)
     vdir = run / ("verify" if a.steps.startswith("llm/") else "verify_" + Path(a.steps).parent.name)
     vdir.mkdir(exist_ok=True)
+    (vdir / "shots").mkdir(exist_ok=True)
+    shot_names: dict[str, dict[str, str]] = {}
     jobs: list[dict[str, Any]] = []
     replay_cost: dict[int, dict[str, Any]] = {}
     server = AppServer().start()
@@ -165,8 +168,12 @@ def main() -> None:
             ref = Scenario(sc.public, SealedBugs(()))  # known-good reference build: same data, no mutations
             sid = sc.public.scenario_public_id
             t_r = time.monotonic()
-            ev_sut = replay(server, sc, actions[:max(keep)], keep, vdir, f"{sid}_sut")
-            ev_ref = replay(server, ref, actions[:max(keep)], keep, vdir, f"{sid}_ref")
+            # neutral file names: before 2026-12-04 they ended in _sut/_ref, which told the verifier which build
+            # was under test (see docs/EVALUATION_PROTOCOL.md); the mapping is kept for audit only
+            tags = {b: f"s{secrets.token_hex(6)}" for b in ("sut", "ref")}
+            shot_names[sid] = tags
+            ev_sut = replay(server, sc, actions[:max(keep)], keep, vdir / "shots", tags["sut"])
+            ev_ref = replay(server, ref, actions[:max(keep)], keep, vdir / "shots", tags["ref"])
             replay_cost[seed] = {"actions": 2 * max(keep), "seconds": round(time.monotonic() - t_r, 1)}
             names = [r["action"] for r in recs]
             for s, k, c in claims:
@@ -182,8 +189,11 @@ def main() -> None:
     finally:
         server.stop()
 
+    (vdir / "shot_names.json").write_text(json.dumps(shot_names, indent=1))
+    llm_dir = llm_cli.linked_workdir("verify", {"shots": vdir / "shots"})  # outside git
+
     def run_job(j: dict[str, Any]) -> dict[str, Any]:
-        raw, meta = llm_cli.call(j.pop("prompt"), model=a.model, cwd=vdir)
+        raw, meta = llm_cli.call(j.pop("prompt"), model=a.model, cwd=llm_dir)
         v = llm_cli.last_json(raw, ("X", "Y")) or {}
         j["llm"] = meta
         ref_label = "Y" if j["sut_label"] == "X" else "X"

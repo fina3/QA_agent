@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -43,11 +42,9 @@ Reply with ONLY JSON:
 
 
 def ask(prompt: str, model: str) -> dict:
-    r = subprocess.run(["claude", "-p", prompt, "--model", model, "--output-format", "json"],
-                       capture_output=True, text=True, timeout=600)
-    raw = json.loads(r.stdout).get("result", "") if r.stdout.strip() else r.stderr
-    from bugscout.llm_cli import last_json
-    return last_json(raw, ("claims",)) or {"claims": [], "error": raw[-300:]}
+    from bugscout import llm_cli  # runs outside any git tree (no repository context)
+    raw, meta = llm_cli.call(prompt, model=model, tools=None)
+    return llm_cli.last_json(raw, ("claims",)) or {"claims": [], "error": (raw or meta.get("error", ""))[-300:]}
 
 
 def main() -> None:

@@ -26,7 +26,7 @@ from bugscout import llm_cli
 from bugscout.rl.actions import A
 
 DESCRIPTIONS: dict[A, str] = {
-    A.OPEN_BOARD: "click the Board nav link (closes any open dialog; keeps search/filter)",
+    A.OPEN_BOARD: "click the Board nav link (closes any open dialog; clears search and status filter)",
     A.OPEN_TASK_FROM_VISIBLE_LIST: "open the FIRST visible task card in its edit dialog",
     A.OPEN_NEXT_VISIBLE_TASK: "open the NEXT visible task card (cycles through cards) in its edit dialog",
     A.CLOSE_DIALOG: "press the Escape key to close the open dialog",
@@ -103,6 +103,7 @@ class LLMTesterPolicy:
         self.show_titles = prompt_version == "v3"
         self.work_dir.mkdir(parents=True, exist_ok=True)
         self.log_path = self.work_dir / "llm_steps.jsonl"
+        self.llm_cwd = llm_cli.linked_workdir("tester", {"shots": self.work_dir / "shots"})  # outside git
         self._last: dict[str, Any] | None = None
         orig = executor.execute
 
@@ -127,7 +128,7 @@ class LLMTesterPolicy:
 
     def _ask(self, prompt: str) -> tuple[dict[str, Any] | None, str, float]:
         # cost/token logging goes through bugscout.llm_cli; reply parsing is unchanged from v1-v3
-        raw, self._meta = llm_cli.call(prompt, model=self.model, cwd=self.work_dir, timeout_s=self.timeout_s)
+        raw, self._meta = llm_cli.call(prompt, model=self.model, cwd=self.llm_cwd, timeout_s=self.timeout_s)
         secs = self._meta["latency_s"]
         if self._meta.get("error"):
             return None, self._meta["error"], secs
