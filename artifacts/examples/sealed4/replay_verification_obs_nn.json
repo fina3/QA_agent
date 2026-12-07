@@ -1,0 +1,5472 @@
+{
+ "run": "sealed4-qa4",
+ "steps_file": "observer/observer_steps.jsonl",
+ "verifier_model": "sonnet",
+ "seed": 2027,
+ "claims": [
+  {
+   "scenario": "sealed4-000",
+   "episode_seed": 809238919,
+   "step": 8,
+   "claim": "Column count badges are stale after changing status in the edit dialog: Backlog shows 4 with 3 cards, In Progress shows 2 with 3 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.061884499999999995,
+    "input_tokens": 2,
+    "output_tokens": 96,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14870,
+    "num_turns": 1,
+    "latency_s": 2.19
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen shows the badges unchanged (BACKLOG 4, IN_PROGRESS 2) while the columns now hold 3 and 3 cards, so the stale counts appear identically in X and Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-000",
+   "episode_seed": 809238919,
+   "step": 10,
+   "claim": "Activity panel does not log task updates: TF-1 priority save (and earlier TF-12 status change) showed 'Task updated' but no activity entry appeared.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0830488,
+    "input_tokens": 4,
+    "output_tokens": 414,
+    "cache_read_tokens": 43728,
+    "cache_write_tokens": 18632,
+    "num_turns": 3,
+    "latency_s": 5.35
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds' final screenshots the Activity panel lists only 'TF-13 created' and 'TF-12 created', with no entry for the TF-1 priority change or the earlier TF-12 status change, even though 'Task updated' is shown and TF-1 now reads HIGH."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-000",
+   "episode_seed": 809238919,
+   "step": 11,
+   "claim": "Task edits don't refresh the board immediately: after TF-12 moved to In Progress, badges stayed Backlog 4/In Progress 2 (actual 3/3) until filtering; update activity entries were also delayed.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0597145,
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14325,
+    "num_turns": 1,
+    "latency_s": 2.1
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "NO",
+    "why": "In both builds the badges after the last action show the correct 3/3 (Backlog 3, In Progress 3), matching the cards, so neither shows the stale 4/2 badges the report describes, and the evidence has no activity-log data."
+   },
+   "raw": null,
+   "sut": "NO",
+   "ref": "NO",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-000",
+   "episode_seed": 809238919,
+   "step": 13,
+   "claim": "Clicking the Board nav link resets the active search ('iNTERVIEW') and Backlog status filter, although this navigation should preserve both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.058110499999999995,
+    "input_tokens": 2,
+    "output_tokens": 67,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13999,
+    "num_turns": 1,
+    "latency_s": 1.82
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds clicking Board cleared the search box to '' and the status filter to none, and all columns were shown again, so both show the reported reset."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-000",
+   "episode_seed": 809238919,
+   "step": 14,
+   "claim": "Layout: a long search term's chip isn't truncated or wrapped; it runs off the board's right edge and squeezes filter buttons, wrapping \"In Progress\".",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0850534,
+    "input_tokens": 6,
+    "output_tokens": 414,
+    "cache_read_tokens": 72294,
+    "cache_write_tokens": 18418,
+    "num_turns": 4,
+    "latency_s": 112.79
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "The two screenshots look identical: the long search chip runs past the board's right edge and clips, and the \"In Progress\" filter button wraps onto two lines, so both builds show the reported bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-000",
+   "episode_seed": 809238919,
+   "step": 15,
+   "claim": "Clicking the Board nav link clears the active search (and, at action 13, the Backlog filter), although this action is described as keeping search/filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0599065,
+    "input_tokens": 2,
+    "output_tokens": 105,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14353,
+    "num_turns": 1,
+    "latency_s": 2.53
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the last OPEN_BOARD click took the board from a search-filtered view (search box holding the long title, one BACKLOG card) to an empty search box with all 10 cards shown, so both clear the active search, and the evidence shows no difference between them."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-000",
+   "episode_seed": 809238919,
+   "step": 30,
+   "claim": "Clicking the Board nav link clears the active search (\"PRICING\" box and chip gone), although it should only close the dialog and keep search/filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0613685,
+    "input_tokens": 2,
+    "output_tokens": 88,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14761,
+    "num_turns": 1,
+    "latency_s": 1.83
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the Board link click closes the dialog and also clears the 'PRICING' search box (search box is '' after, with all cards shown), so the evidence shows the reported misbehaviour identically on both."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-001",
+   "episode_seed": 646834705,
+   "step": 8,
+   "claim": "After moving TF-15, column badges still show Backlog 6 and In Progress 3, though In Progress visibly holds four cards (TF-10, TF-5, TF-11, TF-15).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0659745,
+    "input_tokens": 2,
+    "output_tokens": 205,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15620,
+    "num_turns": 1,
+    "latency_s": 3.28
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen badges still read BACKLOG 6 and IN_PROGRESS 3, while 5 cards are shown in Backlog and 4 in In Progress, which matches the reported stale-badge symptom."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-001",
+   "episode_seed": 646834705,
+   "step": 11,
+   "claim": "Task edits don't refresh column badges or activity: after TF-15 moved to In Progress, badges stayed Backlog 6/In Progress 3 (actual 5/4), and update entries were missing until filtering.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0663585,
+    "input_tokens": 2,
+    "output_tokens": 511,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14951,
+    "num_turns": 1,
+    "latency_s": 5.62
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the screen before the last action shows badges BACKLOG 6 / IN_PROGRESS 3 while the columns hold 5 and 4 cards with no filter active, and the badges only correct to 5/4 after the status filter is applied, which matches the stale-badge report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-001",
+   "episode_seed": 646834705,
+   "step": 12,
+   "claim": "Edits don't refresh column badges or activity: after TF-15 moved to In Progress, after10 still shows Backlog 6, In Progress 3 (4 cards), no update entries; corrected only by later filtering.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.057686499999999995,
+    "input_tokens": 2,
+    "output_tokens": 119,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13763,
+    "num_turns": 1,
+    "latency_s": 2.67
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "NO",
+    "why": "The reported symptom (stale badges and missing activity after TF-15 moved to In Progress) isn't shown in the final-step evidence of either build. Both are identical, and the badges (Backlog 5, In Progress 4) are the same before and after the search, which shows no stale-badge discrepancy."
+   },
+   "raw": null,
+   "sut": "NO",
+   "ref": "NO",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-001",
+   "episode_seed": 646834705,
+   "step": 13,
+   "claim": "Clicking the Board nav link resets the active search (\"REVIEW\") and Backlog status filter, although it should only close dialogs and keep both.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.060436500000000004,
+    "input_tokens": 2,
+    "output_tokens": 100,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14498,
+    "num_turns": 1,
+    "latency_s": 2.45
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box 'REVIEW' and the BACKLOG status filter were active before OPEN_BOARD and both were cleared afterwards (search '' and filter none, all 13 cards shown), which is exactly the reported reset."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-002",
+   "episode_seed": 531180283,
+   "step": 10,
+   "claim": "Column count badges are stale after TF-6 moved to In Progress: Backlog shows 6 with 5 cards; In Progress shows 2 with 3 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0649705,
+    "input_tokens": 2,
+    "output_tokens": 247,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15264,
+    "num_turns": 1,
+    "latency_s": 3.04
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show the same mismatch on screen (BACKLOG badge 6 with 5 cards, IN_PROGRESS badge 2 with 3 cards), so the stale badges appear in both."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-002",
+   "episode_seed": 531180283,
+   "step": 12,
+   "claim": "Editing tasks doesn't refresh badges or activity: after TF-6 moved to In Progress, badges still read Backlog 6, In Progress 2, and update entries were missing until filtering.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0627805,
+    "input_tokens": 2,
+    "output_tokens": 294,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14599,
+    "num_turns": 1,
+    "latency_s": 3.54
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the screen before the filter showed badges Backlog 6 / In Progress 2 while the columns held 5 and 3 cards, and the badges only changed to 5 / 3 after the status filter was applied, so the stale-until-filtering behaviour appears identically in X and Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-002",
+   "episode_seed": 531180283,
+   "step": 14,
+   "claim": "Clicking the Board nav link discards the active search (\"PAGINATION\") and Backlog status filter, although this navigation should keep both.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0591365,
+    "input_tokens": 2,
+    "output_tokens": 88,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14203,
+    "num_turns": 1,
+    "latency_s": 2.02
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search ('PAGINATION') and Backlog filter were cleared after clicking Board (search box empty, filter none, all columns fully shown), which is exactly the reported discarding of filters."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-003",
+   "episode_seed": 1407272729,
+   "step": 9,
+   "claim": "In Progress column count badge stays 3 after TF-12 moved in, though the column shows four cards (TF-5, TF-4, TF-8, TF-12).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0682967,
+    "input_tokens": 2,
+    "output_tokens": 107,
+    "cache_read_tokens": 12427,
+    "cache_write_tokens": 16495,
+    "num_turns": 1,
+    "latency_s": 2.52
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the last action moved 'Plain follow-up task' into IN_PROGRESS, which then shows four cards, while the badge stayed at 3 (and BACKLOG stayed at 4 with only three cards shown), matching the reported stale count badge."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-003",
+   "episode_seed": 1407272729,
+   "step": 14,
+   "claim": "Clicking the Board nav link discards the active search \"bENCHMARK\" and Backlog status filter, although Board navigation should keep both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06544470000000001,
+    "input_tokens": 2,
+    "output_tokens": 85,
+    "cache_read_tokens": 12427,
+    "cache_write_tokens": 15837,
+    "num_turns": 1,
+    "latency_s": 2.15
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, clicking Board cleared the search box ('bENCHMARK' to '') and the Backlog filter (to none), and all four columns reappeared in full, so both show the reported bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-003",
+   "episode_seed": 1407272729,
+   "step": 16,
+   "claim": "Clicking the Board nav link discards the active search (and, at action 14, the Backlog filter), although it should keep search/filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0672987,
+    "input_tokens": 2,
+    "output_tokens": 266,
+    "cache_read_tokens": 12427,
+    "cache_write_tokens": 15848,
+    "num_turns": 1,
+    "latency_s": 3.89
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box held '  budget  ' before the last OPEN_BOARD and was '' afterwards, with all cards shown again, so each build discards the active search as reported."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-004",
+   "episode_seed": 415438313,
+   "step": 9,
+   "claim": "Column count badges go stale after changing status via the edit dialog: Backlog shows 4 with 3 cards; In Progress shows 1 with 2 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0604925,
+    "input_tokens": 2,
+    "output_tokens": 90,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14537,
+    "num_turns": 1,
+    "latency_s": 1.95
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges after the last action stay at BACKLOG 4 / IN_PROGRESS 1 while the columns show 3 and 2 cards, so the stale-badge bug appears identically in each."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-004",
+   "episode_seed": 415438313,
+   "step": 14,
+   "claim": "Clicking the Board nav link cleared the active search \"ROADMAP\" and Backlog filter, although the Board action should keep search and filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0579365,
+    "input_tokens": 2,
+    "output_tokens": 102,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13868,
+    "num_turns": 1,
+    "latency_s": 1.87
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box 'ROADMAP' and the BACKLOG filter were active before OPEN_BOARD and both were cleared afterwards (search '' and filter none, all 10 cards shown), which is exactly the reported behaviour."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-004",
+   "episode_seed": 415438313,
+   "step": 23,
+   "claim": "CSV export reports TF-3 priority as LOW, but the board after reload shows HIGH (set in action 11, retained through delete/undo).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0663485,
+    "input_tokens": 2,
+    "output_tokens": 86,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16011,
+    "num_turns": 1,
+    "latency_s": 1.61
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X the CSV lists TF-3 'Plan Q3 roadmap review' as LOW while the board shows HIGH, whereas in Y the CSV shows HIGH, matching the board."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-005",
+   "episode_seed": 1582779070,
+   "step": 8,
+   "claim": "Column count badges are stale after changing status via the edit dialog: In Progress shows 3 but holds 4 cards; Backlog shows 5 but holds 4.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0625285,
+    "input_tokens": 2,
+    "output_tokens": 90,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15046,
+    "num_turns": 1,
+    "latency_s": 3.11
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen badges still read BACKLOG 5 / IN_PROGRESS 3 while the columns hold 4 and 4 cards, exactly the stale-badge mismatch reported."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-005",
+   "episode_seed": 1582779070,
+   "step": 11,
+   "claim": "Edits don't refresh the Activity feed immediately: TF-2, TF-8 and TF-14 updates (09:03–09:05) were absent until the filter click re-rendered it.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0827611,
+    "input_tokens": 4,
+    "output_tokens": 531,
+    "cache_read_tokens": 43311,
+    "cache_write_tokens": 18278,
+    "num_turns": 3,
+    "latency_s": 5.54
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both builds' after-filter screenshots show the Activity feed with TF-2, TF-8 and TF-14 updates, and the evidence has no view of the feed before the filter click, so staleness can't be confirmed or ruled out."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-005",
+   "episode_seed": 1582779070,
+   "step": 13,
+   "claim": "Clicking the Board nav link discards the active search 'üNÏCÖDÉ' and Backlog status filter, although Board navigation should keep both.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.059230500000000005,
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14224,
+    "num_turns": 1,
+    "latency_s": 2.06
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds clicking Board cleared the search box ('üNÏCÖDÉ' to '') and the Backlog status filter (to none), so all four columns reappeared in full, which matches the reported bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-005",
+   "episode_seed": 1582779070,
+   "step": 15,
+   "claim": "Clicking the Board nav link discards the active search (and, at action 13, the Backlog status filter), although Board should keep search and filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0587525,
+    "input_tokens": 2,
+    "output_tokens": 84,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14117,
+    "num_turns": 1,
+    "latency_s": 2.29
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, clicking Board at action 15 cleared the active '  Benchmark  ' search (box became '' and all cards reappeared), which is the reported loss of search on Board navigation."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-005",
+   "episode_seed": 1582779070,
+   "step": 21,
+   "claim": "Undo delete restores TF-14 with the wrong priority: it was HIGH before deletion (set at action 10, confirmed at 19) but returns as MEDIUM.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0670945,
+    "input_tokens": 2,
+    "output_tokens": 351,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15535,
+    "num_turns": 1,
+    "latency_s": 3.7
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In X the restored Quarterly-roadmap card comes back as HIGH, matching the original, but in Y the restored card comes back as MEDIUM while its original stays HIGH."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-005",
+   "episode_seed": 1582779070,
+   "step": 26,
+   "claim": "After bulk-updating under the long-title search, the whole page scrolls horizontally: header, sidebar and board shift off-screen, apparently because the unwrapped search chip overflows the layout.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0777717,
+    "input_tokens": 4,
+    "output_tokens": 282,
+    "cache_read_tokens": 42797,
+    "cache_write_tokens": 17666,
+    "num_turns": 3,
+    "latency_s": 3.93
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In Y's screenshot the page is scrolled horizontally, with the header, sidebar and board shifted off-screen by the unwrapped long search chip. X's search is the short 'Ünïcödé' and its layout is normal."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-005",
+   "episode_seed": 1582779070,
+   "step": 27,
+   "claim": "Layout overflow: a long unbroken search term doesn't wrap or truncate in the search chip, widening the page so Backlog scrolls off-screen and the header and Activity panel end mid-viewport.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0838245,
+    "input_tokens": 6,
+    "output_tokens": 426,
+    "cache_read_tokens": 71765,
+    "cache_write_tokens": 18094,
+    "num_turns": 4,
+    "latency_s": 75.69
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Build X's screenshot shows the long search chip stretching the page, so the Backlog column and sidebar are scrolled off-screen and the header and Activity panel stop mid-viewport; Build Y's search term is short and its layout is normal."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-006",
+   "episode_seed": 854777941,
+   "step": 8,
+   "claim": "Column count badges are stale after changing status via the edit dialog: Backlog shows 5 but has 4 cards; In Progress shows 2 but has 3.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0639325,
+    "input_tokens": 2,
+    "output_tokens": 88,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15402,
+    "num_turns": 1,
+    "latency_s": 1.81
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges after the last action still read BACKLOG 5 / IN_PROGRESS 2 while the columns show 4 and 3 cards, matching the reported stale-badge behaviour."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-006",
+   "episode_seed": 854777941,
+   "step": 9,
+   "claim": "Column count badges are stale after TF-8's status change: Backlog shows 5 but holds 4 cards; In Progress shows 2 but holds 3.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06418449999999999,
+    "input_tokens": 2,
+    "output_tokens": 104,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15425,
+    "num_turns": 1,
+    "latency_s": 2.34
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the final screen shows badges BACKLOG 5 and IN_PROGRESS 2 while the columns hold 4 and 3 cards, which matches the reported stale-badge mismatch, and the text evidence for X and Y is identical."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-006",
+   "episode_seed": 854777941,
+   "step": 10,
+   "claim": "Column count badges stay stale after a status change: moving TF-8 to In Progress left Backlog at 5 (4 cards) and In Progress at 2 (3 cards).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0670905,
+    "input_tokens": 2,
+    "output_tokens": 385,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15449,
+    "num_turns": 1,
+    "latency_s": 4.13
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show the same mismatch: the Backlog badge reads 5 with 4 cards shown, and the In Progress badge reads 2 with 3 cards shown, after the step-8 status change, so the badges are stale in both."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-006",
+   "episode_seed": 854777941,
+   "step": 13,
+   "claim": "Clicking the Board nav link resets the active search ('oPTIMIZE') and Backlog status filter, although Board navigation should keep both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.059450499999999996,
+    "input_tokens": 2,
+    "output_tokens": 85,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14289,
+    "num_turns": 1,
+    "latency_s": 2.21
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box ('oPTIMIZE') and the Backlog status filter were cleared after clicking Board, and all columns went back to their unfiltered contents, which is the reported reset."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-006",
+   "episode_seed": 854777941,
+   "step": 15,
+   "claim": "Clicking the Board nav link clears the active search (and, at action 13, the Backlog filter too), although Board navigation should keep search/filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0597905,
+    "input_tokens": 2,
+    "output_tokens": 109,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14314,
+    "num_turns": 1,
+    "latency_s": 2.19
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the last OPEN_BOARD took the search box from '  review  ' to '' and restored all cards, so the search was cleared on Board navigation, which is the reported behaviour. The two builds are identical, so the evidence cannot tell which one carries the regression."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-006",
+   "episode_seed": 854777941,
+   "step": 21,
+   "claim": "Undo delete restores TF-15 with wrong priority: it was HIGH before deletion (saved earlier, confirmed in edit dialog), but the restored card shows MEDIUM.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0686405,
+    "input_tokens": 2,
+    "output_tokens": 342,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15944,
+    "num_turns": 1,
+    "latency_s": 3.56
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "After undo, build X restores the deleted Quarterly-roadmap card with priority HIGH (matching the original), while build Y restores it as MEDIUM, which is the reported priority loss."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-006",
+   "episode_seed": 854777941,
+   "step": 31,
+   "claim": "Clicking the Board nav link clears the active Backlog status filter, although this action should close the dialog while keeping search and filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0693885,
+    "input_tokens": 2,
+    "output_tokens": 282,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16281,
+    "num_turns": 1,
+    "latency_s": 3.31
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the status filter was BACKLOG with the create dialog open before the final OPEN_BOARD click, and afterwards the dialog was closed but the filter was 'none' and all four columns were shown again, so the filter was cleared."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-006",
+   "episode_seed": 854777941,
+   "step": 33,
+   "claim": "A long search term makes the search chip overflow untruncated: filter buttons are squeezed ('In Progress' wraps) and the bulk-update controls are pushed out of view.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0864966,
+    "input_tokens": 4,
+    "output_tokens": 327,
+    "cache_read_tokens": 44786,
+    "cache_write_tokens": 19685,
+    "num_turns": 3,
+    "latency_s": 4.32
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show the same layout defect: the long search chip runs off the right edge untruncated, 'In Progress' wraps onto two lines, and the bulk-update controls are not visible. The builds differ only in card data (priorities and order), which has nothing to do with the reported layout bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-007",
+   "episode_seed": 1267505937,
+   "step": 9,
+   "claim": "In Progress column badge shows 3 although it lists four cards (TF-7, TF-5, TF-6, TF-14); count not updated after status change.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0626445,
+    "input_tokens": 2,
+    "output_tokens": 148,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14930,
+    "num_turns": 1,
+    "latency_s": 2.3
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen shows the IN_PROGRESS badge at 3 while four cards are listed (and the BACKLOG badge at 3 with only two cards), so the badges weren't updated after the status change."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-007",
+   "episode_seed": 1267505937,
+   "step": 12,
+   "claim": "Saving task edits leaves the activity panel stale: TF-14 and TF-7 'updated' entries (09:02, 09:03) appeared only after clicking a status filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0859685,
+    "input_tokens": 6,
+    "output_tokens": 598,
+    "cache_read_tokens": 71845,
+    "cache_write_tokens": 18198,
+    "num_turns": 4,
+    "latency_s": 57.87
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "The text evidence omits the activity panel before the last action, and the screenshots only show the post-filter state, where both builds list TF-7 and TF-14 'updated' at 09:03 and 09:02 and are identical, so staleness before the filter click can't be shown or ruled out."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-007",
+   "episode_seed": 1267505937,
+   "step": 14,
+   "claim": "Clicking the Board nav link discards the active search \"REFRESH\" and Backlog status filter, although this navigation should preserve both.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.058606500000000006,
+    "input_tokens": 2,
+    "output_tokens": 91,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14063,
+    "num_turns": 1,
+    "latency_s": 2.17
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and status filter went from 'REFRESH'/BACKLOG before the Board click to empty/none after it, with every column fully repopulated, so both discarded the filters the report says should be preserved."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-007",
+   "episode_seed": 1267505937,
+   "step": 23,
+   "claim": "CSV export shows TF-7 \"Interview support team\" priority as MEDIUM, although it was changed to HIGH and the card still shows HIGH after reload.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0686085,
+    "input_tokens": 2,
+    "output_tokens": 90,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16566,
+    "num_turns": 1,
+    "latency_s": 1.79
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In Y the CSV lists TF-7 'Interview support team' as MEDIUM while the card on screen shows HIGH, which matches the report; in X the CSV shows HIGH, consistent with the card."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-008",
+   "episode_seed": 233857782,
+   "step": 9,
+   "claim": "Column count badges are stale after a status change: Backlog shows 4 but has 3 cards; In Progress shows 3 but has 4.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0633645,
+    "input_tokens": 2,
+    "output_tokens": 96,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15240,
+    "num_turns": 1,
+    "latency_s": 2.31
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges after the status change still read BACKLOG 4 / IN_PROGRESS 3 while the columns show 3 and 4 cards, so the stale-badge bug is demonstrated identically in X and Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-008",
+   "episode_seed": 233857782,
+   "step": 12,
+   "claim": "Activity panel isn't refreshed after task edits: TF-16, TF-1 and TF-11 updates were missing until applying a filter re-rendered the page.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0820016,
+    "input_tokens": 4,
+    "output_tokens": 469,
+    "cache_read_tokens": 43196,
+    "cache_write_tokens": 18246,
+    "num_turns": 3,
+    "latency_s": 5.49
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "NO",
+    "why": "In both builds the final screenshot, taken after the filter was applied, shows the activity panel listing TF-11, TF-1 and TF-16 updates. The two screens are identical, and nothing shows the panel missing those updates before the filter was applied."
+   },
+   "raw": null,
+   "sut": "NO",
+   "ref": "NO",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-008",
+   "episode_seed": 233857782,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search and status filter, although it should only close dialogs and keep both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0592945,
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14220,
+    "num_turns": 1,
+    "latency_s": 1.98
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box ('FOLLOW-UP') and status filter (BACKLOG) were active before OPEN_BOARD, and after it both show an empty search box, no filter and all cards, so both reset the filters as reported."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-008",
+   "episode_seed": 233857782,
+   "step": 16,
+   "claim": "Clicking the Board nav link clears the active search (also filter at action 14), although Board navigation should keep search/filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0594005,
+    "input_tokens": 2,
+    "output_tokens": 100,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14239,
+    "num_turns": 1,
+    "latency_s": 2.02
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds behave identically: before the last OPEN_BOARD the search box held '  roadmap  ' with a filtered view, and after it the search was cleared and all cards were shown, so each build shows the reported loss of search on Board navigation."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-008",
+   "episode_seed": 233857782,
+   "step": 26,
+   "claim": "After creating a task, the board shows every task although Backlog filter and 'Interview' search stay active. Also, TF-18's straight quotes around beta appear converted to curly quotes.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0593345,
+    "input_tokens": 2,
+    "output_tokens": 131,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14145,
+    "num_turns": 1,
+    "latency_s": 2.11
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X, after creating a task the board shows all 15 tasks across every column despite the active Backlog filter and 'Interview' search, and it shows the curly-quoted 'Review “beta” feedback' card, whereas in Y the filter and search stay applied (only the 2 Interview cards in Backlog) and no curly quotes appear."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-008",
+   "episode_seed": 233857782,
+   "step": 28,
+   "claim": "TF-18 was created with straight quotes (Review \"beta\" feedback), but the card and CSV show curly quotes (Review “beta” feedback): the title was silently altered.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0698325,
+    "input_tokens": 2,
+    "output_tokens": 110,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16822,
+    "num_turns": 1,
+    "latency_s": 1.77
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Build X shows TF-18 with straight quotes (Review \"beta\" feedback) on the card and in the CSV (properly escaped), while build Y shows curly quotes (Review “beta” feedback) on the card and in the CSV, which matches the reported alteration."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-008",
+   "episode_seed": 233857782,
+   "step": 35,
+   "claim": "TF-18's title was altered on creation: entered with straight quotes (Review \"beta\" feedback), but the card and CSV show curly quotes (Review “beta” feedback).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0684365,
+    "input_tokens": 2,
+    "output_tokens": 98,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16503,
+    "num_turns": 1,
+    "latency_s": 2.02
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Build X shows 'Review “beta” feedback' with curly quotes on the card and in the CSV (id 18), while build Y keeps the straight quotes ('Review \"beta\" feedback', with standard CSV escaping)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-009",
+   "episode_seed": 1328492551,
+   "step": 9,
+   "claim": "Stale column counts after status change in edit dialog: Backlog badge shows 3 with 2 cards (TF-6, TF-3); In Progress shows 2 with 3 cards (TF-7, TF-1, TF-13).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0608845,
+    "input_tokens": 2,
+    "output_tokens": 84,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14650,
+    "num_turns": 1,
+    "latency_s": 1.81
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-action screen shows the Backlog badge at 3 with only 2 cards and the In Progress badge at 2 with 3 cards, so the badges are stale after the status change."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-009",
+   "episode_seed": 1328492551,
+   "step": 10,
+   "claim": "Column count badges don't update after an edit-dialog status change: Backlog shows 3 with 2 cards; In Progress shows 2 with 3 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.061518500000000004,
+    "input_tokens": 2,
+    "output_tokens": 147,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14651,
+    "num_turns": 1,
+    "latency_s": 2.37
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the final screen shows BACKLOG badge 3 with 2 cards and IN_PROGRESS badge 2 with 3 cards, so the badges don't match the cards, which is exactly what the report describes."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-009",
+   "episode_seed": 1328492551,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search (\"bENCHMARK\") and Backlog status filter, although Board navigation should preserve both.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0577065,
+    "input_tokens": 2,
+    "output_tokens": 69,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13893,
+    "num_turns": 1,
+    "latency_s": 1.82
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and Backlog filter were cleared after OPEN_BOARD, with all columns shown again, so both show the reported reset."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-010",
+   "episode_seed": 1734272427,
+   "step": 9,
+   "claim": "Column count badges go stale after changing status in the edit dialog: Backlog shows 3 with 2 cards, In Progress shows 2 with 3 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06303450000000001,
+    "input_tokens": 2,
+    "output_tokens": 99,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15150,
+    "num_turns": 1,
+    "latency_s": 2.33
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges after the last action still read BACKLOG 3 and IN_PROGRESS 2 while Backlog shows 2 cards and In Progress shows 3, so the stale-badge bug appears identically in X and Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-010",
+   "episode_seed": 1734272427,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search ('PRICING') and Backlog status filter, although this navigation should keep both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0588025,
+    "input_tokens": 2,
+    "output_tokens": 79,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14142,
+    "num_turns": 1,
+    "latency_s": 1.72
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box ('PRICING') and the Backlog status filter were cleared after clicking Board, and all columns went back to unfiltered, so both show the reported reset."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-010",
+   "episode_seed": 1734272427,
+   "step": 23,
+   "claim": "CSV export shows TF-2 'Write API pagination docs' priority as LOW, but it was set to HIGH and the board still shows HIGH after reload.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06960250000000001,
+    "input_tokens": 2,
+    "output_tokens": 81,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16837,
+    "num_turns": 1,
+    "latency_s": 1.71
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In build Y the CSV lists TF-2 as LOW while the board shows HIGH, which is the reported mismatch; in build X the CSV shows HIGH, matching the board."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-010",
+   "episode_seed": 1734272427,
+   "step": 31,
+   "claim": "Clicking the Board nav link resets the active search ('Optimize') and Backlog status filter, although it should only close the dialog and keep both.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0608365,
+    "input_tokens": 2,
+    "output_tokens": 92,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14618,
+    "num_turns": 1,
+    "latency_s": 2.09
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, the last OPEN_BOARD action took the screen from search '  Optimize  ' with the BACKLOG filter active to an empty search box and no filter, so the reset the tester reported is visible in both."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 9,
+   "claim": "After moving TF-15 to In Progress, column counts stay Backlog 5 and In Progress 4, but the columns actually show 4 and 5 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0625665,
+    "input_tokens": 2,
+    "output_tokens": 111,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15003,
+    "num_turns": 1,
+    "latency_s": 2.43
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges stay at BACKLOG 5 / IN_PROGRESS 4 after the move, while the columns show 4 and 5 cards ('Write onboarding checklist' moved to In Progress), so the stale counts are visible in each build's after-screen."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 11,
+   "claim": "Column count badges go stale after changing status in the edit dialog: TF-15 moved to In Progress, but Backlog still shows 5, In Progress 4.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0652425,
+    "input_tokens": 2,
+    "output_tokens": 361,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15047,
+    "num_turns": 1,
+    "latency_s": 3.71
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show identical stale badges: BACKLOG reads 5 but lists 4 cards, and IN_PROGRESS reads 4 but lists 5, which matches a task moved to In Progress (step 9) without the badges updating."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 12,
+   "claim": "Before filtering, after TF-15 moved and TF-7 was edited, column headers stayed stale (Backlog 5 with 4 cards, In Progress 4 with 5) and activity omitted both updates until re-render.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.061088500000000004,
+    "input_tokens": 2,
+    "output_tokens": 216,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14371,
+    "num_turns": 1,
+    "latency_s": 2.79
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds' screens before the last action show the reported stale headers (BACKLOG 5 with 4 cards, IN_PROGRESS 4 with 5 cards), and the evidence has no activity-feed view to check the omission claim."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 14,
+   "claim": "Clicking the Board nav link cleared both the search term 'ACCESSIBILITY' and the Backlog filter, although it should keep search and filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0587665,
+    "input_tokens": 2,
+    "output_tokens": 87,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14113,
+    "num_turns": 1,
+    "latency_s": 2.21
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and status filter were 'ACCESSIBILITY' and BACKLOG before OPEN_BOARD and were both empty/none afterward, so each shows the reported clearing."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 16,
+   "claim": "Clicking the Board nav link clears the active search (and, at action 14, the Backlog filter), although Board navigation is described as keeping search/filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0589045,
+    "input_tokens": 2,
+    "output_tokens": 94,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14130,
+    "num_turns": 1,
+    "latency_s": 2.07
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box held '  accessibility  ' and showed 1 card before the last OPEN_BOARD, then went to '' with all 14 cards shown afterwards, so Board navigation cleared the active search in each."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 33,
+   "claim": "Clicking the Board nav link clears the active Backlog status filter, although this action should only close the dialog and keep search/filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06651850000000001,
+    "input_tokens": 2,
+    "output_tokens": 253,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15636,
+    "num_turns": 1,
+    "latency_s": 3.19
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the status filter was BACKLOG before the final OPEN_BOARD click and 'none' afterward, with all four columns repopulated, so the filter was cleared instead of being kept; the only difference between them is straight versus curly quotes in one title, which doesn't affect this bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-011",
+   "episode_seed": 54665780,
+   "step": 35,
+   "claim": "Creating a task while a search is active re-renders the board unfiltered: all tasks show although the input and chip still say 'pROTOTYPE'.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0597445,
+    "input_tokens": 2,
+    "output_tokens": 90,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14350,
+    "num_turns": 1,
+    "latency_s": 2.15
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In Y the board re-rendered after the create with all 21 tasks shown while the search box still read 'pROTOTYPE', whereas X kept the filter applied and showed only 'Prototype dark mode'."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-012",
+   "episode_seed": 2078058628,
+   "step": 9,
+   "claim": "Column count badges go stale after a status change via the edit dialog: Backlog shows 2 with one card; In Progress shows 3 with four cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0613985,
+    "input_tokens": 2,
+    "output_tokens": 135,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14651,
+    "num_turns": 1,
+    "latency_s": 2.19
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the screen after the last action shows BACKLOG badge 2 with one card and IN_PROGRESS badge 3 with four cards, so both show the stale badges described in the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-012",
+   "episode_seed": 2078058628,
+   "step": 14,
+   "claim": "Clicking the Board nav link cleared the active search \"QUOTED\" and Backlog status filter, although Board navigation should preserve search and filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0581625,
+    "input_tokens": 2,
+    "output_tokens": 95,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13942,
+    "num_turns": 1,
+    "latency_s": 1.99
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box (\"QUOTED\") and the Backlog status filter were active before clicking Board, and both were cleared afterwards (search box '' and filter none, all columns shown), which matches the reported behaviour."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-012",
+   "episode_seed": 2078058628,
+   "step": 23,
+   "claim": "CSV export gives wrong priority for TF-1 'Update privacy policy page': LOW, though it was changed to HIGH and the board still shows HIGH after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0671245,
+    "input_tokens": 2,
+    "output_tokens": 72,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16240,
+    "num_turns": 1,
+    "latency_s": 1.91
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X the board shows TF-1 as HIGH but the CSV exports it as LOW, while in Y the CSV exports HIGH, matching the board."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-013",
+   "episode_seed": 1268382608,
+   "step": 8,
+   "claim": "Column count badges are stale after a dialog status change: In Progress shows 2 but lists three cards (TF-10, TF-6, TF-14); Backlog still shows 7 instead of 6.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0637665,
+    "input_tokens": 2,
+    "output_tokens": 99,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15333,
+    "num_turns": 1,
+    "latency_s": 1.87
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the final screen shows the badges unchanged (BACKLOG 7, IN_PROGRESS 2) while Backlog lists 6 cards and In Progress lists 3, so the badges are stale after the dialog status change."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-013",
+   "episode_seed": 1268382608,
+   "step": 11,
+   "claim": "Activity panel doesn't refresh after task edits: TF-9, TF-14 and TF-1 updates (09:03–09:05) appeared only after clicking the Backlog filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.088516,
+    "input_tokens": 6,
+    "output_tokens": 546,
+    "cache_read_tokens": 73280,
+    "cache_write_tokens": 18929,
+    "num_turns": 4,
+    "latency_s": 49.06
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "Both builds' final screenshots show the same Activity panel (TF-1/TF-14/TF-9 updated, 09:03–09:05), and there is no panel view from before the Backlog filter click, so the evidence can't show whether the panel was stale."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-013",
+   "episode_seed": 1268382608,
+   "step": 13,
+   "claim": "Clicking the Board nav link reset the active search 'REVIEW' and Backlog status filter, though it should keep search and filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0591945,
+    "input_tokens": 2,
+    "output_tokens": 85,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14225,
+    "num_turns": 1,
+    "latency_s": 1.76
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search 'REVIEW' and Backlog filter were active before clicking Board and were cleared afterward (search box empty, filter none, all columns shown), so both show the reported reset."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-013",
+   "episode_seed": 1268382608,
+   "step": 15,
+   "claim": "Clicking the Board nav link clears the active search (and, at action 13, the status filter), although it should keep both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.059244500000000005,
+    "input_tokens": 2,
+    "output_tokens": 80,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14250,
+    "num_turns": 1,
+    "latency_s": 1.91
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, clicking Board at action 15 reset the search box from '  Refresh  ' to '' and all cards reappeared, so both cleared the active search that should have been kept."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-013",
+   "episode_seed": 1268382608,
+   "step": 21,
+   "claim": "Undo delete restores TF-1 with stale priority LOW, although it was HIGH before deletion (set at action 10, confirmed in dialog at action 19).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0666985,
+    "input_tokens": 2,
+    "output_tokens": 255,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15676,
+    "num_turns": 1,
+    "latency_s": 2.98
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In X the undo restored a second 'Archive legacy dashboards' card with priority HIGH, but in Y the restored card comes back as priority LOW while the other copy stays HIGH."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-014",
+   "episode_seed": 875693195,
+   "step": 9,
+   "claim": "Column count badges are stale after saving a status change: Backlog shows 3 but has 2 cards; In Progress shows 4 but has 5.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0636445,
+    "input_tokens": 2,
+    "output_tokens": 112,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15270,
+    "num_turns": 1,
+    "latency_s": 2.36
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the status change moved a card out of Backlog (3 to 2 cards) and into In Progress (4 to 5 cards), but the badges still read BACKLOG 3 and IN_PROGRESS 4, so the reported stale-badge mismatch appears in each."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-014",
+   "episode_seed": 875693195,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search (\"pREPARE\") and Backlog status filter, although Board navigation should keep search and filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.061186500000000005,
+    "input_tokens": 2,
+    "output_tokens": 281,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14233,
+    "num_turns": 1,
+    "latency_s": 3.41
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and the BACKLOG status filter were active before OPEN_BOARD and were cleared afterwards (search '' and filter none, with all columns unfiltered), which is the reported reset. X's search text was 'CUSTOMER' rather than 'pREPARE', but it was reset in the same way."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-014",
+   "episode_seed": 875693195,
+   "step": 27,
+   "claim": "Long search terms aren't truncated in the search chip: it overflows the toolbar, squeezes filter buttons (\"In Progress\" wraps), and pushes bulk-update controls out of view.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0838577,
+    "input_tokens": 6,
+    "output_tokens": 431,
+    "cache_read_tokens": 71717,
+    "cache_write_tokens": 18091,
+    "num_turns": 4,
+    "latency_s": 57.25
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In Y the long search chip overflows the toolbar, wraps the 'In Progress' filter button and pushes the bulk-update controls out of view, while X only searched a short term and its chip fits normally."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-015",
+   "episode_seed": 923455161,
+   "step": 8,
+   "claim": "After saving TF-16's status change, column counts are stale: Backlog shows 5 with 4 cards, In Progress shows 4 with 5 cards. Activity also lacks an update entry.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0668625,
+    "input_tokens": 2,
+    "output_tokens": 217,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15812,
+    "num_turns": 1,
+    "latency_s": 3.05
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen badges still read BACKLOG 5 and IN_PROGRESS 4 while the columns show 4 and 5 cards, which is the reported stale-count mismatch; the activity-entry part can't be checked from this evidence."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-015",
+   "episode_seed": 923455161,
+   "step": 9,
+   "claim": "Column count badges don't update after a status change in the edit dialog: Backlog shows 5 with 4 cards; In Progress shows 4 with 5 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0669685,
+    "input_tokens": 2,
+    "output_tokens": 222,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15826,
+    "num_turns": 1,
+    "latency_s": 3.33
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the final screen shows BACKLOG badge 5 with 4 cards and IN_PROGRESS badge 4 with 5 cards, which is exactly the mismatch reported (the only difference is the card order in Backlog)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-015",
+   "episode_seed": 923455161,
+   "step": 13,
+   "claim": "Clicking the Board nav link resets the active search and Backlog status filter, although this navigation should keep both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0603685,
+    "input_tokens": 2,
+    "output_tokens": 106,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14466,
+    "num_turns": 1,
+    "latency_s": 2.5
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search 'bENCHMARK' and BACKLOG filter were active before OPEN_BOARD and both were cleared afterward (search box empty, filter none, all columns shown), which is the reported reset; the only difference is card order within Backlog."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-015",
+   "episode_seed": 923455161,
+   "step": 26,
+   "claim": "After creating a task with the Backlog filter active, the filter stays highlighted but is no longer applied: In Progress, Blocked and Done tasks all reappear.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0625405,
+    "input_tokens": 2,
+    "output_tokens": 98,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15029,
+    "num_turns": 1,
+    "latency_s": 2.08
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In X the Backlog filter is still applied after creating the task (only BACKLOG cards shown, the other columns empty), while in Y the filter stays set to BACKLOG but In Progress, Blocked and Done cards all reappear."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-016",
+   "episode_seed": 1868007014,
+   "step": 9,
+   "claim": "Stale column counts after changing TF-7's status: Backlog badge shows 2 with only one card (TF-13); In Progress shows 2 with three cards (TF-9, TF-4, TF-7).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.061940499999999996,
+    "input_tokens": 2,
+    "output_tokens": 194,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14639,
+    "num_turns": 1,
+    "latency_s": 3.13
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen shows the BACKLOG badge at 2 with one card and the IN_PROGRESS badge at 2 with three cards, so the badges are stale after the status change."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-016",
+   "episode_seed": 1868007014,
+   "step": 12,
+   "claim": "Activity panel doesn't refresh after task edits: after three saved updates it showed only 'TF-13 created' until a filter click revealed TF-13, TF-7 and TF-4 updates.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.08030960000000001,
+    "input_tokens": 4,
+    "output_tokens": 546,
+    "cache_read_tokens": 42696,
+    "cache_write_tokens": 17643,
+    "num_turns": 3,
+    "latency_s": 7.96
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "NO",
+    "why": "The only screenshots are from after the filter click, and in both builds the Activity panel shows TF-4, TF-7 and TF-13 updates plus the TF-13 creation, so neither shows the stale 'TF-13 created' panel the report describes."
+   },
+   "raw": null,
+   "sut": "NO",
+   "ref": "NO",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-016",
+   "episode_seed": 1868007014,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search ('üNÏCÖDÉ') and Backlog status filter, although Board navigation should preserve both.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0581205,
+    "input_tokens": 2,
+    "output_tokens": 96,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13929,
+    "num_turns": 1,
+    "latency_s": 4.75
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and status filter were cleared after OPEN_BOARD (search 'üNÏCÖDÉ' → '', filter BACKLOG → none) and all columns reappeared, so both show the reported reset."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-016",
+   "episode_seed": 1868007014,
+   "step": 16,
+   "claim": "Clicking the Board nav link clears the active search (and, at action 14, the Backlog filter), although this action is described as keeping search/filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0579885,
+    "input_tokens": 2,
+    "output_tokens": 86,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13921,
+    "num_turns": 1,
+    "latency_s": 3.11
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box held '  accessibility  ' before the last OPEN_BOARD and was empty afterward with all cards shown again, so the search was cleared in each, and the evidence is identical."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-016",
+   "episode_seed": 1868007014,
+   "step": 22,
+   "claim": "Undo delete restores TF-4 with stale LOW priority; it was HIGH before deletion (saved at action 11, confirmed at actions 18 and 20).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0643905,
+    "input_tokens": 2,
+    "output_tokens": 295,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14999,
+    "num_turns": 1,
+    "latency_s": 3.83
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In X the undo restores the deleted 'Résumé upload parser' card with HIGH priority, which is correct. In Y the restored 'Résumé upload parser' card comes back as LOW while the original card still shows HIGH, which matches the reported stale-priority bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-016",
+   "episode_seed": 1868007014,
+   "step": 26,
+   "claim": "After creating a task, the board ignores the still-active Backlog filter and 'PAGINATION' search: all 12 tasks across every column appear while both chips remain highlighted.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0572425,
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13727,
+    "num_turns": 1,
+    "latency_s": 2.19
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Build Y shows all 12 tasks across every column after creation while the Backlog filter and 'PAGINATION' search chips remain active, whereas build X keeps the filter and search applied and shows no cards."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-017",
+   "episode_seed": 457939698,
+   "step": 8,
+   "claim": "Column count badges are stale after changing status in the task dialog: Backlog shows 5 but has 4 cards; In Progress shows 3 but has 4.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0648225,
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15622,
+    "num_turns": 1,
+    "latency_s": 2.45
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen badges still read BACKLOG 5 / IN_PROGRESS 3 while the columns show 4 and 4 cards, so the stale counts appear identically in X and Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-017",
+   "episode_seed": 457939698,
+   "step": 11,
+   "claim": "Activity panel doesn't refresh after task edits: TF-16, TF-17 and TF-4 'updated' entries (09:03–09:05) stayed hidden until the filter click re-rendered the page.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.08209240000000001,
+    "input_tokens": 4,
+    "output_tokens": 423,
+    "cache_read_tokens": 43464,
+    "cache_write_tokens": 18377,
+    "num_turns": 3,
+    "latency_s": 5.08
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "The evidence has no activity-panel state from before the filter click, and both builds' final screenshots show the TF-16, TF-17 and TF-4 'updated' entries, so a stale panel can't be shown or ruled out."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-017",
+   "episode_seed": 457939698,
+   "step": 13,
+   "claim": "Clicking the Board nav link resets the active search ('üNÏCÖDÉ') and Backlog status filter, although Board navigation should preserve search and filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0600465,
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14428,
+    "num_turns": 1,
+    "latency_s": 2.59
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds clicking Board cleared the search box ('üNÏCÖDÉ' to '') and the Backlog status filter (to none), so both show the reported reset and the two builds are indistinguishable."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-017",
+   "episode_seed": 457939698,
+   "step": 21,
+   "claim": "Undo delete restores TF-4 with stale LOW priority, though it was HIGH when deleted (set in action 10, confirmed in action 19), losing the edit.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0686705,
+    "input_tokens": 2,
+    "output_tokens": 331,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15979,
+    "num_turns": 1,
+    "latency_s": 3.89
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In X the undo restores the deleted 'Consolidate analytics events' card with priority HIGH, so no edit is lost, while in Y the restored copy comes back as LOW even though the remaining original is HIGH, which shows the reported stale-priority bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-018",
+   "episode_seed": 236973704,
+   "step": 9,
+   "claim": "Column count badges are stale after a status change: Backlog shows 6 but has 5 cards; In Progress shows 1 but has 2 cards (TF-7, TF-3).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0618725,
+    "input_tokens": 2,
+    "output_tokens": 160,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14707,
+    "num_turns": 1,
+    "latency_s": 4.1
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges after the last action still read BACKLOG 6 and IN_PROGRESS 1, while the columns show 5 and 2 cards (TF-7 'Update privacy policy page' moved to In Progress), which matches the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-018",
+   "episode_seed": 236973704,
+   "step": 11,
+   "claim": "Column count badges are stale after TF-3's status change: Backlog shows 6 but has 5 cards; In Progress shows 1 but has 2 (TF-7, TF-3).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0629445,
+    "input_tokens": 2,
+    "output_tokens": 248,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14755,
+    "num_turns": 1,
+    "latency_s": 5.66
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds' final screens show BACKLOG badge 6 with 5 cards and IN_PROGRESS badge 1 with 2 cards, which is the reported mismatch, and the two builds are identical."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-018",
+   "episode_seed": 236973704,
+   "step": 12,
+   "claim": "Activity panel went stale after task edits: TF-3 and TF-8 updates were missing after saving (after11), appearing only once the filter re-rendered the board.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.061518500000000004,
+    "input_tokens": 2,
+    "output_tokens": 281,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14316,
+    "num_turns": 1,
+    "latency_s": 4.76
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "The text evidence for both builds is identical and never shows the activity panel, so neither can confirm or rule out the missing TF-3 and TF-8 entries, and I did not open the screenshots."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-018",
+   "episode_seed": 236973704,
+   "step": 14,
+   "claim": "Clicking the Board nav link discards the active search (\"REVIEW\") and Backlog status filter, although this navigation should preserve both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0585545,
+    "input_tokens": 2,
+    "output_tokens": 95,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14040,
+    "num_turns": 1,
+    "latency_s": 3.44
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show identical behavior: before OPEN_BOARD the search was 'REVIEW' with the BACKLOG filter, and afterward both have an empty search box and no status filter, so both discarded the filters as reported."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-018",
+   "episode_seed": 236973704,
+   "step": 22,
+   "claim": "Undo delete restores TF-8 with stale MEDIUM priority; it was HIGH before deletion (set at action 11, confirmed at 20), so the edit is lost.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06266050000000001,
+    "input_tokens": 2,
+    "output_tokens": 94,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15069,
+    "num_turns": 1,
+    "latency_s": 2.96
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X the undo restored the deleted 'Café menu copy refresh' card (TF-8) with MEDIUM priority, while the other copy of it still shows HIGH. In Y the restored card kept HIGH priority."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-018",
+   "episode_seed": 236973704,
+   "step": 26,
+   "claim": "Column count badges stay at unfiltered totals during search (Backlog 7 with one card, In Progress 2 and Done 1 showing \"No tasks\").",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0614385,
+    "input_tokens": 2,
+    "output_tokens": 95,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14761,
+    "num_turns": 1,
+    "latency_s": 2.59
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges stay at the unfiltered totals (7/2/2/1) after searching 'REVIEW', while the columns show 1, 0, 2 and 0 cards, so the badges do not match the filtered results."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-019",
+   "episode_seed": 153898373,
+   "step": 9,
+   "claim": "Column count badges are stale after a status change: Backlog shows 4 but has 3 cards; In Progress shows 3 but has 4 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0608805,
+    "input_tokens": 2,
+    "output_tokens": 94,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14624,
+    "num_turns": 1,
+    "latency_s": 2.23
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen badges still read BACKLOG 4 / IN_PROGRESS 3 while Backlog lists 3 cards and In Progress lists 4, so the stale-badge bug appears in each."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-019",
+   "episode_seed": 153898373,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search query and status filter, although this navigation should keep both (Backlog filter + 'CHECKOUT' search were lost).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0579885,
+    "input_tokens": 2,
+    "output_tokens": 88,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13916,
+    "num_turns": 1,
+    "latency_s": 2.21
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box ('CHECKOUT') and the Backlog status filter were cleared after clicking Board, and all columns showed unfiltered cards, which is the reported loss of the query and filter."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-019",
+   "episode_seed": 153898373,
+   "step": 16,
+   "claim": "Clicking the Board nav link clears the active search (and, at action 14, the Backlog filter too), although it should keep search/filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.057978499999999995,
+    "input_tokens": 2,
+    "output_tokens": 85,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13921,
+    "num_turns": 1,
+    "latency_s": 2.17
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds clicking Board at action 16 cleared the search box ('  checkout  ' became '') and restored all cards, which is the reported behaviour; the evidence is identical in X and Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-019",
+   "episode_seed": 153898373,
+   "step": 22,
+   "claim": "Undo delete restores TF-7 with stale data: priority is LOW, although it was HIGH before deletion (changed earlier and confirmed in its edit dialog).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06490850000000001,
+    "input_tokens": 2,
+    "output_tokens": 350,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14991,
+    "num_turns": 1,
+    "latency_s": 4.2
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X the undo restores a second 'Fix flaky checkout test' card with priority LOW, while the remaining original card is HIGH, so the restored task has stale priority; in Y the restored card is HIGH like the original, which is correct."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-019",
+   "episode_seed": 153898373,
+   "step": 29,
+   "claim": "A long search query isn't truncated in the search chip: it overflows past the board, squashes filter buttons ('In Progress' wraps), and pushes bulk-update controls out of view.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0802398,
+    "input_tokens": 6,
+    "output_tokens": 436,
+    "cache_read_tokens": 73478,
+    "cache_write_tokens": 17130,
+    "num_turns": 3,
+    "latency_s": 77.55
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Build X's last search was the short query 'üNÏCÖDÉ', so no long chip was shown. Build Y's screenshot shows the long search chip running past the board's right edge with no truncation, and the 'In Progress' filter button wrapped onto two lines."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-019",
+   "episode_seed": 153898373,
+   "step": 33,
+   "claim": "Clicking the Board nav link clears the active search (box and chip), although this action should only close the dialog and keep search/filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0631205,
+    "input_tokens": 2,
+    "output_tokens": 80,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15219,
+    "num_turns": 1,
+    "latency_s": 2.43
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds went from an active search term in the box (with a filtered list) to an empty search box and the full unfiltered list after OPEN_BOARD, so the search was cleared in each."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-020",
+   "episode_seed": 1584696811,
+   "step": 8,
+   "claim": "Column count badges are stale after a status change: In Progress shows 2 but holds three cards (TF-8, TF-7, TF-14); Backlog still shows 6 instead of 5.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0644865,
+    "input_tokens": 2,
+    "output_tokens": 111,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15483,
+    "num_turns": 1,
+    "latency_s": 2.36
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the last action moved 'Fix login, then deploy' from Backlog to In Progress, leaving Backlog with 5 cards and In Progress with 3, but the badges still read BACKLOG 6 and IN_PROGRESS 2, which matches the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-020",
+   "episode_seed": 1584696811,
+   "step": 12,
+   "claim": "Layout: a long search query's chip doesn't truncate or wrap; it overflows the board toward the Activity panel, squashing filter buttons ('In Progress' wraps) and hiding selection/bulk controls.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0787388,
+    "input_tokens": 4,
+    "output_tokens": 292,
+    "cache_read_tokens": 42988,
+    "cache_write_tokens": 17878,
+    "num_turns": 3,
+    "latency_s": 4.52
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "The two screenshots are identical: in both, the long search chip runs off toward the Activity panel without truncating or wrapping, and 'In Progress' wraps onto two lines, so both builds show the reported layout bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-020",
+   "episode_seed": 1584696811,
+   "step": 13,
+   "claim": "Clicking the Board nav link resets the active search and Backlog status filter, although Board navigation should preserve both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.061476499999999996,
+    "input_tokens": 2,
+    "output_tokens": 72,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14828,
+    "num_turns": 1,
+    "latency_s": 2.15
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, clicking Board cleared the search box and the BACKLOG status filter, which had both been active just before the click, so the reported reset shows in each."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-020",
+   "episode_seed": 1584696811,
+   "step": 15,
+   "claim": "Clicking the Board nav link clears the active search (here 'dashboards', and search plus Backlog filter at action 13), although it should preserve search/filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0595285,
+    "input_tokens": 2,
+    "output_tokens": 72,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14341,
+    "num_turns": 1,
+    "latency_s": 1.85
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, clicking Board at the last action cleared the search box from '  dashboards  ' to '' and restored all cards, so the search was not preserved."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-020",
+   "episode_seed": 1584696811,
+   "step": 21,
+   "claim": "Undo delete restores a stale version of TF-1: priority is Low, although it was changed to High, saved, and High when deleted.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0681045,
+    "input_tokens": 2,
+    "output_tokens": 334,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15830,
+    "num_turns": 1,
+    "latency_s": 4.54
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X, undo restores 'Plan Q3 roadmap review' with priority LOW next to the remaining HIGH card, which is the stale restore the report describes; in Y both copies are HIGH, so the restore is correct."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-020",
+   "episode_seed": 1584696811,
+   "step": 22,
+   "claim": "Undo delete restores TF-1 with wrong priority: it was HIGH before deletion (duplicate TF-16 still HIGH), but is LOW after restore, persisted through reload and CSV.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0741185,
+    "input_tokens": 2,
+    "output_tokens": 289,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 17446,
+    "num_turns": 1,
+    "latency_s": 3.85
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X, TF-1 'Plan Q3 roadmap review' comes back as LOW in both the board and the CSV while its duplicate TF-16 is still HIGH, which matches the report; in Y both copies are HIGH and the CSV shows TF-1 as HIGH."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-020",
+   "episode_seed": 1584696811,
+   "step": 23,
+   "claim": "Undo delete restored TF-1 with LOW priority although it was HIGH when deleted (set in action 10); the wrong value persists after reload and in CSV.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0746565,
+    "input_tokens": 2,
+    "output_tokens": 340,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 17453,
+    "num_turns": 1,
+    "latency_s": 3.8
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In X the restored TF-1 is HIGH on the board and in the CSV (id 1), but in Y the restored TF-1 shows LOW on the board and in the CSV (id 1) while its duplicate (id 16) stays HIGH."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-021",
+   "episode_seed": 1010459653,
+   "step": 1,
+   "claim": "TF-13 title altered on save or display: typed with straight double quotes (\"beta\"), but the card shows curly typographic quotes (“beta”).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0598245,
+    "input_tokens": 2,
+    "output_tokens": 72,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14415,
+    "num_turns": 1,
+    "latency_s": 1.92
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Build X's card shows the title with curly quotes (“beta”) as reported, while Build Y's card keeps the straight quotes (\"beta\")."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-021",
+   "episode_seed": 1010459653,
+   "step": 6,
+   "claim": "Title was silently altered on create: entered with straight quotes (Review \"beta\" feedback) but stored and shown in card and edit field with curly quotes (Review “beta” feedback).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0608545,
+    "input_tokens": 2,
+    "output_tokens": 85,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14640,
+    "num_turns": 1,
+    "latency_s": 1.54
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Build X's card title shows curly quotes (Review “beta” feedback) where straight quotes were entered, while Build Y keeps the straight quotes (Review \"beta\" feedback)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-021",
+   "episode_seed": 1010459653,
+   "step": 9,
+   "claim": "Column counts are stale after changing TF-7's status in the edit dialog: Backlog shows 5 with 4 cards; In Progress shows 1 with 2 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0623525,
+    "input_tokens": 2,
+    "output_tokens": 206,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14712,
+    "num_turns": 1,
+    "latency_s": 2.87
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges after the status change still read BACKLOG 5 and IN_PROGRESS 1, while the columns show 4 and 2 cards, which is the stale-count bug the tester reported."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-021",
+   "episode_seed": 1010459653,
+   "step": 12,
+   "claim": "Saving task edits doesn't refresh the Activity panel: TF-13, TF-7 and TF-5 updates were missing after saving, appearing only once the filter re-rendered the board.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.061828499999999995,
+    "input_tokens": 2,
+    "output_tokens": 350,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14221,
+    "num_turns": 1,
+    "latency_s": 3.7
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "The text evidence never shows the Activity panel, so a missing TF-13, TF-7 or TF-5 update can't be judged on either build, and the only difference between them (which cards were edited) says nothing about the panel."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-021",
+   "episode_seed": 1010459653,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets both the active search (\"üNÏCÖDÉ\") and the Backlog status filter, although Board navigation should preserve them.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0581225,
+    "input_tokens": 2,
+    "output_tokens": 75,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13982,
+    "num_turns": 1,
+    "latency_s": 2.08
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and the Backlog filter were active before clicking Board and were empty/none afterwards, with all columns showing every card, so both show the reported reset."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-021",
+   "episode_seed": 1010459653,
+   "step": 23,
+   "claim": "CSV export shows TF-5 \"Migrate billing webhooks\" with priority LOW, but its card after reload shows HIGH, as saved earlier.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0671925,
+    "input_tokens": 2,
+    "output_tokens": 82,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16232,
+    "num_turns": 1,
+    "latency_s": 1.79
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In Y the CSV lists TF-5 'Migrate billing webhooks' as LOW while its card shows HIGH, whereas in X the CSV and the card both show HIGH."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-021",
+   "episode_seed": 1010459653,
+   "step": 31,
+   "claim": "Task creation alters titles: straight double quotes typed in 'Ship v2, \"final\" cut' are shown on the TF-15 card as curly quotes “final”.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0641365,
+    "input_tokens": 2,
+    "output_tokens": 92,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15443,
+    "num_turns": 1,
+    "latency_s": 2.1
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Build X shows the new card as 'Ship v2, “final” cut' with curly quotes, which matches the report. Build Y shows 'Ship v2, \"final\" cut' with the straight quotes preserved."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-021",
+   "episode_seed": 1010459653,
+   "step": 35,
+   "claim": "Clicking the Board nav link clears the active search (ONBOARDING text and chip gone), although this action should close the dialog while keeping search/filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0607385,
+    "input_tokens": 2,
+    "output_tokens": 103,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14566,
+    "num_turns": 1,
+    "latency_s": 2.58
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box shows 'ONBOARDING' before OPEN_BOARD and is empty afterward with the dialog closed and all cards shown, so the search was cleared; the two builds differ only in card data and quote style, not in this behavior."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-022",
+   "episode_seed": 235567306,
+   "step": 9,
+   "claim": "Column count badges are stale after a status change: Backlog shows 4 with three cards (TF-16, TF-2, TF-6); In Progress shows 1 with two (TF-7, TF-4).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06447649999999999,
+    "input_tokens": 2,
+    "output_tokens": 224,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15198,
+    "num_turns": 1,
+    "latency_s": 3.36
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the last action moved one card from Backlog to In Progress, but the badges still read BACKLOG 4 and IN_PROGRESS 1 while the columns show 3 and 2 cards."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-022",
+   "episode_seed": 235567306,
+   "step": 10,
+   "claim": "Column count badges are stale after TF-4's status change: Backlog shows 4 but has 3 cards; In Progress shows 1 but has 2.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0653225,
+    "input_tokens": 2,
+    "output_tokens": 305,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15207,
+    "num_turns": 1,
+    "latency_s": 3.54
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds' final screens show BACKLOG badge 4 with 3 cards and IN_PROGRESS badge 1 with 2 cards, which is exactly the reported mismatch."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-022",
+   "episode_seed": 235567306,
+   "step": 12,
+   "claim": "Saving task edits leaves the board stale: after TF-4 moved to In Progress, badges stayed Backlog 4/In Progress 1 despite 3/2 cards, and activity omitted updates until filtering.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0631505,
+    "input_tokens": 2,
+    "output_tokens": 425,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14364,
+    "num_turns": 1,
+    "latency_s": 4.56
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Before the last action, both builds show badges Backlog 4 / In Progress 1 while the columns hold 3 and 2 cards, and the badges only correct to 3/2 after the filter is applied, which matches the stale-badge report; the activity omission can't be checked from this evidence."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-022",
+   "episode_seed": 235567306,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search ('pREPARE') and Backlog status filter, although it should preserve both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0608345,
+    "input_tokens": 2,
+    "output_tokens": 259,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14200,
+    "num_turns": 1,
+    "latency_s": 3.44
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and Backlog status filter were set before OPEN_BOARD and both were cleared afterward, with all columns shown again, which is the reported reset (X's search text was 'DASHBOARDS' rather than 'pREPARE', but it is cleared the same way)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-022",
+   "episode_seed": 235567306,
+   "step": 29,
+   "claim": "After creating a task with Backlog filter and 'checkout' search active, the board shows all 15 tasks across every column, ignoring both still-displayed filters.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0587905,
+    "input_tokens": 2,
+    "output_tokens": 91,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14109,
+    "num_turns": 1,
+    "latency_s": 2.14
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Build X keeps showing only the one matching Backlog 'checkout' card after the create, while Build Y shows all 15 tasks across every column even though the Backlog filter and 'checkout' search are still displayed."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-023",
+   "episode_seed": 747249690,
+   "step": 8,
+   "claim": "Column count badges go stale after a status change via the edit dialog: Backlog shows 3 with 2 cards; In Progress shows 3 with 4 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0651545,
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15705,
+    "num_turns": 1,
+    "latency_s": 2.4
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges after the status change still read BACKLOG 3 and IN_PROGRESS 3 while the columns show 2 and 4 cards, so the stale badges appear identically in X and Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-023",
+   "episode_seed": 747249690,
+   "step": 13,
+   "claim": "Clicking the Board nav link resets the active search and status filter, although this navigation should keep both (previously 'FOLLOW-UP' plus Backlog).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0602105,
+    "input_tokens": 2,
+    "output_tokens": 95,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14454,
+    "num_turns": 1,
+    "latency_s": 2.24
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, clicking the Board nav link cleared the search box ('FOLLOW-UP' to '') and the status filter (BACKLOG to none), so all cards reappeared, and the two builds show identical before and after states."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-023",
+   "episode_seed": 747249690,
+   "step": 15,
+   "claim": "Clicking the Board nav link clears the active search (and, at action 13, the status filter too), although Board navigation should keep search and filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0600225,
+    "input_tokens": 2,
+    "output_tokens": 79,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14447,
+    "num_turns": 1,
+    "latency_s": 1.99
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the last OPEN_BOARD click took the search box from '  checkout  ' to '' and showed every card, so both cleared the search that Board navigation should have kept."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-024",
+   "episode_seed": 1772718093,
+   "step": 8,
+   "claim": "Column count badges go stale after a status change via the edit dialog: Backlog shows 5 with 4 cards; In Progress shows 2 with 3 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0645665,
+    "input_tokens": 2,
+    "output_tokens": 93,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15548,
+    "num_turns": 1,
+    "latency_s": 2.18
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges stay at BACKLOG 5 / IN_PROGRESS 2 after the status change, while the columns show 4 and 3 cards, which is exactly the reported stale-badge mismatch."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-024",
+   "episode_seed": 1772718093,
+   "step": 9,
+   "claim": "Column count badges are stale after TF-15's status change: Backlog shows 5 with 4 cards; In Progress shows 2 with 3 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06567250000000001,
+    "input_tokens": 2,
+    "output_tokens": 194,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15572,
+    "num_turns": 1,
+    "latency_s": 2.67
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds show the same mismatch on the final screen: the Backlog badge says 5 with 4 cards, and the In Progress badge says 2 with 3 cards."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-024",
+   "episode_seed": 1772718093,
+   "step": 11,
+   "claim": "Editing a task doesn't refresh column badges or activity: after TF-15 moved to In Progress, badges stayed 5/2 (cards 4/3) until filtering.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0633205,
+    "input_tokens": 2,
+    "output_tokens": 274,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14784,
+    "num_turns": 1,
+    "latency_s": 3.85
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the screen before the filter action shows stale badges (BACKLOG 5, IN_PROGRESS 2) while the cards show 4 and 3, and the badges only correct to 4/3 after the status filter is applied."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-024",
+   "episode_seed": 1772718093,
+   "step": 13,
+   "claim": "Clicking the Board nav link resets the active search and status filter, although it should keep both and only close any open dialog.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0596725,
+    "input_tokens": 2,
+    "output_tokens": 86,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14342,
+    "num_turns": 1,
+    "latency_s": 2.05
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, clicking Board changed the search box from 'BUDGET' to '' and the status filter from BACKLOG to none, so all cards reappeared, which is the reported reset of both filters."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-024",
+   "episode_seed": 1772718093,
+   "step": 21,
+   "claim": "Undo delete restores TF-1 with stale priority LOW instead of HIGH, which it had when deleted (saved earlier, confirmed in dialog; duplicate TF-17 shows HIGH).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0660385,
+    "input_tokens": 2,
+    "output_tokens": 93,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15916,
+    "num_turns": 1,
+    "latency_s": 2.6
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In Y the restored TF-1 card in BACKLOG shows priority LOW while the duplicate shows HIGH (the stale priority from the report), whereas in X both the restored card and the duplicate show HIGH."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-024",
+   "episode_seed": 1772718093,
+   "step": 25,
+   "claim": "After creating a task, the active Backlog filter and \"Localize\" search are ignored: both still appear applied, but the board shows non-matching tasks in all columns.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0587065,
+    "input_tokens": 2,
+    "output_tokens": 99,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14068,
+    "num_turns": 1,
+    "latency_s": 2.52
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X, after creating a task the board shows 6 Backlog cards plus all cards in the other columns, even though the Backlog filter and 'Localize' search still appear applied, while Y still shows only the matching 'Localize footer links' card."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-025",
+   "episode_seed": 626763451,
+   "step": 9,
+   "claim": "Column count badges are stale after a status change via the edit dialog: Backlog shows 3 with 2 cards; In Progress shows 4 with 5.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0625145,
+    "input_tokens": 2,
+    "output_tokens": 109,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14995,
+    "num_turns": 1,
+    "latency_s": 2.42
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the status change moved a card from Backlog to In Progress (Backlog 3→2 cards, In Progress 4→5 cards) while the badges stayed at BACKLOG 3 and IN_PROGRESS 4, matching the reported stale counts."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-025",
+   "episode_seed": 626763451,
+   "step": 12,
+   "claim": "Activity panel doesn't refresh after task edits: TF-15, TF-5 and TF-3 updates (09:02–09:04) were missing until applying a filter re-rendered it.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0820564,
+    "input_tokens": 4,
+    "output_tokens": 584,
+    "cache_read_tokens": 42964,
+    "cache_write_tokens": 17978,
+    "num_turns": 3,
+    "latency_s": 7.99
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "The only activity panel evidence is the after-filter screenshot, and both builds show it fully populated (TF-3, TF-5, TF-15 updates), which matches the report's post-filter state. No pre-filter capture shows whether the panel was stale beforehand, so neither build can be confirmed or ruled out."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-025",
+   "episode_seed": 626763451,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search query and Backlog status filter, although this navigation is supposed to keep them.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0588645,
+    "input_tokens": 2,
+    "output_tokens": 102,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14100,
+    "num_turns": 1,
+    "latency_s": 3.08
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box ('üNÏCÖDÉ') and BACKLOG status filter were active before OPEN_BOARD, and after it the search box was empty, the filter was none, and all cards were shown, so both builds show the reported reset."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-025",
+   "episode_seed": 626763451,
+   "step": 27,
+   "claim": "After creating a task, the board ignores the active Backlog filter and “pROTOTYPE” search, showing all tasks while filter highlight, search box and chip remain.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.058338499999999995,
+    "input_tokens": 2,
+    "output_tokens": 119,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13926,
+    "num_turns": 1,
+    "latency_s": 3.77
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X, after creating a task the Backlog filter and 'pROTOTYPE' search are still active but all columns show unfiltered cards, including non-matching ones across IN_PROGRESS, BLOCKED and DONE, while in Y the board stays empty and filtered with only the badge count updating."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-026",
+   "episode_seed": 649860691,
+   "step": 8,
+   "claim": "After saving TF-12's status change, column counts are stale: Backlog shows 5 with 4 cards, In Progress shows 2 with 3 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0622585,
+    "input_tokens": 2,
+    "output_tokens": 85,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14991,
+    "num_turns": 1,
+    "latency_s": 2.41
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the status change the badges still read BACKLOG 5 and IN_PROGRESS 2 while the columns show 4 and 3 cards, so the stale counts appear in both."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-026",
+   "episode_seed": 649860691,
+   "step": 13,
+   "claim": "Clicking the Board nav link resets the active search (\"PRIVACY\") and Backlog status filter, although Board navigation is expected to keep both.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0588345,
+    "input_tokens": 2,
+    "output_tokens": 105,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14085,
+    "num_turns": 1,
+    "latency_s": 2.46
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and status filter were 'PRIVACY'/BACKLOG before OPEN_BOARD and were cleared (''/none, all cards shown) after it, which is exactly the reported reset, so the evidence cannot separate the builds."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-026",
+   "episode_seed": 649860691,
+   "step": 15,
+   "claim": "Clicking the Board nav link clears the active search (and earlier at action 13, the Backlog filter), although Board navigation should preserve search and filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.058790499999999996,
+    "input_tokens": 2,
+    "output_tokens": 87,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14119,
+    "num_turns": 1,
+    "latency_s": 2.38
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, clicking Board at action 15 cleared the search box from '  Consolidate  ' to '' and showed all cards, which is the reported misbehaviour, and the two builds behave identically."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 8,
+   "claim": "Column count badges go stale after a status change in the edit dialog: Backlog shows 4 but has 3 cards; In Progress shows 2 but has 3.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0646245,
+    "input_tokens": 2,
+    "output_tokens": 286,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15080,
+    "num_turns": 1,
+    "latency_s": 3.35
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds, after the status change, show badges BACKLOG 4 and IN_PROGRESS 2 while the columns contain 3 and 3 cards, matching the reported stale-badge bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 11,
+   "claim": "Activity feed isn't refreshed after task edits: TF-6, TF-12 and TF-5 'updated' entries (09:03–09:05) appeared only after clicking a filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0602245,
+    "input_tokens": 2,
+    "output_tokens": 84,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14485,
+    "num_turns": 1,
+    "latency_s": 2.14
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "The evidence for both builds shows only the board columns and cards, with identical before and after states, and never shows the activity feed, so it can't show whether the feed was stale."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 12,
+   "claim": "Layout overflow: a long search query's 'Search:' chip doesn't truncate or wrap; it runs under the Activity panel, squashes filter buttons and hides bulk-selection controls (selected count, status dropdown, Apply).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0808263,
+    "input_tokens": 4,
+    "output_tokens": 577,
+    "cache_read_tokens": 42803,
+    "cache_write_tokens": 17692,
+    "num_turns": 3,
+    "latency_s": 6.05
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "The screenshots are identical: in both, the long 'Search:' chip is cut off at the Activity panel edge with no ellipsis or wrapping, and the 'In Progress' filter button is wrapped onto two lines. The screenshots don't show the bulk-selection controls being hidden, because nothing is selected."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 13,
+   "claim": "Clicking the Board nav link cleared the active search and Backlog status filter, although it should keep search and filter while only closing dialogs.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0609545,
+    "input_tokens": 2,
+    "output_tokens": 95,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14640,
+    "num_turns": 1,
+    "latency_s": 2.31
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and the Backlog status filter were active before OPEN_BOARD, and afterwards both are cleared (search '' and filter none, all columns shown), which matches the reported bug, and the two builds are identical."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 22,
+   "claim": "CSV export reports TF-5 priority as LOW although it was changed to HIGH and the reloaded board still shows HIGH (seen after delete and undo).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0697945,
+    "input_tokens": 2,
+    "output_tokens": 101,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16835,
+    "num_turns": 1,
+    "latency_s": 2.17
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In Y the CSV lists TF-5 (id 5) as LOW while the board still shows HIGH for 'Set up error budget alerts', which is the reported mismatch; in X the CSV shows HIGH for id 5, matching the board."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 28,
+   "claim": "Creating a task while search \"Optimize\" is active shows all unfiltered tasks, although the search chip and search box still indicate filtering.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0586205,
+    "input_tokens": 2,
+    "output_tokens": 112,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14014,
+    "num_turns": 1,
+    "latency_s": 2.53
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In Y, after creating a task with search '  Optimize  ' still in the box, all unfiltered tasks are shown across the columns (BACKLOG 5, BLOCKED 5, etc.), while X still shows only the single matching 'Optimize hero image sizes' card."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 29,
+   "claim": "After creating a task during an active search, the \"Optimize\" search box and chip remain, but the board shows non-matching tasks instead of only TF-7.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0616145,
+    "input_tokens": 2,
+    "output_tokens": 99,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14795,
+    "num_turns": 1,
+    "latency_s": 2.13
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X the search box still shows 'Optimize' but the board lists many non-matching tasks (including the newly created task) in every column, while in Y only the matching 'Optimize hero image sizes' is shown and the new task is correctly hidden."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-027",
+   "episode_seed": 635444729,
+   "step": 30,
+   "claim": "Creating a task while “Optimize” search was active left the search box and chip set but showed unmatched tasks; the search only reapplied after filtering.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.061180500000000006,
+    "input_tokens": 2,
+    "output_tokens": 338,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14089,
+    "num_turns": 1,
+    "latency_s": 5.2
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In Y, the screen before the last action had 'Optimize' in the search box but still showed all 14 cards, including unmatched ones, after the task creations; the search only took effect once the status filter was applied. In X, the same screen showed only 'Optimize hero image sizes', so the search was applied correctly."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-028",
+   "episode_seed": 34601254,
+   "step": 8,
+   "claim": "Column count badges are stale after changing TF-14's status: Backlog shows 4 with 3 cards; In Progress shows 2 with 3 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0632385,
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15206,
+    "num_turns": 1,
+    "latency_s": 2.2
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the status change the badges still read BACKLOG 4 and IN_PROGRESS 2 while Backlog shows 3 cards and In Progress shows 3 cards, so the stale badges appear identically in each."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-028",
+   "episode_seed": 34601254,
+   "step": 11,
+   "claim": "Saving task edits leaves parts of the board stale: the activity feed omitted TF-13, TF-14 and TF-4 updates until the filter click re-rendered it.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0622725,
+    "input_tokens": 2,
+    "output_tokens": 340,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14357,
+    "num_turns": 1,
+    "latency_s": 4.16
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "NO",
+    "why": "The two builds' before and after screens are identical, and the text evidence has nothing about the activity feed; the stale feed would also have been cleared by the filter click that produced the final screen, so neither build shows the reported bug."
+   },
+   "raw": null,
+   "sut": "NO",
+   "ref": "NO",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-028",
+   "episode_seed": 34601254,
+   "step": 13,
+   "claim": "Clicking the Board nav link resets the active search ('ROADMAP') and Backlog status filter, although this navigation should preserve both.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0591425,
+    "input_tokens": 2,
+    "output_tokens": 93,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14192,
+    "num_turns": 1,
+    "latency_s": 2.6
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and status filter go from 'ROADMAP'/BACKLOG before OPEN_BOARD to ''/none after it, with all cards shown, so both reset the filters the report says should be preserved."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-028",
+   "episode_seed": 34601254,
+   "step": 15,
+   "claim": "Clicking the Board nav link clears the active search (and at action 13 also the Backlog filter), although it should keep search/filter and only close dialogs.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0604345,
+    "input_tokens": 2,
+    "output_tokens": 215,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14210,
+    "num_turns": 1,
+    "latency_s": 3.36
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box held '  release  ' before action 15 and was '' after clicking Board, with all cards shown again, which matches the reported clearing of the search."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-028",
+   "episode_seed": 34601254,
+   "step": 22,
+   "claim": "CSV export shows TF-4 'Rotate staging credentials' priority as LOW, although it was set to HIGH and its card still shows HIGH after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0703785,
+    "input_tokens": 2,
+    "output_tokens": 83,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 17026,
+    "num_turns": 1,
+    "latency_s": 2.12
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X the CSV lists TF-4 'Rotate staging credentials' as LOW while its card shows HIGH, whereas in Y the CSV shows HIGH, matching the card."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-029",
+   "episode_seed": 572388794,
+   "step": 8,
+   "claim": "Column count badges go stale after changing status via the edit dialog: Backlog shows 3 but has 2 cards; In Progress shows 4 but has 5.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0656225,
+    "input_tokens": 2,
+    "output_tokens": 181,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15592,
+    "num_turns": 1,
+    "latency_s": 2.85
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen still shows badges BACKLOG 3 and IN_PROGRESS 4 while Backlog lists 2 cards and In Progress lists 5, which matches the report exactly."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-029",
+   "episode_seed": 572388794,
+   "step": 11,
+   "claim": "Editing a task doesn't refresh column badges or Activity: after TF-15 moved to In Progress, badges stayed Backlog 3/In Progress 4 despite 2/5 cards, until filtering re-rendered.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0635645,
+    "input_tokens": 2,
+    "output_tokens": 402,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14525,
+    "num_turns": 1,
+    "latency_s": 4.72
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the screen before the last action shows badges Backlog 3/In Progress 4 while the columns show 2 and 5 cards, and the badges only correct to 2/5 after the status filter re-renders."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-029",
+   "episode_seed": 572388794,
+   "step": 13,
+   "claim": "Clicking the Board nav link resets the active search (\"CHECKOUT\") and Backlog status filter, although this navigation should preserve search and filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.060006500000000004,
+    "input_tokens": 2,
+    "output_tokens": 107,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14373,
+    "num_turns": 1,
+    "latency_s": 2.07
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box ('CHECKOUT') and the BACKLOG filter are cleared after OPEN_BOARD, and all columns reappear, so both show the reported reset (they differ only in where the long-titled and Ünïcödé cards sit)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-029",
+   "episode_seed": 572388794,
+   "step": 28,
+   "claim": "Long search term isn't truncated in the search chip: it overflows under the Activity panel, pushes bulk-action controls (selected count, status, Apply) out of view, and squashes filter buttons.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.07969659999999999,
+    "input_tokens": 4,
+    "output_tokens": 369,
+    "cache_read_tokens": 43026,
+    "cache_write_tokens": 17924,
+    "num_turns": 3,
+    "latency_s": 4.08
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both screenshots show the long search chip overflowing under the Activity panel with squashed filter buttons, and the two builds differ only in data (card count and activity entries), not in the chip layout."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-030",
+   "episode_seed": 504407985,
+   "step": 9,
+   "claim": "Column count badges are stale after changing TF-3's status in the dialog: Backlog shows 4 with only 3 cards; In Progress shows 6 despite 7.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0634065,
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15248,
+    "num_turns": 1,
+    "latency_s": 2.13
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges stay at BACKLOG 4 / IN_PROGRESS 6 after the move, while the cards show 3 in Backlog and 7 in In Progress, which is the stale-badge bug the report describes."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-030",
+   "episode_seed": 504407985,
+   "step": 14,
+   "claim": "Clicking the Board nav link discards the active search (\"QUOTED\") and Backlog status filter, although Board navigation should keep search and filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0594325,
+    "input_tokens": 2,
+    "output_tokens": 108,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14227,
+    "num_turns": 1,
+    "latency_s": 2.47
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and status filter were active before OPEN_BOARD ('\"QUOTED\"' and BACKLOG) and were cleared afterward (search '' and filter none, all columns fully shown), which is exactly the reported discarding of search and filter."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-030",
+   "episode_seed": 504407985,
+   "step": 22,
+   "claim": "Undo delete restores TF-16 with stale pre-edit title 'Write onboarding checklist' instead of 'Notes, \"quoted\" & more', its title when deleted; the edit is lost.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0664965,
+    "input_tokens": 2,
+    "output_tokens": 252,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15633,
+    "num_turns": 1,
+    "latency_s": 3.99
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In X the restored card keeps the title 'Notes, \"quoted\" & more', while in Y the restored card comes back as the stale 'Write onboarding checklist', which is the reported bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-030",
+   "episode_seed": 504407985,
+   "step": 23,
+   "claim": "CSV export has wrong priority for TF-12 (Audit onboarding emails): exports LOW, but it was set to HIGH and the card shows HIGH after reload.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0708805,
+    "input_tokens": 2,
+    "output_tokens": 112,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 17079,
+    "num_turns": 1,
+    "latency_s": 2.11
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X the card for TF-12 'Audit onboarding emails' shows HIGH but the CSV row 12 exports LOW, matching the report; in Y the CSV exports HIGH, consistent with the card (Y's duplicated 'Notes' card is a different issue)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-031",
+   "episode_seed": 1860514421,
+   "step": 8,
+   "claim": "Column count badges go stale after changing status via the edit dialog: Backlog shows 5 with 4 cards; In Progress shows 2 with 3 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0645925,
+    "input_tokens": 2,
+    "output_tokens": 130,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15462,
+    "num_turns": 1,
+    "latency_s": 2.08
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the final screen shows Backlog badge 5 with 4 cards and In Progress badge 2 with 3 cards, so the stale counts appear in both."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-031",
+   "episode_seed": 1860514421,
+   "step": 13,
+   "claim": "Clicking the Board nav link reset both the active search ('iNTERVIEW') and the Backlog status filter, although Board navigation should preserve search and filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.059684499999999995,
+    "input_tokens": 2,
+    "output_tokens": 96,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14320,
+    "num_turns": 1,
+    "latency_s": 2.43
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and the BACKLOG filter were cleared after clicking Board (search 'iNTERVIEW' → '', filter BACKLOG → none, all columns repopulated), which is exactly the reported reset."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-031",
+   "episode_seed": 1860514421,
+   "step": 15,
+   "claim": "Clicking the Board nav link clears the active search (and, at action 13, the Backlog filter), although Board navigation should keep search and filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0597105,
+    "input_tokens": 2,
+    "output_tokens": 93,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14334,
+    "num_turns": 1,
+    "latency_s": 1.99
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box held '  dashboards  ' with only one card shown before the last OPEN_BOARD. After it, both showed an empty search box and the full board, so both cleared the search that Board navigation should have kept."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-031",
+   "episode_seed": 1860514421,
+   "step": 21,
+   "claim": "Undo delete restores TF-2 with stale priority: it was HIGH before deletion (set in action 10), but the restored card shows LOW, losing the edit.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0682665,
+    "input_tokens": 2,
+    "output_tokens": 359,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15808,
+    "num_turns": 1,
+    "latency_s": 3.84
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In Build Y the undo restores an 'Audit onboarding emails' card with priority LOW, while the original card still shows HIGH. In Build X both cards show HIGH, so the edit survived the undo."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-031",
+   "episode_seed": 1860514421,
+   "step": 29,
+   "claim": "Creating a task while a search is active re-renders the board unfiltered, although the search box and \"Benchmark\" chip still indicate filtering.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.059582500000000004,
+    "input_tokens": 2,
+    "output_tokens": 113,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14252,
+    "num_turns": 1,
+    "latency_s": 2.01
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In X the board stays filtered to only the 'Benchmark search latency' card after creating a task, while in Y the search box still shows '  Benchmark  ' but all 16 cards across BACKLOG, IN_PROGRESS and BLOCKED are shown unfiltered."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 9,
+   "claim": "Column count badges are stale after a status change: Backlog shows 2 with 1 card; In Progress shows 1 with 2 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0605425,
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14532,
+    "num_turns": 1,
+    "latency_s": 2.27
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-action screen shows the badges unchanged (BACKLOG 2, IN_PROGRESS 1) while the columns hold 1 and 2 cards, which is exactly the stale-badge symptom reported."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 12,
+   "claim": "Activity panel doesn't refresh after task edits: before filtering it showed only 'TF-12 created', omitting the TF-12 update and two TF-1 updates until re-render.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.08582780000000001,
+    "input_tokens": 6,
+    "output_tokens": 657,
+    "cache_read_tokens": 71338,
+    "cache_write_tokens": 18028,
+    "num_turns": 4,
+    "latency_s": 119.77
+   },
+   "verdict": {
+    "X": "UNCLEAR",
+    "Y": "UNCLEAR",
+    "why": "The bug concerns the activity panel before the filter was applied, but the evidence has no pre-filter activity panel, and both post-filter screenshots show the full list (TF-12 created, TF-12 updated, two TF-1 updates), so the report can't be confirmed or ruled out for either build."
+   },
+   "raw": null,
+   "sut": "UNCLEAR",
+   "ref": "UNCLEAR",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search ('FOLLOW-UP') and Backlog status filter, although this navigation should keep both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.057772500000000004,
+    "input_tokens": 2,
+    "output_tokens": 80,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13882,
+    "num_turns": 1,
+    "latency_s": 2.08
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and status filter went from 'FOLLOW-UP'/BACKLOG to empty/none after OPEN_BOARD, so both show the reported reset."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 26,
+   "claim": "After creating a task while the Backlog filter is active, the Backlog chip stays highlighted but In Progress, Blocked and Done tasks all display, ignoring the filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0606565,
+    "input_tokens": 2,
+    "output_tokens": 98,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14558,
+    "num_turns": 1,
+    "latency_s": 2.23
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Build X keeps showing only BACKLOG cards after the create, while Build Y shows IN_PROGRESS, BLOCKED and DONE cards alongside the Backlog ones even though the BACKLOG filter is still active."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 29,
+   "claim": "A long search term makes the search chip not truncate: it overflows past the board edge under the Activity panel and squeezes filter pills, wrapping 'In Progress'.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0876065,
+    "input_tokens": 6,
+    "output_tokens": 472,
+    "cache_read_tokens": 73145,
+    "cache_write_tokens": 18890,
+    "num_turns": 4,
+    "latency_s": 117.6
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both screenshots the long search chip runs past the board edge under the Activity panel and 'In Progress' wraps onto two lines, so the reported overflow shows in X and Y alike."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 30,
+   "claim": "TF-15 title was silently altered: entered with straight quotes (Ship v2, \"final\" cut), but card and CSV show curly quotes (“final”).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0689805,
+    "input_tokens": 2,
+    "output_tokens": 112,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16604,
+    "num_turns": 1,
+    "latency_s": 2.74
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Build X shows the card as 'Ship v2, “final” cut' and the CSV as '“final”' (curly quotes) where straight quotes were entered, while Build Y keeps straight quotes in the card and correctly CSV-escapes them as \"\"final\"\"."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-032",
+   "episode_seed": 755331793,
+   "step": 32,
+   "claim": "TF-15 was entered as 'Ship v2, \"final\" cut' with straight quotes, but is saved and exported as 'Ship v2, “final” cut': title characters silently altered.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0721285,
+    "input_tokens": 2,
+    "output_tokens": 96,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 17431,
+    "num_turns": 1,
+    "latency_s": 2.71
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Build X shows TF-15 with curly quotes “final” in both the card and the CSV, while Build Y keeps the straight quotes (correctly CSV-escaped as \"\"final\"\"), so only X alters the title."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-033",
+   "episode_seed": 53873658,
+   "step": 9,
+   "claim": "Column count badges go stale after changing status via the edit dialog: Backlog shows 4 with 3 cards; In Progress shows 4 with 5 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0629265,
+    "input_tokens": 2,
+    "output_tokens": 87,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15153,
+    "num_turns": 1,
+    "latency_s": 2.95
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the status change the badges still read BACKLOG 4 / IN_PROGRESS 4 while the columns show 3 and 5 cards, so the stale counts appear identically in each."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-033",
+   "episode_seed": 53873658,
+   "step": 12,
+   "claim": "Board isn't re-sorted after editing priority: TF-10, changed to HIGH, stayed below MEDIUM and LOW cards until applying a filter moved it to top.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0629085,
+    "input_tokens": 2,
+    "output_tokens": 404,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14356,
+    "num_turns": 1,
+    "latency_s": 5.65
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, the screen after SET_TASK_PRIORITY_HIGH (before the filter) shows the HIGH card 'Audit onboarding emails' below the MEDIUM and LOW cards, and it only moves to the top after the status filter is applied."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-033",
+   "episode_seed": 53873658,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search ('ONBOARDING') and Backlog status filter, although Board navigation should keep both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.059062500000000004,
+    "input_tokens": 2,
+    "output_tokens": 91,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14177,
+    "num_turns": 1,
+    "latency_s": 3.21
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box held 'ONBOARDING' and the status filter was BACKLOG before OPEN_BOARD, and after it both show an empty search box, no filter and all cards, so both reset the filters."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-033",
+   "episode_seed": 53873658,
+   "step": 29,
+   "claim": "CSV export shows TF-10 'Audit onboarding emails' priority as LOW, but its card shows HIGH after reload, matching the earlier priority change to HIGH.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06632249999999999,
+    "input_tokens": 2,
+    "output_tokens": 83,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16012,
+    "num_turns": 1,
+    "latency_s": 2.6
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "In X the CSV lists TF-10 'Audit onboarding emails' as LOW while its card shows HIGH, whereas in Y the CSV shows HIGH, matching the card."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-034",
+   "episode_seed": 1875422816,
+   "step": 8,
+   "claim": "Column count badges are stale after changing status via edit dialog: Backlog shows 5 with 4 cards; In Progress shows 1 with 2 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0626945,
+    "input_tokens": 2,
+    "output_tokens": 185,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14850,
+    "num_turns": 1,
+    "latency_s": 2.63
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges after the last action still read BACKLOG 5 and IN_PROGRESS 1, while the columns show 4 and 2 cards."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-034",
+   "episode_seed": 1875422816,
+   "step": 13,
+   "claim": "Clicking the Board nav link cleared both the active search 'üNÏCÖDÉ' and the Backlog status filter, although Board navigation should preserve search and filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.058652499999999996,
+    "input_tokens": 2,
+    "output_tokens": 108,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14032,
+    "num_turns": 1,
+    "latency_s": 2.58
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and status filter were set before clicking Board, and afterwards the search box is empty, the filter is none, and all 10 cards are shown, so both cleared the search and filter as reported (the differing card data comes from earlier actions and doesn't change this)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-035",
+   "episode_seed": 771402034,
+   "step": 9,
+   "claim": "Column badges are stale after a status change: Backlog shows 4 but has 3 cards (TF-8, TF-2, TF-5); In Progress shows 2 but has 3 (TF-6, TF-7, TF-14).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.061996499999999996,
+    "input_tokens": 2,
+    "output_tokens": 90,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14913,
+    "num_turns": 1,
+    "latency_s": 2.31
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the badges stay at BACKLOG 4 / IN_PROGRESS 2 after the status change, while the columns show 3 and 3 cards, so the badges are stale and don't match the cards."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-035",
+   "episode_seed": 771402034,
+   "step": 11,
+   "claim": "Column count badges are stale after TF-14's status change: Backlog shows 4 but holds 3 cards; In Progress shows 2 but holds 3.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0639805,
+    "input_tokens": 2,
+    "output_tokens": 280,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14934,
+    "num_turns": 1,
+    "latency_s": 3.65
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "Both builds' final screens show the BACKLOG badge at 4 over 3 cards and the IN_PROGRESS badge at 2 over 3 cards, which is the reported mismatch; the only difference between them is the curly versus straight quotes in 'Ship v2, \"final\" cut', which has nothing to do with the badges."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-035",
+   "episode_seed": 771402034,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search ('ONBOARDING') and Backlog status filter, although this navigation is expected to preserve both.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0585645,
+    "input_tokens": 2,
+    "output_tokens": 94,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14045,
+    "num_turns": 1,
+    "latency_s": 1.76
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box ('ONBOARDING') and Backlog filter are cleared after clicking Board, so both show the reported reset; the only difference is straight vs. curly quotes in one card title, which is unrelated."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-035",
+   "episode_seed": 771402034,
+   "step": 16,
+   "claim": "Clicking the Board nav link clears the active search (and, at action 14, the Backlog filter too), although this action is described as keeping search/filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0606685,
+    "input_tokens": 2,
+    "output_tokens": 300,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14056,
+    "num_turns": 1,
+    "latency_s": 3.84
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box held '  release  ' before OPEN_BOARD and was '' afterward, with all 11 cards shown again, so the search was cleared in each. The only difference is the quote style in one card title, which is unrelated."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-035",
+   "episode_seed": 771402034,
+   "step": 30,
+   "claim": "Task titles are silently altered on creation: typed straight double quotes (Review \"beta\" feedback) display as curly quotes (Review “beta” feedback); TF-14 showed the same.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06690650000000001,
+    "input_tokens": 2,
+    "output_tokens": 93,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16133,
+    "num_turns": 1,
+    "latency_s": 1.87
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Build X shows the new card as 'Review \"beta\" feedback' with straight quotes, as typed, while build Y shows it as 'Review “beta” feedback' with curly quotes, which is the reported alteration."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-035",
+   "episode_seed": 771402034,
+   "step": 32,
+   "claim": "Straight double quotes in new task titles are silently saved as curly quotes: entered 'Review \"beta\" feedback' and 'Ship v2, \"final\" cut', but board and CSV show “beta” and “final”.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0677445,
+    "input_tokens": 2,
+    "output_tokens": 98,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16330,
+    "num_turns": 1,
+    "latency_s": 1.83
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Build X keeps the straight quotes as entered on the board and in the CSV (\"beta\", \"final\"), while Build Y shows curly quotes (“beta”, “final”) on the board and in the CSV for the same tasks."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-036",
+   "episode_seed": 1816982959,
+   "step": 9,
+   "claim": "Column badges are stale after a status change via the edit dialog: Backlog shows 3 with 2 cards; In Progress shows 1 with 2 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0609245,
+    "input_tokens": 2,
+    "output_tokens": 90,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14645,
+    "num_turns": 1,
+    "latency_s": 2.0
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen badges stay at BACKLOG 3 / IN_PROGRESS 1 while the columns show 2 and 2 cards, so the stale badges appear identically in X and Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-036",
+   "episode_seed": 1816982959,
+   "step": 14,
+   "claim": "Clicking the Board nav link discards the active search 'üNÏCÖDÉ' and Backlog status filter, although this navigation should keep search and filter.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0581285,
+    "input_tokens": 2,
+    "output_tokens": 90,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13946,
+    "num_turns": 1,
+    "latency_s": 1.88
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, clicking Board cleared the search box ('üNÏCÖDÉ' to '') and the Backlog filter (to none), and all columns went back to unfiltered, so both show the reported bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-036",
+   "episode_seed": 1816982959,
+   "step": 25,
+   "claim": "After creating a task with the Backlog filter active, the board shows In Progress, Blocked and Done tasks while the Backlog filter chip remains selected.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0592365,
+    "input_tokens": 2,
+    "output_tokens": 92,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14218,
+    "num_turns": 1,
+    "latency_s": 2.02
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "Build X keeps the Backlog filter and shows only Backlog cards after the create, while Build Y shows In Progress, Blocked and Done cards alongside Backlog with the BACKLOG filter still selected."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-037",
+   "episode_seed": 618310296,
+   "step": 6,
+   "claim": "Task creation alters the title: entered with straight quotes (\"final\"), but TF-13's card and edit field show curly quotes (“final”).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0606945,
+    "input_tokens": 2,
+    "output_tokens": 87,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14595,
+    "num_turns": 1,
+    "latency_s": 2.01
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "NO",
+    "why": "Build X shows the title 'Ship v2, “final” cut' with curly quotes on the card, while Build Y shows the straight quotes 'Ship v2, \"final\" cut' as entered."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-037",
+   "episode_seed": 618310296,
+   "step": 9,
+   "claim": "In Progress column count badge is stale after moving TF-2: shows 2 but lists three cards (TF-5, TF-4, TF-2); badges total 9 versus project 10.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0612085,
+    "input_tokens": 2,
+    "output_tokens": 110,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14666,
+    "num_turns": 1,
+    "latency_s": 2.28
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen shows IN_PROGRESS with 3 cards but a badge of 2 (and BACKLOG shows 3 cards with badge 4, so badges total 10 against 8 visible cards), so the stale badge appears identically on X and Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-037",
+   "episode_seed": 618310296,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search and Backlog status filter, although this navigation is expected to keep both.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0581725,
+    "input_tokens": 2,
+    "output_tokens": 100,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13932,
+    "num_turns": 1,
+    "latency_s": 2.11
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box ('WEBHOOKS') and BACKLOG filter were active before clicking Board and were cleared afterward (search '', filter none, all columns fully shown), which matches the reported reset, and the two builds are identical."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-037",
+   "episode_seed": 618310296,
+   "step": 23,
+   "claim": "CSV export reports TF-8 'Migrate billing webhooks' priority as LOW, while the board shows HIGH after reload (set in action 11, kept through undo).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0672645,
+    "input_tokens": 2,
+    "output_tokens": 92,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16225,
+    "num_turns": 1,
+    "latency_s": 1.82
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In X the CSV row for TF-8 (id 8) shows HIGH, matching the board; in Y the CSV row for id 8 shows LOW while the board cards show HIGH, which is the reported mismatch."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-037",
+   "episode_seed": 618310296,
+   "step": 31,
+   "claim": "Clicking the Board nav link clears the active search and status filter, although it should only close the dialog and keep both (also seen at actions 14, 16).",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0616225,
+    "input_tokens": 2,
+    "output_tokens": 257,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14402,
+    "num_turns": 1,
+    "latency_s": 3.14
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box '  dashboards  ' and the BACKLOG filter are present before OPEN_BOARD and are cleared after it (search '' and filter none), which matches the reported clearing of search and status filter."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-037",
+   "episode_seed": 618310296,
+   "step": 33,
+   "claim": "After creating a task with search 'WEBHOOKS' active, the search chip and box remain but the filter is ignored: all non-matching tasks display.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0598025,
+    "input_tokens": 2,
+    "output_tokens": 109,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14317,
+    "num_turns": 1,
+    "latency_s": 2.31
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In Y, after creating a task with search 'WEBHOOKS' active, the search box still shows 'WEBHOOKS' but all 13 non-matching cards across every column are displayed (the filter is ignored), while X keeps only the 2 matching webhook cards."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-038",
+   "episode_seed": 1926961239,
+   "step": 8,
+   "claim": "Saving TF-16's status change (Backlog to In Progress) leaves column counts stale: Backlog shows 5 with 4 cards, In Progress shows 2 with 3 cards.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.06496249999999999,
+    "input_tokens": 2,
+    "output_tokens": 101,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 15627,
+    "num_turns": 1,
+    "latency_s": 2.24
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the after-screen shows the task moved to In Progress (Backlog 4 cards, In Progress 3 cards) while the badges still read Backlog 5 and In Progress 2, so the stale counts appear identically in X and Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-038",
+   "episode_seed": 1926961239,
+   "step": 11,
+   "claim": "Status change of TF-16 to In Progress wasn't reflected consistently: before filtering, Backlog showed 5 and In Progress 2; the filtered view shows 4 and 3, so the earlier board counts and activity log were stale after saves.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0626245,
+    "input_tokens": 2,
+    "output_tokens": 250,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14670,
+    "num_turns": 1,
+    "latency_s": 3.54
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the pre-filter screen shows badges of Backlog 5 and In Progress 2 while the columns list 4 and 3 cards, and the post-filter badges read 4 and 3, so the stale counts appear identically in both."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-038",
+   "episode_seed": 1926961239,
+   "step": 13,
+   "claim": "Clicking the Board nav link discards the active search 'RELEASE' and Backlog status filter, although it should keep both and only close dialogs.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0598065,
+    "input_tokens": 2,
+    "output_tokens": 81,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14388,
+    "num_turns": 1,
+    "latency_s": 2.26
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, clicking Board cleared the 'RELEASE' search and the Backlog filter, which is the reported behaviour, and the before and after screens are identical in X and Y."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-038",
+   "episode_seed": 1926961239,
+   "step": 15,
+   "claim": "Clicking the Board nav link discards the active search (and, at action 13, the Backlog filter), although it should only close dialogs and keep search/filter.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0600485,
+    "input_tokens": 2,
+    "output_tokens": 94,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14416,
+    "num_turns": 1,
+    "latency_s": 2.29
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "NO",
+    "why": "In both builds the last OPEN_BOARD action cleared the search box and restored all cards, which is identical across X and Y, and the report's claim that the search should be kept is not demonstrated as a regression distinguishing either build."
+   },
+   "raw": null,
+   "sut": "NO",
+   "ref": "NO",
+   "solo_verified": false,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-038",
+   "episode_seed": 1926961239,
+   "step": 21,
+   "claim": "Undo delete restores TF-2 with stale data: priority is LOW, though it was changed to HIGH, saved, and shown HIGH before deletion (duplicate TF-17 shows HIGH).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0665445,
+    "input_tokens": 2,
+    "output_tokens": 106,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 16010,
+    "num_turns": 1,
+    "latency_s": 2.1
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In X the restored TF-2 shows priority HIGH, matching its pre-deletion state, but in Y the restored 'Draft release notes' card shows priority LOW while the duplicate (TF-17) shows HIGH, which is the stale-data bug."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-038",
+   "episode_seed": 1926961239,
+   "step": 31,
+   "claim": "After creating a task, active Backlog filter and 'LAUNCH' search are ignored: non-matching and non-Backlog tasks appear while filter pill and search chip remain.",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0601505,
+    "input_tokens": 2,
+    "output_tokens": 125,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14364,
+    "num_turns": 1,
+    "latency_s": 2.32
+   },
+   "verdict": {
+    "X": "NO",
+    "Y": "YES",
+    "why": "In X the Backlog filter and 'FEEDBACK' search still apply after the create (one matching card shown, with the Backlog badge going from 6 to 7), while in Y the filter pill and 'LAUNCH' search chip remain but 7 Backlog cards plus In Progress and Blocked cards appear."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "NO",
+   "solo_verified": true,
+   "diff_verified": true
+  },
+  {
+   "scenario": "sealed4-039",
+   "episode_seed": 820243923,
+   "step": 9,
+   "claim": "Column count badges go stale after a status change via the edit dialog: Backlog shows 3 with 2 cards, In Progress shows 4 with 5 cards.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0602545,
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14480,
+    "num_turns": 1,
+    "latency_s": 1.72
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds, after the status change the badges stay at BACKLOG 3 and IN_PROGRESS 4 while the columns show 2 and 5 cards, which is exactly the stale-count symptom."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-039",
+   "episode_seed": 820243923,
+   "step": 11,
+   "claim": "Column count badges go stale after an edit-dialog status change: moving TF-2 from Backlog to In Progress left Backlog at 3 (2 cards) and In Progress at 4 (5 cards).",
+   "sut_label": "Y",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.0633365,
+    "input_tokens": 2,
+    "output_tokens": 374,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 14538,
+    "num_turns": 1,
+    "latency_s": 4.13
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the final screen shows Backlog badge 3 with only 2 cards and In Progress badge 4 with 5 cards, which is the stale-badge mismatch described in the report."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  },
+  {
+   "scenario": "sealed4-039",
+   "episode_seed": 820243923,
+   "step": 14,
+   "claim": "Clicking the Board nav link resets the active search ('ONBOARDING') and Backlog status filter, although Board navigation is expected to keep both.",
+   "sut_label": "X",
+   "llm": {
+    "model": "sonnet",
+    "cost_usd": 0.05783050000000001,
+    "input_tokens": 2,
+    "output_tokens": 105,
+    "cache_read_tokens": 14405,
+    "cache_write_tokens": 13834,
+    "num_turns": 1,
+    "latency_s": 2.09
+   },
+   "verdict": {
+    "X": "YES",
+    "Y": "YES",
+    "why": "In both builds the search box and the Backlog filter went from 'ONBOARDING'/BACKLOG to ''/none after OPEN_BOARD, so both show the reset the tester reported (the two builds differ only in card details, not in this behaviour)."
+   },
+   "raw": null,
+   "sut": "YES",
+   "ref": "YES",
+   "solo_verified": true,
+   "diff_verified": false
+  }
+ ],
+ "replay_cost": {
+  "1407272729": {
+   "actions": 32,
+   "seconds": 3.2
+  },
+  "1734272427": {
+   "actions": 62,
+   "seconds": 5.1
+  },
+  "1860514421": {
+   "actions": 58,
+   "seconds": 5.3
+  },
+  "820243923": {
+   "actions": 28,
+   "seconds": 2.6
+  },
+  "771402034": {
+   "actions": 64,
+   "seconds": 6.3
+  },
+  "854777941": {
+   "actions": 66,
+   "seconds": 6.4
+  },
+  "1268382608": {
+   "actions": 42,
+   "seconds": 4.0
+  },
+  "635444729": {
+   "actions": 60,
+   "seconds": 5.4
+  },
+  "1875422816": {
+   "actions": 26,
+   "seconds": 2.3
+  },
+  "1772718093": {
+   "actions": 50,
+   "seconds": 4.6
+  },
+  "457939698": {
+   "actions": 42,
+   "seconds": 3.8
+  },
+  "504407985": {
+   "actions": 46,
+   "seconds": 3.8
+  },
+  "646834705": {
+   "actions": 26,
+   "seconds": 2.6
+  },
+  "923455161": {
+   "actions": 52,
+   "seconds": 4.4
+  },
+  "618310296": {
+   "actions": 66,
+   "seconds": 5.7
+  },
+  "233857782": {
+   "actions": 70,
+   "seconds": 6.3
+  },
+  "1816982959": {
+   "actions": 50,
+   "seconds": 4.0
+  },
+  "809238919": {
+   "actions": 60,
+   "seconds": 5.4
+  },
+  "755331793": {
+   "actions": 64,
+   "seconds": 5.9
+  },
+  "649860691": {
+   "actions": 30,
+   "seconds": 2.8
+  },
+  "54665780": {
+   "actions": 70,
+   "seconds": 6.3
+  },
+  "1328492551": {
+   "actions": 28,
+   "seconds": 2.5
+  },
+  "572388794": {
+   "actions": 56,
+   "seconds": 4.8
+  },
+  "2078058628": {
+   "actions": 46,
+   "seconds": 3.7
+  },
+  "1582779070": {
+   "actions": 54,
+   "seconds": 5.4
+  },
+  "531180283": {
+   "actions": 28,
+   "seconds": 2.6
+  },
+  "153898373": {
+   "actions": 66,
+   "seconds": 5.9
+  },
+  "236973704": {
+   "actions": 52,
+   "seconds": 4.8
+  },
+  "53873658": {
+   "actions": 58,
+   "seconds": 4.7
+  },
+  "1868007014": {
+   "actions": 52,
+   "seconds": 4.7
+  },
+  "747249690": {
+   "actions": 30,
+   "seconds": 2.9
+  },
+  "1584696811": {
+   "actions": 46,
+   "seconds": 4.4
+  },
+  "415438313": {
+   "actions": 46,
+   "seconds": 3.6
+  },
+  "1010459653": {
+   "actions": 70,
+   "seconds": 6.6
+  },
+  "1267505937": {
+   "actions": 46,
+   "seconds": 4.0
+  },
+  "34601254": {
+   "actions": 44,
+   "seconds": 4.2
+  },
+  "1926961239": {
+   "actions": 62,
+   "seconds": 5.8
+  },
+  "235567306": {
+   "actions": 58,
+   "seconds": 4.8
+  },
+  "875693195": {
+   "actions": 54,
+   "seconds": 4.2
+  },
+  "626763451": {
+   "actions": 54,
+   "seconds": 4.5
+  }
+ },
+ "totals": {
+  "claims": 196,
+  "solo_verified": 181,
+  "diff_verified": 53,
+  "unparsed": 0,
+  "replay_actions": 2014,
+  "replay_seconds": 180.3,
+  "verifier_llm_seconds": 1199.9,
+  "verifier_cost_usd": 12.6417
+ }
+}

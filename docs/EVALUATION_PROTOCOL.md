@@ -83,3 +83,5 @@ numbers are therefore optimistic for DQN. The sealed split is the unbiased compa
   outside any git tree (no commit titles in context) and kills hung calls with their process group.
 - 2026-12-05: `sealed5` was used once (configs/team_plan.yaml, run `sealed5-team`, RESULTS §0f), so it is now
   contaminated. A new claim needs a fresh blind `sealed6`.
+- 2026-12-06: sealed4 diff-verification re-run with neutral screenshot names (`scripts/reverify_sealed4.sh`):
+  B 23 → 24 verified bugs, D 40 → 40, none lost. The file-name leak had no material effect on §0e.

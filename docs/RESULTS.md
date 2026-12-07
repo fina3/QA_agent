@@ -80,6 +80,9 @@ Timings exclude the ~3.5 h the Mac spent asleep (monotonic clock). sealed5 is no
 > **Caveat added 2026-12-04:** the replay verifier's screenshot file names ended in `_sut`/`_ref`, which
 > revealed the build under test despite the X/Y labels (docs/EVALUATION_PROTOCOL.md). Diff-verified
 > numbers in this section may be biased in an unknown direction; fixed in 658b914.
+> **Re-checked 2026-12-06** with neutral names (`scripts/reverify_sealed4.sh`, same claims, same seed): B 23 → 24
+> verified bugs (gained B38 in sealed4-023), D 40 → 40, no bug lost; diff-verified claims 26 → 27 and 53 → 53. The leak
+> did not change the §0e conclusions. Files: `artifacts/examples/sealed4/*_nn.json`. sealed3 (§0d) was not re-checked.
 
 **Setup.**
 - **Plan:** `configs/sealed4_plan.yaml`, committed in 2977040; the code was frozen at 40a944a, before the templates were merged.
